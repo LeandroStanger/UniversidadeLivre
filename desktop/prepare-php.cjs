@@ -105,14 +105,7 @@ function extractPhp(archivePath, destinationDirectory, platform) {
             execFileSync('unzip', ['-q', archivePath, '-d', destinationDirectory], { stdio: 'inherit' });
             return;
         }
-        const quote = value => path.resolve(value).replace(/'/g, "''");
-        execFileSync('powershell.exe', [
-            '-NoLogo',
-            '-NoProfile',
-            '-NonInteractive',
-            '-Command',
-            `Expand-Archive -LiteralPath '${quote(archivePath)}' -DestinationPath '${quote(destinationDirectory)}' -Force`
-        ], { stdio: 'inherit' });
+        execFileSync('tar', ['-xf', archivePath, '-C', destinationDirectory], { stdio: 'inherit' });
         return;
     }
     execFileSync('tar', ['-xzf', archivePath, '-C', destinationDirectory, 'php'], { stdio: 'inherit' });
