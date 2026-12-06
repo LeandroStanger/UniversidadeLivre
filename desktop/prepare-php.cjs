@@ -6,7 +6,7 @@ const { execFileSync, spawnSync } = require('node:child_process');
 
 const PHP_VERSION = '8.5.13';
 const SPC_VERSION = '3.0.0';
-const SPC_MAC_X64_SHA256 = 'f38f7eb107ae61789ad03ad6dea4a552cd87235affb60bed3914b09dccab3c2e';
+const SPC_MAC_X64_SHA256 = '50a4d1dc834cfefd6dfbd9b26feed6bb02beff8760a0788366f93b7cfdf5eb97';
 const STATIC_PHP_BUILDER_URL = `https://dl.static-php.dev/v3/spc-bin/${SPC_VERSION}/spc-macos-x86_64`;
 const LICENSE_BASE_URL = 'https://dl.static-php.dev/v3/php-bin/common/license';
 const PHP_TARGETS = {
@@ -105,14 +105,7 @@ function extractPhp(archivePath, destinationDirectory, platform) {
             execFileSync('unzip', ['-q', archivePath, '-d', destinationDirectory], { stdio: 'inherit' });
             return;
         }
-        const quote = value => path.resolve(value).replace(/'/g, "''");
-        execFileSync('powershell.exe', [
-            '-NoLogo',
-            '-NoProfile',
-            '-NonInteractive',
-            '-Command',
-            `Expand-Archive -LiteralPath '${quote(archivePath)}' -DestinationPath '${quote(destinationDirectory)}' -Force`
-        ], { stdio: 'inherit' });
+        execFileSync('tar', ['-xf', archivePath, '-C', destinationDirectory], { stdio: 'inherit' });
         return;
     }
     execFileSync('tar', ['-xzf', archivePath, '-C', destinationDirectory, 'php'], { stdio: 'inherit' });
