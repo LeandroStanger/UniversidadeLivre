@@ -121,14 +121,7 @@ async function downloadVerified(url, filePath, expectedSha256) {
 
 function extractDenoArchive(archivePath, destinationDirectory) {
     if (process.platform === 'win32') {
-        const escapePowerShellPath = value => path.resolve(value).replace(/'/g, "''");
-        execFileSync('powershell.exe', [
-            '-NoLogo',
-            '-NoProfile',
-            '-NonInteractive',
-            '-Command',
-            `Expand-Archive -LiteralPath '${escapePowerShellPath(archivePath)}' -DestinationPath '${escapePowerShellPath(destinationDirectory)}' -Force`
-        ], { stdio: 'inherit' });
+        execFileSync('tar', ['-xf', archivePath, '-C', destinationDirectory], { stdio: 'inherit' });
         return;
     }
     execFileSync('unzip', ['-o', '-q', archivePath, 'deno', '-d', destinationDirectory], { stdio: 'inherit' });
