@@ -1,24 +1,29 @@
 {
   "name": "universidade-livre-desktop",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "private": true,
   "description": "Aplicativo desktop multiplataforma da Universidade Livre",
   "author": "Leandro Stanger",
   "homepage": "https://leandrostanger.github.io/UniversidadeLivre/",
   "desktopName": "io.github.leandrostanger.universidadelivre",
   "main": "desktop/main.cjs",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "prestart": "npm run build:iconify-icons && npm run build:desktop-player && node desktop/download-yt-dlp.cjs",
+    "prestart": "npm run build:iconify-icons && npm run build:desktop-player && node desktop/download-yt-dlp.cjs && npm run prepare:php",
     "start": "electron .",
-    "predist": "npm run build:iconify-icons && npm run build:desktop-player && node desktop/download-yt-dlp.cjs",
+    "predist": "npm run build:iconify-icons && npm run build:desktop-player && node desktop/download-yt-dlp.cjs && npm run prepare:php",
     "dist": "electron-builder --publish never",
     "build:desktop-player": "node desktop/build-videojs-v10.cjs",
-    "build:iconify-icons": "node desktop/build-iconify-icons.cjs"
+    "build:iconify-icons": "node desktop/build-iconify-icons.cjs",
+    "prepare:php": "node desktop/prepare-php.cjs",
+    "test:desktop": "node --test desktop/*.test.cjs"
   },
   "devDependencies": {
-    "@iconify/json": "^2.2.546",
-    "electron": "^44.9.0",
-    "electron-builder": "^26.15.3",
+    "@iconify/json": "^2.2.566",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.1",
     "esbuild": "^0.28.2"
   },
   "build": {
@@ -38,10 +43,24 @@
       "desktop/main.cjs",
       "desktop/preload.cjs",
       "desktop/offline-downloads.cjs",
+      "desktop/prepare-php.cjs",
       "desktop/static-server.cjs",
       "package.json"
     ],
     "extraResources": [
+      {
+        "from": "api/youtube-description.php",
+        "to": "api/youtube-description.php"
+      },
+      {
+        "from": "desktop/bin/php/${os}-${arch}",
+        "to": "php",
+        "filter": [
+          "php",
+          "php.exe",
+          "licenses/**/*"
+        ]
+      },
       {
         "from": "desktop/bin/yt-dlp/${os}-${arch}",
         "to": "yt-dlp",
@@ -81,7 +100,9 @@
       "maintainer": "Universidade Livre",
       "target": [
         "AppImage",
-        "pacman"
+        "pacman",
+        "deb",
+        "rpm"
       ]
     },
     "pacman": {
@@ -110,8 +131,8 @@
     }
   },
   "dependencies": {
-    "@videojs/google-cast": "10.1.0",
-    "@videojs/html": "10.1.0",
-    "@videojs/youtube-video": "10.1.0"
+    "@videojs/google-cast": "10.8.0",
+    "@videojs/html": "10.8.0",
+    "@videojs/youtube-video": "10.8.0"
   }
 }

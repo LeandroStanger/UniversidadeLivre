@@ -185,7 +185,7 @@ a:hover {
     gap: 0.25rem;
     background: var(--bg-tertiary);
     padding: 0.25rem 0.5rem;
-    border-radius: 2rem;
+    border-radius: 0.75rem;
 }
 
 .lang-btn {

@@ -22,7 +22,7 @@ Não é necessário instalação para visualização.
 
 O site Universidade Livre foi concebido como um ambiente de divulgação acadêmica de acesso livre. Apresenta a estrutura da universidade, os cursos de graduação (com destaque para o curso de Matemática – Licenciatura e Bacharelado), os programas de pós-graduação (mestrado e doutorado em Matemática Aplicada, Ensino de Matemática e áreas correlatas), além de notícias, eventos e formulário de contato.
 
-O projeto é totalmente estático, construído com tecnologias web padrão, e serve como base para portfólios educacionais ou para evolução para sistemas mais complexos.
+O site é majoritariamente estático, construído com tecnologias web padrão, e serve como base para portfólios educacionais ou para evolução para sistemas mais complexos. A busca sem chave das descrições do YouTube no Auditório é um recurso opcional da versão web servida por PHP.
 
 ## Tecnologias Utilizadas
 
@@ -47,7 +47,9 @@ Com base na proposta do projeto, as funcionalidades implementadas são:
 
 ## Aplicativo para Desktop
 
-A Universidade Livre também pode ser executada como aplicativo desktop em Windows, Linux e macOS. O aplicativo inclui o conteúdo do site e o serve localmente em uma origem persistente para preservar o login, o progresso e outros dados entre aberturas do aplicativo. O perfil e a autenticação ficam armazenados localmente neste dispositivo; eles não são sincronizados com o navegador ou com a versão online. A versão web e o aplicativo desktop usam o bundle local do Video.js 10.1.0, incluindo o adaptador YouTube e a extensão Google Cast; isso evita buscar os módulos do player no CDN. O botão de transmissão permite enviar fontes compatíveis para dispositivos Chromecast. O bundle desktop é criado pelo script `npm run build:desktop-player`. O player fornece os controles para aulas do YouTube e arquivos de vídeo. As legendas disponíveis podem ser selecionadas nos controles do player, e as legendas WebVTT são centralizadas. A reprodução do YouTube, o Google Cast, as fontes e outros serviços de terceiros continuam dependendo de conexão com a internet.
+A Universidade Livre também pode ser executada como aplicativo desktop em Windows, Linux e macOS. O aplicativo inclui o conteúdo do site e o serve localmente em uma origem persistente para preservar o login, o progresso e outros dados entre aberturas do aplicativo. O perfil e a autenticação ficam armazenados localmente neste dispositivo; eles não são sincronizados com o navegador ou com a versão online. O aplicativo desktop compila localmente o player Video.js 10.8.0, incluindo os adaptadores YouTube e Google Cast; isso evita buscar os módulos do player no CDN. O botão de transmissão permite enviar fontes compatíveis para dispositivos Chromecast. O bundle desktop é criado pelo script `npm run build:desktop-player`. O player fornece os controles para aulas do YouTube e arquivos de vídeo. As legendas disponíveis podem ser selecionadas nos controles do player, e as legendas WebVTT são centralizadas. A reprodução do YouTube, o Google Cast, as fontes e outros serviços de terceiros continuam dependendo de conexão com a internet.
+
+Os instaladores desktop também incluem o runtime PHP 8.5.13 portátil com cURL, sem instalar ou modificar o PHP do sistema. Ele ativa no Auditório a busca das descrições completas dos vídeos do YouTube pelo endpoint local `api/youtube-description.php`. A preparação do runtime ocorre ao iniciar pelo código-fonte ou gerar os instaladores e requer conexão com a internet. No macOS Intel, o PHP é compilado durante essa preparação e requer as ferramentas nativas de compilação do macOS.
 
 Na versão web, o player e o adaptador do YouTube são carregados com estes módulos:
 
@@ -56,7 +58,7 @@ Na versão web, o player e o adaptador do YouTube são carregados com estes mód
 <script type="module" src="https://cdn.jsdelivr.net/npm/@videojs/cdn@10.1.0/media/youtube-video.js"></script>
 ```
 
-No aplicativo desktop, cada etapa oferece o download das videoaulas autorizadas do YouTube e de arquivos MP4/WebM hospedados em URLs HTTPS diretas. Os downloads do YouTube usam até oito fragmentos simultâneos e limitam a resolução máxima a Full HD (1080p), sem baixar versões 4K. Durante o download, uma janela mostra a aula atual, o progresso da etapa e uma estimativa do tempo restante; ela pode ser ocultada enquanto o processo continua. Se nem todas as aulas forem salvas, o botão permite continuar baixando apenas as que faltam; quando todas estiverem salvas, ele permite apagar os downloads da etapa. Os vídeos são salvos na pasta de dados do aplicativo e podem ser reproduzidos offline pelo player local. O `yt-dlp` e o runtime JavaScript Deno são baixados de releases oficiais com verificação SHA-256 durante a preparação e empacotados no instalador; a primeira execução a partir do código-fonte e a geração do pacote exigem conexão com a internet. As licenças dos binários empacotados são incluídas com eles.
+No aplicativo desktop, cada etapa oferece o download das videoaulas autorizadas do YouTube e de arquivos MP4/WebM hospedados em URLs HTTPS diretas. Os downloads do YouTube usam até oito fragmentos simultâneos, novas tentativas com espera progressiva para fragmentos interrompidos e limitam a resolução máxima a Full HD (1080p), sem baixar versões 4K. Durante o download, uma janela mostra a aula atual, o progresso da etapa e uma estimativa do tempo restante; ela pode ser ocultada enquanto o processo continua. Se nem todas as aulas forem salvas, o botão permite continuar baixando apenas as que faltam; quando todas estiverem salvas, ele permite apagar os downloads da etapa. Os vídeos são salvos na pasta de dados do aplicativo e podem ser reproduzidos offline pelo player local. O `yt-dlp` e o runtime JavaScript Deno são baixados em fluxo de releases oficiais com verificação SHA-256 durante a preparação e empacotados no instalador; a primeira execução a partir do código-fonte e a geração do pacote exigem conexão com a internet. As licenças dos binários empacotados são incluídas com eles.
 
 Para adicionar videoaulas MP4/WebM próprias ou autorizadas a uma disciplina, cadastre os links no campo `videoUrls` do JSON do curso (uma URL por aula). O download de links do YouTube usa os endereços de vídeos que já são fornecidos por `videoIds`.
 
@@ -64,7 +66,7 @@ Para vídeos do YouTube, o aplicativo também baixa a legenda disponível no idi
 
 ### Executar a partir do código-fonte
 
-É necessário ter Node.js 22 ou superior e npm instalados:
+É necessário ter Node.js 22.12 ou superior e npm instalados:
 
 ```bash
 npm ci
@@ -92,6 +94,7 @@ O fluxo de integração contínua também gera os pacotes para os três sistemas
 Instale `flatpak` e `flatpak-builder` e adicione o Flathub para obter o runtime Freedesktop 25.08:
 
 ```bash
+npm run prepare:php
 flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak-builder --user --install-deps-from=flathub --force-clean \
   --repo=flatpak-repo build-dir \
@@ -101,7 +104,7 @@ flatpak build-bundle flatpak-repo \
   io.github.leandrostanger.universidadelivre stable
 ```
 
-O manifest compila uma revisão pública e imutável do código-fonte. O runtime Freedesktop e a integração do Electron são fornecidos pelo Flathub; o build não instala dependências npm nem usa `electron-builder`. O runtime Electron é obtido da distribuição oficial, com checksum fixado para cada arquitetura suportada. Instale o bundle com `flatpak install --user release/io.github.leandrostanger.universidadelivre.flatpak`. Para atualizar a versão empacotada, atualize a revisão e o checksum da fonte no manifest; ao atualizar o Electron, atualize também as URLs e os checksums para x86_64 e aarch64. Para gerar apenas o RPM, execute `npm run dist -- --linux rpm` em Linux.
+O manifest usa uma revisão pública do código-fonte e arquivos do checkout para ativar o endpoint PHP; o runtime PHP portátil precisa ser preparado antes do build. O runtime Freedesktop e a integração do Electron são fornecidos pelo Flathub; o build não instala dependências npm nem usa `electron-builder`. O runtime Electron é obtido da distribuição oficial, com checksum fixado para cada arquitetura suportada. Instale o bundle com `flatpak install --user release/io.github.leandrostanger.universidadelivre.flatpak`. Para atualizar a versão empacotada, atualize a revisão e o checksum da fonte no manifest; ao atualizar o Electron, atualize também as URLs e os checksums para x86_64 e aarch64. Para gerar apenas o RPM, execute `npm run dist -- --linux rpm` em Linux.
 
 ## Como Executar o Site Localmente
 
@@ -139,7 +142,11 @@ Caso deseje baixar o código-fonte e executar em seu próprio ambiente, siga os 
    ```bash
    npx http-server
    ```
-   Acesse `http://localhost:8000` no navegador.
+   Para testar também o endpoint PHP de descrições do Auditório, use PHP 8+ com a extensão cURL:
+   ```bash
+   php -S 127.0.0.1:8000
+   ```
+   Acesse `http://localhost:8000` no navegador. Os servidores estáticos de Python, Node.js e GitHub Pages não executam o endpoint PHP.
 
 4. **Navegue normalmente** pelo site utilizando o menu de navegação.
 
@@ -152,7 +159,7 @@ Caso deseje baixar o código-fonte e executar em seu próprio ambiente, siga os 
 
 ## Configurações Importantes
 
-- O projeto não requer banco de dados nem back-end – é 100% estático.
+- O site não requer banco de dados. O endpoint opcional `api/youtube-description.php` usa PHP com cURL para ler a descrição completa da página pública do YouTube, sem chave de API. Como essa integração depende da estrutura da página do YouTube, ela pode precisar de ajustes se a plataforma mudar. Esse recurso não funciona no GitHub Pages; no aplicativo desktop, o runtime PHP portátil é incluído no instalador.
 - O formulário de contato, como implementado apenas com HTML/CSS/JS, **não envia e-mails reais** em ambiente local. Para funcionar em produção, é necessário integrar com um serviço como Formspree, EmailJS ou criar um back-end simples.
 - Recomenda-se testar a responsividade usando as ferramentas de desenvolvedor do navegador (F12) com diferentes tamanhos de tela.
 

@@ -203,11 +203,21 @@ console.log('[Main] Inicializando script.js v28.0...');
         return ENGLISH_COURSE_IDS.has(course?.id) ? 'en' : 'pt';
     }
 
+    const COURSE_LANGUAGE_LABEL_KEYS = {
+        pt: 'course_language_portuguese',
+        en: 'course_language_english',
+        es: 'course_language_spanish'
+    };
+
     function getCourseLanguageLabel(course) {
-        const language = getCourseLanguage(course);
-        if (language === 'en') return t('course_language_english');
-        if (language === 'es') return t('course_language_spanish');
-        return t('course_language_portuguese');
+        return t(COURSE_LANGUAGE_LABEL_KEYS[getCourseLanguage(course)]);
+    }
+
+    function getCourseLanguagePriority() {
+        const language = String(getCurrentLanguage()).toLowerCase();
+        if (language.startsWith('en')) return ['en', 'pt', 'es'];
+        if (language.startsWith('es')) return ['es', 'en', 'pt'];
+        return ['pt', 'en', 'es'];
     }
 
     function getCourseName(courseId) {
@@ -722,9 +732,8 @@ console.log('[Main] Inicializando script.js v28.0...');
     }
 
     function getCoursePageSize() {
-        let columnCount = 5;
-        if (window.matchMedia('(min-width: 1600px)').matches) columnCount = 6;
-        else if (window.matchMedia('(max-width: 480px)').matches) columnCount = 1;
+        let columnCount = 4;
+        if (window.matchMedia('(max-width: 480px)').matches) columnCount = 1;
         else if (window.matchMedia('(max-width: 768px)').matches) columnCount = 2;
         else if (window.matchMedia('(max-width: 992px)').matches) columnCount = 3;
         return columnCount * 2;
@@ -798,19 +807,33 @@ console.log('[Main] Inicializando script.js v28.0...');
         });
 
         const levels = ['ensino-medio', 'graduacao', 'pos-graduacao', 'idiomas'];
-        const grouped = {};
-        levels.forEach(level => { grouped[level] = []; });
+        const languagePriority = getCourseLanguagePriority();
+        const grouped = Object.fromEntries(levels.map(level => [
+            level,
+            Object.fromEntries(languagePriority.map(language => [language, []]))
+        ]));
         filteredCourses.forEach(course => {
-            if (grouped[course.courseLevel]) {
-                grouped[course.courseLevel].push(course);
-            }
+            const levelCourses = grouped[course.courseLevel];
+            levelCourses?.[getCourseLanguage(course)]?.push(course);
         });
+
+        for (const level of levels) {
+            for (const language of languagePriority) {
+                const collator = new Intl.Collator(language === 'pt' ? 'pt-BR' : language, {
+                    sensitivity: 'base',
+                    numeric: true
+                });
+                grouped[level][language].sort((first, second) =>
+                    collator.compare(first.name, second.name) || first.id.localeCompare(second.id)
+                );
+            }
+        }
 
         const activeLevels = levelFilter === 'all' ? levels : [levelFilter];
         let hasCourses = false;
 
         for (const level of activeLevels) {
-            const courses = grouped[level] || [];
+            const courses = languagePriority.flatMap(language => grouped[level][language]);
             if (courses.length === 0) continue;
             hasCourses = true;
 

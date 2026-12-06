@@ -1430,13 +1430,12 @@
             const img = document.createElement('img');
             img.src = avatar;
             img.alt = t('profile');
-            img.style.cssText = 'width:32px;height:32px;border-radius:50%;object-fit:cover;margin-right:8px;';
+            img.className = 'profile-button-avatar';
             btn.appendChild(img);
         } else {
             const span = document.createElement('span');
             span.textContent = initials;
-            span.className = 'profile-initials';
-            span.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.15);color:#fff;font-size:0.85rem;font-weight:600;margin-right:8px;';
+            span.className = 'profile-initials profile-button-initials';
             btn.appendChild(span);
         }
 
@@ -3802,11 +3801,19 @@
         };
         const positionMenu = () => {
             const rect = profileBtn.getBoundingClientRect();
+            const menuHeight = menu.offsetHeight;
+            const gap = 8;
+            const viewportPadding = 12;
+            const belowTop = rect.bottom + gap;
+            const aboveTop = rect.top - menuHeight - gap;
+            const top = belowTop + menuHeight <= window.innerHeight - viewportPadding
+                ? belowTop
+                : Math.max(viewportPadding, aboveTop);
             menu.style.left = `${Math.max(12, Math.min(
                 rect.right - menu.offsetWidth,
                 window.innerWidth - menu.offsetWidth - 12
             ))}px`;
-            menu.style.top = `${rect.bottom + 8}px`;
+            menu.style.top = `${top}px`;
         };
 
         document.body.appendChild(menu);

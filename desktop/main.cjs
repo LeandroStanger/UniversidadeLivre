@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, shell } = require('electron');
 const path = require('node:path');
 const { startStaticServer } = require('./static-server.cjs');
 const { createOfflineDownloads, getDownloadableStageVideos } = require('./offline-downloads.cjs');
+const { getPhpTarget } = require('./prepare-php.cjs');
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
@@ -81,9 +82,18 @@ function createWindow(url) {
 
 app.whenReady().then(async () => {
     try {
+        const phpTarget = getPhpTarget();
+        const phpExecutable = app.isPackaged
+            ? path.join(process.resourcesPath, 'php', phpTarget.executableName)
+            : path.join(__dirname, 'bin', 'php', phpTarget.platformDirectory, phpTarget.executableName);
+        const phpEndpoint = app.isPackaged
+            ? path.join(process.resourcesPath, 'api', 'youtube-description.php')
+            : path.join(app.getAppPath(), 'api', 'youtube-description.php');
         const result = await startStaticServer(
             app.getAppPath(),
-            path.join(app.getPath('userData'), 'offline-videos')
+            path.join(app.getPath('userData'), 'offline-videos'),
+            phpExecutable,
+            phpEndpoint
         );
         staticServer = result.server;
         applicationOrigin = result.url;

@@ -1,6 +1,7 @@
 (function () {
     'use strict';
     const startedAt = performance.now();
+    const maxLoadingWait = 5000;
 
     function getLoadingLanguage() {
         try {
@@ -56,17 +57,27 @@
     });
 
     function waitForApplicationReady() {
-        const pageLoaded = document.readyState === 'complete'
+        const documentReady = document.readyState !== 'loading'
             ? Promise.resolve()
-            : new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
+            : new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }));
         const translationsLoaded = window.i18nReady instanceof Promise
             ? window.i18nReady.catch(() => undefined)
             : Promise.resolve();
         const applicationReady = window.__applicationReady
             ? Promise.resolve()
             : new Promise(resolve => window.addEventListener('applicationReady', resolve, { once: true }));
+        let safetyTimer;
+        const safetyTimeout = new Promise(resolve => {
+            safetyTimer = window.setTimeout(resolve, maxLoadingWait);
+        });
 
-        Promise.all([pageLoaded, translationsLoaded, applicationReady]).then(finishLoading);
+        Promise.race([
+            Promise.all([documentReady, translationsLoaded, applicationReady]),
+            safetyTimeout
+        ]).then(() => {
+            window.clearTimeout(safetyTimer);
+            finishLoading();
+        });
     }
 
     applyLoadingLanguage();
@@ -76,5 +87,4 @@
     });
 
     waitForApplicationReady();
-    window.setTimeout(finishLoading, 30000);
 })();

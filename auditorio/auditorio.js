@@ -134,7 +134,7 @@ console.warn = function(...args) {
 
 // ========== UTILITÁRIOS ==========
 function normalizeText(text) { return (text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-function escapeHtml(s){return s?String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])):'';}
+function escapeHtml(s){return s?String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])):'';}
 function getCachedOrFetch(cacheKey, fetchFn, ttl = CACHE_TTL) {
     if (cache.has(cacheKey)) {
         const cached = cache.get(cacheKey);
@@ -468,7 +468,8 @@ async function performYouTubeSearch(query, maxResults, { type, podcastMode, live
                     id: `yt_${videoId}`,
                     videoId,
                     title: snippet.title,
-                    description: snippet.description,
+                    description: detail.description || snippet.description || '',
+                    descriptionIsComplete: typeof detail.description === 'string',
                     thumbnail: snippet.thumbnails?.high?.url || snippet.thumbnails?.medium?.url || snippet.thumbnails?.default?.url,
                     type: itemType,
                     subject,
@@ -557,7 +558,13 @@ async function fetchVideoDetails(videoIds) {
                     const seconds = parseInt(match[3] || '0');
                     durationSec = hours * 3600 + minutes * 60 + seconds;
                 }
-                details[videoId] = { language, duration: durationSec, categoryId: snippet.categoryId, categoryTitle: snippet.categoryTitle || '' };
+                details[videoId] = {
+                    language,
+                    duration: durationSec,
+                    categoryId: snippet.categoryId,
+                    categoryTitle: snippet.categoryTitle || '',
+                    description: snippet.description || ''
+                };
             });
             return details;
         } catch (e) { return {}; }
@@ -812,6 +819,7 @@ async function loadVideosFromJSON() {
                 videoId: finalVideoId,
                 title: item.title,
                 description: item.description || '',
+                descriptionIsComplete: false,
                 thumbnail: thumbnail,
                 type: itemType,
                 subject: subject,
@@ -953,6 +961,11 @@ function createPlayer(videoId, startSeconds = 0, sourceUrl = `https://www.youtub
     playerReady = false;
     try {
         videoPlayerAdapter.useYouTube(sourceUrl);
+        videoPlayerAdapter.one('error', () => {
+            if (currentVideoId !== videoId || !videoPlayerAdapter.isYouTube()) return;
+            const youtubeErrorCode = videoPlayerAdapter.error()?.data?.youtubeErrorCode;
+            onPlayerError({ data: youtubeErrorCode });
+        });
         videoPlayerAdapter.one('loadedmetadata', () => {
             if (startSeconds > 0) videoPlayerAdapter.currentTime(startSeconds);
             videoPlayerAdapter.play().catch(error => {
@@ -1104,6 +1117,7 @@ function onPlayerReady(event) {
 }
 function onPlayerStateChange(event) {
     const btn = document.getElementById('playPauseBtn');
+    if (!btn || !playerReady) return;
     if (event.data === 1) {
         btn.innerHTML = '<i class="fas fa-pause"></i>';
         startProgressUpdate();
@@ -1111,7 +1125,6 @@ function onPlayerStateChange(event) {
     } else if (event.data === 2) {
         btn.innerHTML = '<i class="fas fa-play"></i>';
         stopProgressUpdate();
-        saveVideoProgress();
         stopWatchTimer();
     } else if (event.data === 0) {
         btn.innerHTML = '<i class="fas fa-play"></i>';
@@ -1119,25 +1132,34 @@ function onPlayerStateChange(event) {
         stopWatchTimer();
         window.finishFloatingMedia?.();
     }
-    saveAllProgress();
+    saveVideoProgress();
 }
 function onPlayerError(e) {
     let msg = t('player_error_generic', 'Erro no player.');
     if (e.data === 2) msg = t('player_error_removed', 'Vídeo removido.');
     else if (e.data === 5) msg = t('player_error_issue', 'Problema no player.');
     else if (e.data === 100) msg = t('player_error_not_found', 'Vídeo não encontrado.');
-    showPlayerError(msg, [101, 150].includes(e.data));
+    stopProgressUpdate();
     stopWatchTimer();
+    playerReady = false;
+    showPlayerError(msg, [5, 101, 150].includes(e.data));
 }
 function showPlayerError(msg, canOpenOnYouTube = false) {
     const w = document.querySelector('.player-wrapper');
     if (w) {
+        let errorOverlay = w.querySelector('.player-error');
+        if (!errorOverlay) {
+            errorOverlay = document.createElement('div');
+            errorOverlay.className = 'player-error';
+            w.appendChild(errorOverlay);
+        }
         const openButton = canOpenOnYouTube && currentVideoId
             ? `<a class="external-btn external-btn-primary" href="https://www.youtube.com/watch?v=${encodeURIComponent(currentVideoId)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i> ${t('open_on_youtube', 'Assistir no YouTube')}</a>`
             : '';
-        w.innerHTML = `<div class="player-error"><i class="fas fa-exclamation-triangle"></i><p>${msg}</p>${openButton}</div>`;
+        errorOverlay.innerHTML = `<i class="fas fa-exclamation-triangle"></i><p>${msg}</p>${openButton}`;
     }
-    document.getElementById('playPauseBtn').innerHTML = '<i class="fas fa-play"></i>';
+    const playButton = document.getElementById('playPauseBtn');
+    if (playButton) playButton.innerHTML = '<i class="fas fa-play"></i>';
 }
 function startProgressUpdate() {
     if (updateTimer) clearInterval(updateTimer);
@@ -1218,12 +1240,91 @@ function closePlayer() {
     }
     const youtubePlayer = document.getElementById('youtubePlayer');
     if (youtubePlayer) youtubePlayer.style.display = '';
+    document.querySelector('.player-error')?.remove();
     stopProgressUpdate(); currentVideoId = null; audioMode = false; playerReady = false;
     stopWatchTimer();
     document.getElementById('playerContainer').classList.remove('audio-mode');
-    document.getElementById('audioModeBtn')?.classList.remove('audio-active');
-    document.getElementById('audioModeBtn').innerHTML = '<i class="fas fa-headphones"></i>';
+    const audioModeButton = document.getElementById('audioModeBtn');
+    if (audioModeButton) {
+        audioModeButton.classList.remove('audio-active');
+        audioModeButton.innerHTML = '<i class="fas fa-headphones"></i>';
+    }
 }
+function setPlayerDescription(description) {
+    const element = document.getElementById('playerDescription');
+    if (!element) return;
+
+    const text = typeof description === 'string' && description.trim()
+        ? description
+        : t('no_description', 'Sem descrição disponível.');
+    const fragment = document.createDocumentFragment();
+    const urlPattern = /(?:https?:\/\/|www\.)[^\s<>"']+/gi;
+    let textPosition = 0;
+
+    for (const match of text.matchAll(urlPattern)) {
+        let url = match[0];
+        let trailingPunctuation = '';
+        while (/[.,!?;:]$/.test(url)) {
+            trailingPunctuation = url.slice(-1) + trailingPunctuation;
+            url = url.slice(0, -1);
+        }
+        while (
+            url.endsWith(')')
+            && (url.match(/\)/g) || []).length > (url.match(/\(/g) || []).length
+        ) {
+            trailingPunctuation = ')' + trailingPunctuation;
+            url = url.slice(0, -1);
+        }
+
+        fragment.appendChild(document.createTextNode(text.slice(textPosition, match.index)));
+        const href = /^www\./i.test(url) ? `https://${url}` : url;
+        try {
+            const parsedUrl = new URL(href);
+            if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+                fragment.appendChild(document.createTextNode(url));
+            } else {
+                const link = document.createElement('a');
+                link.href = parsedUrl.href;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = url;
+                fragment.appendChild(link);
+            }
+        } catch {
+            fragment.appendChild(document.createTextNode(url));
+        }
+        fragment.appendChild(document.createTextNode(trailingPunctuation));
+        textPosition = match.index + match[0].length;
+    }
+
+    fragment.appendChild(document.createTextNode(text.slice(textPosition)));
+    element.replaceChildren(fragment);
+}
+
+function fetchFullVideoDescription(videoId, requestId) {
+    if (!videoId) return;
+    const endpoint = new URL('../api/youtube-description.php', window.location.href);
+    endpoint.searchParams.set('id', videoId);
+
+    fetch(endpoint, { headers: { Accept: 'application/json' } })
+        .then(async response => {
+            const result = await response.json();
+            if (requestId !== playbackRequestId) return;
+            if (!response.ok) {
+                throw new Error(result.error || `HTTP ${response.status}`);
+            }
+            if (result.videoId !== videoId || typeof result.description !== 'string') {
+                throw new Error('A resposta do serviço de descrição não é válida.');
+            }
+            if (result.description.trim()) setPlayerDescription(result.description);
+        })
+        .catch(error => {
+            if (requestId === playbackRequestId) {
+                console.error('[YouTube] Não foi possível carregar a descrição completa:', error);
+            }
+        });
+}
+
 function playExternalLiveItem(item) {
     playbackRequestId++;
     const modal = document.getElementById('playerModal');
@@ -1255,7 +1356,7 @@ function playExternalLiveItem(item) {
     currentVideoId = null;
 
     document.getElementById('playerTitle').textContent = title;
-    document.getElementById('playerDescription').textContent = description;
+    setPlayerDescription(description);
     document.querySelector('.player-wrapper').style.display = 'none';
     document.querySelector('.custom-player-controls').style.display = 'none';
     document.getElementById('playerContainer').classList.remove('audio-mode');
@@ -1265,8 +1366,9 @@ function playExternalLiveItem(item) {
     modal.hidden = false;
     modal.setAttribute('aria-hidden', 'false');
 }
-function playVideo(videoId, title, description, sourceUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId || '')}`) {
+function playVideo(videoId, title, description, sourceUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId || '')}`, fetchYouTubeDescription = false) {
     const requestId = ++playbackRequestId;
+    if (fetchYouTubeDescription) fetchFullVideoDescription(videoId, requestId);
     try {
         player?.pauseVideo();
     } catch (error) {
@@ -1282,7 +1384,7 @@ function playVideo(videoId, title, description, sourceUrl = `https://www.youtube
     const offlineMedia = window.UniversidadeLivreOfflineMedia;
     if (button && offlineMedia) {
         offlineMedia.bindButton(button, sourceUrl, title, offlineUrl => {
-            if (offlineUrl) playVideo(videoId, title, description, sourceUrl);
+            if (offlineUrl) playVideo(videoId, title, description, sourceUrl, fetchYouTubeDescription);
         });
     }
     if (deleteButton && offlineMedia) {
@@ -1324,7 +1426,7 @@ function playOfflineVideo(videoId, title, description, offlineUrl, sourceUrl, re
     window.beginFloatingMedia?.();
     window.UniversidadeLivreAnalytics?.media('auditorio', videoId, title);
     document.getElementById('playerTitle').textContent = title;
-    document.getElementById('playerDescription').textContent = description;
+    setPlayerDescription(description);
     document.getElementById('playerContainer').style.display = 'block';
     document.getElementById('playerContainer').classList.add('videojs-active');
     const externalFrame = document.getElementById('externalLiveFrame');
@@ -1380,7 +1482,7 @@ function playVideoOnline(videoId, title, description, sourceUrl) {
     window.beginFloatingMedia?.();
     window.UniversidadeLivreAnalytics?.media('auditorio', videoId, title);
     document.getElementById('playerTitle').textContent = title;
-    document.getElementById('playerDescription').textContent = description;
+    setPlayerDescription(description);
     const modal = document.getElementById('playerModal');
     if (modal) {
         modal.hidden = false;
@@ -1393,6 +1495,7 @@ function playVideoOnline(videoId, title, description, sourceUrl) {
     document.getElementById('audioModeBtn')?.classList.toggle('audio-active', audioMode);
     currentVideoId = videoId;
     document.querySelector('.fallback-message')?.remove();
+    document.querySelector('.player-error')?.remove();
     document.getElementById('playPauseBtn').style.display = 'flex';
     document.querySelector('.progress-container').style.display = 'flex';
     document.querySelector('.volume-control').style.display = 'flex';
@@ -1437,17 +1540,21 @@ function createVideoCardHTML(v) {
     const description = v.descriptionKey
         ? t(v.descriptionKey, v.description || (v.title === 'TV' ? 'Watch live television channels.' : 'Listen to live radio stations.'))
         : v.description;
-    const descriptionCharacters = Array.from(description || '');
+    const descriptionText = description || t('no_description', 'Sem descrição disponível.');
+    const descriptionCharacters = Array.from(descriptionText);
     const visibleDescription = v.descriptionMaxLength && descriptionCharacters.length > v.descriptionMaxLength
         ? `${descriptionCharacters.slice(0, v.descriptionMaxLength - 1).join('').trimEnd()}…`
-        : description;
+        : descriptionText;
     const visibleLanguageBadge = v.showLanguageBadge === false ? '' : languageBadge;
+    const cardDescription = v.isExternalLink
+        ? `<div class="video-description video-description-full">${escapeHtml(visibleDescription)}</div>`
+        : '';
 
     const cardStart = v.isExternalLink
         ? `<a class="video-card external-site-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">`
         : v.isExternal
         ? `<a class="video-card external-live-card" href="${v.url}" data-live-item="${escapeHtml(v.videoId)}" aria-haspopup="dialog" aria-controls="playerModal">`
-        : `<div class="video-card" data-type="${v.type}" data-video-id="${v.videoId}" data-title="${escapeHtml(v.title)}" data-description="${escapeHtml(v.description)}" data-thumbnail="${escapeHtml(v.thumbnail)}" data-channel="${escapeHtml(v.channelTitle||'')}" data-is-playlist="${v.isPlaylist ? 'true' : 'false'}" data-url="${escapeHtml(v.url)}">`;
+        : `<div class="video-card" data-type="${v.type}" data-video-id="${v.videoId}" data-title="${escapeHtml(v.title)}" data-description="${escapeHtml(v.description)}" data-description-is-complete="${v.descriptionIsComplete === true ? 'true' : 'false'}" data-thumbnail="${escapeHtml(v.thumbnail)}" data-channel="${escapeHtml(v.channelTitle||'')}" data-is-playlist="${v.isPlaylist ? 'true' : 'false'}" data-url="${escapeHtml(v.url)}">`;
     const thumbnail = v.isExternal
         ? `<div class="video-thumb external-live-thumb"><i class="fas ${v.iconClass}" aria-hidden="true"></i>${badge}</div>`
         : `<div class="video-thumb"><img src="${v.thumbnail}" alt="${escapeHtml(v.title)}" loading="lazy" onerror="this.src='https://img.youtube.com/vi/${v.videoId}/hqdefault.jpg';">${badge}</div>`;
@@ -1455,7 +1562,7 @@ function createVideoCardHTML(v) {
         ${thumbnail}
         <div class="video-info">
             <div class="video-title">${escapeHtml(title)}</div>
-            <div class="video-description${v.descriptionMaxLength ? ' video-description-full' : ''}">${escapeHtml(visibleDescription)}</div>
+            ${cardDescription}
             <div class="video-meta">
                 ${visibleLanguageBadge}
                 ${v.duration ? `<span class="duration-badge"><i class="fas fa-clock"></i> ${formatDuration(v.duration)}</span>` : ''}
@@ -1490,7 +1597,13 @@ function bindVideoCardClicks(cards) {
                 const url = card.dataset.url;
                 if (url) window.open(url, '_blank');
             } else {
-                playVideo(card.dataset.videoId, card.dataset.title, card.dataset.description, card.dataset.url);
+                playVideo(
+                    card.dataset.videoId,
+                    card.dataset.title,
+                    card.dataset.description,
+                    card.dataset.url,
+                    card.dataset.descriptionIsComplete !== 'true'
+                );
             }
         });
     });
@@ -1500,22 +1613,31 @@ function renderUnifiedGrid(items) {
     const container = document.getElementById('videosContainer');
     if (!container) return;
     if (!items.length) { container.innerHTML = `<div class="empty-state"><i class="fas fa-film"></i><p>${t('no_videos', 'Nenhum item encontrado.')}</p></div>`; return; }
-    const pageSize = 18;
     const subjects = [...new Set(items.map(i => i.subject))].sort((a,b) => a==='outros'?1:b==='outros'?-1:a.localeCompare(b));
     const itemsBySubject = subjects.map(subject => items.filter(item => item.subject === subject));
     let html = '';
     for (const [index, subject] of subjects.entries()) {
         const subjectItems = itemsBySubject[index];
-        html += `<div class="category-block"><div class="category-header"><div class="category-title"><i class="fas ${getSubjectIcon(subject)}"></i> ${getSubjectName(subject)}</div><div class="category-count">${subjectItems.length} ${t('items', 'itens')}</div></div><div class="category-grid unified-grid" data-category-index="${index}">`;
-        subjectItems.slice(0, pageSize).forEach(item => html += createVideoCardHTML(item));
-        html += `</div>`;
-        if (subjectItems.length > pageSize) {
-            html += `<button class="load-more-videos" type="button" data-category-index="${index}" data-visible-count="${pageSize}"><i class="fas fa-chevron-down" aria-hidden="true"></i><span>${t('load_more', 'Carregar mais')}</span></button>`;
-        }
-        html += `</div>`;
+        html += `<div class="category-block"><div class="category-header"><div class="category-title"><i class="fas ${getSubjectIcon(subject)}"></i> ${getSubjectName(subject)}</div><div class="category-count">${subjectItems.length} ${t('items', 'itens')}</div></div><div class="category-grid unified-grid" data-category-index="${index}"></div><button class="load-more-videos" type="button" data-category-index="${index}"><i class="fas fa-chevron-down" aria-hidden="true"></i><span>${t('load_more', 'Ver mais')}</span></button></div>`;
     }
     container.innerHTML = html;
-    bindVideoCardClicks(container.querySelectorAll('.video-card'));
+    container.querySelectorAll('.category-grid').forEach(grid => {
+        const categoryIndex = Number(grid.dataset.categoryIndex);
+        const categoryItems = itemsBySubject[categoryIndex];
+        const columnCount = Math.max(1, getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length);
+        const pageSize = columnCount * 3;
+        const visibleItems = categoryItems.slice(0, pageSize);
+        grid.innerHTML = visibleItems.map(createVideoCardHTML).join('');
+        bindVideoCardClicks(grid.querySelectorAll('.video-card'));
+
+        const button = grid.parentElement.querySelector('.load-more-videos');
+        if (categoryItems.length <= pageSize) {
+            button.remove();
+        } else {
+            button.dataset.visibleCount = String(visibleItems.length);
+            button.dataset.pageSize = String(pageSize);
+        }
+    });
     container.querySelectorAll('.load-more-videos').forEach(button => {
         button.addEventListener('click', () => {
             const categoryIndex = Number(button.dataset.categoryIndex);
@@ -1523,7 +1645,8 @@ function renderUnifiedGrid(items) {
             const categoryItems = itemsBySubject[categoryIndex];
             if (!grid || !categoryItems) return;
 
-            const start = Number(button.dataset.visibleCount) || pageSize;
+            const pageSize = Number(button.dataset.pageSize);
+            const start = Number(button.dataset.visibleCount);
             const nextItems = categoryItems.slice(start, start + pageSize);
             const previousCount = grid.children.length;
             grid.insertAdjacentHTML('beforeend', nextItems.map(createVideoCardHTML).join(''));
@@ -1667,7 +1790,7 @@ function playRandomItem() {
     if (item.isPlaylist) {
         if (item.url) window.open(item.url, '_blank');
     } else {
-        playVideo(item.videoId, item.title, item.description, item.url);
+        playVideo(item.videoId, item.title, item.description, item.url, item.descriptionIsComplete !== true);
     }
 }
 function showLoading() { document.getElementById('videosContainer').innerHTML = `<div class="loading-skeleton"><div class="spinner"></div><p>${t('loading', 'Carregando...')}</p></div>`; }

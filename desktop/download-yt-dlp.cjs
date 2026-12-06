@@ -3,10 +3,11 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
+const { Readable } = require('node:stream');
 const { pipeline } = require('node:stream/promises');
 
-const YT_DLP_VERSION = '2026.08.19';
-const DENO_VERSION = '2.9.7';
+const YT_DLP_VERSION = '2026.12.06';
+const DENO_VERSION = '2.9.8';
 const YT_DLP_RELEASE = `https://github.com/yt-dlp/yt-dlp/releases/download/${YT_DLP_VERSION}`;
 const DENO_RELEASE = `https://github.com/denoland/deno/releases/download/v${DENO_VERSION}`;
 const YT_DLP_REPOSITORY = `https://raw.githubusercontent.com/yt-dlp/yt-dlp/${YT_DLP_VERSION}`;
@@ -52,13 +53,37 @@ function getPlatformDirectory(platform, architecture) {
 }
 
 async function fetchBuffer(url) {
-    const response = await fetch(url, { redirect: 'follow' });
+    const response = await fetch(url, {
+        redirect: 'follow',
+        signal: AbortSignal.timeout(300_000)
+    });
     if (!response.ok) throw new Error(`Download falhou com HTTP ${response.status}: ${url}`);
     return Buffer.from(await response.arrayBuffer());
 }
 
 async function downloadFile(url, filePath) {
-    await fs.promises.writeFile(filePath, await fetchBuffer(url));
+    const response = await fetch(url, {
+        redirect: 'follow',
+        signal: AbortSignal.timeout(300_000)
+    });
+    if (!response.ok) throw new Error(`Download falhou com HTTP ${response.status}: ${url}`);
+    if (!response.body) throw new Error(`O download não retornou conteúdo: ${url}`);
+
+    const temporaryPath = `${filePath}.download`;
+    try {
+        await fs.promises.rm(temporaryPath, { force: true });
+        await pipeline(
+            Readable.fromWeb(response.body),
+            fs.createWriteStream(temporaryPath, { flags: 'wx' })
+        );
+        const stats = await fs.promises.stat(temporaryPath);
+        if (stats.size === 0) throw new Error(`O download retornou um arquivo vazio: ${url}`);
+        await fs.promises.rm(filePath, { force: true });
+        await fs.promises.rename(temporaryPath, filePath);
+    } catch (error) {
+        await fs.promises.rm(temporaryPath, { force: true });
+        throw error;
+    }
 }
 
 function findSha256(checksums, filename) {

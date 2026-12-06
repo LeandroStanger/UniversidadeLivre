@@ -859,7 +859,7 @@ a:hover {
 /* Grade unificada para vídeos e podcasts */
 .unified-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1.2rem;
 }
 
@@ -1301,7 +1301,7 @@ a:hover {
 
 .player-info {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 1rem;
     padding: 1rem;
 }
@@ -1320,6 +1320,24 @@ a:hover {
 .player-info p {
     color: var(--text-secondary);
     font-size: 0.85rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 14rem;
+    overflow-y: auto;
+    margin: 0;
+    padding-right: 0.35rem;
+}
+
+.player-info p a {
+    color: var(--accent-blue);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.player-info p a:hover,
+.player-info p a:focus-visible {
+    color: var(--accent-teal);
 }
 
 .player-info .offline-media-button {
@@ -1971,6 +1989,13 @@ a:hover {
 }
 
 .player-error {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     color: #f87171;
     padding: 1rem;
     text-align: center;
@@ -2037,6 +2062,10 @@ a:hover {
     .container {
         padding: 0 1rem;
     }
+
+    .unified-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 768px) {
@@ -2058,7 +2087,7 @@ a:hover {
     }
 
     .unified-grid {
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1rem;
     }
 
@@ -2202,7 +2231,7 @@ a:hover {
 
 @media (max-width: 600px) {
     .unified-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .video-card {
