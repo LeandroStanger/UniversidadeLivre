@@ -143,6 +143,24 @@ function verifyPhp(executablePath, platform = process.platform, architecture = p
     }
 }
 
+async function createDarwinCmakeWrapper(temporaryDirectory, cmakePath) {
+    const wrapperDirectory = path.join(temporaryDirectory, 'cmake-bin');
+    await fs.promises.mkdir(wrapperDirectory);
+    const quoteShell = value => `'${value.replace(/'/g, "'\\''")}'`;
+    const wrapperPath = path.join(wrapperDirectory, 'cmake');
+    await fs.promises.writeFile(wrapperPath, [
+        '#!/bin/sh',
+        'case "$1" in',
+        '    --build|--install|--open|--workflow|--find-package|-E|-P|--version|--help|--help-*)',
+        `        exec ${quoteShell(cmakePath)} "$@"`,
+        '        ;;',
+        'esac',
+        `exec ${quoteShell(cmakePath)} -DCMAKE_IGNORE_PREFIX_PATH=/usr/local "$@"`,
+        ''
+    ].join('\n'), { mode: 0o755 });
+    return wrapperDirectory;
+}
+
 async function buildMacIntelPhp(temporaryDirectory) {
     const spcPath = path.join(temporaryDirectory, 'spc');
     const spc = await fetchBuffer(STATIC_PHP_BUILDER_URL);
@@ -151,9 +169,15 @@ async function buildMacIntelPhp(temporaryDirectory) {
     }
     await fs.promises.writeFile(spcPath, spc);
     await fs.promises.chmod(spcPath, 0o755);
+    const cmakePath = execFileSync('which', ['cmake'], { encoding: 'utf8' }).trim();
+    if (!cmakePath) throw new Error('Não foi possível localizar o CMake para compilar o PHP no macOS Intel.');
+    const cmakeWrapperDirectory = await createDarwinCmakeWrapper(temporaryDirectory, cmakePath);
+    const environment = {
+        ...process.env,
+        PATH: `${cmakeWrapperDirectory}${path.delimiter}${process.env.PATH || ''}`
+    };
     try {
         execFileSync(spcPath, [
-            '-vv',
             'build:php',
             'curl,openssl,zlib',
             '--build-cli',
@@ -161,7 +185,7 @@ async function buildMacIntelPhp(temporaryDirectory) {
             '--dl-prefer-binary',
             '--dl-parallel=10',
             '--dl-retry=5'
-        ], { cwd: temporaryDirectory, stdio: 'inherit' });
+        ], { cwd: temporaryDirectory, env: environment, stdio: 'inherit' });
     } catch (error) {
         const shellLogPath = path.join(temporaryDirectory, 'log', 'spc.shell.log');
         try {
@@ -265,4 +289,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { getPhpTarget, preparePhp };
+module.exports = { createDarwinCmakeWrapper, getPhpTarget, preparePhp };
