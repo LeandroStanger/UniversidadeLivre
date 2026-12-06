@@ -155,6 +155,15 @@ async function createDarwinCmakeWrapper(temporaryDirectory, cmakePath) {
         `        exec ${quoteShell(cmakePath)} "$@"`,
         '        ;;',
         'esac',
+        'for argument do',
+        '    if [ "$argument" = "-DCURL_USE_OPENSSL=ON" ]; then',
+        '        if [ -z "${CFLAGS:-}" ]; then',
+        '            echo "CFLAGS is required to configure curl with OpenSSL engines disabled." >&2',
+        '            exit 1',
+        '        fi',
+        `        exec ${quoteShell(cmakePath)} -DCMAKE_IGNORE_PREFIX_PATH=/usr/local "-DCMAKE_C_FLAGS=\${CFLAGS} -DOPENSSL_NO_ENGINE" "$@"`,
+        '    fi',
+        'done',
         `exec ${quoteShell(cmakePath)} -DCMAKE_IGNORE_PREFIX_PATH=/usr/local "$@"`,
         ''
     ].join('\n'), { mode: 0o755 });
@@ -178,7 +187,6 @@ async function buildMacIntelPhp(temporaryDirectory) {
     };
     try {
         execFileSync(spcPath, [
-            '-vv',
             'build:php',
             'curl,openssl,zlib',
             '--build-cli',
