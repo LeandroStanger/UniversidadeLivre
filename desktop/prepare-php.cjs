@@ -152,6 +152,7 @@ async function buildMacIntelPhp(temporaryDirectory) {
     await fs.promises.writeFile(spcPath, spc);
     await fs.promises.chmod(spcPath, 0o755);
     execFileSync(spcPath, [
+        '-vv',
         'build:php',
         'curl,openssl,zlib',
         '--build-cli',
