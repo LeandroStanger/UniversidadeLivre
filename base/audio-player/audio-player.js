@@ -14,7 +14,6 @@
     let wantsToPlay = false;
     let apiLoading = false;
     let progressTimer;
-    let audioStartScheduled = false;
     let savedState = {};
     let suspendedForMedia = false;
     let externalMediaActive = false;
@@ -75,7 +74,13 @@
         currentIndex = (index + tracks.length) % tracks.length;
         const [videoId, title] = tracks[currentIndex];
         $('audioPlayerTitle').textContent = title;
-        if (!isReady) return;
+        if (!isReady) {
+            if (autoplay) {
+                wantsToPlay = true;
+                loadYouTubeApi();
+            }
+            return;
+        }
         player.loadVideoById({ videoId, startSeconds: currentIndex === savedState.index ? Number(savedState.time) || 0 : 0 });
         if (!autoplay) player.pauseVideo();
         saveState();
@@ -89,9 +94,11 @@
     }
 
     function createPlayer() {
+        const playerVars = { autoplay: 0, controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 };
+        if (['http:', 'https:'].includes(window.location.protocol)) playerVars.origin = window.location.origin;
         player = new YT.Player('youtubeAudioPlayer', {
             height: '200', width: '200', videoId: tracks[currentIndex][0],
-            playerVars: { autoplay: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+            playerVars,
             events: {
                 onReady: event => {
                     isReady = true;
@@ -101,7 +108,7 @@
                     const volume = Number($('audioPlayerVolume').value);
                     event.target.setVolume(volume);
                     updateVolumeDisplay(volume);
-                    loadTrack(currentIndex, wantsToPlay && !externalMediaActive);
+                    if (wantsToPlay && !externalMediaActive) loadTrack(currentIndex, true);
                     updateProgress();
                 },
                 onStateChange: event => {
@@ -110,7 +117,12 @@
                     $('audioPlayerPlay').setAttribute('aria-label', playing ? 'Pausar' : 'Reproduzir');
                     if (event.data === YT.PlayerState.ENDED) loadTrack(randomTrackIndex(), true);
                 },
-                onError: () => loadTrack(randomTrackIndex(), true)
+                onError: () => {
+                    wantsToPlay = false;
+                    $('audioPlayerTitle').textContent = `${tracks[currentIndex][1]} — áudio indisponível`;
+                    $('audioPlayerPlay').querySelector('iconify-icon')?.setAttribute('icon', 'fluent:play-48-filled');
+                    $('audioPlayerPlay').setAttribute('aria-label', 'Reproduzir');
+                }
             }
         });
     }
@@ -193,7 +205,7 @@
         }
         updateVolumeDisplay(savedState.volume ?? 70);
         currentIndex = Number.isInteger(savedState.index) ? savedState.index % tracks.length : Math.floor(Math.random() * tracks.length);
-        wantsToPlay = true;
+        wantsToPlay = false;
         $('audioPlayerTitle').textContent = tracks[currentIndex][1];
         $('audioPlayerToggle').addEventListener('click', () => {
             const panel = $('audioPlayerPanel');
@@ -254,24 +266,6 @@
     } else {
         initializeAudioPlayer();
     }
-
-    function startAudioAfterPageLoad() {
-        if (audioStartScheduled) return;
-        audioStartScheduled = true;
-        const start = () => window.setTimeout(() => {
-            if (document.visibilityState === 'visible' || document.visibilityState === 'prerender') {
-                loadYouTubeApi();
-            }
-        }, 2500);
-        if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(start, { timeout: 6000 });
-        } else {
-            start();
-        }
-    }
-
-    if (document.readyState === 'complete') startAudioAfterPageLoad();
-    else window.addEventListener('load', startAudioAfterPageLoad, { once: true });
 
     window.beginFloatingMedia = beginExternalMedia;
     window.finishFloatingMedia = finishExternalMedia;

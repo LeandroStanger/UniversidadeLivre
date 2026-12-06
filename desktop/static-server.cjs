@@ -1,9 +1,11 @@
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
+const { spawn } = require('node:child_process');
 
 const ALLOWED_ROOTS = new Set([
     'auditorio',
+    'api',
     'base',
     'biblioteca',
     'comunidade',
@@ -38,6 +40,8 @@ const MIME_TYPES = {
 
 const OFFLINE_MEDIA_PATTERN = /^\/offline-media\/([a-f0-9]{64})\.(mp4|webm)$/;
 const OFFLINE_SUBTITLE_PATTERN = /^\/offline-subtitles\/([a-f0-9]{64})\.(pt|en|es)\.vtt$/;
+const PHP_DESCRIPTION_ENDPOINT = '/api/youtube-description.php';
+const PHP_RESPONSE_MARKER = '__ULIVRE_HTTP_STATUS__:';
 
 function sendError(response, statusCode, message) {
     response.writeHead(statusCode, {
@@ -176,7 +180,91 @@ async function serveOfflineSubtitle(request, response, pathname, offlineDirector
     stream.pipe(response);
 }
 
-function createStaticServer(rootDirectory, offlineDirectory) {
+function servePhpEndpoint(request, response, root, phpExecutable, phpEndpointPath) {
+    if (!phpExecutable) {
+        sendError(response, 503, 'PHP runtime is unavailable');
+        return;
+    }
+
+    const phpEndpoint = phpEndpointPath || path.join(root, 'api', 'youtube-description.php');
+    const phpCode = [
+        'parse_str(getenv("QUERY_STRING") ?: "", $_GET);',
+        '$_SERVER["REQUEST_METHOD"] = getenv("REQUEST_METHOD") ?: "";',
+        `register_shutdown_function(static function (): void { fwrite(STDERR, "\\n${PHP_RESPONSE_MARKER}" . (http_response_code() ?: 200) . "\\n"); });`,
+        'require getenv("ULIVRE_PHP_ENDPOINT");'
+    ].join(' ');
+    const queryString = new URL(request.url, 'http://localhost').search.slice(1);
+    const child = spawn(phpExecutable, ['-r', phpCode], {
+        env: {
+            ...process.env,
+            REQUEST_METHOD: request.method,
+            QUERY_STRING: queryString,
+            ULIVRE_PHP_ENDPOINT: phpEndpoint
+        },
+        stdio: ['ignore', 'pipe', 'pipe']
+    });
+    const output = [];
+    let outputSize = 0;
+    let diagnostics = '';
+    let timedOut = false;
+    let completed = false;
+
+    const timeout = setTimeout(() => {
+        timedOut = true;
+        child.kill();
+    }, 20_000);
+
+    child.stdout.on('data', chunk => {
+        outputSize += chunk.length;
+        if (outputSize > 1_048_576) {
+            child.kill();
+            return;
+        }
+        output.push(chunk);
+    });
+    child.stderr.on('data', chunk => {
+        diagnostics = `${diagnostics}${chunk.toString('utf8')}`.slice(-8192);
+    });
+    child.once('error', error => {
+        completed = true;
+        clearTimeout(timeout);
+        console.error('Unable to run the bundled PHP description endpoint:', error);
+        sendError(response, 503, 'PHP runtime is unavailable');
+    });
+    child.once('close', (exitCode, signal) => {
+        if (completed) return;
+        completed = true;
+        clearTimeout(timeout);
+        if (response.destroyed) return;
+
+        const statusMatch = new RegExp(`${PHP_RESPONSE_MARKER}(\\d{3})\\s*$`).exec(diagnostics);
+        if (timedOut || outputSize > 1_048_576 || exitCode !== 0 || !statusMatch) {
+            console.error('PHP description endpoint failed.', {
+                exitCode,
+                signal,
+                timedOut,
+                outputSize,
+                diagnostics: diagnostics.replace(new RegExp(`${PHP_RESPONSE_MARKER}\\d{3}\\s*$`), '').trim()
+            });
+            sendError(response, timedOut ? 504 : 502, 'Unable to load video description');
+            return;
+        }
+
+        const statusCode = Number(statusMatch[1]);
+        response.writeHead(statusCode, {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'public, max-age=3600',
+            'X-Content-Type-Options': 'nosniff'
+        });
+        response.end(request.method === 'HEAD' ? undefined : Buffer.concat(output));
+    });
+
+    response.once('close', () => {
+        if (!completed) child.kill();
+    });
+}
+
+function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath) {
     const root = path.resolve(rootDirectory);
 
     return http.createServer(async (request, response) => {
@@ -203,6 +291,14 @@ function createStaticServer(rootDirectory, offlineDirectory) {
         }
         if (pathname.startsWith('/offline-subtitles/')) {
             await serveOfflineSubtitle(request, response, pathname, offlineDirectory);
+            return;
+        }
+        if (pathname === PHP_DESCRIPTION_ENDPOINT) {
+            servePhpEndpoint(request, response, root, phpExecutable, phpEndpointPath);
+            return;
+        }
+        if (path.extname(pathname).toLowerCase() === '.php') {
+            sendError(response, 404, 'Not found');
             return;
         }
 
@@ -261,8 +357,8 @@ function createStaticServer(rootDirectory, offlineDirectory) {
     });
 }
 
-function startStaticServer(rootDirectory, offlineDirectory) {
-    const server = createStaticServer(rootDirectory, offlineDirectory);
+function startStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath) {
+    const server = createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath);
 
     return new Promise((resolve, reject) => {
         server.once('error', reject);

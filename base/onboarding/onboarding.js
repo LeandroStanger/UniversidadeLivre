@@ -1602,7 +1602,7 @@
         if (!modal) return;
         modal.style.display = 'flex';
         modal.style.pointerEvents = 'auto';   // ← CORREÇÃO: garante que receba cliques
-        modal.style.zIndex = '9999';           // ← CORREÇÃO: prioridade máxima
+        modal.style.zIndex = '10090';          // Mantém o onboarding acima do menu lateral.
         modal.offsetHeight;
         modal.classList.add('show');
         modal.removeAttribute('inert');        // ← CORREÇÃO: permite interação

@@ -25,7 +25,7 @@
     display: none;
     align-items: center;
     justify-content: center;
-    z-index: 9999; /* Garante que fique acima de tudo */
+    z-index: 10090;
     padding: 1rem;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);

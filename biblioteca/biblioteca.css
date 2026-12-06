@@ -537,9 +537,27 @@ a:hover {
 /* ========== GRID DE LIVROS (MINI CARDS) ========== */
 .book-grid {
     display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
     gap: 1rem !important;
     width: 100% !important;
+}
+
+@media (max-width: 1440px) {
+    .book-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 1200px) {
+    .book-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    .book-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
 }
 
 .library-load-more-wrap {

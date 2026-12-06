@@ -5,6 +5,7 @@
     const WEEKDAYS = [1, 2, 3, 4, 5];
     let state = null;
     let calendarInstance = null;
+    let calendarBackdrop = null;
 
     function t(key, replacements = {}) {
         const translate = typeof window.getTranslation === 'function'
@@ -756,6 +757,15 @@
         document.getElementById('studyScheduleOpenBtn')?.setAttribute('aria-expanded', 'false');
     }
 
+    function setCalendarOpen(open) {
+        const calendar = document.getElementById('studyCalendar');
+        if (!calendar) return;
+        calendar.hidden = !open;
+        if (calendarBackdrop) calendarBackdrop.hidden = !open;
+        document.getElementById('studyCalendarToggle')?.setAttribute('aria-expanded', String(open));
+        if (!open) closeScheduleForm();
+    }
+
     function showStudyCalendar(courseId, courseName, lessons, disciplines = null) {
         const calendar = document.getElementById('studyCalendar');
         if (!calendar || !courseId || !Array.isArray(lessons) || !lessons.length) return;
@@ -763,7 +773,7 @@
             ? (window.getStudyCalendarDisciplines?.() || [{ id: 'all', name: t('study_calendar_all_disciplines'), lessons }])
             : disciplines;
         state = { courseId, courseName, lessons, disciplines: availableDisciplines, month: new Date(), selectedDate: dateKey(new Date()) };
-        calendar.hidden = false;
+        setCalendarOpen(true);
         calendar.dataset.mode = 'course';
         const courseSelect = document.getElementById('studyCourseSelect');
         if (courseSelect) courseSelect.value = courseId;
@@ -784,7 +794,7 @@
         const calendar = document.getElementById('studyCalendar');
         if (!calendar) return;
         state = { courseId: 'student', courseName: '', lessons: [], disciplines: [], month: new Date(), selectedDate: dateKey(new Date()) };
-        calendar.hidden = false;
+        setCalendarOpen(true);
         calendar.dataset.mode = 'student';
         const courseLabel = document.getElementById('studyCalendarCourse');
         if (courseLabel) courseLabel.textContent = '';
@@ -817,7 +827,7 @@
         if (calendar.hidden) {
             showStudentCalendar();
         } else {
-            calendar.hidden = true;
+            setCalendarOpen(false);
         }
     }
 
@@ -826,6 +836,15 @@
         if (calendar && calendar.parentElement !== document.body) {
             document.body.appendChild(calendar);
         }
+        if (calendar) {
+            calendarBackdrop = document.createElement('div');
+            calendarBackdrop.className = 'study-calendar-backdrop';
+            calendarBackdrop.setAttribute('aria-hidden', 'true');
+            calendar.before(calendarBackdrop);
+            calendarBackdrop.addEventListener('click', () => setCalendarOpen(false));
+        }
+        document.getElementById('studyCalendarCloseBtn')?.addEventListener('click', () => setCalendarOpen(false));
+        setCalendarOpen(false);
         document.getElementById('studyCalendarPrevious')?.addEventListener('click', () => {
             if (!calendarInstance) return;
             calendarInstance.prev();
@@ -874,7 +893,12 @@
             updateScheduleEndDate();
         });
         document.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && !document.getElementById('studyCalendarForm')?.hidden) closeScheduleForm();
+            if (event.key !== 'Escape') return;
+            if (!document.getElementById('studyCalendarForm')?.hidden) {
+                closeScheduleForm();
+            } else if (calendar && !calendar.hidden) {
+                setCalendarOpen(false);
+            }
         });
         document.getElementById('studyCourseSelect')?.addEventListener('change', async event => {
             const courseId = event.target.value;
@@ -912,12 +936,7 @@
         window.showStudyCalendar = showStudyCalendar;
         window.showStudentCalendar = showStudentCalendar;
         window.toggleStudyCalendar = toggleStudyCalendar;
-        window.hideStudyCalendar = () => {
-            const calendar = document.getElementById('studyCalendar');
-            if (calendar) calendar.hidden = true;
-            document.getElementById('studyScheduleOpenBtn')?.setAttribute('aria-expanded', 'false');
-            document.getElementById('studyCalendarToggle')?.setAttribute('aria-expanded', 'false');
-        };
+        window.hideStudyCalendar = () => setCalendarOpen(false);
     }
 
     if (document.readyState === 'loading') {
