@@ -151,16 +151,27 @@ async function buildMacIntelPhp(temporaryDirectory) {
     }
     await fs.promises.writeFile(spcPath, spc);
     await fs.promises.chmod(spcPath, 0o755);
-    execFileSync(spcPath, [
-        '-vv',
-        'build:php',
-        'curl,openssl,zlib',
-        '--build-cli',
-        `--dl-with-php=${PHP_VERSION}`,
-        '--dl-prefer-binary',
-        '--dl-parallel=10',
-        '--dl-retry=5'
-    ], { cwd: temporaryDirectory, stdio: 'inherit' });
+    try {
+        execFileSync(spcPath, [
+            '-vv',
+            'build:php',
+            'curl,openssl,zlib',
+            '--build-cli',
+            `--dl-with-php=${PHP_VERSION}`,
+            '--dl-prefer-binary',
+            '--dl-parallel=10',
+            '--dl-retry=5'
+        ], { cwd: temporaryDirectory, stdio: 'inherit' });
+    } catch (error) {
+        const shellLogPath = path.join(temporaryDirectory, 'log', 'spc.shell.log');
+        try {
+            const shellLog = await fs.promises.readFile(shellLogPath, 'utf8');
+            console.error(`StaticPHP shell log (last 16000 characters):\n${shellLog.slice(-16000)}`);
+        } catch (logError) {
+            console.error(`Could not read the StaticPHP shell log: ${logError.message}`);
+        }
+        throw error;
+    }
     return path.join(temporaryDirectory, 'buildroot', 'bin', 'php');
 }
 
