@@ -55,6 +55,7 @@ test('patches the Intel Mac CMake toolchain for bundled OpenSSL', {
         );
         assert.match(toolchain, /set\(CMAKE_SYSTEM_NAME Darwin\)\nset\(CMAKE_IGNORE_PREFIX_PATH/);
         assert.match(toolchain, /set\(CMAKE_IGNORE_PREFIX_PATH "\/usr\/local"\)/);
+        assert.match(toolchain, /set\(CMAKE_C_FLAGS "\$\{CMAKE_C_FLAGS\} -DOPENSSL_NO_ENGINE"\)/);
         assert.match(toolchain, /set\(CMAKE_C_FLAGS_INIT "\$\{CMAKE_C_FLAGS_INIT\} -DOPENSSL_NO_ENGINE"\)/);
         assert.equal((toolchain.match(/ULIVRE_CMAKE_IGNORE_PREFIX_FIX/g) || []).length, 1);
         assert.equal((toolchain.match(/ULIVRE_CURL_OPENSSL_ENGINE_FIX/g) || []).length, 1);

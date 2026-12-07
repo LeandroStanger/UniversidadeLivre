@@ -170,7 +170,7 @@ async function createDarwinCmakeWrapper(temporaryDirectory, cmakePath) {
         `        printf '%s\\n' '' 'set(CMAKE_IGNORE_PREFIX_PATH "/usr/local")' 'set(ULIVRE_CMAKE_IGNORE_PREFIX_FIX TRUE)' >> "$toolchain_path"`,
         '    fi',
         '    if [ "${configure_curl:-0}" = "1" ] && ! grep -q "ULIVRE_CURL_OPENSSL_ENGINE_FIX" "$toolchain_path"; then',
-        `        printf '%s\\n' '' 'set(CMAKE_C_FLAGS_INIT "\${CMAKE_C_FLAGS_INIT} -DOPENSSL_NO_ENGINE")' 'set(ULIVRE_CURL_OPENSSL_ENGINE_FIX TRUE)' >> "$toolchain_path"`,
+        `        printf '%s\\n' '' 'set(CMAKE_C_FLAGS "\${CMAKE_C_FLAGS} -DOPENSSL_NO_ENGINE")' 'set(CMAKE_C_FLAGS_INIT "\${CMAKE_C_FLAGS_INIT} -DOPENSSL_NO_ENGINE")' 'set(ULIVRE_CURL_OPENSSL_ENGINE_FIX TRUE)' >> "$toolchain_path"`,
         '    fi',
         'elif [ "${configure_curl:-0}" = "1" ]; then',
         '    echo "CMake toolchain file is required for the curl/OpenSSL compatibility fix." >&2',
