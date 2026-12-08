@@ -45,7 +45,9 @@ curl_setopt_array($handle, [
 $html = curl_exec($handle);
 $responseStatus = (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
 $curlError = $html === false ? curl_error($handle) : '';
-curl_close($handle);
+if (PHP_VERSION_ID < 80500) {
+    curl_close($handle);
+}
 
 if ($html === false) {
     error_log('[YouTube description] YouTube request failed: ' . $curlError);

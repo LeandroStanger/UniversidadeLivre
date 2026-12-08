@@ -11,6 +11,11 @@
 document.addEventListener('DOMContentLoaded', async () => {
     'use strict';
 
+    if (window.universidadeLivreDesktop?.phpDescriptionService !== true) {
+        document.querySelector('.lesson-tabs .tab-btn[data-tab="video-description"]')?.remove();
+        document.getElementById('video-description-tab')?.remove();
+    }
+
 attachDisciplineQuizModalHandlers();
 console.log('[Main] Inicializando script.js v28.0...');
 
@@ -243,6 +248,7 @@ console.log('[Main] Inicializando script.js v28.0...');
     let disciplineToLessonsMap = new Map();
     let player = null, videojsPlayer = null, isPlayerReady = false, activePlayerType = 'videojs', updateInterval = null;
     let playbackLoadSequence = 0;
+    let videoDescriptionRequestSequence = 0;
     let pendingVideoObj = null;
     let offlineCaptionTrack = null;
     let defaultCaptionActivationHandler = null;
@@ -2487,11 +2493,13 @@ console.log('[Main] Inicializando script.js v28.0...');
         let video = lesson.videos[currentVideoInLesson] || lesson.videos[0];
         if (video) {
             if (video.type === 'external') {
+                loadCourseVideoDescription(null);
                 stopAllMedia();
                 showExternalLesson(video);
                 const titleEl = document.getElementById("currentVideoTitle");
                 if (titleEl) titleEl.innerText = video.title;
             } else if (video.type === 'exercise') {
+                loadCourseVideoDescription(null);
                 stopAllMedia();
                 showExerciseLesson(video);
                 const titleEl = document.getElementById("currentVideoTitle");
@@ -2646,6 +2654,7 @@ console.log('[Main] Inicializando script.js v28.0...');
 
     function loadVideoInPlayer(videoObj) {
         const loadSequence = ++playbackLoadSequence;
+        loadCourseVideoDescription(videoObj);
         window.beginFloatingMedia?.();
         youtubeEmbedFallbackActive = false;
         const setVideoSource = (sourceUrl, isOffline = false) => {
@@ -2740,6 +2749,89 @@ console.log('[Main] Inicializando script.js v28.0...');
         if (titleEl) titleEl.innerText = videoObj.title;
         updateVideoProgress(videoObj.time || 0);
         saveAllProgress();
+    }
+
+    function loadCourseVideoDescription(videoObj) {
+        const content = document.getElementById('videoDescriptionContent');
+        const requestSequence = ++videoDescriptionRequestSequence;
+        if (!content) return;
+        content.textContent = '';
+        if (window.universidadeLivreDesktop?.phpDescriptionService !== true) return;
+
+        const videoId = getYouTubeVideoId(videoObj?.url);
+        if (!videoId || !/^[A-Za-z0-9_-]{11}$/.test(videoId)) return;
+
+        content.textContent = t('loading', 'Carregando...');
+        const endpoint = new URL('api/youtube-description.php', window.location.href);
+        endpoint.searchParams.set('id', videoId);
+
+        fetch(endpoint, { headers: { Accept: 'application/json' } })
+            .then(async response => {
+                const contentType = response.headers.get('content-type') || '';
+                if (!contentType.toLowerCase().includes('application/json')) {
+                    throw new Error(`O serviço de descrição retornou ${contentType || 'uma resposta sem tipo definido'} em vez de JSON.`);
+                }
+                const result = await response.json();
+                if (requestSequence !== videoDescriptionRequestSequence) return;
+                if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
+                if (result.videoId !== videoId || typeof result.description !== 'string') {
+                    throw new Error('A resposta do serviço de descrição não é válida.');
+                }
+                const description = result.description.trim();
+                if (description) {
+                    renderVideoDescription(content, description);
+                } else {
+                    content.textContent = t('no_description', 'Sem descrição disponível.');
+                }
+            })
+            .catch(error => {
+                if (requestSequence !== videoDescriptionRequestSequence) return;
+                console.error('[Cursos] Não foi possível carregar a descrição do vídeo:', error);
+                content.textContent = t('no_description', 'Sem descrição disponível.');
+            });
+    }
+
+    function renderVideoDescription(content, description) {
+        const urlPattern = /(?:https?:\/\/|www\.)[^\s<>"']+/gi;
+        const fragment = document.createDocumentFragment();
+        let lastIndex = 0;
+        let match;
+
+        while ((match = urlPattern.exec(description)) !== null) {
+            const matchedUrl = match[0];
+            let urlText = matchedUrl;
+            while (/[.,!?;:)\]}]$/.test(urlText)) {
+                const closingPair = { ')': '(', ']': '[', '}': '{' }[urlText.at(-1)];
+                if (closingPair) {
+                    const closingCount = [...urlText].filter(character => character === urlText.at(-1)).length;
+                    const openingCount = [...urlText].filter(character => character === closingPair).length;
+                    if (closingCount <= openingCount) break;
+                }
+                urlText = urlText.slice(0, -1);
+            }
+            const trailingPunctuation = matchedUrl.slice(urlText.length);
+            const href = urlText.toLowerCase().startsWith('www.') ? `https://${urlText}` : urlText;
+
+            fragment.append(document.createTextNode(description.slice(lastIndex, match.index)));
+
+            const parsedUrl = URL.canParse(href) ? new URL(href) : null;
+            if (parsedUrl && ['http:', 'https:'].includes(parsedUrl.protocol) && parsedUrl.hostname) {
+                const link = document.createElement('a');
+                link.href = parsedUrl.href;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = urlText;
+                fragment.append(link);
+            } else {
+                fragment.append(document.createTextNode(urlText));
+            }
+
+            fragment.append(document.createTextNode(trailingPunctuation));
+            lastIndex = match.index + matchedUrl.length;
+        }
+
+        fragment.append(document.createTextNode(description.slice(lastIndex)));
+        content.replaceChildren(fragment);
     }
 
     function getYouTubeVideoId(value) {

@@ -8,6 +8,11 @@
             if (menu.dataset.mobileMenuReady === 'true' || !header || !logo) return;
             menu.dataset.mobileMenuReady = 'true';
             logo.classList.add('mobile-menu-brand');
+            const logoImage = logo.querySelector('.logo-universidade');
+            const fullLogoSrc = logoImage?.src;
+            const compactLogoSrc = fullLogoSrc
+                ? new URL('logo-da-universidade-livre3.png', fullLogoSrc).href
+                : null;
 
             const translate = (key, fallback) => {
                 const value = typeof window.t === 'function' ? window.t(key) : '';
@@ -50,13 +55,20 @@
             const getTooltipTarget = target => {
                 if (!(target instanceof Element)) return null;
                 const item = target.closest(
-                    '.mobile-menu-toggle, .stat-item, .language-switch, .donate-button, ' +
+                    '.mobile-menu-brand, .mobile-menu-toggle, .stat-item, .language-switch, .donate-button, ' +
                     '.library-dropdown > button, .header-dropdown > button, ' +
                     '.btn-biblioteca, .btn-back, #profileBtn'
                 );
                 return item && panel.contains(item) ? item : null;
             };
             const getTooltipLabel = item => {
+                if (item.classList.contains('mobile-menu-brand')) {
+                    return translate(
+                        'menu_tooltip_brand',
+                        'Universidade Livre · Cursos de graduação e pós-graduação.'
+                    );
+                }
+
                 if (item.classList.contains('mobile-menu-toggle')) {
                     return item.querySelector('.mobile-menu-toggle-label')?.textContent.trim() || 'Menu';
                 }
@@ -138,6 +150,9 @@
                 panel.classList.toggle('mobile-menu-expanded', expanded);
                 panel.classList.toggle('mobile-menu-collapsed', !expanded);
                 document.body.classList.toggle('mobile-menu-expanded', expanded);
+                if (logoImage && compactLogoSrc) {
+                    logoImage.src = expanded ? fullLogoSrc : compactLogoSrc;
+                }
                 hideTooltip();
                 toggle.setAttribute('aria-expanded', String(expanded));
                 const labelKey = expanded ? 'menu_toggle_collapse' : 'menu_toggle_expand';

@@ -1300,6 +1300,7 @@ a:hover {
 }
 
 .player-info {
+    position: relative;
     display: flex;
     align-items: flex-start;
     gap: 1rem;
@@ -1315,6 +1316,14 @@ a:hover {
     font-size: 1.2rem;
     margin: 0 0 0.5rem;
     color: var(--text-primary);
+}
+
+.player-info:has(.player-info-actions .offline-media-button:not([hidden])) h3 {
+    padding-right: 13rem;
+}
+
+.player-info:has(.player-info-actions .offline-media-button:not([hidden])) #playerDescription {
+    margin-top: 1rem;
 }
 
 .player-info p {
@@ -1345,12 +1354,14 @@ a:hover {
 }
 
 .player-info-actions {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
     display: flex;
     flex: 0 0 auto;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 0.5rem;
-    margin-left: auto;
 }
 
 /* ========== CONTROLES PERSONALIZADOS ========== */

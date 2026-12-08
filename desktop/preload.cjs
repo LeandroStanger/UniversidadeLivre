@@ -1,6 +1,7 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('universidadeLivreDesktop', {
+    phpDescriptionService: true,
     downloadStage: stage => ipcRenderer.invoke('offline:download-stage', stage),
     getStageDownloadStatus: stage => ipcRenderer.invoke('offline:stage-download-status', stage),
     removeStageDownloads: stage => ipcRenderer.invoke('offline:remove-stage-downloads', stage),
