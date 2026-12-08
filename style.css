@@ -446,11 +446,35 @@ a:hover {
 
 .stats > #profileBtn,
 .app-actions > #profileBtn {
+    position: relative;
     min-height: 2.4rem;
     border-radius: 0;
     border-right: 0;
     margin: 0;
     color: #fff;
+}
+
+.stats > #profileBtn::before,
+.app-actions > #profileBtn::before,
+.profile-header-dropdown > #profileBtn::before {
+    content: "v.8.1.0-Vega";
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.35rem);
+    z-index: 2;
+    transform: translateX(-50%);
+    width: max-content;
+    padding: 0.12rem 0.42rem;
+    border: 1px solid color-mix(in srgb, var(--accent-purple) 58%, var(--border));
+    border-radius: 999px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    box-shadow: 0 3px 10px rgb(15 23 42 / 18%);
+    font-size: 0.58rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    pointer-events: none;
 }
 
 /* Os controles de navegação formam uma grade contínua, sem espaços entre os botões. */
@@ -792,11 +816,15 @@ a:hover {
 }
 
 /* ========== SLIDER DA PÁGINA INICIAL (COM PREVIEW E DOTS EMBAIXO) ========== */
+#homeHeader {
+    margin-bottom: 0;
+}
+
 .home-slider-container {
     position: relative;
     width: 100%;
     max-width: 1200px;
-    margin: 0 auto 0.5rem auto;
+    margin: 5px auto 0.5rem;
     overflow: hidden;
     background: var(--bg-secondary);
     border-radius: 16px;
@@ -2429,6 +2457,25 @@ a:hover {
 
 .tab-content.active {
     display: block;
+}
+
+.video-description-content {
+    max-height: min(60vh, 36rem);
+    overflow-y: auto;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.video-description-content a {
+    color: var(--accent-teal);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.video-description-content a:hover {
+    color: var(--accent-green);
 }
 
 /* Conteúdos das abas são inseridos depois da carga inicial da página. */
@@ -5293,6 +5340,11 @@ a:hover {
 }
 
 @media (max-width: 768px) {
+    .lesson-tabs .tab-btn[data-tab="video-description"],
+    .lesson-tabs #video-description-tab {
+        display: none !important;
+    }
+
     .header {
         flex-direction: column;
         align-items: stretch;
@@ -6193,8 +6245,10 @@ body {
 }
 
 .mobile-menu-brand .logo-universidade {
-    width: 3.25rem;
-    height: 3.25rem !important;
+    width: 12rem;
+    max-width: 100%;
+    height: auto !important;
+    max-height: 4rem;
     margin: 0;
 }
 
@@ -6437,6 +6491,11 @@ body {
 }
 
 @media (max-width: 768px) {
+    #profileBtn::before,
+    .profile-header-dropdown > #profileBtn::before {
+        display: none;
+    }
+
     body {
         padding-left: 3.75rem;
     }
@@ -6462,8 +6521,10 @@ body {
     }
 
     .mobile-menu-panel.mobile-menu-expanded .mobile-menu-brand .logo-universidade {
-        width: 3.25rem;
-        height: 3.25rem !important;
+        width: 12rem;
+        max-width: 100%;
+        height: auto !important;
+        max-height: 4rem;
     }
 
     .mobile-menu-panel.mobile-menu-expanded .mobile-menu-brand > p {

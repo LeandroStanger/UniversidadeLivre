@@ -45,7 +45,7 @@
 </div>
 <div class="container">
     <!-- ========== CABEÇALHO ========== -->
-    <div class="header">
+    <div id="homeHeader" class="header">
         <div class="logo">
             <a href="./" style="text-decoration: none; display: block;">
                 <img src="base/logo-da-universidade-livre.png" alt="Universidade Livre" class="logo-universidade" style="height: 60px; width: auto; object-fit: contain;">
@@ -192,6 +192,7 @@
                         <button class="tab-btn" data-tab="pratica" id="practiceTabBtn" data-i18n="tab_practice">Prática</button>
                         <button class="tab-btn" data-tab="notas" data-i18n="tab_notes">Notas</button>
                         <button class="tab-btn" data-tab="team" data-i18n="tab_team">Time</button>
+                        <button class="tab-btn" data-tab="video-description" data-i18n="tab_video_description">Descrição do vídeo</button>
                         <button class="tab-btn" data-tab="contributors" data-i18n="tab_contributors">Contribuidores</button>
                         <button class="tab-btn" data-tab="license" data-i18n="tab_license">Licença do Curso</button>
                     </div>
@@ -207,6 +208,9 @@
                         </div>
                         <div id="team-tab" class="tab-content">
                             <div id="team-grid" class="team-grid"></div>
+                        </div>
+                        <div id="video-description-tab" class="tab-content">
+                            <div id="videoDescriptionContent" class="video-description-content" aria-live="polite"></div>
                         </div>
                         <div id="contributors-tab" class="tab-content">
                             <div id="contributors-grid" class="team-grid"></div>

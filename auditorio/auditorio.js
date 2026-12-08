@@ -1250,13 +1250,18 @@ function closePlayer() {
         audioModeButton.innerHTML = '<i class="fas fa-headphones"></i>';
     }
 }
+function getNoDescriptionText() {
+    return window.universidadeLivreDesktop?.phpDescriptionService === true
+        ? t('no_description', 'Sem descrição disponível.')
+        : '';
+}
 function setPlayerDescription(description) {
     const element = document.getElementById('playerDescription');
     if (!element) return;
 
     const text = typeof description === 'string' && description.trim()
         ? description
-        : t('no_description', 'Sem descrição disponível.');
+        : getNoDescriptionText();
     const fragment = document.createDocumentFragment();
     const urlPattern = /(?:https?:\/\/|www\.)[^\s<>"']+/gi;
     let textPosition = 0;
@@ -1301,13 +1306,21 @@ function setPlayerDescription(description) {
     element.replaceChildren(fragment);
 }
 
-function fetchFullVideoDescription(videoId, requestId) {
-    if (!videoId) return;
+function fetchFullVideoDescription(videoId, requestId, fallbackDescription) {
+    if (!videoId || window.universidadeLivreDesktop?.phpDescriptionService !== true) return;
     const endpoint = new URL('../api/youtube-description.php', window.location.href);
     endpoint.searchParams.set('id', videoId);
 
+    if (typeof fallbackDescription !== 'string' || !fallbackDescription.trim()) {
+        setPlayerDescription(t('loading', 'Carregando...'));
+    }
+
     fetch(endpoint, { headers: { Accept: 'application/json' } })
         .then(async response => {
+            const contentType = response.headers.get('content-type') || '';
+            if (!contentType.toLowerCase().includes('application/json')) {
+                throw new Error(`O serviço de descrição retornou ${contentType || 'uma resposta sem tipo definido'} em vez de JSON.`);
+            }
             const result = await response.json();
             if (requestId !== playbackRequestId) return;
             if (!response.ok) {
@@ -1317,10 +1330,12 @@ function fetchFullVideoDescription(videoId, requestId) {
                 throw new Error('A resposta do serviço de descrição não é válida.');
             }
             if (result.description.trim()) setPlayerDescription(result.description);
+            else if (!fallbackDescription?.trim()) setPlayerDescription(getNoDescriptionText());
         })
         .catch(error => {
             if (requestId === playbackRequestId) {
                 console.error('[YouTube] Não foi possível carregar a descrição completa:', error);
+                if (!fallbackDescription?.trim()) setPlayerDescription(getNoDescriptionText());
             }
         });
 }
@@ -1368,7 +1383,9 @@ function playExternalLiveItem(item) {
 }
 function playVideo(videoId, title, description, sourceUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId || '')}`, fetchYouTubeDescription = false) {
     const requestId = ++playbackRequestId;
-    if (fetchYouTubeDescription) fetchFullVideoDescription(videoId, requestId);
+    const loadFullDescription = () => {
+        if (fetchYouTubeDescription) fetchFullVideoDescription(videoId, requestId, description);
+    };
     try {
         player?.pauseVideo();
     } catch (error) {
@@ -1403,13 +1420,18 @@ function playVideo(videoId, title, description, sourceUrl = `https://www.youtube
             } else {
                 playVideoOnline(videoId, title, description, sourceUrl);
             }
+            loadFullDescription();
         }).catch(error => {
             console.error('[Offline] Não foi possível resolver a mídia do auditório:', error);
-            if (requestId === playbackRequestId) playVideoOnline(videoId, title, description, sourceUrl);
+            if (requestId === playbackRequestId) {
+                playVideoOnline(videoId, title, description, sourceUrl);
+                loadFullDescription();
+            }
         });
         return;
     }
     playVideoOnline(videoId, title, description, sourceUrl);
+    loadFullDescription();
 }
 
 function playOfflineVideo(videoId, title, description, offlineUrl, sourceUrl, requestId) {
@@ -1540,7 +1562,7 @@ function createVideoCardHTML(v) {
     const description = v.descriptionKey
         ? t(v.descriptionKey, v.description || (v.title === 'TV' ? 'Watch live television channels.' : 'Listen to live radio stations.'))
         : v.description;
-    const descriptionText = description || t('no_description', 'Sem descrição disponível.');
+    const descriptionText = description || getNoDescriptionText();
     const descriptionCharacters = Array.from(descriptionText);
     const visibleDescription = v.descriptionMaxLength && descriptionCharacters.length > v.descriptionMaxLength
         ? `${descriptionCharacters.slice(0, v.descriptionMaxLength - 1).join('').trimEnd()}…`
