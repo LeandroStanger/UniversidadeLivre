@@ -1,0 +1,39 @@
+{
+  "course": "Analista de Datos",
+  "time": [
+    {
+      "name": "Leandro Stanger",
+      "github": "https://github.com/LeandroStanger",
+      "role": "Fundador de Universidade Livre",
+      "description": "Fundador de Universidade Livre, responsable de la estructura y la visión del proyecto.",
+      "image": "https://avatars.githubusercontent.com/u/26097419?v=4"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Pablo Lomeli",
+      "url": "https://www.youtube.com/@PabloLomeli",
+      "image": "cursos/espanhol/trilha/analista-datos/contributors/pablo-lomeli.jpg"
+    },
+    {
+      "name": "El Tío Tech",
+      "url": "https://www.youtube.com/@ElT%C3%ADoTech",
+      "image": "cursos/espanhol/trilha/analista-datos/contributors/el-tio-tech.jpg"
+    },
+    {
+      "name": "Mr. Tableau",
+      "url": "https://www.youtube.com/@Mr.Tableau",
+      "image": "cursos/espanhol/trilha/analista-datos/contributors/mr-tableau.jpg"
+    },
+    {
+      "name": "êstadígrafo",
+      "url": "https://www.youtube.com/@estadigrafo",
+      "image": "cursos/espanhol/trilha/analista-datos/contributors/estadigrafo.jpg"
+    },
+    {
+      "name": "TodoCode",
+      "url": "https://www.youtube.com/@TodoCode",
+      "image": "cursos/espanhol/trilha/analista-datos/contributors/todocode.jpg"
+    }
+  ]
+}

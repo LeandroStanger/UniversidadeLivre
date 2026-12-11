@@ -1541,6 +1541,230 @@
         "correctIndex": 2,
         "correctAnswer": "Apply the core principles of Beginner Brazilian Portuguese with critical reasoning and practical judgment.",
         "explanation": "The best answer reflects analytical understanding, real application, and critical reflection on Beginner Brazilian Portuguese, rather than memorization or superficial reasoning."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-111",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “bom dia”?",
+        "options": [
+          "good morning",
+          "good afternoon",
+          "good evening",
+          "see you later"
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "good morning",
+        "explanation": "“bom dia” means “good morning” in English."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-112",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “boa tarde”?",
+        "options": [
+          "good evening",
+          "see you later",
+          "please",
+          "good afternoon"
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "good afternoon",
+        "explanation": "“boa tarde” means “good afternoon” in English."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-113",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “boa noite”?",
+        "options": [
+          "please",
+          "thank you (said by a man)",
+          "good evening",
+          "see you later"
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "good evening",
+        "explanation": "“boa noite” means “good evening” in English."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-114",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “até logo”?",
+        "options": [
+          "thank you (said by a woman)",
+          "see you later",
+          "please",
+          "thank you (said by a man)"
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "see you later",
+        "explanation": "“até logo” means “see you later” in English."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-115",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “por favor”?",
+        "options": [
+          "please",
+          "thank you (said by a man)",
+          "thank you (said by a woman)",
+          "you’re welcome"
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "please",
+        "explanation": "“por favor” means “please” in English."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-116",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “obrigado”?",
+        "options": [
+          "thank you (said by a woman)",
+          "you’re welcome",
+          "excuse me",
+          "thank you (said by a man)"
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "thank you (said by a man)",
+        "explanation": "“obrigado” means “thank you (said by a man)” in English."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-117",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “obrigada”?",
+        "options": [
+          "excuse me",
+          "my name is Ana",
+          "thank you (said by a woman)",
+          "you’re welcome"
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "thank you (said by a woman)",
+        "explanation": "“obrigada” means “thank you (said by a woman)” in English."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-118",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “de nada”?",
+        "options": [
+          "I am a student",
+          "you’re welcome",
+          "excuse me",
+          "my name is Ana"
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "you’re welcome",
+        "explanation": "“de nada” means “you’re welcome” in English."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-119",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “com licença”?",
+        "options": [
+          "excuse me",
+          "my name is Ana",
+          "I am a student",
+          "how are you?"
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "excuse me",
+        "explanation": "“com licença” means “excuse me” in English."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-120",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “meu nome é Ana”?",
+        "options": [
+          "I am a student",
+          "how are you?",
+          "where is the bathroom?",
+          "my name is Ana"
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "my name is Ana",
+        "explanation": "“meu nome é Ana” means “my name is Ana” in English."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-121",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “eu sou estudante”?",
+        "options": [
+          "where is the bathroom?",
+          "I do not understand",
+          "I am a student",
+          "how are you?"
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "I am a student",
+        "explanation": "“eu sou estudante” means “I am a student” in English."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-122",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “como você está?”?",
+        "options": [
+          "could you repeat that?",
+          "how are you?",
+          "where is the bathroom?",
+          "I do not understand"
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "how are you?",
+        "explanation": "“como você está?” means “how are you?” in English."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-123",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “onde fica o banheiro?”?",
+        "options": [
+          "where is the bathroom?",
+          "I do not understand",
+          "could you repeat that?",
+          "water"
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "where is the bathroom?",
+        "explanation": "“onde fica o banheiro?” means “where is the bathroom?” in English."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-124",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “não entendo”?",
+        "options": [
+          "could you repeat that?",
+          "water",
+          "good morning",
+          "I do not understand"
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "I do not understand",
+        "explanation": "“não entendo” means “I do not understand” in English."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-125",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “pode repetir?”?",
+        "options": [
+          "good morning",
+          "good afternoon",
+          "could you repeat that?",
+          "water"
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "could you repeat that?",
+        "explanation": "“pode repetir?” means “could you repeat that?” in English."
+      },
+      {
+        "id": "beginner-brazilian-portuguese-126",
+        "discipline": "Beginner Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “água”?",
+        "options": [
+          "good evening",
+          "water",
+          "good morning",
+          "good afternoon"
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "water",
+        "explanation": "“água” means “water” in English."
       }
     ],
     "discipline": "Beginner Brazilian Portuguese"
@@ -3087,6 +3311,230 @@
         "correctIndex": 0,
         "correctAnswer": "Apply the core principles of Duolingo with critical reasoning and practical judgment.",
         "explanation": "The best answer reflects analytical understanding, real application, and critical reflection on Duolingo, rather than memorization or superficial reasoning."
+      },
+      {
+        "id": "duolingo-111",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “mãe”?",
+        "options": [
+          "mother",
+          "father",
+          "brother",
+          "sister"
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "mother",
+        "explanation": "“mãe” means “mother” in English."
+      },
+      {
+        "id": "duolingo-112",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “pai”?",
+        "options": [
+          "brother",
+          "sister",
+          "Monday",
+          "father"
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "father",
+        "explanation": "“pai” means “father” in English."
+      },
+      {
+        "id": "duolingo-113",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “irmão”?",
+        "options": [
+          "Monday",
+          "Tuesday",
+          "brother",
+          "sister"
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "brother",
+        "explanation": "“irmão” means “brother” in English."
+      },
+      {
+        "id": "duolingo-114",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “irmã”?",
+        "options": [
+          "Wednesday",
+          "sister",
+          "Monday",
+          "Tuesday"
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "sister",
+        "explanation": "“irmã” means “sister” in English."
+      },
+      {
+        "id": "duolingo-115",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “segunda-feira”?",
+        "options": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday"
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "Monday",
+        "explanation": "“segunda-feira” means “Monday” in English."
+      },
+      {
+        "id": "duolingo-116",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “terça-feira”?",
+        "options": [
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Tuesday"
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "Tuesday",
+        "explanation": "“terça-feira” means “Tuesday” in English."
+      },
+      {
+        "id": "duolingo-117",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “quarta-feira”?",
+        "options": [
+          "Friday",
+          "Saturday",
+          "Wednesday",
+          "Thursday"
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "Wednesday",
+        "explanation": "“quarta-feira” means “Wednesday” in English."
+      },
+      {
+        "id": "duolingo-118",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “quinta-feira”?",
+        "options": [
+          "Sunday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "Thursday",
+        "explanation": "“quinta-feira” means “Thursday” in English."
+      },
+      {
+        "id": "duolingo-119",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “sexta-feira”?",
+        "options": [
+          "Friday",
+          "Saturday",
+          "Sunday",
+          "one"
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "Friday",
+        "explanation": "“sexta-feira” means “Friday” in English."
+      },
+      {
+        "id": "duolingo-120",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “sábado”?",
+        "options": [
+          "Sunday",
+          "one",
+          "two",
+          "Saturday"
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "Saturday",
+        "explanation": "“sábado” means “Saturday” in English."
+      },
+      {
+        "id": "duolingo-121",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “domingo”?",
+        "options": [
+          "two",
+          "three",
+          "Sunday",
+          "one"
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "Sunday",
+        "explanation": "“domingo” means “Sunday” in English."
+      },
+      {
+        "id": "duolingo-122",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “um”?",
+        "options": [
+          "dog",
+          "one",
+          "two",
+          "three"
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "one",
+        "explanation": "“um” means “one” in English."
+      },
+      {
+        "id": "duolingo-123",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “dois”?",
+        "options": [
+          "two",
+          "three",
+          "dog",
+          "cat"
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "two",
+        "explanation": "“dois” means “two” in English."
+      },
+      {
+        "id": "duolingo-124",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “três”?",
+        "options": [
+          "dog",
+          "cat",
+          "mother",
+          "three"
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "three",
+        "explanation": "“três” means “three” in English."
+      },
+      {
+        "id": "duolingo-125",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “cachorro”?",
+        "options": [
+          "mother",
+          "father",
+          "dog",
+          "cat"
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "dog",
+        "explanation": "“cachorro” means “dog” in English."
+      },
+      {
+        "id": "duolingo-126",
+        "discipline": "Duolingo",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “gato”?",
+        "options": [
+          "brother",
+          "cat",
+          "mother",
+          "father"
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "cat",
+        "explanation": "“gato” means “cat” in English."
       }
     ],
     "discipline": "Duolingo"
@@ -4633,6 +5081,230 @@
         "correctIndex": 3,
         "correctAnswer": "Apply the core principles of Intermediate Brazilian Portuguese with critical reasoning and practical judgment.",
         "explanation": "The best answer reflects analytical understanding, real application, and critical reflection on Intermediate Brazilian Portuguese, rather than memorization or superficial reasoning."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-111",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Ontem eu trabalhei.”?",
+        "options": [
+          "Yesterday I worked.",
+          "When I was a child, I used to play a lot.",
+          "We have already finished the project.",
+          "If I had time, I would travel."
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "Yesterday I worked.",
+        "explanation": "“Ontem eu trabalhei.” means “Yesterday I worked.” in English."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-112",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Quando eu era criança, brincava muito.”?",
+        "options": [
+          "We have already finished the project.",
+          "If I had time, I would travel.",
+          "I hope you come.",
+          "When I was a child, I used to play a lot."
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "When I was a child, I used to play a lot.",
+        "explanation": "“Quando eu era criança, brincava muito.” means “When I was a child, I used to play a lot.” in English."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-113",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Nós já terminamos o projeto.”?",
+        "options": [
+          "I hope you come.",
+          "I am studying now.",
+          "We have already finished the project.",
+          "If I had time, I would travel."
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "We have already finished the project.",
+        "explanation": "“Nós já terminamos o projeto.” means “We have already finished the project.” in English."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-114",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Se eu tivesse tempo, viajaria.”?",
+        "options": [
+          "She went to the market.",
+          "If I had time, I would travel.",
+          "I hope you come.",
+          "I am studying now."
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "If I had time, I would travel.",
+        "explanation": "“Se eu tivesse tempo, viajaria.” means “If I had time, I would travel.” in English."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-115",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Espero que você venha.”?",
+        "options": [
+          "I hope you come.",
+          "I am studying now.",
+          "She went to the market.",
+          "They used to live near the school."
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "I hope you come.",
+        "explanation": "“Espero que você venha.” means “I hope you come.” in English."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-116",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Estou estudando agora.”?",
+        "options": [
+          "She went to the market.",
+          "They used to live near the school.",
+          "I need help.",
+          "I am studying now."
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "I am studying now.",
+        "explanation": "“Estou estudando agora.” means “I am studying now.” in English."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-117",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Ela foi ao mercado.”?",
+        "options": [
+          "I need help.",
+          "I like learning languages.",
+          "She went to the market.",
+          "They used to live near the school."
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "She went to the market.",
+        "explanation": "“Ela foi ao mercado.” means “She went to the market.” in English."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-118",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Eles moravam perto da escola.”?",
+        "options": [
+          "This gift is for you.",
+          "They used to live near the school.",
+          "I need help.",
+          "I like learning languages."
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "They used to live near the school.",
+        "explanation": "“Eles moravam perto da escola.” means “They used to live near the school.” in English."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-119",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Preciso de ajuda.”?",
+        "options": [
+          "I need help.",
+          "I like learning languages.",
+          "This gift is for you.",
+          "I am going out after lunch."
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "I need help.",
+        "explanation": "“Preciso de ajuda.” means “I need help.” in English."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-120",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Gosto de aprender idiomas.”?",
+        "options": [
+          "This gift is for you.",
+          "I am going out after lunch.",
+          "The meeting starts at nine.",
+          "I like learning languages."
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "I like learning languages.",
+        "explanation": "“Gosto de aprender idiomas.” means “I like learning languages.” in English."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-121",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Este presente é para você.”?",
+        "options": [
+          "The meeting starts at nine.",
+          "Although I am tired, I will study.",
+          "This gift is for you.",
+          "I am going out after lunch."
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "This gift is for you.",
+        "explanation": "“Este presente é para você.” means “This gift is for you.” in English."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-122",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Vou sair depois do almoço.”?",
+        "options": [
+          "She told me the truth.",
+          "I am going out after lunch.",
+          "The meeting starts at nine.",
+          "Although I am tired, I will study."
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "I am going out after lunch.",
+        "explanation": "“Vou sair depois do almoço.” means “I am going out after lunch.” in English."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-123",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “A reunião começa às nove.”?",
+        "options": [
+          "The meeting starts at nine.",
+          "Although I am tired, I will study.",
+          "She told me the truth.",
+          "I have lived here for two years."
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "The meeting starts at nine.",
+        "explanation": "“A reunião começa às nove.” means “The meeting starts at nine.” in English."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-124",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Embora esteja cansado, vou estudar.”?",
+        "options": [
+          "She told me the truth.",
+          "I have lived here for two years.",
+          "Yesterday I worked.",
+          "Although I am tired, I will study."
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "Although I am tired, I will study.",
+        "explanation": "“Embora esteja cansado, vou estudar.” means “Although I am tired, I will study.” in English."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-125",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Ela me contou a verdade.”?",
+        "options": [
+          "Yesterday I worked.",
+          "When I was a child, I used to play a lot.",
+          "She told me the truth.",
+          "I have lived here for two years."
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "She told me the truth.",
+        "explanation": "“Ela me contou a verdade.” means “She told me the truth.” in English."
+      },
+      {
+        "id": "intermediate-brazilian-portuguese-126",
+        "discipline": "Intermediate Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Faz dois anos que moro aqui.”?",
+        "options": [
+          "We have already finished the project.",
+          "I have lived here for two years.",
+          "Yesterday I worked.",
+          "When I was a child, I used to play a lot."
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "I have lived here for two years.",
+        "explanation": "“Faz dois anos que moro aqui.” means “I have lived here for two years.” in English."
       }
     ],
     "discipline": "Intermediate Brazilian Portuguese"
@@ -6179,6 +6851,230 @@
         "correctIndex": 1,
         "correctAnswer": "Apply the core principles of Advanced Brazilian Portuguese with critical reasoning and practical judgment.",
         "explanation": "The best answer reflects analytical understanding, real application, and critical reflection on Advanced Brazilian Portuguese, rather than memorization or superficial reasoning."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-111",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Caso haja dúvidas, entre em contato.”?",
+        "options": [
+          "If there are any questions, get in touch.",
+          "As soon as I finish, I will let you know.",
+          "I cannot believe that he has forgotten.",
+          "If I had known, I would have helped."
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "If there are any questions, get in touch.",
+        "explanation": "“Caso haja dúvidas, entre em contato.” means “If there are any questions, get in touch.” in English."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-112",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Assim que terminar, avisarei você.”?",
+        "options": [
+          "I cannot believe that he has forgotten.",
+          "If I had known, I would have helped.",
+          "The report was reviewed by the team.",
+          "As soon as I finish, I will let you know."
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "As soon as I finish, I will let you know.",
+        "explanation": "“Assim que terminar, avisarei você.” means “As soon as I finish, I will let you know.” in English."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-113",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Não acredito que ele tenha esquecido.”?",
+        "options": [
+          "The report was reviewed by the team.",
+          "Even though it was raining, we went out.",
+          "I cannot believe that he has forgotten.",
+          "If I had known, I would have helped."
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "I cannot believe that he has forgotten.",
+        "explanation": "“Não acredito que ele tenha esquecido.” means “I cannot believe that he has forgotten.” in English."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-114",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Se eu soubesse, teria ajudado.”?",
+        "options": [
+          "The proposal, whose author is a researcher, was approved.",
+          "If I had known, I would have helped.",
+          "The report was reviewed by the team.",
+          "Even though it was raining, we went out."
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "If I had known, I would have helped.",
+        "explanation": "“Se eu soubesse, teria ajudado.” means “If I had known, I would have helped.” in English."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-115",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “O relatório foi revisado pela equipe.”?",
+        "options": [
+          "The report was reviewed by the team.",
+          "Even though it was raining, we went out.",
+          "The proposal, whose author is a researcher, was approved.",
+          "He acted as if he knew the result."
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "The report was reviewed by the team.",
+        "explanation": "“O relatório foi revisado pela equipe.” means “The report was reviewed by the team.” in English."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-116",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Apesar de estar chovendo, saímos.”?",
+        "options": [
+          "The proposal, whose author is a researcher, was approved.",
+          "He acted as if he knew the result.",
+          "It is advisable that everyone participate.",
+          "Even though it was raining, we went out."
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "Even though it was raining, we went out.",
+        "explanation": "“Apesar de estar chovendo, saímos.” means “Even though it was raining, we went out.” in English."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-117",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “A proposta, cuja autora é pesquisadora, foi aprovada.”?",
+        "options": [
+          "It is advisable that everyone participate.",
+          "As soon as she arrived, the meeting began.",
+          "The proposal, whose author is a researcher, was approved.",
+          "He acted as if he knew the result."
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "The proposal, whose author is a researcher, was approved.",
+        "explanation": "“A proposta, cuja autora é pesquisadora, foi aprovada.” means “The proposal, whose author is a researcher, was approved.” in English."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-118",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Ele agiu como se conhecesse o resultado.”?",
+        "options": [
+          "The decision depends on the data being confirmed.",
+          "He acted as if he knew the result.",
+          "It is advisable that everyone participate.",
+          "As soon as she arrived, the meeting began."
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "He acted as if he knew the result.",
+        "explanation": "“Ele agiu como se conhecesse o resultado.” means “He acted as if he knew the result.” in English."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-119",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Convém que todos participem.”?",
+        "options": [
+          "It is advisable that everyone participate.",
+          "As soon as she arrived, the meeting began.",
+          "The decision depends on the data being confirmed.",
+          "Although it seems simple, the problem requires care."
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "It is advisable that everyone participate.",
+        "explanation": "“Convém que todos participem.” means “It is advisable that everyone participate.” in English."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-120",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Mal chegou, começou a reunião.”?",
+        "options": [
+          "The decision depends on the data being confirmed.",
+          "Although it seems simple, the problem requires care.",
+          "The candidate to whom I referred was selected.",
+          "As soon as she arrived, the meeting began."
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "As soon as she arrived, the meeting began.",
+        "explanation": "“Mal chegou, começou a reunião.” means “As soon as she arrived, the meeting began.” in English."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-121",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “A decisão depende de que os dados sejam confirmados.”?",
+        "options": [
+          "The candidate to whom I referred was selected.",
+          "It would have been better if we had talked earlier.",
+          "The decision depends on the data being confirmed.",
+          "Although it seems simple, the problem requires care."
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "The decision depends on the data being confirmed.",
+        "explanation": "“A decisão depende de que os dados sejam confirmados.” means “The decision depends on the data being confirmed.” in English."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-122",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Embora pareça simples, o problema exige cuidado.”?",
+        "options": [
+          "The company where I work is downtown.",
+          "Although it seems simple, the problem requires care.",
+          "The candidate to whom I referred was selected.",
+          "It would have been better if we had talked earlier."
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "Although it seems simple, the problem requires care.",
+        "explanation": "“Embora pareça simples, o problema exige cuidado.” means “Although it seems simple, the problem requires care.” in English."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-123",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “O candidato a quem me referi foi selecionado.”?",
+        "options": [
+          "The candidate to whom I referred was selected.",
+          "It would have been better if we had talked earlier.",
+          "The company where I work is downtown.",
+          "When you can, forward the documents."
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "The candidate to whom I referred was selected.",
+        "explanation": "“O candidato a quem me referi foi selecionado.” means “The candidate to whom I referred was selected.” in English."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-124",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Teria sido melhor se tivéssemos conversado antes.”?",
+        "options": [
+          "The company where I work is downtown.",
+          "When you can, forward the documents.",
+          "If there are any questions, get in touch.",
+          "It would have been better if we had talked earlier."
+        ],
+        "correctIndex": 3,
+        "correctAnswer": "It would have been better if we had talked earlier.",
+        "explanation": "“Teria sido melhor se tivéssemos conversado antes.” means “It would have been better if we had talked earlier.” in English."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-125",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “A empresa em que trabalho fica no centro.”?",
+        "options": [
+          "If there are any questions, get in touch.",
+          "As soon as I finish, I will let you know.",
+          "The company where I work is downtown.",
+          "When you can, forward the documents."
+        ],
+        "correctIndex": 2,
+        "correctAnswer": "The company where I work is downtown.",
+        "explanation": "“A empresa em que trabalho fica no centro.” means “The company where I work is downtown.” in English."
+      },
+      {
+        "id": "advanced-brazilian-portuguese-126",
+        "discipline": "Advanced Brazilian Portuguese",
+        "question": "What is the best English translation of the Brazilian Portuguese phrase “Quando puder, encaminhe os documentos.”?",
+        "options": [
+          "I cannot believe that he has forgotten.",
+          "When you can, forward the documents.",
+          "If there are any questions, get in touch.",
+          "As soon as I finish, I will let you know."
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "When you can, forward the documents.",
+        "explanation": "“Quando puder, encaminhe os documentos.” means “When you can, forward the documents.” in English."
       }
     ],
     "discipline": "Advanced Brazilian Portuguese"

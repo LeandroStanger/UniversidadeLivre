@@ -20,12 +20,12 @@
     <!-- PeerJS / uPeerJS -->
     <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <!-- Estilos da comunidade -->
-    <link rel="stylesheet" href="comunidade.css" />
+    <link rel="stylesheet" href="comunidade.css?v=community-chat-button-colors" />
     <link rel="stylesheet" href="../style.css" />
     <script src="../base/theme/theme.js"></script>
     <link rel="stylesheet" href="../base/perfil/profile.css?v=profile-password-eye-icon" />
     <link rel="stylesheet" href="../base/audio-player/audio-player.css" />
-    <link rel="stylesheet" href="../base/loading/loading-screen.css" />
+    <link rel="stylesheet" href="../base/loading/loading-screen.css?v=site-loading-logo-5x" />
     <link rel="stylesheet" href="jogo/jogo-da-velha/jogo-da-velha.css" />
     <link rel="stylesheet" href="jogo/xadrez/xadrez.css" />
     <link rel="stylesheet" href="jogo/impostor/impostor.css" />
@@ -879,7 +879,7 @@
             flex-shrink: 0;
             overflow: hidden;
         }
-        .discipline-course-image img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+        .discipline-course-image img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
         .discipline-info h2 { font-size: 1.4rem; color: var(--com-text-primary); margin: 0; }
         .discipline-title-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
         .header-create-actions { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); align-items:stretch; gap:0.45rem; flex-shrink:0; }
@@ -981,7 +981,7 @@
             border-radius: var(--com-radius) var(--com-radius) 0 0;
             background: var(--com-bg-tertiary);
         }
-        .article-cover img { display:block; width:100%; height:100%; object-fit:cover; }
+        .article-cover img { display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
         .article-cover-fallback {
             display:none;
             width:100%;
@@ -1372,9 +1372,9 @@
         .chat-input-main textarea::-webkit-scrollbar-thumb { background: var(--com-accent-blue); border-radius: 4px; }
         .chat-input-main textarea::-webkit-scrollbar-track { background: var(--com-bg-tertiary); }
         .chat-input-main button {
-            background: var(--com-accent-blue);
+            background: #8b5cf6;
             border: none;
-            color: white;
+            color: #028c1e;
             border-radius: 50%;
             width: 32px;
             height: 32px;
@@ -1705,7 +1705,7 @@
 <div id="siteLoadingScreen" class="site-loading-screen" role="status" aria-live="polite">
     <div class="site-loading-content">
         <img class="site-loading-logo" src="../base/logo-da-universidade-livre.png" alt="Universidade Livre">
-        <div class="site-loading-spinner" aria-hidden="true"></div>
+        <div class="site-loading-progress" aria-hidden="true"></div>
         <span class="site-loading-text" data-i18n="loading_community" data-loading-pt="Carregando a Comunidade..." data-loading-en="Loading Community...">Carregando a Comunidade...</span>
     </div>
 </div>
@@ -1802,6 +1802,7 @@
                         <button type="button" class="course-language-filter-option" role="option" aria-selected="false" data-course-level="pos-graduacao" data-i18n="pos_graduacao">Pós-graduação</button>
                         <button type="button" class="course-language-filter-option" role="option" aria-selected="false" data-course-level="ensino-medio" data-i18n="ensino_medio">Ensino Médio</button>
                         <button type="button" class="course-language-filter-option" role="option" aria-selected="false" data-course-level="idiomas" data-i18n="idiomas">Idiomas</button>
+                        <button type="button" class="course-language-filter-option" role="option" aria-selected="false" data-course-level="trilha" data-i18n="trilha">Trilhas</button>
                     </div>
                 </div>
                 <div id="courseList" class="course-list">

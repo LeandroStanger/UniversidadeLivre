@@ -217,6 +217,7 @@
 
     // ========== MAPA DE NOMES DE CURSOS TRADUZIDOS ==========
     const COURSE_NAMES = {
+        'analista-datos': { pt: 'Analista de Datos', en: 'Data Analyst (Spanish)', es: 'Analista de Datos' },
         'administracao': { pt: 'Administração', en: 'Administration' },
         'accounting': { pt: 'Accounting', en: 'Accounting' },
         'biologia': { pt: 'Biologia', en: 'Biology' },
@@ -3468,13 +3469,15 @@
                     totalStats.completedLessons += stats.completedLessons;
                     totalStats.completedDisciplines += stats.completedDisciplines;
                     totalStats.coursePoints += stats.points;
-                    const iconClass = ['ciencia-da-computacao', 'ciencias-de-la-computacion'].includes(course.id)
-                        ? 'laptop-code'
-                        : ['matematica', 'matematica-em-espanhol', 'matematicas', 'math'].includes(course.id)
-                            ? 'square-root-alt'
-                            : course.id === 'accounting'
-                                ? 'calculator'
-                                : 'book';
+                    const iconClass = ['analista-dados', 'analista-datos', 'data-analyst'].includes(course.id)
+                        ? 'chart-line'
+                        : ['ciencia-da-computacao', 'ciencias-de-la-computacion'].includes(course.id)
+                            ? 'laptop-code'
+                            : ['matematica', 'matematica-em-espanhol', 'matematicas', 'math'].includes(course.id)
+                                ? 'square-root-alt'
+                                : course.id === 'accounting'
+                                    ? 'calculator'
+                                    : 'book';
                     listHtml +=
                         '<div class="profile-course-item">' +
                         '<div class="profile-course-name">' +

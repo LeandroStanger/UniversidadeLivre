@@ -1,0 +1,44 @@
+{
+  "course": "Analista de Dados",
+  "time": [
+    {
+      "name": "Leandro Stanger",
+      "github": "https://github.com/LeandroStanger",
+      "role": "Fundador da Universidade Livre",
+      "description": "Fundador da Universidade Livre, responsável pela estrutura e visão do projeto.",
+      "image": "https://avatars.githubusercontent.com/u/26097419?v=4"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Programação Dinâmica",
+      "url": "https://www.youtube.com/@pgdinamica",
+      "image": "https://yt3.ggpht.com/ytc/AIdro_lNaZXEMQi5BwwiSLGg43lJg4DFqKphdxylYeRBUREufg=s48-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "name": "Hashtag Treinamentos",
+      "url": "https://www.youtube.com/@HashtagTreinamentos",
+      "image": "https://yt3.ggpht.com/vt0ITBdar63Z3XU9rljDCUWK-cPCBRutKGD_ctqMuMAAxZo6S-VO1Yy-uE-QnQutd9_NyGxyUlg=s48-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "name": "Alessandro Trovato",
+      "url": "https://www.youtube.com/@AlessandroTrovato",
+      "image": "https://yt3.ggpht.com/NkGpJiuvv9usBbYgfD9YxCSyiLfUgdIPQ7MZAa4KQrlkikn7gfZDg6507howY7h7L1EB62wT=s48-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "name": "Geração Analítica",
+      "url": "https://www.youtube.com/@geracaoanalitica5105",
+      "image": "https://yt3.ggpht.com/ytc/AIdro_kYshnfky1RrapgZfWpNlUTLq8siHLZixK8vjISypxC0g=s48-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "name": "Educacional THM",
+      "url": "https://www.youtube.com/@EducacionalTHM",
+      "image": "https://yt3.ggpht.com/ytc/AIdro_mH3ZRmJACg9dY0CgcWwClG9hZSGGIUi6ifgLDJuTrkTQ=s48-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "name": "Infinity Big Data | Edmilson Alves",
+      "url": "https://www.youtube.com/@InfinityBigData",
+      "image": "https://yt3.ggpht.com/dWgHmGPr42HYH4t15h6q1jXwNo9IC9Fl_0NMPlNQcb7kOmEH_d0MuKGA7X_Cka6fEVSHWVi_h4U=s48-c-k-c0x00ffffff-no-rj"
+    }
+  ]
+}

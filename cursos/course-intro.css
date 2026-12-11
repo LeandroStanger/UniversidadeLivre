@@ -249,6 +249,10 @@
     list-style-type: disc;
 }
 
+.course-intro-curriculum-list--column-first {
+    grid-auto-flow: column;
+}
+
 .course-intro-curriculum-list li {
     line-height: 1.35;
 }

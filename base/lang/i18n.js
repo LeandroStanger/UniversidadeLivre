@@ -14,21 +14,12 @@
     console.log('[i18n] Inicializando módulo central v3.4...');
 
     // ========== ESTADO INTERNO ==========
-    let currentLang = 'pt-br';
+    let currentLang = 'en';
     let translations = {};
     let isLoaded = false;
     let loadingPromise = null;
     const listeners = [];
     let initialized = false;
-
-    // ========== DETECTAR IDIOMA DO SISTEMA ==========
-    function detectSystemLanguage() {
-        const browserLang = String(navigator.language || (navigator.languages && navigator.languages[0]) || '').toLowerCase();
-        if (browserLang.startsWith('pt')) return 'pt-br';
-        if (browserLang.startsWith('es')) return 'es';
-        if (browserLang.startsWith('en')) return 'en';
-        return 'en';
-    }
 
     function getDocumentLanguage(lang) {
         return lang === 'pt-br' ? 'pt-BR' : lang === 'es' ? 'es' : 'en';
@@ -242,15 +233,13 @@
             return;
         }
 
-        // Detectar idioma salvo ou do sistema
+        // Use English for new visitors while respecting a saved language preference.
         let initialLang = null;
         try {
             initialLang = localStorage.getItem('selectedLanguage');
         } catch (_) { /* ignora */ }
 
-        if (!initialLang) {
-            initialLang = detectSystemLanguage();
-        }
+        if (!initialLang) initialLang = 'en';
 
         // Carregar traduções
         await loadTranslations(initialLang);

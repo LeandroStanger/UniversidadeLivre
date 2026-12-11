@@ -155,6 +155,9 @@ console.log('[Main] Inicializando script.js v28.0...');
 
     // ========== MAPA DE NOMES DE CURSOS TRADUZIDOS ==========
     const COURSE_NAMES = {
+        'analista-dados': { pt: 'Analista de Dados', en: 'Data Analyst' },
+        'analista-datos': { pt: 'Analista de Datos', en: 'Data Analyst (Spanish)', es: 'Analista de Datos' },
+        'data-analyst': { pt: 'Analista de Dados', en: 'Data Analyst' },
         'administracao': { pt: 'Administração', en: 'Administration' },
         'biologia': { pt: 'Biologia', en: 'Biology' },
         'accounting': { pt: 'Accounting', en: 'Accounting' },
@@ -200,7 +203,8 @@ console.log('[Main] Inicializando script.js v28.0...');
         'math',
         'espanhol-ingles',
         'japones-ingles',
-        'portugues-brasileiro'
+        'portugues-brasileiro',
+        'data-analyst'
     ]);
 
     function getCourseLanguage(course) {
@@ -351,6 +355,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'math': 'cursos/ingles/graduacao/math/math-data.json',
             'enem': 'cursos/portugues/ensino-medio/enem/enem-data.json',
             'espcex': 'cursos/portugues/ensino-medio/espcex/espcex-data.json',
+            'analista-dados': 'cursos/portugues/trilha/analista-dados/analista-dados-data.json',
+            'analista-datos': 'cursos/espanhol/trilha/analista-datos/analista-datos-data.json',
+            'data-analyst': 'cursos/ingles/trilha/data-analyst/data-analyst-data.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-data.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-data.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-data.json',
@@ -558,6 +565,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'ciencia_de_dados': 'cursos/portugues/pos-graduacao/ciencia-de-dados/',
             'enem': 'cursos/portugues/ensino-medio/enem/',
             'espcex': 'cursos/portugues/ensino-medio/espcex/',
+            'analista-dados': 'cursos/portugues/trilha/analista-dados/',
+            'analista-datos': 'cursos/espanhol/trilha/analista-datos/',
+            'data-analyst': 'cursos/ingles/trilha/data-analyst/',
             'ingles': 'cursos/portugues/idiomas/ingles/',
             'espanhol': 'cursos/portugues/idiomas/espanhol/',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/',
@@ -605,6 +615,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'math': 'cursos/ingles/graduacao/math/math-data.json',
             'enem': 'cursos/portugues/ensino-medio/enem/enem-data.json',
             'espcex': 'cursos/portugues/ensino-medio/espcex/espcex-data.json',
+            'analista-dados': 'cursos/portugues/trilha/analista-dados/analista-dados-data.json',
+            'analista-datos': 'cursos/espanhol/trilha/analista-datos/analista-datos-data.json',
+            'data-analyst': 'cursos/ingles/trilha/data-analyst/data-analyst-data.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-data.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-data.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-data.json',
@@ -666,6 +679,7 @@ console.log('[Main] Inicializando script.js v28.0...');
         else if (course.courseLevel === 'pos-graduacao') levelText = t('pos_graduacao');
         else if (course.courseLevel === 'ensino-medio') levelText = t('ensino_medio');
         else if (course.courseLevel === 'idiomas') levelText = t('idiomas');
+        else if (course.courseLevel === 'trilha') levelText = t('trilha');
 
         if (course.courseType === 'bacharelado') typeText = t('bacharelado');
         else if (course.courseType === 'licenciatura') typeText = t('licenciatura');
@@ -812,7 +826,7 @@ console.log('[Main] Inicializando script.js v28.0...');
             return true;
         });
 
-        const levels = ['ensino-medio', 'graduacao', 'pos-graduacao', 'idiomas'];
+        const levels = ['ensino-medio', 'graduacao', 'pos-graduacao', 'idiomas', 'trilha'];
         const languagePriority = getCourseLanguagePriority();
         const grouped = Object.fromEntries(levels.map(level => [
             level,
@@ -843,7 +857,7 @@ console.log('[Main] Inicializando script.js v28.0...');
             if (courses.length === 0) continue;
             hasCourses = true;
 
-            const useCarousel = (levelFilter === 'all' || level === 'graduacao' || level === 'ensino-medio');
+            const useCarousel = (levelFilter === 'all' || level === 'graduacao' || level === 'ensino-medio' || level === 'trilha');
 
             if (level === 'graduacao' && levelFilter === 'graduacao') {
                 const tipos = ['bacharelado', 'licenciatura', 'tecnologo'];
@@ -943,7 +957,8 @@ console.log('[Main] Inicializando script.js v28.0...');
                     'ensino-medio': t('ensino_medio'),
                     'graduacao': t('graduacao'),
                     'pos-graduacao': t('pos_graduacao'),
-                    'idiomas': t('idiomas')
+                    'idiomas': t('idiomas'),
+                    'trilha': t('trilha')
                 }[level] || level;
                 title.textContent = levelName;
                 carouselWrapper.appendChild(title);
@@ -1086,7 +1101,8 @@ console.log('[Main] Inicializando script.js v28.0...');
             { value: 'graduacao', key: 'graduacao' },
             { value: 'pos-graduacao', key: 'pos_graduacao' },
             { value: 'ensino-medio', key: 'ensino_medio' },
-            { value: 'idiomas', key: 'idiomas' }
+            { value: 'idiomas', key: 'idiomas' },
+            { value: 'trilha', key: 'trilha' }
         ];
 
         function syncAvailableLevelOptions() {
@@ -1163,6 +1179,9 @@ console.log('[Main] Inicializando script.js v28.0...');
 
     // ========== SLIDER ALEATÓRIO COM LOOP INFINITO E PREVIEW LATERAL ==========
     const ALL_SLIDES = [
+        { course: 'analista-dados', img: 'cursos/portugues/trilha/analista-dados/slides.png', title: 'Analista de Dados', desc: 'Trilha completa com Excel, SQL, Power BI, Tableau, Estatística, Python e Git' },
+        { course: 'analista-datos', img: 'cursos/espanhol/trilha/analista-datos/slides.png', title: 'Analista de Datos', desc: 'Ruta completa de análisis de datos con hojas de cálculo, SQL, Power BI, estadística, Python y control de versiones' },
+        { course: 'data-analyst', img: 'cursos/ingles/trilha/data-analyst/slides.png', title: 'Data Analyst', desc: 'Complete English track with Excel, SQL, Power BI, Tableau, Statistics, Python and Git' },
         { course: 'enem', img: 'cursos/portugues/ensino-medio/enem/slides.png', title: 'ENEM', desc: 'Preparação completa para o Exame Nacional do Ensino Médio' },
         { course: 'accounting', img: 'cursos/ingles/graduacao/accounting/slides.png', title: 'Accounting', desc: 'Financial accounting, management, taxation, auditing and business analysis' },
         { course: 'engenharia_computacao', img: 'cursos/portugues/graduacao/engenharia-computacao/slides.png', title: 'Engenharia de Computação', desc: 'Hardware, software, sistemas embarcados e automação' },
@@ -1566,6 +1585,13 @@ console.log('[Main] Inicializando script.js v28.0...');
 
     function buildDisciplineStudyGuidance(disciplineName) {
         const name = String(disciplineName || '').trim() || 'a disciplina';
+        if (currentCourse === 'analista-datos') {
+            return [
+                `La disciplina ${name} combina fundamentos, práctica y revisión para desarrollar competencias aplicables al análisis de datos.`,
+                'Cómo estudiarla: practica cada concepto con datos reales, explica tus decisiones y revisa los errores antes de avanzar.',
+                'Consulta las lecturas recomendadas en español para ampliar los conceptos y reforzar los ejercicios de la disciplina.'
+            ].join(' ');
+        }
         return [
             `A disciplina ${name} combina fundamentos, prática e revisão contínua para que você entenda a base antes de avançar para exercícios e aplicações reais.`,
             'Como estudar do seu jeito: organize o conteúdo em tópicos, faça resumos com linguagem própria, resolva exemplos sem olhar a resposta e retorne ao material sempre que uma dúvida aparecer.',
@@ -1586,7 +1612,7 @@ console.log('[Main] Inicializando script.js v28.0...');
         const name = String(discipline?.name || '').trim();
         const guidance = buildDisciplineStudyGuidance(name);
         if (!baseBio) return guidance;
-        if (currentCourse === 'matematica-em-espanhol' || currentCourse === 'matematicas') return baseBio;
+        if (currentCourse === 'analista-datos' || currentCourse === 'matematica-em-espanhol' || currentCourse === 'matematicas') return baseBio;
         if (baseBio.includes('Como estudar') || baseBio.includes('Pesquisa na internet') || baseBio.includes('Biografia dos assuntos')) {
             return baseBio;
         }
@@ -3506,8 +3532,6 @@ console.log('[Main] Inicializando script.js v28.0...');
             alert(t('lesson_locked'));
             return;
         }
-        currentDiscipline = disciplineName;
-        persistCommunityStudyContext();
         currentLessonId = nextLessonId;
         const lesson = lessons[currentLessonId];
         activeStageIndex = lesson.videos[0].stageIdx;
@@ -3554,6 +3578,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'math': 'cursos/ingles/graduacao/math/math-quiz.json',
             'enem': 'cursos/portugues/ensino-medio/enem/enem-quiz.json',
             'espcex': 'cursos/portugues/ensino-medio/espcex/espcex-quiz.json',
+            'analista-dados': 'cursos/portugues/trilha/analista-dados/analista-dados-quiz.json',
+            'analista-datos': 'cursos/espanhol/trilha/analista-datos/analista-datos-quiz.json',
+            'data-analyst': 'cursos/ingles/trilha/data-analyst/data-analyst-quiz.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-quiz.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-quiz.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-quiz.json',
@@ -3932,6 +3959,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'computer-science': 'cursos/ingles/graduacao/computer-science/computer-science-books.json',
             'enem': 'cursos/portugues/ensino-medio/enem/enem-books.json',
             'espcex': 'cursos/portugues/ensino-medio/espcex/espcex-books.json',
+            'analista-dados': 'cursos/portugues/trilha/analista-dados/analista-dados-books.json',
+            'analista-datos': 'cursos/espanhol/trilha/analista-datos/analista-datos-books.json',
+            'data-analyst': 'cursos/ingles/trilha/data-analyst/data-analyst-books.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-books.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-books.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-books.json',
@@ -4196,6 +4226,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'math': 'cursos/ingles/graduacao/math/team-math.json',
             'enem': 'cursos/portugues/ensino-medio/enem/team-enem.json',
             'espcex': 'cursos/portugues/ensino-medio/espcex/team-espcex.json',
+            'analista-dados': 'cursos/portugues/trilha/analista-dados/team-analista-dados.json',
+            'analista-datos': 'cursos/espanhol/trilha/analista-datos/team-analista-datos.json',
+            'data-analyst': 'cursos/ingles/trilha/data-analyst/team-data-analyst.json',
             'ingles': 'cursos/portugues/idiomas/ingles/team-ingles.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/team-espanhol.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/team-espanhol-ingles.json',
@@ -4472,6 +4505,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'math': 'cursos/ingles/graduacao/math/team-math.json',
             'enem': 'cursos/portugues/ensino-medio/enem/team-enem.json',
             'espcex': 'cursos/portugues/ensino-medio/espcex/team-espcex.json',
+            'analista-dados': 'cursos/portugues/trilha/analista-dados/team-analista-dados.json',
+            'analista-datos': 'cursos/espanhol/trilha/analista-datos/team-analista-datos.json',
+            'data-analyst': 'cursos/ingles/trilha/data-analyst/team-data-analyst.json',
             'ingles': 'cursos/portugues/idiomas/ingles/team-ingles.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/team-espanhol.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/team-espanhol-ingles.json',
@@ -4678,7 +4714,8 @@ console.log('[Main] Inicializando script.js v28.0...');
         const levelText = courseLevel === 'graduacao' ? t('graduacao')
             : courseLevel === 'pos-graduacao' ? t('pos_graduacao')
                 : courseLevel === 'ensino-medio' ? t('ensino_medio')
-                    : courseLevel === 'idiomas' ? t('idiomas') : '';
+                    : courseLevel === 'idiomas' ? t('idiomas')
+                        : courseLevel === 'trilha' ? t('trilha') : '';
         const courseType = courseLevel === 'graduacao' ? currentCourseDetails?.courseType : '';
         const typeText = courseType === 'bacharelado' ? t('bacharelado')
             : courseType === 'licenciatura' ? t('licenciatura')

@@ -2,7 +2,7 @@
 // Modal de introdução com slider de imagens e barra de busca
 // Suporte a todos os 32 cursos da Universidade Livre
 // Inclui i18n, cache de dados, prevenção de reexibição e fallbacks
-// Otimizado para todos os cursos: Graduação, Pós-Graduação, Ensino Médio e Idiomas
+// Otimizado para todos os cursos: Graduação, Pós-Graduação, Ensino Médio, Idiomas e Trilhas
 
 (function() {
     'use strict';
@@ -63,6 +63,7 @@
             'pos_graduacao': 'Pós-graduação',
             'ensino_medio': 'Ensino Médio',
             'idiomas': 'Idiomas',
+            'trilha': 'Trilhas',
             'bacharelado': 'Bacharelado',
             'licenciatura': 'Licenciatura',
             'tecnologo': 'Tecnólogo',
@@ -129,7 +130,10 @@
         'ingles': 'ingles',
         'japones': 'japones',
         'japones-ingles': 'japones-ingles',
-        'portugues-brasileiro': 'portugues-brasileiro'
+        'portugues-brasileiro': 'portugues-brasileiro',
+        // Trilhas
+        'analista-dados': 'analista-dados',
+        'analista-datos': 'analista-datos'
     };
 
     // Lista de todos os cursos com suporte a introdução
@@ -140,7 +144,8 @@
         'japones-ingles',
         'math',
         'accounting',
-        'portugues-brasileiro'
+        'portugues-brasileiro',
+        'data-analyst'
     ]);
 
     function isEnglishCourse(courseId) {
@@ -429,22 +434,26 @@
     }
 
     const curriculumCourseIds = new Set([
+        'analista-dados',
+        'data-analyst',
+        'analista-datos',
         'ciencias-de-la-computacion',
         'matematica-em-espanhol',
         'matematicas',
         'matematica',
         'matematica-licenciatura',
-        'espanhol',
-        'espanhol-ingles'
+        'espanhol'
     ]);
     const courseCurriculumMap = {
+        'analista-dados': 'cursos/portugues/trilha/analista-dados/analista-dados-data.json',
+        'data-analyst': 'cursos/ingles/trilha/data-analyst/data-analyst-data.json',
+        'analista-datos': 'cursos/espanhol/trilha/analista-datos/analista-datos-data.json',
         'ciencias-de-la-computacion': 'cursos/espanhol/graduacao/ciencias-de-la-computacion/ciencias-de-la-computacion-data.json',
         'matematica-em-espanhol': 'cursos/espanhol/graduacao/matematicas/matematicas-data.json',
         'matematicas': 'cursos/espanhol/graduacao/matematicas/matematicas-data.json',
         'matematica': 'cursos/portugues/graduacao/matematica/matematica-data.json',
         'matematica-licenciatura': 'cursos/portugues/graduacao/matematica-licenciatura/matematica-licenciatura-data.json',
-        'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-data.json',
-        'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-data.json'
+        'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-data.json'
     };
     const courseCurriculumCache = {};
 
@@ -737,7 +746,7 @@
         currentCardCourseId = courseId;
         currentCardCourseInfo = resolvedCourseInfo;
         const englishCourse = isEnglishCourse(courseId);
-        const spanishCourse = ['ciencias-de-la-computacion', 'matematica-em-espanhol', 'matematicas', 'espanhol', 'espanhol-ingles'].includes(courseId);
+        const spanishCourse = ['analista-datos', 'ciencias-de-la-computacion', 'matematica-em-espanhol', 'matematicas', 'espanhol', 'espanhol-ingles'].includes(courseId);
         // The course language takes precedence over the interface language.
         // This keeps the complete course summary consistent with its content.
         const useEnglishLabels = englishCourse;
@@ -765,7 +774,12 @@
             ? Array.from(learningListSource.querySelectorAll('li'))
             : [];
 
-        image.alt = `Imagem do curso ${readmeTitle || courseData?.name || resolvedCourseInfo.name || courseId}`;
+        const imageCourseTitle = readmeTitle || courseData?.name || resolvedCourseInfo.name || courseId;
+        image.alt = useEnglishLabels
+            ? `Course image: ${imageCourseTitle}`
+            : spanishCourse
+                ? `Imagen del curso ${imageCourseTitle}`
+                : `Imagem do curso ${imageCourseTitle}`;
         const courseImageFolder = getCourseImageFolder(courseData);
         const mobileImageCandidates = [
             `${courseImageFolder}imagen-card.png`,
@@ -800,7 +814,8 @@
             graduacao: 'graduacao',
             'pos-graduacao': 'pos_graduacao',
             'ensino-medio': 'ensino_medio',
-            idiomas: 'idiomas'
+            idiomas: 'idiomas',
+            trilha: 'trilha'
         };
         const typeLabels = {
             bacharelado: 'bacharelado',
@@ -816,13 +831,18 @@
             pos_graduacao: 'Postgraduate',
             ensino_medio: 'High School',
             idiomas: 'Languages',
+            trilha: 'Tracks',
             bacharelado: "Bachelor's degree",
             licenciatura: 'Teaching degree',
             tecnologo: 'Technology degree'
         };
         classification.replaceChildren(
             ...(levelKey ? [createClassificationBadge(
-                useEnglishLabels ? courseTypeLabels[levelKey] : t(levelKey),
+                useEnglishLabels
+                    ? courseTypeLabels[levelKey]
+                    : spanishCourse && levelKey === 'trilha'
+                        ? 'Rutas de aprendizaje'
+                        : t(levelKey),
                 'level'
             )] : []),
             ...(typeKey ? [createClassificationBadge(
@@ -830,13 +850,21 @@
                 'type'
             )] : [])
         );
+        classification.setAttribute(
+            'aria-label',
+            useEnglishLabels ? 'Course classification' : spanishCourse ? 'Clasificación del curso' : 'Classificação do curso'
+        );
         institution.textContent = 'Universidade Livre';
         premise.textContent = useEnglishLabels
             ? `Course premise: ${summary || 'learn at your own pace with curated, free content.'}`
-            : `Premissa do curso: ${summary || 'aprender no seu ritmo, com conteúdo curado e gratuito.'}`;
+            : spanishCourse
+                ? `Premisa del curso: ${summary || 'aprende a tu ritmo con contenido gratuito y seleccionado.'}`
+                : `Premissa do curso: ${summary || 'aprender no seu ritmo, com conteúdo curado e gratuito.'}`;
         description.textContent = currentCardShareDescription || (useEnglishLabels
             ? 'A learning journey with organized content and practical application.'
-            : 'Uma jornada de aprendizagem com conteúdo organizado e aplicação prática.');
+            : spanishCourse
+                ? 'Una ruta de aprendizaje con contenidos organizados y aplicación práctica.'
+                : 'Uma jornada de aprendizagem com conteúdo organizado e aplicação prática.');
         const courseBio = String(
             resolvedCourseInfo.bio
             || courseData.bio?.trim()
@@ -845,34 +873,62 @@
             || summary
             || (useEnglishLabels
                 ? 'An academic journey with curated content and practical application.'
-                : 'Uma formação acadêmica com conteúdo curado e aplicação prática.')
+                : spanishCourse
+                    ? 'Una formación práctica con contenidos seleccionados y aplicación real.'
+                    : 'Uma formação acadêmica com conteúdo curado e aplicação prática.')
         ).trim();
         bio.textContent = courseBio;
-        learningList.replaceChildren(...learningItems.map(item => {
-            const listItem = document.createElement('li');
-            listItem.textContent = item.textContent?.trim() || '';
-            return listItem;
-        }));
-        curriculum.hidden = true;
-        curriculumStages.replaceChildren();
+        let curriculumStagesData = null;
         if (curriculumCourseIds.has(courseId)) {
             try {
-                const stages = await loadCourseCurriculum(courseId);
-                if (stages) {
-                    curriculumHeading.textContent = spanishCourse ? 'Plan de estudios' : 'Plano de estudos';
-                    const curriculumList = document.createElement('ol');
-                    curriculumList.className = 'course-intro-curriculum-list course-intro-curriculum-list--two-columns';
-                    stages.flatMap(stage => stage.disciplines).forEach(discipline => {
-                        const disciplineItem = document.createElement('li');
-                        disciplineItem.textContent = discipline.name;
-                        curriculumList.append(disciplineItem);
-                    });
-                    curriculumStages.replaceChildren(curriculumList);
-                    curriculum.hidden = false;
-                }
+                curriculumStagesData = await loadCourseCurriculum(courseId);
             } catch (error) {
                 console.error('[Intro] Erro ao carregar o plano de estudos do curso:', error);
             }
+        }
+
+        const learningNames = learningItems.length
+            ? learningItems.map(item => item.textContent?.trim()).filter(Boolean)
+            : (curriculumStagesData || []).flatMap(stage =>
+                (stage.disciplines || []).map(discipline => discipline.name)
+            );
+        learningList.replaceChildren(...learningNames.map(name => {
+            const listItem = document.createElement('li');
+            listItem.textContent = name;
+            return listItem;
+        }));
+        const learningSection = learningList.closest('.course-intro-card-learning');
+        if (learningSection) {
+            learningSection.hidden = ['analista-dados', 'data-analyst', 'analista-datos'].includes(courseId);
+        }
+        curriculum.hidden = true;
+        curriculumStages.replaceChildren();
+        if (curriculumStagesData) {
+            const isTrack = ['analista-dados', 'data-analyst', 'analista-datos'].includes(courseId);
+            curriculumHeading.textContent = useEnglishLabels
+                ? 'Study plan'
+                : spanishCourse
+                    ? 'Plan de estudios'
+                    : isTrack
+                        ? 'Plano de estudo'
+                        : 'Plano de estudos';
+            const curriculumList = document.createElement('ol');
+            curriculumList.className = 'course-intro-curriculum-list course-intro-curriculum-list--two-columns';
+            const disciplineNames = curriculumStagesData.flatMap(stage =>
+                (stage.disciplines || []).map(discipline => discipline.name)
+            );
+            if (isTrack) {
+                curriculumList.classList.add('course-intro-curriculum-list--column-first');
+                const rowCount = Math.ceil(disciplineNames.length / 2);
+                curriculumList.style.gridTemplateRows = `repeat(${rowCount}, auto)`;
+            }
+            disciplineNames.forEach(disciplineName => {
+                const disciplineItem = document.createElement('li');
+                disciplineItem.textContent = disciplineName;
+                curriculumList.append(disciplineItem);
+            });
+            curriculumStages.replaceChildren(curriculumList);
+            curriculum.hidden = false;
         }
         about.textContent = useEnglishLabels
             ? 'Open University offers undergraduate, postgraduate and language courses with curated, free content. Study at your own pace with community support.'

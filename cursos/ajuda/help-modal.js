@@ -17,6 +17,8 @@
     let modalBody = null;
     let modalTitle = null;
     let helpButton = null;
+    let courseIntroHelpButton = null;
+    let lastHelpTrigger = null;
 
     let currentCourse = null;               // ID do curso (ex: 'ciencia_computacao')
     let helpDataCache = null;              // Cache do JSON
@@ -83,6 +85,10 @@
         'processos-gerenciais': 'processos-gerenciais',
         'quimica': 'quimica',
         'tecnologia-informacao': 'tecnologia-informacao',
+        // Tracks
+        'analista-dados': 'analista-dados',
+        'analista-datos': 'analista-datos',
+        'data-analyst': 'data-analyst',
         // Pós-Graduação
         'ciencia_de_dados': 'ciencia_de_dados',
         'computacao_grafica': 'computacao_grafica',
@@ -179,9 +185,20 @@
             const localizedCourseName = typeof window.getLocalizedCourseName === 'function'
                 ? window.getLocalizedCourseName(currentCourse)
                 : currentCourse;
-            const title = t('help_modal_title', { course: localizedCourseName });
+            const title = currentCourse === 'data-analyst'
+                ? 'Help - Data Analyst'
+                : currentCourse === 'analista-datos'
+                    ? 'Ayuda - Analista de Datos'
+                    : t('help_modal_title', { course: localizedCourseName });
             modalTitle.innerHTML = `<i class="fas fa-circle-question" aria-hidden="true"></i><span>${escapeHtml(title)}</span>`;
-            modal.setAttribute('aria-label', t('help_modal_aria'));
+            modal.setAttribute(
+                'aria-label',
+                currentCourse === 'data-analyst'
+                    ? 'Course help'
+                    : currentCourse === 'analista-datos'
+                        ? 'Ayuda del curso'
+                        : t('help_modal_aria')
+            );
         }
 
         // Construir HTML a partir das seções
@@ -245,6 +262,9 @@
         if (window.applyTranslations && typeof window.applyTranslations === 'function') {
             window.applyTranslations();
         }
+        if (currentCourse === 'data-analyst' || currentCourse === 'analista-datos') {
+            closeBtn?.setAttribute('aria-label', currentCourse === 'data-analyst' ? 'Close' : 'Cerrar');
+        }
 
         // Adicionar atributos de acessibilidade
         modal.setAttribute('aria-label', modalTitle ? modalTitle.innerText : 'Ajuda do curso');
@@ -298,9 +318,11 @@
         document.body.style.overflow = '';
         _isOpen = false;
         // Devolver foco ao botão de ajuda
-        if (helpButton) {
-            setTimeout(() => helpButton.focus(), 100);
+        const returnTarget = lastHelpTrigger || helpButton;
+        if (returnTarget) {
+            setTimeout(() => returnTarget.focus(), 100);
         }
+        lastHelpTrigger = null;
         console.log('[Ajuda] Modal fechado');
     }
 
@@ -309,6 +331,15 @@
         // Mapeia o ID do curso para a chave no JSON
         const mappedKey = courseIdToKeyMap[courseId] || courseId;
         currentCourse = mappedKey;
+        if (helpButton) {
+            const label = courseId === 'data-analyst'
+                ? 'Help'
+                : courseId === 'analista-datos'
+                    ? 'Ayuda'
+                    : t('help_button');
+            helpButton.textContent = label;
+            helpButton.setAttribute('aria-label', label);
+        }
 
         // Mostrar/esconder botão de ajuda conforme suporte
         if (helpButton) {
@@ -319,6 +350,11 @@
                 helpButton.style.display = 'none';
                 helpButton.setAttribute('disabled', 'true');
             }
+        }
+        if (courseIntroHelpButton) {
+            const showCourseIntroHelp = courseId === 'data-analyst';
+            courseIntroHelpButton.style.display = showCourseIntroHelp ? 'inline-flex' : 'none';
+            courseIntroHelpButton.disabled = !showCourseIntroHelp;
         }
 
         console.log(`[Ajuda] Curso definido: ${currentCourse} (original: ${courseId})`);
@@ -347,26 +383,27 @@
         closeBtn = modal.querySelector('.close-help');
         modalBody = document.getElementById('helpContent');
         modalTitle = document.getElementById('helpModalTitle');
-        helpButton = document.getElementById('helpButton');
+        const bindHelpButton = button => {
+            if (!button) return null;
+            const clonedButton = button.cloneNode(true);
+            button.parentNode.replaceChild(clonedButton, button);
+            clonedButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                lastHelpTrigger = clonedButton;
+                openHelp();
+            });
+            return clonedButton;
+        };
+        helpButton = bindHelpButton(document.getElementById('helpButton'));
+        courseIntroHelpButton = bindHelpButton(document.getElementById('courseIntroHelpButton'));
 
         // Expor função para definir curso
         window.setCurrentCourseForHelp = setCurrentCourse;
 
-        // Event listeners
-        if (helpButton) {
-            // Remove listeners antigos e adiciona novo (evita duplicação)
-            const newHelpBtn = helpButton.cloneNode(true);
-            helpButton.parentNode.replaceChild(newHelpBtn, helpButton);
-            helpButton = newHelpBtn;
-            helpButton.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                openHelp();
-            });
-            // Verifica se há um curso inicial definido
-            if (window.currentCourse && supportedCourses.includes(window.currentCourse)) {
-                setCurrentCourse(window.currentCourse);
-            }
+        // Verifica se há um curso inicial definido
+        if (window.currentCourse && supportedCourses.includes(window.currentCourse)) {
+            setCurrentCourse(window.currentCourse);
         }
 
         if (closeBtn) {
@@ -393,6 +430,13 @@
 
         // Atualizar conteúdo se o idioma mudar (quando o modal estiver aberto)
         window.addEventListener('languageChanged', function() {
+            if (currentCourse === 'data-analyst' && helpButton) {
+                helpButton.textContent = 'Help';
+                helpButton.setAttribute('aria-label', 'Help');
+            } else if (currentCourse === 'analista-datos' && helpButton) {
+                helpButton.textContent = 'Ayuda';
+                helpButton.setAttribute('aria-label', 'Ayuda');
+            }
             if (_isOpen && modal && modal.style.display === 'flex') {
                 renderHelpContent();
             }

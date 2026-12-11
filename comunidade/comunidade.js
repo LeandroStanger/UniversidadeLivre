@@ -68,6 +68,7 @@
         'computer-science',
         'accounting',
         'math',
+        'data-analyst',
         'espanhol-ingles',
         'japones-ingles',
         'portugues-brasileiro'
@@ -210,9 +211,10 @@
         if (localizedNames[course.id]) {
             return localizedNames[course.id][language] || course.name;
         }
-        return typeof window.getCourseName === 'function'
+        const translatedName = typeof window.getCourseName === 'function'
             ? window.getCourseName(course.id)
-            : course.name;
+            : '';
+        return translatedName && translatedName !== course.id ? translatedName : course.name;
     }
 
     function getCourseLanguage(course) {
@@ -449,7 +451,7 @@
         courseLanguage: ['pt', 'en', 'es'].includes(localStorage.getItem('comunidade_course_language'))
             ? localStorage.getItem('comunidade_course_language')
             : 'all',
-        courseLevel: ['graduacao', 'pos-graduacao', 'ensino-medio', 'idiomas'].includes(localStorage.getItem('comunidade_course_level'))
+        courseLevel: ['graduacao', 'pos-graduacao', 'ensino-medio', 'idiomas', 'trilha'].includes(localStorage.getItem('comunidade_course_level'))
             ? localStorage.getItem('comunidade_course_level')
             : 'all',
         collapsedCourseIds: new Set(),
@@ -1094,6 +1096,7 @@
                 else if (level === 'pos-graduacao') dataPath = `${language}/pos-graduacao/${directory}/${file}-data.json`;
                 else if (level === 'ensino-medio') dataPath = `${language}/ensino-medio/${directory}/${file}-data.json`;
                 else if (level === 'idiomas') dataPath = `${language}/idiomas/${directory}/${file}-data.json`;
+                else if (level === 'trilha') dataPath = `${language}/trilha/${directory}/${file}-data.json`;
                 else continue;
 
                 try {
@@ -2583,7 +2586,8 @@
             const color = getCourseColor(course.id);
             const levelLabel = course.courseLevel === 'graduacao' ? t('graduacao') :
                                course.courseLevel === 'pos-graduacao' ? t('pos_graduacao') :
-                               course.courseLevel === 'ensino-medio' ? t('ensino_medio') : t('idiomas');
+                               course.courseLevel === 'ensino-medio' ? t('ensino_medio') :
+                               course.courseLevel === 'trilha' ? t('trilha') : t('idiomas');
             const courseTypeLabel = course.courseLevel === 'graduacao' && course.courseType
                 ? ` · ${t(course.courseType)}`
                 : '';

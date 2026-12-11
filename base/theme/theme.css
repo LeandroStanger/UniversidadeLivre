@@ -185,12 +185,6 @@ html[data-theme="dark"] {
     --com-accent-teal: #2dd4bf;
 }
 
-/* Componentes compartilhados que antes tinham cores fixas do tema escuro. */
-html[data-theme] .site-loading-spinner {
-    border-color: color-mix(in srgb, var(--accent-blue) 24%, transparent);
-    border-top-color: var(--accent-blue);
-}
-
 html[data-theme] .profile-modal {
     background: color-mix(in srgb, var(--bg-primary) 78%, transparent);
 }

@@ -55,7 +55,7 @@ jobs:
             /tmp/universidade-livre-flatpak-build \
             packaging/flatpak/io.github.leandrostanger.universidadelivre.yml
           flatpak build-bundle /tmp/universidade-livre-flatpak-repo \
-            release/Universidade_Livre-1.4.0.flatpak \
+            release/Universidade_Livre-1.5.0.flatpak \
             io.github.leandrostanger.universidadelivre stable
       - uses: actions/upload-artifact@v7
         with:

@@ -1,0 +1,110 @@
+[
+  {
+    "title": "¿Cómo aprendemos? Los cuatro pilares con los que la educación puede potenciar los talentos de nuestro cerebro",
+    "author": "Stanislas Dehaene",
+    "discipline": "Cómo estudiar de la manera correcta",
+    "description": "Explica principios cognitivos del aprendizaje y ofrece una base para comprender la práctica, la atención y la consolidación de conocimientos.",
+    "language": "Español",
+    "category": "Estrategias de aprendizaje",
+    "link": "https://books.google.com/books?q=Stanislas+Dehaene+Como+aprendemos"
+  },
+  {
+    "title": "Microsoft Excel Avanzado",
+    "author": "Claudio Sanchez",
+    "discipline": "Excel",
+    "description": "Referencia en español para profundizar en el uso de hojas de cálculo, fórmulas y herramientas de análisis de Excel.",
+    "language": "Español",
+    "category": "Hojas de cálculo",
+    "link": "https://openlibrary.org/works/OL9137257W"
+  },
+  {
+    "title": "La biblia de Excel",
+    "author": "Carola Kessler; Marcelo Ruiz; Claudio Sanchez",
+    "discipline": "Excel",
+    "description": "Guía de consulta en español sobre funciones, organización de hojas y herramientas de Excel.",
+    "language": "Español",
+    "category": "Hojas de cálculo",
+    "link": "https://openlibrary.org/works/OL18443227W"
+  },
+  {
+    "title": "Programación de Bases de Datos a Través de Microsoft SQL Server. Transact SQL",
+    "author": "César Pérez López",
+    "discipline": "SQL SERVER",
+    "description": "Aborda programación de bases de datos con SQL Server y Transact-SQL, con contenidos útiles para consultas y operaciones relacionales.",
+    "language": "Español",
+    "category": "Bases de datos",
+    "link": "https://openlibrary.org/works/OL29161235W"
+  },
+  {
+    "title": "Fundamentos de Bases de Datos",
+    "author": "Abraham Silberschatz; Henry F. Korth; S. Sudarshan",
+    "discipline": "SQL SERVER",
+    "description": "Presenta conceptos de modelado, diseño y consulta de bases de datos relacionales que complementan la práctica de SQL Server.",
+    "language": "Español",
+    "category": "Bases de datos",
+    "link": "https://openlibrary.org/works/OL1854530W"
+  },
+  {
+    "title": "Power BI Desktop para Principiantes",
+    "author": "Alejandro Chavez Castillo",
+    "discipline": "Power BI",
+    "description": "Introducción en español a Power BI Desktop y a la creación de análisis e informes visuales.",
+    "language": "Español",
+    "category": "Inteligencia de negocios",
+    "link": "https://openlibrary.org/works/OL29481731W"
+  },
+  {
+    "title": "Aprende Storytelling con Datos",
+    "author": "Francisco Castaño",
+    "discipline": "Tableau",
+    "description": "Desarrolla criterios para presentar datos mediante visualizaciones y narrativas claras, una habilidad aplicable a los paneles de Tableau.",
+    "language": "Español",
+    "category": "Visualización de datos",
+    "link": "https://openlibrary.org/works/OL27148611W"
+  },
+  {
+    "title": "Estadística",
+    "author": "Mario F. Triola",
+    "discipline": "Estadística Básica",
+    "description": "Texto introductorio de estadística con conceptos y métodos para organizar, resumir e interpretar datos.",
+    "language": "Español",
+    "category": "Estadística",
+    "link": "https://openlibrary.org/works/OL15180521W"
+  },
+  {
+    "title": "Probabilidad y estadística",
+    "author": "Mario F. Triola",
+    "discipline": "Estadística Básica",
+    "description": "Complementa el estudio de probabilidad, distribuciones y métodos estadísticos aplicados a conjuntos de datos.",
+    "language": "Español",
+    "category": "Estadística",
+    "link": "https://openlibrary.org/works/OL15180865W"
+  },
+  {
+    "title": "Python para el análisis de datos",
+    "author": "John Hush",
+    "discipline": "Python para Datos",
+    "description": "Introduce el análisis de datos con Python y ofrece una lectura complementaria para practicar flujos de trabajo con conjuntos de datos.",
+    "language": "Español",
+    "category": "Programación y análisis de datos",
+    "link": "https://openlibrary.org/works/OL25999853W"
+  },
+  {
+    "title": "Python para todos: Explorando la información con Python 3",
+    "author": "Charles R. Severance",
+    "discipline": "Python para Datos",
+    "description": "Libro introductorio en español sobre programación con Python y exploración de información.",
+    "language": "Español",
+    "category": "Programación y análisis de datos",
+    "link": "https://es.py4e.com/book.php"
+  },
+  {
+    "title": "Pro Git",
+    "author": "Scott Chacon; Ben Straub",
+    "discipline": "Git y GitHub",
+    "description": "Guía gratuita en español sobre repositorios, commits, ramas, fusiones y colaboración con Git.",
+    "language": "Español",
+    "category": "Control de versiones",
+    "link": "https://git-scm.com/book/es/v2"
+  }
+]

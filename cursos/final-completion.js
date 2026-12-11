@@ -137,6 +137,7 @@
             if (courseLevel === 'pos-graduacao') return window.getTranslation('completion_go_other');
             if (courseLevel === 'ensino-medio') return window.getTranslation('completion_go_graduation');
             if (courseLevel === 'idiomas') return window.getTranslation('completion_go_graduation');
+            if (courseLevel === 'trilha') return window.getTranslation('completion_go_graduation');
             return window.getTranslation('completion_go_graduation');
         }
         switch(courseLevel) {
@@ -144,6 +145,7 @@
             case 'pos-graduacao': return 'Ir para Outra Pós-Graduação';
             case 'ensino-medio': return 'Ir para Graduação';
             case 'idiomas': return 'Ir para Graduação';
+            case 'trilha': return 'Ir para Outra Trilha';
             default: return 'Ir para Graduação';
         }
     }
@@ -154,6 +156,7 @@
         if (folderPath.includes('pos-graduacao')) return 'pos-graduacao';
         if (folderPath.includes('ensino-medio')) return 'ensino-medio';
         if (folderPath.includes('idiomas')) return 'idiomas';
+        if (folderPath.includes('/trilha/') || folderPath.includes('trilha')) return 'trilha';
         if (folderPath.includes('graduacao')) return 'graduacao';
         return 'graduacao';
     }
@@ -187,7 +190,8 @@
                 'graduacao': `Parabéns por concluir o curso ${courseName}! Continue sua jornada acadêmica.`,
                 'pos-graduacao': `Parabéns por concluir a pós-graduação em ${courseName}! Continue se especializando.`,
                 'ensino-medio': `Parabéns por concluir o curso preparatório para ${courseName}! Continue seus estudos.`,
-                'idiomas': `Parabéns por concluir o curso de ${courseName}! Continue praticando o idioma.`
+                'idiomas': `Parabéns por concluir o curso de ${courseName}! Continue praticando o idioma.`,
+                'trilha': `Parabéns por concluir a trilha de ${courseName}! Continue praticando e criando projetos.`
             };
             text = defaultMessages[detectLevelFromPath(folderPath)] || `Parabéns por concluir o curso ${courseName}! Continue sua jornada acadêmica.`;
         }
@@ -228,7 +232,8 @@
                     'graduacao': 'pos-graduacao',
                     'pos-graduacao': 'pos-graduacao',
                     'ensino-medio': 'graduacao',
-                    'idiomas': 'graduacao'
+                    'idiomas': 'graduacao',
+                    'trilha': 'trilha'
                 };
                 const targetLevel = targetMap[level] || 'graduacao';
                 // Redirecionar para a página inicial com o filtro apropriado
@@ -236,6 +241,8 @@
                     window.location.href = 'index.html?filter=pos-graduacao';
                 } else if (targetLevel === 'graduacao') {
                     window.location.href = 'index.html?filter=graduacao';
+                } else if (targetLevel === 'trilha') {
+                    window.location.href = 'index.html?filter=trilha';
                 } else {
                     window.location.href = 'index.html';
                 }
