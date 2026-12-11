@@ -287,7 +287,13 @@ const RECENT_AUDIOBOOKS_STORAGE_KEY = 'audiobook_recently_listened';
                 if (el.tagName === 'INPUT') {
                     el.placeholder = translations[key];
                 } else {
-                    el.innerText = translations[key];
+                    const icon = el.querySelector('i');
+                    if (icon) {
+                        const iconClone = icon.cloneNode(true);
+                        el.replaceChildren(iconClone, document.createTextNode(` ${translations[key]}`));
+                    } else {
+                        el.innerText = translations[key];
+                    }
                 }
             }
         });
@@ -307,11 +313,6 @@ const RECENT_AUDIOBOOKS_STORAGE_KEY = 'audiobook_recently_listened';
                 else if (tab === 'thesis') span.innerText = t('filter_thesis');
             }
         });
-        const bookCountSpan = document.getElementById('bookCount');
-        if (bookCountSpan) {
-            const count = bookCountSpan.innerText;
-            bookCountSpan.nextSibling.nodeValue = ' ' + t('library_book_count');
-        }
         const profileBtn = document.getElementById('profileBtn');
         if (profileBtn && profileBtn.getAttribute('data-profile-custom') !== 'true') {
             profileBtn.innerHTML = `<i class="fas fa-user"></i> ${t('profile')}`;

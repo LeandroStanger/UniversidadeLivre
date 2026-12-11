@@ -105,14 +105,7 @@ function extractPhp(archivePath, destinationDirectory, platform) {
             execFileSync('unzip', ['-q', archivePath, '-d', destinationDirectory], { stdio: 'inherit' });
             return;
         }
-        const quote = value => path.resolve(value).replace(/'/g, "''");
-        execFileSync('powershell.exe', [
-            '-NoLogo',
-            '-NoProfile',
-            '-NonInteractive',
-            '-Command',
-            `Expand-Archive -LiteralPath '${quote(archivePath)}' -DestinationPath '${quote(destinationDirectory)}' -Force`
-        ], { stdio: 'inherit' });
+        execFileSync('tar', ['-xf', archivePath, '-C', destinationDirectory], { stdio: 'inherit' });
         return;
     }
     execFileSync('tar', ['-xzf', archivePath, '-C', destinationDirectory, 'php'], { stdio: 'inherit' });
@@ -150,6 +143,45 @@ function verifyPhp(executablePath, platform = process.platform, architecture = p
     }
 }
 
+async function createDarwinCmakeWrapper(temporaryDirectory, cmakePath) {
+    const wrapperDirectory = path.join(temporaryDirectory, 'cmake-bin');
+    await fs.promises.mkdir(wrapperDirectory);
+    const quoteShell = value => `'${value.replace(/'/g, "'\\''")}'`;
+    const wrapperPath = path.join(wrapperDirectory, 'cmake');
+    await fs.promises.writeFile(wrapperPath, [
+        '#!/bin/sh',
+        'case "$1" in',
+        '    --build|--install|--open|--workflow|--find-package|-E|-P|--version|--help|--help-*)',
+        `        exec ${quoteShell(cmakePath)} "$@"`,
+        '        ;;',
+        'esac',
+        'for argument do',
+        '    case "$argument" in',
+        '        -DCMAKE_TOOLCHAIN_FILE=*) toolchain_path="${argument#*=}" ;;',
+        '        -DCURL_USE_OPENSSL=ON) configure_curl=1 ;;',
+        '    esac',
+        'done',
+        'if [ -n "${toolchain_path:-}" ]; then',
+        '    if [ ! -f "$toolchain_path" ]; then',
+        '        echo "CMake toolchain file does not exist: $toolchain_path" >&2',
+        '        exit 1',
+        '    fi',
+        '    if ! grep -q "ULIVRE_CMAKE_IGNORE_PREFIX_FIX" "$toolchain_path"; then',
+        `        printf '%s\\n' '' 'set(CMAKE_IGNORE_PREFIX_PATH "/usr/local")' 'set(ULIVRE_CMAKE_IGNORE_PREFIX_FIX TRUE)' >> "$toolchain_path"`,
+        '    fi',
+        '    if [ "${configure_curl:-0}" = "1" ] && ! grep -q "ULIVRE_CURL_OPENSSL_ENGINE_FIX" "$toolchain_path"; then',
+        `        printf '%s\\n' '' 'set(CMAKE_C_FLAGS "\${CMAKE_C_FLAGS} -DOPENSSL_NO_ENGINE")' 'set(CMAKE_C_FLAGS_INIT "\${CMAKE_C_FLAGS_INIT} -DOPENSSL_NO_ENGINE")' 'set(ULIVRE_CURL_OPENSSL_ENGINE_FIX TRUE)' >> "$toolchain_path"`,
+        '    fi',
+        'elif [ "${configure_curl:-0}" = "1" ]; then',
+        '    echo "CMake toolchain file is required for the curl/OpenSSL compatibility fix." >&2',
+        '    exit 1',
+        'fi',
+        `exec ${quoteShell(cmakePath)} "$@"`,
+        ''
+    ].join('\n'), { mode: 0o755 });
+    return wrapperDirectory;
+}
+
 async function buildMacIntelPhp(temporaryDirectory) {
     const spcPath = path.join(temporaryDirectory, 'spc');
     const spc = await fetchBuffer(STATIC_PHP_BUILDER_URL);
@@ -158,15 +190,33 @@ async function buildMacIntelPhp(temporaryDirectory) {
     }
     await fs.promises.writeFile(spcPath, spc);
     await fs.promises.chmod(spcPath, 0o755);
-    execFileSync(spcPath, [
-        'build:php',
-        'curl,openssl,zlib',
-        '--build-cli',
-        `--dl-with-php=${PHP_VERSION}`,
-        '--dl-prefer-binary',
-        '--dl-parallel=10',
-        '--dl-retry=5'
-    ], { cwd: temporaryDirectory, stdio: 'inherit' });
+    const cmakePath = execFileSync('which', ['cmake'], { encoding: 'utf8' }).trim();
+    if (!cmakePath) throw new Error('Não foi possível localizar o CMake para compilar o PHP no macOS Intel.');
+    const cmakeWrapperDirectory = await createDarwinCmakeWrapper(temporaryDirectory, cmakePath);
+    const environment = {
+        ...process.env,
+        PATH: `${cmakeWrapperDirectory}${path.delimiter}${process.env.PATH || ''}`
+    };
+    try {
+        execFileSync(spcPath, [
+            'build:php',
+            'curl,openssl,zlib',
+            '--build-cli',
+            `--dl-with-php=${PHP_VERSION}`,
+            '--dl-prefer-binary',
+            '--dl-parallel=10',
+            '--dl-retry=5'
+        ], { cwd: temporaryDirectory, env: environment, stdio: 'inherit' });
+    } catch (error) {
+        const shellLogPath = path.join(temporaryDirectory, 'log', 'spc.shell.log');
+        try {
+            const shellLog = await fs.promises.readFile(shellLogPath, 'utf8');
+            console.error(`StaticPHP shell log (last 16000 characters):\n${shellLog.slice(-16000)}`);
+        } catch (logError) {
+            console.error(`Could not read the StaticPHP shell log: ${logError.message}`);
+        }
+        throw error;
+    }
     return path.join(temporaryDirectory, 'buildroot', 'bin', 'php');
 }
 
@@ -260,4 +310,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { getPhpTarget, preparePhp };
+module.exports = { createDarwinCmakeWrapper, getPhpTarget, preparePhp };

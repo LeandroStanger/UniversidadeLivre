@@ -11,6 +11,11 @@
 document.addEventListener('DOMContentLoaded', async () => {
     'use strict';
 
+    if (window.universidadeLivreDesktop?.phpDescriptionService !== true) {
+        document.querySelector('.lesson-tabs .tab-btn[data-tab="video-description"]')?.remove();
+        document.getElementById('video-description-tab')?.remove();
+    }
+
 attachDisciplineQuizModalHandlers();
 console.log('[Main] Inicializando script.js v28.0...');
 
@@ -150,6 +155,9 @@ console.log('[Main] Inicializando script.js v28.0...');
 
     // ========== MAPA DE NOMES DE CURSOS TRADUZIDOS ==========
     const COURSE_NAMES = {
+        'analista-dados': { pt: 'Analista de Dados', en: 'Data Analyst' },
+        'analista-datos': { pt: 'Analista de Datos', en: 'Data Analyst (Spanish)', es: 'Analista de Datos' },
+        'data-analyst': { pt: 'Analista de Dados', en: 'Data Analyst' },
         'administracao': { pt: 'Administração', en: 'Administration' },
         'biologia': { pt: 'Biologia', en: 'Biology' },
         'accounting': { pt: 'Accounting', en: 'Accounting' },
@@ -195,7 +203,8 @@ console.log('[Main] Inicializando script.js v28.0...');
         'math',
         'espanhol-ingles',
         'japones-ingles',
-        'portugues-brasileiro'
+        'portugues-brasileiro',
+        'data-analyst'
     ]);
 
     function getCourseLanguage(course) {
@@ -203,11 +212,21 @@ console.log('[Main] Inicializando script.js v28.0...');
         return ENGLISH_COURSE_IDS.has(course?.id) ? 'en' : 'pt';
     }
 
+    const COURSE_LANGUAGE_LABEL_KEYS = {
+        pt: 'course_language_portuguese',
+        en: 'course_language_english',
+        es: 'course_language_spanish'
+    };
+
     function getCourseLanguageLabel(course) {
-        const language = getCourseLanguage(course);
-        if (language === 'en') return t('course_language_english');
-        if (language === 'es') return t('course_language_spanish');
-        return t('course_language_portuguese');
+        return t(COURSE_LANGUAGE_LABEL_KEYS[getCourseLanguage(course)]);
+    }
+
+    function getCourseLanguagePriority() {
+        const language = String(getCurrentLanguage()).toLowerCase();
+        if (language.startsWith('en')) return ['en', 'pt', 'es'];
+        if (language.startsWith('es')) return ['es', 'en', 'pt'];
+        return ['pt', 'en', 'es'];
     }
 
     function getCourseName(courseId) {
@@ -233,6 +252,7 @@ console.log('[Main] Inicializando script.js v28.0...');
     let disciplineToLessonsMap = new Map();
     let player = null, videojsPlayer = null, isPlayerReady = false, activePlayerType = 'videojs', updateInterval = null;
     let playbackLoadSequence = 0;
+    let videoDescriptionRequestSequence = 0;
     let pendingVideoObj = null;
     let offlineCaptionTrack = null;
     let defaultCaptionActivationHandler = null;
@@ -335,6 +355,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'math': 'cursos/ingles/graduacao/math/math-data.json',
             'enem': 'cursos/portugues/ensino-medio/enem/enem-data.json',
             'espcex': 'cursos/portugues/ensino-medio/espcex/espcex-data.json',
+            'analista-dados': 'cursos/portugues/trilha/analista-dados/analista-dados-data.json',
+            'analista-datos': 'cursos/espanhol/trilha/analista-datos/analista-datos-data.json',
+            'data-analyst': 'cursos/ingles/trilha/data-analyst/data-analyst-data.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-data.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-data.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-data.json',
@@ -542,6 +565,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'ciencia_de_dados': 'cursos/portugues/pos-graduacao/ciencia-de-dados/',
             'enem': 'cursos/portugues/ensino-medio/enem/',
             'espcex': 'cursos/portugues/ensino-medio/espcex/',
+            'analista-dados': 'cursos/portugues/trilha/analista-dados/',
+            'analista-datos': 'cursos/espanhol/trilha/analista-datos/',
+            'data-analyst': 'cursos/ingles/trilha/data-analyst/',
             'ingles': 'cursos/portugues/idiomas/ingles/',
             'espanhol': 'cursos/portugues/idiomas/espanhol/',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/',
@@ -589,6 +615,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'math': 'cursos/ingles/graduacao/math/math-data.json',
             'enem': 'cursos/portugues/ensino-medio/enem/enem-data.json',
             'espcex': 'cursos/portugues/ensino-medio/espcex/espcex-data.json',
+            'analista-dados': 'cursos/portugues/trilha/analista-dados/analista-dados-data.json',
+            'analista-datos': 'cursos/espanhol/trilha/analista-datos/analista-datos-data.json',
+            'data-analyst': 'cursos/ingles/trilha/data-analyst/data-analyst-data.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-data.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-data.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-data.json',
@@ -650,6 +679,7 @@ console.log('[Main] Inicializando script.js v28.0...');
         else if (course.courseLevel === 'pos-graduacao') levelText = t('pos_graduacao');
         else if (course.courseLevel === 'ensino-medio') levelText = t('ensino_medio');
         else if (course.courseLevel === 'idiomas') levelText = t('idiomas');
+        else if (course.courseLevel === 'trilha') levelText = t('trilha');
 
         if (course.courseType === 'bacharelado') typeText = t('bacharelado');
         else if (course.courseType === 'licenciatura') typeText = t('licenciatura');
@@ -722,9 +752,8 @@ console.log('[Main] Inicializando script.js v28.0...');
     }
 
     function getCoursePageSize() {
-        let columnCount = 5;
-        if (window.matchMedia('(min-width: 1600px)').matches) columnCount = 6;
-        else if (window.matchMedia('(max-width: 480px)').matches) columnCount = 1;
+        let columnCount = 4;
+        if (window.matchMedia('(max-width: 480px)').matches) columnCount = 1;
         else if (window.matchMedia('(max-width: 768px)').matches) columnCount = 2;
         else if (window.matchMedia('(max-width: 992px)').matches) columnCount = 3;
         return columnCount * 2;
@@ -797,24 +826,38 @@ console.log('[Main] Inicializando script.js v28.0...');
             return true;
         });
 
-        const levels = ['ensino-medio', 'graduacao', 'pos-graduacao', 'idiomas'];
-        const grouped = {};
-        levels.forEach(level => { grouped[level] = []; });
+        const levels = ['ensino-medio', 'graduacao', 'pos-graduacao', 'idiomas', 'trilha'];
+        const languagePriority = getCourseLanguagePriority();
+        const grouped = Object.fromEntries(levels.map(level => [
+            level,
+            Object.fromEntries(languagePriority.map(language => [language, []]))
+        ]));
         filteredCourses.forEach(course => {
-            if (grouped[course.courseLevel]) {
-                grouped[course.courseLevel].push(course);
-            }
+            const levelCourses = grouped[course.courseLevel];
+            levelCourses?.[getCourseLanguage(course)]?.push(course);
         });
+
+        for (const level of levels) {
+            for (const language of languagePriority) {
+                const collator = new Intl.Collator(language === 'pt' ? 'pt-BR' : language, {
+                    sensitivity: 'base',
+                    numeric: true
+                });
+                grouped[level][language].sort((first, second) =>
+                    collator.compare(first.name, second.name) || first.id.localeCompare(second.id)
+                );
+            }
+        }
 
         const activeLevels = levelFilter === 'all' ? levels : [levelFilter];
         let hasCourses = false;
 
         for (const level of activeLevels) {
-            const courses = grouped[level] || [];
+            const courses = languagePriority.flatMap(language => grouped[level][language]);
             if (courses.length === 0) continue;
             hasCourses = true;
 
-            const useCarousel = (levelFilter === 'all' || level === 'graduacao' || level === 'ensino-medio');
+            const useCarousel = (levelFilter === 'all' || level === 'graduacao' || level === 'ensino-medio' || level === 'trilha');
 
             if (level === 'graduacao' && levelFilter === 'graduacao') {
                 const tipos = ['bacharelado', 'licenciatura', 'tecnologo'];
@@ -914,7 +957,8 @@ console.log('[Main] Inicializando script.js v28.0...');
                     'ensino-medio': t('ensino_medio'),
                     'graduacao': t('graduacao'),
                     'pos-graduacao': t('pos_graduacao'),
-                    'idiomas': t('idiomas')
+                    'idiomas': t('idiomas'),
+                    'trilha': t('trilha')
                 }[level] || level;
                 title.textContent = levelName;
                 carouselWrapper.appendChild(title);
@@ -1057,7 +1101,8 @@ console.log('[Main] Inicializando script.js v28.0...');
             { value: 'graduacao', key: 'graduacao' },
             { value: 'pos-graduacao', key: 'pos_graduacao' },
             { value: 'ensino-medio', key: 'ensino_medio' },
-            { value: 'idiomas', key: 'idiomas' }
+            { value: 'idiomas', key: 'idiomas' },
+            { value: 'trilha', key: 'trilha' }
         ];
 
         function syncAvailableLevelOptions() {
@@ -1134,6 +1179,9 @@ console.log('[Main] Inicializando script.js v28.0...');
 
     // ========== SLIDER ALEATÓRIO COM LOOP INFINITO E PREVIEW LATERAL ==========
     const ALL_SLIDES = [
+        { course: 'analista-dados', img: 'cursos/portugues/trilha/analista-dados/slides.png', title: 'Analista de Dados', desc: 'Trilha completa com Excel, SQL, Power BI, Tableau, Estatística, Python e Git' },
+        { course: 'analista-datos', img: 'cursos/espanhol/trilha/analista-datos/slides.png', title: 'Analista de Datos', desc: 'Ruta completa de análisis de datos con hojas de cálculo, SQL, Power BI, estadística, Python y control de versiones' },
+        { course: 'data-analyst', img: 'cursos/ingles/trilha/data-analyst/slides.png', title: 'Data Analyst', desc: 'Complete English track with Excel, SQL, Power BI, Tableau, Statistics, Python and Git' },
         { course: 'enem', img: 'cursos/portugues/ensino-medio/enem/slides.png', title: 'ENEM', desc: 'Preparação completa para o Exame Nacional do Ensino Médio' },
         { course: 'accounting', img: 'cursos/ingles/graduacao/accounting/slides.png', title: 'Accounting', desc: 'Financial accounting, management, taxation, auditing and business analysis' },
         { course: 'engenharia_computacao', img: 'cursos/portugues/graduacao/engenharia-computacao/slides.png', title: 'Engenharia de Computação', desc: 'Hardware, software, sistemas embarcados e automação' },
@@ -1537,6 +1585,13 @@ console.log('[Main] Inicializando script.js v28.0...');
 
     function buildDisciplineStudyGuidance(disciplineName) {
         const name = String(disciplineName || '').trim() || 'a disciplina';
+        if (currentCourse === 'analista-datos') {
+            return [
+                `La disciplina ${name} combina fundamentos, práctica y revisión para desarrollar competencias aplicables al análisis de datos.`,
+                'Cómo estudiarla: practica cada concepto con datos reales, explica tus decisiones y revisa los errores antes de avanzar.',
+                'Consulta las lecturas recomendadas en español para ampliar los conceptos y reforzar los ejercicios de la disciplina.'
+            ].join(' ');
+        }
         return [
             `A disciplina ${name} combina fundamentos, prática e revisão contínua para que você entenda a base antes de avançar para exercícios e aplicações reais.`,
             'Como estudar do seu jeito: organize o conteúdo em tópicos, faça resumos com linguagem própria, resolva exemplos sem olhar a resposta e retorne ao material sempre que uma dúvida aparecer.',
@@ -1557,7 +1612,7 @@ console.log('[Main] Inicializando script.js v28.0...');
         const name = String(discipline?.name || '').trim();
         const guidance = buildDisciplineStudyGuidance(name);
         if (!baseBio) return guidance;
-        if (currentCourse === 'matematica-em-espanhol' || currentCourse === 'matematicas') return baseBio;
+        if (currentCourse === 'analista-datos' || currentCourse === 'matematica-em-espanhol' || currentCourse === 'matematicas') return baseBio;
         if (baseBio.includes('Como estudar') || baseBio.includes('Pesquisa na internet') || baseBio.includes('Biografia dos assuntos')) {
             return baseBio;
         }
@@ -2464,11 +2519,13 @@ console.log('[Main] Inicializando script.js v28.0...');
         let video = lesson.videos[currentVideoInLesson] || lesson.videos[0];
         if (video) {
             if (video.type === 'external') {
+                loadCourseVideoDescription(null);
                 stopAllMedia();
                 showExternalLesson(video);
                 const titleEl = document.getElementById("currentVideoTitle");
                 if (titleEl) titleEl.innerText = video.title;
             } else if (video.type === 'exercise') {
+                loadCourseVideoDescription(null);
                 stopAllMedia();
                 showExerciseLesson(video);
                 const titleEl = document.getElementById("currentVideoTitle");
@@ -2623,6 +2680,7 @@ console.log('[Main] Inicializando script.js v28.0...');
 
     function loadVideoInPlayer(videoObj) {
         const loadSequence = ++playbackLoadSequence;
+        loadCourseVideoDescription(videoObj);
         window.beginFloatingMedia?.();
         youtubeEmbedFallbackActive = false;
         const setVideoSource = (sourceUrl, isOffline = false) => {
@@ -2717,6 +2775,89 @@ console.log('[Main] Inicializando script.js v28.0...');
         if (titleEl) titleEl.innerText = videoObj.title;
         updateVideoProgress(videoObj.time || 0);
         saveAllProgress();
+    }
+
+    function loadCourseVideoDescription(videoObj) {
+        const content = document.getElementById('videoDescriptionContent');
+        const requestSequence = ++videoDescriptionRequestSequence;
+        if (!content) return;
+        content.textContent = '';
+        if (window.universidadeLivreDesktop?.phpDescriptionService !== true) return;
+
+        const videoId = getYouTubeVideoId(videoObj?.url);
+        if (!videoId || !/^[A-Za-z0-9_-]{11}$/.test(videoId)) return;
+
+        content.textContent = t('loading', 'Carregando...');
+        const endpoint = new URL('api/youtube-description.php', window.location.href);
+        endpoint.searchParams.set('id', videoId);
+
+        fetch(endpoint, { headers: { Accept: 'application/json' } })
+            .then(async response => {
+                const contentType = response.headers.get('content-type') || '';
+                if (!contentType.toLowerCase().includes('application/json')) {
+                    throw new Error(`O serviço de descrição retornou ${contentType || 'uma resposta sem tipo definido'} em vez de JSON.`);
+                }
+                const result = await response.json();
+                if (requestSequence !== videoDescriptionRequestSequence) return;
+                if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
+                if (result.videoId !== videoId || typeof result.description !== 'string') {
+                    throw new Error('A resposta do serviço de descrição não é válida.');
+                }
+                const description = result.description.trim();
+                if (description) {
+                    renderVideoDescription(content, description);
+                } else {
+                    content.textContent = t('no_description', 'Sem descrição disponível.');
+                }
+            })
+            .catch(error => {
+                if (requestSequence !== videoDescriptionRequestSequence) return;
+                console.error('[Cursos] Não foi possível carregar a descrição do vídeo:', error);
+                content.textContent = t('no_description', 'Sem descrição disponível.');
+            });
+    }
+
+    function renderVideoDescription(content, description) {
+        const urlPattern = /(?:https?:\/\/|www\.)[^\s<>"']+/gi;
+        const fragment = document.createDocumentFragment();
+        let lastIndex = 0;
+        let match;
+
+        while ((match = urlPattern.exec(description)) !== null) {
+            const matchedUrl = match[0];
+            let urlText = matchedUrl;
+            while (/[.,!?;:)\]}]$/.test(urlText)) {
+                const closingPair = { ')': '(', ']': '[', '}': '{' }[urlText.at(-1)];
+                if (closingPair) {
+                    const closingCount = [...urlText].filter(character => character === urlText.at(-1)).length;
+                    const openingCount = [...urlText].filter(character => character === closingPair).length;
+                    if (closingCount <= openingCount) break;
+                }
+                urlText = urlText.slice(0, -1);
+            }
+            const trailingPunctuation = matchedUrl.slice(urlText.length);
+            const href = urlText.toLowerCase().startsWith('www.') ? `https://${urlText}` : urlText;
+
+            fragment.append(document.createTextNode(description.slice(lastIndex, match.index)));
+
+            const parsedUrl = URL.canParse(href) ? new URL(href) : null;
+            if (parsedUrl && ['http:', 'https:'].includes(parsedUrl.protocol) && parsedUrl.hostname) {
+                const link = document.createElement('a');
+                link.href = parsedUrl.href;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = urlText;
+                fragment.append(link);
+            } else {
+                fragment.append(document.createTextNode(urlText));
+            }
+
+            fragment.append(document.createTextNode(trailingPunctuation));
+            lastIndex = match.index + matchedUrl.length;
+        }
+
+        fragment.append(document.createTextNode(description.slice(lastIndex)));
+        content.replaceChildren(fragment);
     }
 
     function getYouTubeVideoId(value) {
@@ -3391,8 +3532,6 @@ console.log('[Main] Inicializando script.js v28.0...');
             alert(t('lesson_locked'));
             return;
         }
-        currentDiscipline = disciplineName;
-        persistCommunityStudyContext();
         currentLessonId = nextLessonId;
         const lesson = lessons[currentLessonId];
         activeStageIndex = lesson.videos[0].stageIdx;
@@ -3439,6 +3578,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'math': 'cursos/ingles/graduacao/math/math-quiz.json',
             'enem': 'cursos/portugues/ensino-medio/enem/enem-quiz.json',
             'espcex': 'cursos/portugues/ensino-medio/espcex/espcex-quiz.json',
+            'analista-dados': 'cursos/portugues/trilha/analista-dados/analista-dados-quiz.json',
+            'analista-datos': 'cursos/espanhol/trilha/analista-datos/analista-datos-quiz.json',
+            'data-analyst': 'cursos/ingles/trilha/data-analyst/data-analyst-quiz.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-quiz.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-quiz.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-quiz.json',
@@ -3817,6 +3959,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'computer-science': 'cursos/ingles/graduacao/computer-science/computer-science-books.json',
             'enem': 'cursos/portugues/ensino-medio/enem/enem-books.json',
             'espcex': 'cursos/portugues/ensino-medio/espcex/espcex-books.json',
+            'analista-dados': 'cursos/portugues/trilha/analista-dados/analista-dados-books.json',
+            'analista-datos': 'cursos/espanhol/trilha/analista-datos/analista-datos-books.json',
+            'data-analyst': 'cursos/ingles/trilha/data-analyst/data-analyst-books.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-books.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-books.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-books.json',
@@ -4081,6 +4226,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'math': 'cursos/ingles/graduacao/math/team-math.json',
             'enem': 'cursos/portugues/ensino-medio/enem/team-enem.json',
             'espcex': 'cursos/portugues/ensino-medio/espcex/team-espcex.json',
+            'analista-dados': 'cursos/portugues/trilha/analista-dados/team-analista-dados.json',
+            'analista-datos': 'cursos/espanhol/trilha/analista-datos/team-analista-datos.json',
+            'data-analyst': 'cursos/ingles/trilha/data-analyst/team-data-analyst.json',
             'ingles': 'cursos/portugues/idiomas/ingles/team-ingles.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/team-espanhol.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/team-espanhol-ingles.json',
@@ -4357,6 +4505,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'math': 'cursos/ingles/graduacao/math/team-math.json',
             'enem': 'cursos/portugues/ensino-medio/enem/team-enem.json',
             'espcex': 'cursos/portugues/ensino-medio/espcex/team-espcex.json',
+            'analista-dados': 'cursos/portugues/trilha/analista-dados/team-analista-dados.json',
+            'analista-datos': 'cursos/espanhol/trilha/analista-datos/team-analista-datos.json',
+            'data-analyst': 'cursos/ingles/trilha/data-analyst/team-data-analyst.json',
             'ingles': 'cursos/portugues/idiomas/ingles/team-ingles.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/team-espanhol.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/team-espanhol-ingles.json',
@@ -4563,7 +4714,8 @@ console.log('[Main] Inicializando script.js v28.0...');
         const levelText = courseLevel === 'graduacao' ? t('graduacao')
             : courseLevel === 'pos-graduacao' ? t('pos_graduacao')
                 : courseLevel === 'ensino-medio' ? t('ensino_medio')
-                    : courseLevel === 'idiomas' ? t('idiomas') : '';
+                    : courseLevel === 'idiomas' ? t('idiomas')
+                        : courseLevel === 'trilha' ? t('trilha') : '';
         const courseType = courseLevel === 'graduacao' ? currentCourseDetails?.courseType : '';
         const typeText = courseType === 'bacharelado' ? t('bacharelado')
             : courseType === 'licenciatura' ? t('licenciatura')

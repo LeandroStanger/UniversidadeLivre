@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Aprendendo a Aprender: Como Ter Sucesso em Matemática, Ciências e Qualquer Outra Matéria",
+    "author": "Barbara Oakley",
+    "discipline": "Como estudar do jeito certo",
+    "description": "Apresenta estratégias de aprendizagem para estudar assuntos quantitativos, lidar com a procrastinação e construir rotinas de prática e revisão.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL34721635W"
+  },
+  {
+    "title": "Curso Intensivo de Excel",
+    "author": "Solon Ibanez",
+    "discipline": "Excel",
+    "description": "Referência em português para estudar recursos e técnicas do Excel. A associação genérica a Excel permite encontrá-lo nas etapas básica, intermediária e avançada.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL31020995W"
+  },
+  {
+    "title": "Use a Cabeça! SQL",
+    "author": "Lynn Beighley",
+    "discipline": "SQL SERVER",
+    "description": "Introduz consultas e conceitos de bancos de dados relacionais com uma abordagem visual e progressiva, incluindo filtragem, junções e agregações.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL20188751W"
+  },
+  {
+    "title": "Sucesso com SQL!",
+    "author": "Felipe Ferreira",
+    "discipline": "SQL SERVER",
+    "description": "Material em português para aprender a consultar e manipular dados com SQL, apoiando a prática de comandos e consultas relacionais.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL27133392W"
+  },
+  {
+    "title": "SQL para Iniciantes",
+    "author": "Preston Prescott; Rafaella C. S. Barros",
+    "discipline": "SQL SERVER",
+    "description": "Introdução em português aos fundamentos de SQL e ao trabalho com bancos relacionais, adequada para acompanhar os primeiros exercícios da disciplina.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL41239698W"
+  },
+  {
+    "title": "Power BI em 100 Páginas",
+    "author": "Roger F. Silva",
+    "discipline": "Power BI",
+    "description": "Introdução direta ao Power BI para aprender seus principais conceitos e começar a criar análises e relatórios.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL30495031W"
+  },
+  {
+    "title": "Storytelling com Dados: Um Guia sobre Visualização de Dados para Profissionais de Negócios",
+    "author": "Cole Nussbaumer Knaflic",
+    "discipline": "Power BI",
+    "description": "Ensina a escolher gráficos e comunicar conclusões com clareza. Complementa a prática de criação de relatórios no Power BI.",
+    "language": "Português",
+    "link": "https://altabooks.com.br/produto/storytelling-com-dados-2/"
+  },
+  {
+    "title": "Storytelling com Dados: Um Guia sobre Visualização de Dados para Profissionais de Negócios",
+    "author": "Cole Nussbaumer Knaflic",
+    "discipline": "Tableau",
+    "description": "Ajuda a planejar visualizações, destacar padrões e construir narrativas com dados, habilidades aplicáveis aos painéis desenvolvidos no Tableau.",
+    "language": "Português",
+    "link": "https://altabooks.com.br/produto/storytelling-com-dados-2/"
+  },
+  {
+    "title": "Vamos Praticar! Storytelling com Dados",
+    "author": "Cole Nussbaumer Knaflic",
+    "discipline": "Tableau",
+    "description": "Propõe exercícios práticos para aprimorar gráficos e apresentações com dados, reforçando a comunicação visual de análises feitas no Tableau.",
+    "language": "Português",
+    "link": "https://altabooks.com.br/produto/storytelling-com-dados-3/"
+  },
+  {
+    "title": "Estatística Básica",
+    "author": "Wilton O. Bussab; Pedro A. Morettin",
+    "discipline": "Estatística Básica",
+    "description": "Referência introdutória de estatística descritiva e inferencial, com conceitos úteis para resumir dados e interpretar resultados analíticos.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL28759590W"
+  },
+  {
+    "title": "Introdução à Estatística",
+    "author": "Mario F. Triola",
+    "discipline": "Estatística Básica",
+    "description": "Apresenta fundamentos de estatística, incluindo organização de dados, medidas descritivas, probabilidade e inferência.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL27063795W"
+  },
+  {
+    "title": "Estatística: O que é, para que serve, como funciona",
+    "author": "Charles J. Wheelan",
+    "discipline": "Estatística Básica",
+    "description": "Explica conceitos estatísticos e suas aplicações em linguagem acessível, ajudando a desenvolver leitura crítica de dados e resultados.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL26425812W"
+  },
+  {
+    "title": "Python para Análise de Dados",
+    "author": "Wes McKinney",
+    "discipline": "Python para Dados",
+    "description": "Ensina a analisar dados tabulares com Python e Pandas, incluindo leitura, limpeza, transformação, combinação e sumarização de conjuntos de dados.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL28768249W"
+  },
+  {
+    "title": "Pense em Python: Pense como um Cientista da Computação",
+    "author": "Allen B. Downey",
+    "discipline": "Python para Dados",
+    "description": "Introduz programação em Python, funções, estruturas de dados e resolução de problemas; serve de base para automatizar análises.",
+    "language": "Português",
+    "link": "https://penseallen.github.io/PensePython2e/"
+  },
+  {
+    "title": "Pro Git (edição em português brasileiro)",
+    "author": "Scott Chacon; Ben Straub",
+    "discipline": "Git e GitHub",
+    "description": "Livro completo sobre controle de versão com Git, incluindo repositórios, commits, branches, merges e colaboração. O texto em português está disponível gratuitamente.",
+    "language": "Português",
+    "link": "https://git-scm.com/book/pt-br/v2"
+  }
+]

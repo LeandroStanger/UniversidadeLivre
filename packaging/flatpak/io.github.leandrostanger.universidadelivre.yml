@@ -20,34 +20,45 @@ modules:
   - name: universidade-livre
     buildsystem: simple
     build-commands:
-      - install -d /app/main/app/desktop
+      - install -d /app/main/resources/api /app/main/resources/php /app/main/app/desktop
       - cp -a electron/. /app/main/
       - cp -a source/auditorio source/base source/biblioteca source/comunidade source/cursos source/notas /app/main/app/
       - install -Dm644 source/index.html /app/main/app/index.html
       - install -Dm644 source/style.css /app/main/app/style.css
       - install -Dm644 source/script.js /app/main/app/script.js
       - install -Dm644 source/package.json /app/main/app/package.json
-      - install -Dm644 source/desktop/main.cjs /app/main/app/desktop/main.cjs
-      - install -Dm644 source/desktop/static-server.cjs /app/main/app/desktop/static-server.cjs
+      - install -Dm644 desktop-main.cjs /app/main/app/desktop/main.cjs
+      - install -Dm644 desktop-static-server.cjs /app/main/app/desktop/static-server.cjs
+      - install -Dm644 desktop-prepare-php.cjs /app/main/app/desktop/prepare-php.cjs
+      - install -Dm644 desktop-offline-downloads.cjs /app/main/app/desktop/offline-downloads.cjs
+      - install -Dm644 desktop-preload.cjs /app/main/app/desktop/preload.cjs
+      - install -Dm644 auditorio.js /app/main/app/auditorio/auditorio.js
+      - install -Dm644 youtube-description.php /app/main/resources/api/youtube-description.php
+      - install -Dm755 php/php /app/main/resources/php/php
+      - cp -a php/licenses /app/main/resources/php/
       - install -Dm755 run.sh /app/bin/universidade-livre
       - install -Dm644 source/packaging/flatpak/io.github.leandrostanger.universidadelivre.desktop /app/share/applications/io.github.leandrostanger.universidadelivre.desktop
       - install -Dm644 source/packaging/flatpak/io.github.leandrostanger.universidadelivre.png /app/share/icons/hicolor/128x128/apps/io.github.leandrostanger.universidadelivre.png
       - install -d /app/share/metainfo
-      - sed 's/version="1.0.0"/version="7.14"/' source/packaging/flatpak/io.github.leandrostanger.universidadelivre.metainfo.xml > /app/share/metainfo/io.github.leandrostanger.universidadelivre.metainfo.xml
+      - install -Dm644 source/packaging/flatpak/io.github.leandrostanger.universidadelivre.metainfo.xml /app/share/metainfo/io.github.leandrostanger.universidadelivre.metainfo.xml
     sources:
-      - type: archive
-        url: https://github.com/LeandroStanger/UniversidadeLivre/archive/983cc9d99bc8105fffefc2ae3d2bb3a09eca0110.tar.gz
-        sha256: 9cdb62887917fb2d411ccba637d8872c17214139435b495c4e1a2bc16e8a264f
+      - type: dir
+        path: ../../
         dest: source
+        skip:
+          - .git
+          - node_modules
+          - release
+          - desktop/bin/yt-dlp
       - type: archive
-        url: https://github.com/electron/electron/releases/download/v44.9.0/electron-v44.9.0-linux-x64.zip
-        sha256: ecced7ecb55697f92ca870939c5988557faa8acd8c222c232cae5913d318c8b9
+        url: https://github.com/electron/electron/releases/download/v45.6.1/electron-v45.6.1-linux-x64.zip
+        sha256: c0970f342bf3d1483195437015f1bb0d319478f6c3d210d538ed21e4222f6a3c
         dest: electron
         only-arches:
           - x86_64
       - type: archive
-        url: https://github.com/electron/electron/releases/download/v44.9.0/electron-v44.9.0-linux-arm64.zip
-        sha256: 37fe4dfc34a6dd35d65816864cc6ba9484565cda5ad6d29022e0ee3969e0ea15
+        url: https://github.com/electron/electron/releases/download/v45.6.1/electron-v45.6.1-linux-arm64.zip
+        sha256: 1943c907c218ad10579a0cab7b2a0e19c4ad3c3c0206f571de58b1cdba536213
         dest: electron
         only-arches:
           - aarch64
@@ -55,3 +66,34 @@ modules:
         dest-filename: run.sh
         commands:
           - zypak-wrapper.sh /app/main/electron /app/main/app "$@"
+      - type: file
+        path: ../../api/youtube-description.php
+        dest-filename: youtube-description.php
+      - type: file
+        path: ../../auditorio/auditorio.js
+        dest-filename: auditorio.js
+      - type: file
+        path: ../../desktop/main.cjs
+        dest-filename: desktop-main.cjs
+      - type: file
+        path: ../../desktop/static-server.cjs
+        dest-filename: desktop-static-server.cjs
+      - type: file
+        path: ../../desktop/prepare-php.cjs
+        dest-filename: desktop-prepare-php.cjs
+      - type: file
+        path: ../../desktop/offline-downloads.cjs
+        dest-filename: desktop-offline-downloads.cjs
+      - type: file
+        path: ../../desktop/preload.cjs
+        dest-filename: desktop-preload.cjs
+      - type: dir
+        path: ../../desktop/bin/php/linux-x64
+        dest: php
+        only-arches:
+          - x86_64
+      - type: dir
+        path: ../../desktop/bin/php/linux-arm64
+        dest: php
+        only-arches:
+          - aarch64

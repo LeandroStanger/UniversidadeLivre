@@ -1,4 +1,40 @@
 {
+  "analista-dados": {
+    "imageUrl": "cursos/portugues/trilha/analista-dados/imagen-card.png",
+    "desktopImageUrl": "cursos/portugues/trilha/analista-dados/Sobre o curso.png",
+    "readmeContent": "<h1>Analista de Dados</h1><h3>Universidade Livre</h3><p>Uma trilha prática para aprender a coletar, organizar, analisar e comunicar dados em português.</p><p>O percurso reúne técnicas de estudo, planilhas, bancos de dados, visualização de dados, estatística, programação e versionamento para preparar você para projetos reais de análise.</p>",
+    "slides": [
+      {
+        "image": "cursos/portugues/trilha/analista-dados/slides.png",
+        "link": "#",
+        "alt": "Analista de Dados - Universidade Livre"
+      }
+    ]
+  },
+  "data-analyst": {
+    "imageUrl": "cursos/ingles/trilha/data-analyst/imagen-card.png",
+    "desktopImageUrl": "cursos/ingles/trilha/data-analyst/Sobre o curso.png",
+    "readmeContent": "<h1>Data Analyst</h1><h3>Universidade Livre</h3><p>Complete English-language track for learning how to collect, organize, analyze, and communicate data.</p><p>The curriculum includes study techniques, spreadsheets, databases, data visualization, statistics, Python, and version control.</p>",
+    "slides": [
+      {
+        "image": "cursos/ingles/trilha/data-analyst/slides.png",
+        "link": "#",
+        "alt": "Data Analyst - Universidade Livre"
+      }
+    ]
+  },
+  "analista-datos": {
+    "imageUrl": "cursos/espanhol/trilha/analista-datos/imagen-card.png",
+    "desktopImageUrl": "cursos/espanhol/trilha/analista-datos/Sobre o curso.png",
+    "readmeContent": "<h1>Analista de Datos</h1><h3>Universidade Livre</h3><p>Ruta gratuita en español para aprender a recopilar, organizar, analizar, visualizar y comunicar datos.</p><p>El plan de estudios incluye técnicas de estudio, hojas de cálculo, bases de datos, visualización de datos, estadística, Python y control de versiones.</p>",
+    "slides": [
+      {
+        "image": "cursos/espanhol/trilha/analista-datos/slides.png",
+        "link": "#",
+        "alt": "Analista de Datos - Universidade Livre"
+      }
+    ]
+  },
   "administracao": {
     "imageUrl": "cursos/portugues/graduacao/administracao/imagen-card.png",
     "slides": [

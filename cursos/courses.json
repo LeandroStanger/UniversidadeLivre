@@ -1,5 +1,34 @@
 [
   {
+    "id": "analista-dados",
+    "name": "Analista de Dados",
+    "courseLevel": "trilha",
+    "courseType": null,
+    "icon": "fa-chart-line",
+    "description": "Trilha completa de Analista de Dados em português, organizada do nível introdutório ao técnico, com Excel, SQL, Power BI, Tableau, Estatística, Python e Git.",
+    "bio": "Analista de Dados é uma trilha de formação prática em português, estruturada para desenvolver raciocínio analítico, domínio de planilhas, bancos de dados, visualização e programação. O percurso reúne conteúdos sobre Excel, SQL Server, Power BI, Tableau, Estatística, Python e Git/GitHub, com videoaulas organizadas por etapas."
+  },
+  {
+    "id": "data-analyst",
+    "name": "Data Analyst",
+    "courseLevel": "trilha",
+    "courseType": null,
+    "icon": "fa-chart-line",
+    "language": "en",
+    "description": "Complete English-language Data Analyst track covering Excel, SQL Server, Power BI, Tableau, statistics, Python, and Git.",
+    "bio": "Data Analyst is a free, English-language learning track designed to develop practical skills for collecting, organizing, analyzing, visualizing, and communicating data. It brings together Excel, SQL Server, Power BI, Tableau, basic statistics, Python, Git, and study techniques in a progressive curriculum."
+  },
+  {
+    "id": "analista-datos",
+    "name": "Analista de Datos",
+    "courseLevel": "trilha",
+    "courseType": null,
+    "language": "es",
+    "icon": "fa-chart-line",
+    "description": "El recorrido conecta Excel y SQL Server con Power BI y Tableau, y continúa con estadística básica, Python para datos y control de versiones con Git y GitHub.",
+    "bio": "Analista de Datos es una ruta de aprendizaje gratuita en español, organizada en tres etapas progresivas. Incluye técnicas de estudio, Excel, SQL Server, Power BI, Tableau, estadística básica, Python para datos y Git y GitHub."
+  },
+  {
     "id": "administracao",
     "name": "Administração",
     "courseLevel": "graduacao",

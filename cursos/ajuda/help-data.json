@@ -1896,5 +1896,110 @@
         "content": "Si comienzas desde cero, no te preocupes. Empieza por la etapa inicial y construye una base sólida en aritmética y álgebra antes de avanzar a cálculo y geometría."
       }
     ]
+  },
+  "analista-dados": {
+    "title": "Ajuda da Trilha Analista de Dados",
+    "sections": [
+      {
+        "heading": "Introdução",
+        "content": "A Trilha Analista de Dados reúne videoaulas e materiais para desenvolver competências de organização, consulta, análise e comunicação de dados. O percurso é progressivo e pode ser feito no seu próprio ritmo."
+      },
+      {
+        "heading": "Perguntas Frequentes",
+        "content": "",
+        "subsections": [
+          {
+            "heading": "Preciso ter conhecimento prévio?",
+            "content": "Não é necessário ter experiência profissional em análise de dados. A trilha começa com orientações de estudo e avança gradualmente por planilhas, bancos de dados, visualização, estatística, programação e controle de versões."
+          },
+          {
+            "heading": "Quais ferramentas e assuntos são abordados?",
+            "content": "A trilha inclui Excel, SQL Server, Power BI, Tableau, estatística básica, Python para dados e Git/GitHub. As aulas e materiais de cada disciplina apresentam os conceitos e as ferramentas necessários para acompanhar os estudos."
+          },
+          {
+            "heading": "A Universidade Livre emite diploma ou certificado?",
+            "content": "Não. A Universidade Livre é um guia de recursos educacionais e não emite diplomas ou certificados."
+          }
+        ]
+      },
+      {
+        "heading": "Estrutura da Trilha",
+        "content": "A trilha está organizada em três etapas: Como estudar do jeito certo; Fundamentos de análise de dados, com Excel Básico, Intermediário e Avançado, SQL Server, Power BI e Tableau; e Estatística, Python e versionamento, com Estatística Básica, Python para Dados e Git e GitHub."
+      },
+      {
+        "heading": "Metodologia de Estudo",
+        "content": "Siga a ordem sugerida das etapas, pratique os conceitos em conjuntos de dados, registre dúvidas e revise os erros. Combine as aulas com exercícios e projetos próprios para consolidar o aprendizado e construir um portfólio."
+      }
+    ]
+  },
+  "data-analyst": {
+    "title": "Data Analyst Track Help",
+    "sections": [
+      {
+        "heading": "Introduction",
+        "content": "The Data Analyst track guides you through collecting, organizing, analyzing, visualizing, and communicating data. It is free, self-paced, and organized into progressive stages."
+      },
+      {
+        "heading": "Frequently Asked Questions",
+        "content": "",
+        "subsections": [
+          {
+            "heading": "Do I need prior experience?",
+            "content": "No professional data analysis experience is required. The track starts with study techniques and progresses through spreadsheets, databases, data visualization, statistics, programming, and version control."
+          },
+          {
+            "heading": "Which tools and topics are covered?",
+            "content": "The curriculum covers Excel, SQL Server, Power BI, Tableau, basic statistics, Python for Data, and Git and GitHub."
+          },
+          {
+            "heading": "Does the course provide a diploma or certificate?",
+            "content": "No. Universidade Livre is a guide to educational resources and does not issue diplomas or certificates."
+          }
+        ]
+      },
+      {
+        "heading": "Study Structure",
+        "content": "The track begins with study techniques, continues with data analysis foundations using Excel, SQL Server, Power BI, and Tableau, and concludes with basic statistics, Python for Data, and Git and GitHub."
+      },
+      {
+        "heading": "Study Tips",
+        "content": "Follow the stages in order, practice with datasets, take notes on questions, and revisit mistakes. Combine lessons with exercises and personal projects to reinforce your learning and build a portfolio."
+      }
+    ]
+  },
+  "analista-datos": {
+    "title": "Ayuda de la ruta Analista de Datos",
+    "sections": [
+      {
+        "heading": "Introducción",
+        "content": "La ruta Analista de Datos reúne videos y recursos para aprender a organizar, consultar, analizar y comunicar datos. Es gratuita, progresiva y puedes avanzar a tu propio ritmo."
+      },
+      {
+        "heading": "Preguntas frecuentes",
+        "content": "",
+        "subsections": [
+          {
+            "heading": "¿Necesito experiencia previa?",
+            "content": "No necesitas experiencia profesional en análisis de datos. La ruta comienza con técnicas de estudio y avanza gradualmente por hojas de cálculo, bases de datos, visualización, estadística, programación y control de versiones."
+          },
+          {
+            "heading": "¿Qué herramientas y temas se incluyen?",
+            "content": "El plan incluye Excel, SQL Server, Power BI, Tableau, estadística básica, Python para datos y Git y GitHub."
+          },
+          {
+            "heading": "¿La plataforma ofrece un diploma o certificado?",
+            "content": "No. Universidade Livre es una guía de recursos educativos y no emite diplomas ni certificados."
+          }
+        ]
+      },
+      {
+        "heading": "Estructura de la ruta",
+        "content": "La ruta comienza con técnicas de estudio, continúa con Excel, SQL Server, Power BI y Tableau, y finaliza con estadística básica, Python para datos y Git y GitHub."
+      },
+      {
+        "heading": "Consejos de estudio",
+        "content": "Sigue las etapas en orden, practica con conjuntos de datos, registra tus dudas y revisa tus errores. Combina las lecciones con ejercicios y proyectos propios para consolidar lo aprendido."
+      }
+    ]
   }
 }

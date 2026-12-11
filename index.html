@@ -1,18 +1,18 @@
  <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title data-i18n="app_title">Universidade Livre · Cursos de Graduação e Pós-graduação</title>
-    <meta name="description" content="Cursos de graduação em Ciência da Computação e Matemática, e pós-graduação em Computação Gráfica com estrutura progressiva, aulas organizadas e materiais de apoio.">
+    <title data-i18n="app_title">Open University · Undergraduate and Graduate Courses</title>
+    <meta name="description" content="Free online undergraduate and graduate courses with structured lessons, curated content, and learning resources.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Universidade Livre">
-    <meta property="og:title" content="Universidade Livre · Cursos de Graduação e Pós-graduação">
-    <meta property="og:description" content="Cursos de graduação e pós-graduação com conteúdo curado e gratuito.">
+    <meta property="og:title" content="Open University · Undergraduate and Graduate Courses">
+    <meta property="og:description" content="Free online undergraduate and graduate courses with curated content.">
     <meta property="og:url" content="https://leandrostanger.github.io/UniversidadeLivre/">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Universidade Livre · Cursos de Graduação e Pós-graduação">
-    <meta name="twitter:description" content="Cursos de graduação e pós-graduação com conteúdo curado e gratuito.">
+    <meta name="twitter:title" content="Open University · Undergraduate and Graduate Courses">
+    <meta name="twitter:description" content="Free online undergraduate and graduate courses with curated content.">
     <meta name="twitter:image" content="https://leandrostanger.github.io/UniversidadeLivre/base/logo-da-universidade-livre.png">
     <meta name="theme-color" content="#0B0D10">
     <link rel="icon" type="image/png" href="base/logo-da-universidade-livre3.png">
@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="cursos/feedback/lesson-feedback.css">
     <link rel="stylesheet" href="base/onboarding/onboarding.css?v=onboarding-avatar-icon-size">
     <link rel="stylesheet" href="base/audio-player/audio-player.css">
-    <link rel="stylesheet" href="base/loading/loading-screen.css">
+    <link rel="stylesheet" href="base/loading/loading-screen.css?v=site-loading-logo-5x">
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="base/iconify-compat.css">
@@ -39,13 +39,13 @@
 <div id="siteLoadingScreen" class="site-loading-screen" role="status" aria-live="polite">
     <div class="site-loading-content">
         <img class="site-loading-logo" src="base/logo-da-universidade-livre.png" alt="Universidade Livre">
-        <div class="site-loading-spinner" aria-hidden="true"></div>
+        <div class="site-loading-progress" aria-hidden="true"></div>
         <span class="site-loading-text" data-i18n="loading_home" data-loading-pt="Carregando a Universidade Livre..." data-loading-en="Loading Open University..." data-loading-es="Cargando la Universidad Libre...">Carregando a Universidade Livre...</span>
     </div>
 </div>
 <div class="container">
     <!-- ========== CABEÇALHO ========== -->
-    <div class="header">
+    <div id="homeHeader" class="header">
         <div class="logo">
             <a href="./" style="text-decoration: none; display: block;">
                 <img src="base/logo-da-universidade-livre.png" alt="Universidade Livre" class="logo-universidade" style="height: 60px; width: auto; object-fit: contain;">
@@ -58,12 +58,12 @@
             <div class="stat-item language-switch">
                 <button id="langDropdownToggle" class="lang-dropdown-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="languageMenu">
                     <i class="fas fa-globe" aria-hidden="true"></i>
-                    <span id="selectedLanguageLabel">Português</span>
+                    <span id="selectedLanguageLabel">English</span>
                     <i class="fas fa-chevron-down lang-dropdown-chevron" aria-hidden="true"></i>
                 </button>
                 <div id="languageMenu" class="lang-dropdown-menu" role="menu" hidden>
-                    <button id="langPtBtn" class="lang-btn active" type="button" role="menuitemradio" aria-checked="true" data-lang="pt-br">Português</button>
-                    <button id="langEnBtn" class="lang-btn" type="button" role="menuitemradio" aria-checked="false" data-lang="en">English</button>
+                    <button id="langPtBtn" class="lang-btn" type="button" role="menuitemradio" aria-checked="false" data-lang="pt-br">Português</button>
+                    <button id="langEnBtn" class="lang-btn active" type="button" role="menuitemradio" aria-checked="true" data-lang="en">English</button>
                     <button id="langEsBtn" class="lang-btn" type="button" role="menuitemradio" aria-checked="false" data-lang="es">Español</button>
                 </div>
             </div>
@@ -145,6 +145,7 @@
                         <option value="pos-graduacao" data-i18n="pos_graduacao">Pós‑graduação</option>
                         <option value="ensino-medio" data-i18n="ensino_medio">Ensino Médio</option>
                         <option value="idiomas" data-i18n="idiomas">Idiomas</option>
+                        <option value="trilha" data-i18n="trilha">Trilhas</option>
                     </select>
                 </div>
             </div>
@@ -192,6 +193,7 @@
                         <button class="tab-btn" data-tab="pratica" id="practiceTabBtn" data-i18n="tab_practice">Prática</button>
                         <button class="tab-btn" data-tab="notas" data-i18n="tab_notes">Notas</button>
                         <button class="tab-btn" data-tab="team" data-i18n="tab_team">Time</button>
+                        <button class="tab-btn" data-tab="video-description" data-i18n="tab_video_description">Descrição do vídeo</button>
                         <button class="tab-btn" data-tab="contributors" data-i18n="tab_contributors">Contribuidores</button>
                         <button class="tab-btn" data-tab="license" data-i18n="tab_license">Licença do Curso</button>
                     </div>
@@ -207,6 +209,9 @@
                         </div>
                         <div id="team-tab" class="tab-content">
                             <div id="team-grid" class="team-grid"></div>
+                        </div>
+                        <div id="video-description-tab" class="tab-content">
+                            <div id="videoDescriptionContent" class="video-description-content" aria-live="polite"></div>
                         </div>
                         <div id="contributors-tab" class="tab-content">
                             <div id="contributors-grid" class="team-grid"></div>
@@ -230,7 +235,9 @@
                             <i class="fas fa-calendar-plus" aria-hidden="true"></i>
                             <span data-i18n="study_calendar_schedule_button">Agendar aula</span>
                         </button>
-                        <i class="fas fa-calendar-days" aria-hidden="true"></i>
+                        <button id="studyCalendarCloseBtn" class="study-calendar-close" type="button" data-i18n-aria="close" aria-label="Fechar">
+                            <i class="fas fa-xmark" aria-hidden="true"></i>
+                        </button>
                     </div>
                     <p id="studyCalendarEmptyState" class="study-calendar-empty" data-i18n="study_calendar_select_course" hidden></p>
                     <div class="study-calendar-navigation">
@@ -286,6 +293,10 @@
                     <div class="course-intro-card-body">
                         <div class="course-intro-card-topline">
                             <span id="courseIntroCardLabel" class="course-intro-card-label">Sobre o curso</span>
+                            <button type="button" id="courseIntroHelpButton" class="course-share-button" style="display: none;" aria-label="Help">
+                                <i class="fas fa-circle-question" aria-hidden="true"></i>
+                                <span>Help</span>
+                            </button>
                             <div class="course-share">
                                 <button type="button" id="courseShareBtn" class="course-share-button" aria-expanded="false" aria-haspopup="menu" aria-controls="courseShareMenu">
                                     <i class="fas fa-share-nodes" aria-hidden="true"></i>

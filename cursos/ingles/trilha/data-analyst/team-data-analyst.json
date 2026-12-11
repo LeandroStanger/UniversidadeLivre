@@ -1,0 +1,55 @@
+{
+  "course": "Data Analyst",
+  "time": [
+    {
+      "name": "Leandro Stanger",
+      "github": "https://github.com/LeandroStanger",
+      "role": "Founder of Universidade Livre",
+      "year": "2026",
+      "description": "Founder of Universidade Livre, responsible for the structure and vision of the project.",
+      "image": "https://avatars.githubusercontent.com/u/26097419?v=4"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Insider Tech",
+      "url": "https://www.youtube.com/@InsiderTech",
+      "image": "https://yt3.ggpht.com/WCPNSCGZ2MEiwJ0R9w1J3f8sCYL6Sfq1HWr8yJPVx8O0QOQ6kU_NTjOe7OhJQHTDPlW6vaXHpA=s48-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "name": "Technology for Teachers and Students",
+      "url": "https://www.youtube.com/@techteachersandstudents",
+      "image": "cursos/ingles/trilha/data-analyst/contributors/technology-for-teachers-and-students.jpg"
+    },
+    {
+      "name": "kudvenkat",
+      "url": "https://www.youtube.com/@Csharp-video-tutorialsBlogspot",
+      "image": "https://yt3.ggpht.com/ytc/AIdro_kjv0GphBkPe-XCKa7Svad-a6T7Hd_bjo5Z8yN5EkBX5Q=s48-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "name": "Abhishek Agarrwal",
+      "url": "https://www.youtube.com/@AbhishekAgarrwal",
+      "image": "cursos/ingles/trilha/data-analyst/contributors/abhishek-agarrwal.jpg"
+    },
+    {
+      "name": "Data with Baraa",
+      "url": "https://www.youtube.com/@DataWithBaraa",
+      "image": "https://yt3.ggpht.com/dqs3pZO_8d4K2zp2ebhb2klV_zOqfNrNTViTHggfJPrvMVCRvypJW8BGksEdQqYTPWdai3wUDg=s48-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "name": "The Organic Chemistry Tutor",
+      "url": "https://www.youtube.com/@TheOrganicChemistryTutor",
+      "image": "https://yt3.ggpht.com/ytc/AIdro_lOQikQsmqQS3dG9VBvbJ03Eqqw7NshUvDNorj5UAZL6M0=s48-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "name": "DataDaft",
+      "url": "https://www.youtube.com/@DataDaft",
+      "image": "https://yt3.ggpht.com/ytc/AIdro_kEmPpdCoZzSDPt4bvpU2rc3gax-OGzKD_8MURjRC1aeQ=s48-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "name": "Creative Coder Myanmar",
+      "url": "https://www.youtube.com/@CreativeCoderMyanmar",
+      "image": "cursos/ingles/trilha/data-analyst/contributors/creative-coder-myanmar.jpg"
+    }
+  ]
+}
