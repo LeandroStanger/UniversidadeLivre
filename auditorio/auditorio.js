@@ -1624,7 +1624,7 @@ function bindVideoCardClicks(cards) {
                     card.dataset.title,
                     card.dataset.description,
                     card.dataset.url,
-                    true
+                    card.dataset.descriptionIsComplete !== 'true'
                 );
             }
         });
@@ -1812,7 +1812,7 @@ function playRandomItem() {
     if (item.isPlaylist) {
         if (item.url) window.open(item.url, '_blank');
     } else {
-        playVideo(item.videoId, item.title, item.description, item.url, true);
+        playVideo(item.videoId, item.title, item.description, item.url, item.descriptionIsComplete !== true);
     }
 }
 function showLoading() { document.getElementById('videosContainer').innerHTML = `<div class="loading-skeleton"><div class="spinner"></div><p>${t('loading', 'Carregando...')}</p></div>`; }
