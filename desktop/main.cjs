@@ -1,4 +1,5 @@
 const { app, BrowserWindow, ipcMain, shell } = require('electron');
+const fs = require('node:fs/promises');
 const path = require('node:path');
 const { startStaticServer } = require('./static-server.cjs');
 const { createOfflineDownloads, getDownloadableStageVideos } = require('./offline-downloads.cjs');
@@ -92,12 +93,16 @@ app.whenReady().then(async () => {
         const typingProgressEndpoint = app.isPackaged
             ? path.join(process.resourcesPath, 'api', 'typing-progress.php')
             : path.join(app.getAppPath(), 'api', 'typing-progress.php');
+        const offlineDirectory = path.join(app.getPath('documents'), 'Universidade Livre');
+        const legacyOfflineDirectory = path.join(app.getPath('userData'), 'offline-videos');
+        await fs.mkdir(offlineDirectory, { recursive: true });
         const result = await startStaticServer(
             app.getAppPath(),
-            path.join(app.getPath('userData'), 'offline-videos'),
+            offlineDirectory,
             phpExecutable,
             phpEndpoint,
-            typingProgressEndpoint
+            typingProgressEndpoint,
+            legacyOfflineDirectory
         );
         staticServer = result.server;
         applicationOrigin = result.url;
@@ -107,12 +112,13 @@ app.whenReady().then(async () => {
             : path.join(__dirname, 'bin', 'yt-dlp', `${platformNames[process.platform]}-${process.arch}`);
         const executableExtension = process.platform === 'win32' ? '.exe' : '';
         offlineDownloads = createOfflineDownloads(
-            path.join(app.getPath('userData'), 'offline-videos'),
+            offlineDirectory,
             applicationOrigin,
             {
                 ytDlpPath: path.join(toolDirectory, `yt-dlp${executableExtension}`),
                 denoPath: path.join(toolDirectory, `deno${executableExtension}`)
-            }
+            },
+            legacyOfflineDirectory
         );
         ipcMain.handle('offline:resolve-video', async (event, url) => {
             if (!isApplicationUrl(event.senderFrame?.url || '')) throw new Error('Solicitação de origem inválida.');

@@ -3314,6 +3314,16 @@ console.log('[Main] Inicializando script.js v28.0...');
                 }
                 const desktopApi = window.universidadeLivreDesktop;
                 if (desktopApi) {
+                    const subtitleLanguage = getCourseLanguage({
+                        id: currentCourse,
+                        language: currentCourseDetails?.language
+                    });
+                    const downloadLocation = {
+                        language: subtitleLanguage,
+                        category: currentCourseDetails?.courseLevel || 'outros',
+                        course: currentCourseDetails?.name || currentCourse,
+                        stage: stage.name
+                    };
                     const downloadableVideos = stage.disciplines.flatMap(discipline =>
                         discipline.videos
                             .filter(video =>
@@ -3323,12 +3333,15 @@ console.log('[Main] Inicializando script.js v28.0...');
                                 && video.title.length <= 300
                                 && isOfflineDownloadableVideo(video.url)
                             )
-                            .map(video => ({ title: video.title, url: video.url }))
+                            .map(video => ({
+                                title: video.title,
+                                url: video.url,
+                                location: {
+                                    ...downloadLocation,
+                                    discipline: discipline.name
+                                }
+                            }))
                     );
-                    const subtitleLanguage = getCourseLanguage({
-                        id: currentCourse,
-                        language: currentCourseDetails?.language
-                    });
                     const downloadButton = document.createElement('button');
                     downloadButton.type = 'button';
                     downloadButton.className = 'stage-download-btn';

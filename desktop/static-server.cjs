@@ -38,8 +38,8 @@ const MIME_TYPES = {
     '.wasm': 'application/wasm'
 };
 
-const OFFLINE_MEDIA_PATTERN = /^\/offline-media\/([a-f0-9]{64})\.(mp4|webm)$/;
-const OFFLINE_SUBTITLE_PATTERN = /^\/offline-subtitles\/([a-f0-9]{64})\.(pt|en|es)\.vtt$/;
+const OFFLINE_MEDIA_FILE_PATTERN = /^[a-f0-9]{64}\.(?:mp4|webm)$/;
+const OFFLINE_SUBTITLE_FILE_PATTERN = /^[a-f0-9]{64}\.(?:pt|en|es)\.vtt$/;
 const PHP_DESCRIPTION_ENDPOINT = '/api/youtube-description.php';
 const PHP_TYPING_PROGRESS_ENDPOINT = '/api/typing-progress.php';
 const PHP_RESPONSE_MARKER = '__ULIVRE_HTTP_STATUS__:';
@@ -53,27 +53,102 @@ function sendError(response, statusCode, message) {
     response.end(message);
 }
 
-async function serveOfflineMedia(request, response, pathname, offlineDirectory) {
-    const match = OFFLINE_MEDIA_PATTERN.exec(pathname);
-    if (!match || !offlineDirectory) {
+function getOfflineFilePath(pathname, prefix, filePattern, offlineDirectory, legacyDirectory) {
+    if (!offlineDirectory || !pathname.startsWith(prefix)) return null;
+    const segments = pathname.slice(prefix.length).split('/');
+    if (
+        !segments.length
+        || segments.some(segment =>
+            !segment
+            || segment === '.'
+            || segment === '..'
+            || /[\\/\u0000-\u001f]/.test(segment)
+        )
+        || !filePattern.test(segments[segments.length - 1])
+    ) return null;
+
+    const root = path.resolve(offlineDirectory);
+    const filePath = path.resolve(root, ...segments);
+    const relative = path.relative(root, filePath);
+    if (!relative || relative.startsWith(`..${path.sep}`) || relative === '..' || path.isAbsolute(relative)) return null;
+    if (segments.length === 1 && legacyDirectory) {
+        return { filePath, legacyPath: path.join(legacyDirectory, segments[0]) };
+    }
+    return { filePath, legacyPath: null };
+}
+
+async function isInsideDirectory(filePath, directory) {
+    try {
+        const [realFile, realDirectory] = await Promise.all([
+            fs.promises.realpath(filePath),
+            fs.promises.realpath(directory)
+        ]);
+        const relative = path.relative(realDirectory, realFile);
+        return Boolean(relative)
+            && relative !== '..'
+            && !relative.startsWith(`..${path.sep}`)
+            && !path.isAbsolute(relative);
+    } catch (error) {
+        if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return false;
+        throw error;
+    }
+}
+
+async function verifyOfflineFilePath(response, filePath, directory, mediaType) {
+    try {
+        if (await isInsideDirectory(filePath, directory)) return true;
+    } catch (error) {
+        console.error(`Unable to verify offline ${mediaType} path ${filePath}:`, error);
+        sendError(response, 500, `Unable to verify offline ${mediaType}`);
+        return false;
+    }
+    sendError(response, 404, 'Not found');
+    return false;
+}
+
+async function serveOfflineMedia(request, response, pathname, offlineDirectory, legacyDirectory) {
+    const paths = getOfflineFilePath(
+        pathname,
+        '/offline-media/',
+        OFFLINE_MEDIA_FILE_PATTERN,
+        offlineDirectory,
+        legacyDirectory
+    );
+    if (!paths) {
         sendError(response, 404, 'Not found');
         return;
     }
 
-    const filePath = path.join(offlineDirectory, `${match[1]}.${match[2]}`);
+    const { filePath, legacyPath } = paths;
     let fileStats;
     try {
         fileStats = await fs.promises.stat(filePath);
     } catch (error) {
-        if (error.code === 'ENOENT' || error.code === 'ENOTDIR') {
-            sendError(response, 404, 'Not found');
-            return;
+        if ((error.code === 'ENOENT' || error.code === 'ENOTDIR') && legacyPath) {
+            try {
+                fileStats = await fs.promises.stat(legacyPath);
+            } catch (legacyError) {
+                if (legacyError.code === 'ENOENT' || legacyError.code === 'ENOTDIR') {
+                    sendError(response, 404, 'Not found');
+                    return;
+                }
+                console.error(`Unable to read offline video ${legacyPath}:`, legacyError);
+                sendError(response, 500, 'Unable to read offline video');
+                return;
+            }
+            if (!await verifyOfflineFilePath(response, legacyPath, legacyDirectory, 'video')) return;
+            return serveOfflineMediaFile(request, response, legacyPath, fileStats);
         }
         console.error(`Unable to read offline video ${filePath}:`, error);
         sendError(response, 500, 'Unable to read offline video');
         return;
     }
 
+    if (!await verifyOfflineFilePath(response, filePath, offlineDirectory, 'video')) return;
+    return serveOfflineMediaFile(request, response, filePath, fileStats);
+}
+
+function serveOfflineMediaFile(request, response, filePath, fileStats) {
     if (!fileStats.isFile()) {
         sendError(response, 404, 'Not found');
         return;
@@ -137,26 +212,49 @@ async function serveOfflineMedia(request, response, pathname, offlineDirectory) 
     stream.pipe(response);
 }
 
-async function serveOfflineSubtitle(request, response, pathname, offlineDirectory) {
-    const match = OFFLINE_SUBTITLE_PATTERN.exec(pathname);
-    if (!match || !offlineDirectory) {
+async function serveOfflineSubtitle(request, response, pathname, offlineDirectory, legacyDirectory) {
+    const paths = getOfflineFilePath(
+        pathname,
+        '/offline-subtitles/',
+        OFFLINE_SUBTITLE_FILE_PATTERN,
+        offlineDirectory,
+        legacyDirectory
+    );
+    if (!paths) {
         sendError(response, 404, 'Not found');
         return;
     }
 
-    const filePath = path.join(offlineDirectory, `${match[1]}.${match[2]}.vtt`);
+    const { filePath, legacyPath } = paths;
     let fileStats;
     try {
         fileStats = await fs.promises.stat(filePath);
     } catch (error) {
-        if (error.code === 'ENOENT' || error.code === 'ENOTDIR') {
-            sendError(response, 404, 'Not found');
-            return;
+        if ((error.code === 'ENOENT' || error.code === 'ENOTDIR') && legacyPath) {
+            try {
+                fileStats = await fs.promises.stat(legacyPath);
+            } catch (legacyError) {
+                if (legacyError.code === 'ENOENT' || legacyError.code === 'ENOTDIR') {
+                    sendError(response, 404, 'Not found');
+                    return;
+                }
+                console.error(`Unable to read offline subtitle ${legacyPath}:`, legacyError);
+                sendError(response, 500, 'Unable to read offline subtitle');
+                return;
+            }
+            if (!await verifyOfflineFilePath(response, legacyPath, legacyDirectory, 'subtitle')) return;
+            return serveOfflineSubtitleFile(request, response, legacyPath, fileStats);
         }
         console.error(`Unable to read offline subtitle ${filePath}:`, error);
         sendError(response, 500, 'Unable to read offline subtitle');
         return;
     }
+    if (!await verifyOfflineFilePath(response, filePath, offlineDirectory, 'subtitle')) return;
+
+    return serveOfflineSubtitleFile(request, response, filePath, fileStats);
+}
+
+function serveOfflineSubtitleFile(request, response, filePath, fileStats) {
     if (!fileStats.isFile() || fileStats.size === 0) {
         sendError(response, 404, 'Not found');
         return;
@@ -283,7 +381,7 @@ async function readRequestBody(request) {
     return Buffer.concat(chunks).toString('utf8');
 }
 
-function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath, typingProgressEndpointPath) {
+function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath, typingProgressEndpointPath, legacyOfflineDirectory) {
     const root = path.resolve(rootDirectory);
 
     return http.createServer(async (request, response) => {
@@ -310,11 +408,11 @@ function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpE
         }
 
         if (pathname.startsWith('/offline-media/')) {
-            await serveOfflineMedia(request, response, pathname, offlineDirectory);
+            await serveOfflineMedia(request, response, pathname, offlineDirectory, legacyOfflineDirectory);
             return;
         }
         if (pathname.startsWith('/offline-subtitles/')) {
-            await serveOfflineSubtitle(request, response, pathname, offlineDirectory);
+            await serveOfflineSubtitle(request, response, pathname, offlineDirectory, legacyOfflineDirectory);
             return;
         }
         if (pathname === PHP_DESCRIPTION_ENDPOINT) {
@@ -401,13 +499,14 @@ function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpE
     });
 }
 
-function startStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath, typingProgressEndpointPath) {
+function startStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath, typingProgressEndpointPath, legacyOfflineDirectory) {
     const server = createStaticServer(
         rootDirectory,
         offlineDirectory,
         phpExecutable,
         phpEndpointPath,
-        typingProgressEndpointPath
+        typingProgressEndpointPath,
+        legacyOfflineDirectory
     );
 
     return new Promise((resolve, reject) => {
