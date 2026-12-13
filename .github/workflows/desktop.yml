@@ -60,7 +60,7 @@ jobs:
         if: matrix.platform == 'linux'
         run: |
           sudo apt-get update
-          sudo apt-get install --yes flatpak flatpak-builder rpm qemu-user libc6-arm64-cross
+          sudo apt-get install --yes flatpak flatpak-builder rpm qemu-user libc6-arm64-cross libarchive-tools
           flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
       - run: npm run build:iconify-icons
       - run: npm run build:desktop-player
