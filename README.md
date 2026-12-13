@@ -85,13 +85,13 @@ Execute o comando na plataforma de destino:
 npm run dist
 ```
 
-Os arquivos são gerados na pasta `release/`:
+Os arquivos são gerados na pasta `release/`. Para a versão 1.6.2:
 
 - **Windows:** instalador `.exe` (NSIS).
-- **Linux:** `.AppImage` e pacote `.pacman`, e um bundle `.flatpak` para teste/instalação direta.
-- **macOS:** `.dmg` e `.zip`.
+- **Linux:** `.AppImage`, `.pacman`, `.deb`, `.rpm` e bundle `.flatpak`, para x86_64 e ARM64.
+- **macOS:** `.dmg` e `.zip`, para Intel e Apple Silicon.
 
-O fluxo de integração contínua também gera os pacotes para os três sistemas em seus respectivos runners. Os aplicativos para macOS não são assinados; a distribuição fora do desenvolvimento pode exigir assinatura e notarização para evitar avisos do Gatekeeper. Para gerar somente o AppImage e o pacote Pacman no Linux, execute `npm run dist -- --linux`.
+O fluxo de integração contínua gera todos esses pacotes, incluindo instaladores Windows x86_64 e ARM64. O build Linux ARM64 é cruzado em um runner x86_64 com QEMU e o sysroot ARM64. Os aplicativos para macOS não são assinados; a distribuição fora do desenvolvimento pode exigir assinatura e notarização para evitar avisos do Gatekeeper. Para gerar somente o AppImage e o pacote Pacman no Linux, execute `npm run dist -- --linux`.
 
 ### Gerar o bundle Flatpak localmente
 

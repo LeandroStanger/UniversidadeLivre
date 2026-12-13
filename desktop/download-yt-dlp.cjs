@@ -100,6 +100,26 @@ function findSha256(checksums, filename) {
     throw new Error(`O checksum oficial de ${filename} não foi encontrado.`);
 }
 
+function isPeArchitecture(filePath, architecture) {
+    const expectedMachine = { x64: 0x8664, arm64: 0xaa64 }[architecture];
+    if (!expectedMachine) throw new Error(`Arquitetura PE não suportada: ${architecture}.`);
+
+    const fileDescriptor = fs.openSync(filePath, 'r');
+    try {
+        const dosHeader = Buffer.alloc(64);
+        if (fs.readSync(fileDescriptor, dosHeader, 0, dosHeader.length, 0) !== dosHeader.length) return false;
+        if (dosHeader.toString('ascii', 0, 2) !== 'MZ') return false;
+
+        const peHeader = Buffer.alloc(6);
+        const peOffset = dosHeader.readUInt32LE(0x3c);
+        if (fs.readSync(fileDescriptor, peHeader, 0, peHeader.length, peOffset) !== peHeader.length) return false;
+        return peHeader.toString('ascii', 0, 4) === 'PE\u0000\u0000'
+            && peHeader.readUInt16LE(4) === expectedMachine;
+    } finally {
+        fs.closeSync(fileDescriptor);
+    }
+}
+
 async function downloadVerified(url, filePath, expectedSha256) {
     const temporaryPath = `${filePath}.download`;
     try {
@@ -206,8 +226,10 @@ async function prepareBinaries(platform = process.platform, architecture = proce
         const ytDlpVersion = runCrossPlatform(ytDlpPath, ['--version']);
         const denoVersion = runCrossPlatform(path.join(binaryDirectory, denoName), ['--version']);
         if (platform === 'win32' && architecture === 'arm64') {
-            const inspected = spawnSync('file', [ytDlpPath, path.join(binaryDirectory, denoName)], { encoding: 'utf8' });
-            if (inspected.status !== 0 || !inspected.stdout.includes('ARM64')) {
+            if (
+                !isPeArchitecture(ytDlpPath, architecture)
+                || !isPeArchitecture(path.join(binaryDirectory, denoName), architecture)
+            ) {
                 throw new Error('Os binários Windows ARM64 preparados não passaram na inspeção de arquitetura.');
             }
         } else if (ytDlpVersion.status !== 0 || !ytDlpVersion.stdout.trim().startsWith(YT_DLP_VERSION)) {
@@ -227,10 +249,11 @@ async function prepareBinaries(platform = process.platform, architecture = proce
 }
 
 if (require.main === module) {
-    prepareBinaries().catch(error => {
+    const [platform = process.platform, architecture = process.arch] = process.argv.slice(2);
+    prepareBinaries(platform, architecture).catch(error => {
         console.error('Não foi possível preparar o yt-dlp e o runtime Deno:', error);
         process.exitCode = 1;
     });
 }
 
-module.exports = { findSha256, getBuildTarget, getPlatformDirectory, prepareBinaries };
+module.exports = { findSha256, getBuildTarget, getPlatformDirectory, isPeArchitecture, prepareBinaries };
