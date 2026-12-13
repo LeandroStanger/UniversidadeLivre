@@ -2001,5 +2001,212 @@
         "content": "Sigue las etapas en orden, practica con conjuntos de datos, registra tus dudas y revisa tus errores. Combina las lecciones con ejercicios y proyectos propios para consolidar lo aprendido."
       }
     ]
+  },
+  "microsoft-excel": {
+    "title": "FAQ — Microsoft Excel",
+    "faqCategories": [
+      {
+        "heading": "Primeiros passos",
+        "subsections": [
+          {
+            "heading": "Por onde devo começar?",
+            "content": "Comece pela disciplina Como estudar do jeito certo, siga para o Treino de digitação e só depois avance para o Excel Básico."
+          },
+          {
+            "heading": "Preciso ter experiência com Excel?",
+            "content": "Não. A trilha começa pelos fundamentos de células, planilhas, tipos de dados e navegação."
+          },
+          {
+            "heading": "Posso estudar no meu ritmo?",
+            "content": "Sim. As etapas são progressivas, mas o ritmo é definido por você."
+          }
+        ]
+      },
+      {
+        "heading": "Conteúdo do curso",
+        "subsections": [
+          {
+            "heading": "O que vou aprender?",
+            "content": "Você aprenderá células, fórmulas, funções, referências, formatação, filtros, tabelas, gráficos, análises intermediárias e recursos avançados."
+          },
+          {
+            "heading": "Quais níveis estão incluídos?",
+            "content": "A trilha cobre Excel Básico, Intermediário e Avançado."
+          },
+          {
+            "heading": "Preciso instalar o Microsoft Excel?",
+            "content": "É recomendável usar o Excel ou uma alternativa compatível para praticar. O atalho do Microsoft Office abre o serviço online."
+          }
+        ]
+      },
+      {
+        "heading": "Treino de digitação",
+        "subsections": [
+          {
+            "heading": "Por que o treino é obrigatório?",
+            "content": "O treino prepara a posição das mãos, a precisão e o ritmo antes das atividades com planilhas."
+          },
+          {
+            "heading": "Quando posso avançar?",
+            "content": "A próxima disciplina é liberada somente após concluir todas as lições, da Fila base 1 até Revisão geral 2."
+          }
+        ]
+      },
+      {
+        "heading": "Provas e progresso",
+        "subsections": [
+          {
+            "heading": "Como funcionam as provas?",
+            "content": "Cada disciplina possui questões específicas. A prova é liberada depois que você conclui as aulas da disciplina."
+          },
+          {
+            "heading": "Meu progresso é salvo?",
+            "content": "Sim. O progresso do curso e do treino de digitação é salvo neste dispositivo."
+          },
+          {
+            "heading": "Posso repetir uma prova?",
+            "content": "Sim. Se necessário, você poderá tentar novamente depois do período de espera indicado pelo sistema."
+          }
+        ]
+      }
+    ]
+  },
+  "microsoft-excel-en": {
+    "title": "FAQ — Microsoft Excel",
+    "faqCategories": [
+      {
+        "heading": "Getting started",
+        "subsections": [
+          {
+            "heading": "Where should I begin?",
+            "content": "Start with How to study the right way, continue with Typing practice, and then move to Microsoft Excel."
+          },
+          {
+            "heading": "Do I need prior Excel experience?",
+            "content": "No. The track begins with cells, worksheets, data types, and basic navigation."
+          },
+          {
+            "heading": "Can I study at my own pace?",
+            "content": "Yes. The stages are progressive, but you choose your own pace."
+          }
+        ]
+      },
+      {
+        "heading": "Course content",
+        "subsections": [
+          {
+            "heading": "What will I learn?",
+            "content": "You will learn cells, formulas, functions, references, formatting, filters, tables, charts, intermediate analysis, and advanced tools."
+          },
+          {
+            "heading": "Which levels are included?",
+            "content": "The track covers spreadsheet fundamentals and advanced Microsoft Excel analysis."
+          },
+          {
+            "heading": "Do I need to install Microsoft Excel?",
+            "content": "Installing Excel or using a compatible application is recommended for practice. The Microsoft Office shortcut opens the online service."
+          }
+        ]
+      },
+      {
+        "heading": "Typing practice",
+        "subsections": [
+          {
+            "heading": "Why is typing practice required?",
+            "content": "It prepares hand position, accuracy, and rhythm before spreadsheet activities."
+          },
+          {
+            "heading": "When can I advance?",
+            "content": "The next discipline is unlocked only after completing every typing lesson from Home Row 1 through General Review 2."
+          }
+        ]
+      },
+      {
+        "heading": "Quizzes and progress",
+        "subsections": [
+          {
+            "heading": "How do quizzes work?",
+            "content": "Each discipline has its own question bank. The quiz becomes available after you complete that discipline's lessons."
+          },
+          {
+            "heading": "Is my progress saved?",
+            "content": "Yes. Course progress and typing progress are saved on this device."
+          },
+          {
+            "heading": "Can I retake a quiz?",
+            "content": "Yes. If needed, you can try again after the retry period shown by the system."
+          }
+        ]
+      }
+    ]
+  },
+  "microsoft-excel-es": {
+    "title": "FAQ — Microsoft Excel",
+    "faqCategories": [
+      {
+        "heading": "Primeros pasos",
+        "subsections": [
+          {
+            "heading": "¿Por dónde debo empezar?",
+            "content": "Comienza con Cómo estudiar de la manera correcta, continúa con Práctica de mecanografía y luego avanza a Microsoft Excel."
+          },
+          {
+            "heading": "¿Necesito experiencia previa con Excel?",
+            "content": "No. La ruta comienza con celdas, hojas de cálculo, tipos de datos y navegación básica."
+          },
+          {
+            "heading": "¿Puedo estudiar a mi ritmo?",
+            "content": "Sí. Las etapas son progresivas, pero tú defines el ritmo."
+          }
+        ]
+      },
+      {
+        "heading": "Contenido del curso",
+        "subsections": [
+          {
+            "heading": "¿Qué aprenderé?",
+            "content": "Aprenderás celdas, fórmulas, funciones, referencias, formato, filtros, tablas, gráficos, análisis intermedio y herramientas avanzadas."
+          },
+          {
+            "heading": "¿Qué niveles incluye?",
+            "content": "La ruta cubre los fundamentos de hojas de cálculo y análisis avanzado de Microsoft Excel."
+          },
+          {
+            "heading": "¿Necesito instalar Microsoft Excel?",
+            "content": "Se recomienda instalar Excel o usar una aplicación compatible para practicar. El atajo de Microsoft Office abre el servicio en línea."
+          }
+        ]
+      },
+      {
+        "heading": "Práctica de mecanografía",
+        "subsections": [
+          {
+            "heading": "¿Por qué la práctica es obligatoria?",
+            "content": "Prepara la posición de las manos, la precisión y el ritmo antes de las actividades con hojas de cálculo."
+          },
+          {
+            "heading": "¿Cuándo puedo avanzar?",
+            "content": "La siguiente disciplina se libera solo después de completar todas las lecciones de mecanografía."
+          }
+        ]
+      },
+      {
+        "heading": "Pruebas y progreso",
+        "subsections": [
+          {
+            "heading": "¿Cómo funcionan las pruebas?",
+            "content": "Cada disciplina tiene su propio banco de preguntas. La prueba se habilita después de completar las lecciones de esa disciplina."
+          },
+          {
+            "heading": "¿Se guarda mi progreso?",
+            "content": "Sí. El progreso del curso y del entrenamiento de mecanografía se guarda en este dispositivo."
+          },
+          {
+            "heading": "¿Puedo repetir una prueba?",
+            "content": "Sí. Si es necesario, puedes volver a intentarlo después del período de espera indicado por el sistema."
+          }
+        ]
+      }
+    ]
   }
 }

@@ -23,6 +23,18 @@
       }
     ]
   },
+  "microsoft-excel-en": {
+    "imageUrl": "cursos/ingles/trilha/microsoft-excel/imagen-card.png",
+    "desktopImageUrl": "cursos/ingles/trilha/microsoft-excel/Sobre o curso.png",
+    "readmeContent": "<h1>Microsoft Excel</h1><h3>Universidade Livre</h3><p><strong>Biography</strong></p><p>Microsoft Excel is a spreadsheet application for organizing, calculating, analyzing, and visualizing data. Its cell-based workspace supports formulas and functions, references, filters, tables, charts, data transformation, and automation.</p><p>This English-language track combines effective study strategies, typing practice, spreadsheet fundamentals, formulas, functions, formatting, charts, and advanced analysis. It is designed to build practical skills for academic, professional, and data-driven tasks.</p>",
+    "slides": [
+      {
+        "image": "cursos/ingles/trilha/microsoft-excel/slides.png",
+        "link": "#",
+        "alt": "Microsoft Excel - Universidade Livre"
+      }
+    ]
+  },
   "analista-datos": {
     "imageUrl": "cursos/espanhol/trilha/analista-datos/imagen-card.png",
     "desktopImageUrl": "cursos/espanhol/trilha/analista-datos/Sobre o curso.png",
@@ -32,6 +44,42 @@
         "image": "cursos/espanhol/trilha/analista-datos/slides.png",
         "link": "#",
         "alt": "Analista de Datos - Universidade Livre"
+      }
+    ]
+  },
+  "microsoft-excel-es": {
+    "imageUrl": "cursos/espanhol/trilha/microsoft-excel/imagen-card.png",
+    "desktopImageUrl": "cursos/espanhol/trilha/microsoft-excel/Sobre o curso.png",
+    "readmeContent": "<h1>Microsoft Excel</h1><h3>Universidade Livre</h3><p><strong>Biografía</strong></p><p>Microsoft Excel es una aplicación de hojas de cálculo para organizar, calcular, analizar y visualizar datos. Su entorno basado en celdas permite crear fórmulas y funciones, trabajar con referencias, filtros, tablas y gráficos, transformar información y automatizar tareas.</p><p>Esta ruta en español comienza con técnicas de estudio y práctica de mecanografía. Después desarrolla fundamentos de hojas de cálculo, fórmulas, funciones, formato, gráficos y análisis avanzado, con una secuencia progresiva de videolecciones.</p>",
+    "slides": [
+      {
+        "image": "cursos/espanhol/trilha/microsoft-excel/slides.png",
+        "link": "#",
+        "alt": "Microsoft Excel - Universidade Livre"
+      }
+    ]
+  },
+  "microsoft-excel": {
+    "imageUrl": "cursos/portugues/trilha/microsoft-excel/imagen-card.png",
+    "desktopImageUrl": "cursos/portugues/trilha/microsoft-excel/Sobre o curso.png",
+    "readmeContent": "<h1>Microsoft Excel</h1><h3>Universidade Livre</h3><p><strong>Biografia</strong></p><p>O Microsoft Excel é o aplicativo de planilhas da Microsoft para organizar, calcular, analisar e visualizar dados. Seu ambiente em células permite criar fórmulas e funções, usar referências, filtros, tabelas e gráficos, além de integrar fontes de dados e automatizar tarefas.</p><p>A trilha em português leva do nível básico ao avançado, combinando técnicas de estudo, treino de digitação, fundamentos de planilhas, funções, análises intermediárias e recursos avançados como tabelas dinâmicas, Power Query, Power Pivot e DAX.</p>",
+    "socialLinks": [
+      {
+        "name": "Microsoft Excel",
+        "url": "https://www.microsoft.com/pt-br/microsoft-365/excel",
+        "icon": "fa-brands fa-microsoft"
+      },
+      {
+        "name": "Microsoft Support — Fórmulas",
+        "url": "https://support.microsoft.com/pt-br/excel/get-started/overview-of-formulas-in-excel",
+        "icon": "fa-solid fa-circle-info"
+      }
+    ],
+    "slides": [
+      {
+        "image": "cursos/portugues/trilha/microsoft-excel/slides.png",
+        "link": "#",
+        "alt": "Microsoft Excel - Universidade Livre"
       }
     ]
   },

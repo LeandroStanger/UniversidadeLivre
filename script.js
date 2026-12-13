@@ -158,6 +158,9 @@ console.log('[Main] Inicializando script.js v28.0...');
         'analista-dados': { pt: 'Analista de Dados', en: 'Data Analyst' },
         'analista-datos': { pt: 'Analista de Datos', en: 'Data Analyst (Spanish)', es: 'Analista de Datos' },
         'data-analyst': { pt: 'Analista de Dados', en: 'Data Analyst' },
+        'microsoft-excel': { pt: 'Microsoft Excel', en: 'Microsoft Excel' },
+        'microsoft-excel-en': { pt: 'Microsoft Excel', en: 'Microsoft Excel' },
+        'microsoft-excel-es': { pt: 'Microsoft Excel', en: 'Microsoft Excel', es: 'Microsoft Excel' },
         'administracao': { pt: 'Administração', en: 'Administration' },
         'biologia': { pt: 'Biologia', en: 'Biology' },
         'accounting': { pt: 'Accounting', en: 'Accounting' },
@@ -204,7 +207,9 @@ console.log('[Main] Inicializando script.js v28.0...');
         'espanhol-ingles',
         'japones-ingles',
         'portugues-brasileiro',
-        'data-analyst'
+        'data-analyst',
+        'microsoft-excel-en',
+        'microsoft-excel-es'
     ]);
 
     function getCourseLanguage(course) {
@@ -322,6 +327,7 @@ console.log('[Main] Inicializando script.js v28.0...');
     function getDurationFromDiscipline(discipline) {
         if (discipline.time) { const parsed = parseTime(discipline.time); if (parsed !== null) return parsed; }
         if (discipline.type === 'external') return 55;
+        if (discipline.type === 'typing') return 30;
         if (discipline.type === 'exercise') return 30;
         return null;
     }
@@ -358,6 +364,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'analista-dados': 'cursos/portugues/trilha/analista-dados/analista-dados-data.json',
             'analista-datos': 'cursos/espanhol/trilha/analista-datos/analista-datos-data.json',
             'data-analyst': 'cursos/ingles/trilha/data-analyst/data-analyst-data.json',
+            'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/microsoft-excel-data.json',
+            'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/microsoft-excel-en-data.json',
+            'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/microsoft-excel-es-data.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-data.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-data.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-data.json',
@@ -387,7 +396,7 @@ console.log('[Main] Inicializando script.js v28.0...');
             for (const stage of data.stages || []) {
                 for (const discipline of stage.disciplines || []) {
                     disciplineCount += 1;
-                    if (discipline.type === 'external' && discipline.time) {
+                    if ((discipline.type === 'external' || discipline.type === 'typing') && discipline.time) {
                         const mins = parseTime(discipline.time);
                         totalMinutes += mins || 0;
                     } else if (discipline.type === 'exercise') {
@@ -422,7 +431,7 @@ console.log('[Main] Inicializando script.js v28.0...');
         const data = courseDataCache.get(courseId);
         if (!data) return null;
         const getDisciplineMinutes = discipline => {
-            if (discipline.type === 'external' && discipline.time) return parseTime(discipline.time) || 0;
+            if ((discipline.type === 'external' || discipline.type === 'typing') && discipline.time) return parseTime(discipline.time) || 0;
             if (discipline.type === 'exercise') return getDurationFromDiscipline(discipline) || 30;
             return Array.isArray(discipline.videoIds) ? discipline.videoIds.reduce((total, _, index) => total + 15 + (index % 25), 0) : 0;
         };
@@ -433,7 +442,7 @@ console.log('[Main] Inicializando script.js v28.0...');
                 disciplines: (stage.disciplines || []).map(discipline => ({
                     name: discipline.name,
                     totalMinutes: getDisciplineMinutes(discipline),
-                    lessonCount: discipline.type === 'external' || discipline.type === 'exercise' ? 1 : (discipline.videoIds || []).length
+                    lessonCount: discipline.type === 'external' || discipline.type === 'typing' || discipline.type === 'exercise' ? 1 : (discipline.videoIds || []).length
                 }))
             }))
         };
@@ -568,6 +577,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'analista-dados': 'cursos/portugues/trilha/analista-dados/',
             'analista-datos': 'cursos/espanhol/trilha/analista-datos/',
             'data-analyst': 'cursos/ingles/trilha/data-analyst/',
+            'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/',
+            'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/',
+            'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/',
             'ingles': 'cursos/portugues/idiomas/ingles/',
             'espanhol': 'cursos/portugues/idiomas/espanhol/',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/',
@@ -618,6 +630,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'analista-dados': 'cursos/portugues/trilha/analista-dados/analista-dados-data.json',
             'analista-datos': 'cursos/espanhol/trilha/analista-datos/analista-datos-data.json',
             'data-analyst': 'cursos/ingles/trilha/data-analyst/data-analyst-data.json',
+            'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/microsoft-excel-data.json',
+            'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/microsoft-excel-en-data.json',
+            'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/microsoft-excel-es-data.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-data.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-data.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-data.json',
@@ -1182,6 +1197,9 @@ console.log('[Main] Inicializando script.js v28.0...');
         { course: 'analista-dados', img: 'cursos/portugues/trilha/analista-dados/slides.png', title: 'Analista de Dados', desc: 'Trilha completa com Excel, SQL, Power BI, Tableau, Estatística, Python e Git' },
         { course: 'analista-datos', img: 'cursos/espanhol/trilha/analista-datos/slides.png', title: 'Analista de Datos', desc: 'Ruta completa de análisis de datos con hojas de cálculo, SQL, Power BI, estadística, Python y control de versiones' },
         { course: 'data-analyst', img: 'cursos/ingles/trilha/data-analyst/slides.png', title: 'Data Analyst', desc: 'Complete English track with Excel, SQL, Power BI, Tableau, Statistics, Python and Git' },
+        { course: 'microsoft-excel', img: 'cursos/portugues/trilha/microsoft-excel/slides.png', title: 'Microsoft Excel', desc: 'Aprenda Excel do nível básico ao avançado' },
+        { course: 'microsoft-excel-en', img: 'cursos/ingles/trilha/microsoft-excel/slides.png', title: 'Microsoft Excel', desc: 'English Excel track with study techniques, typing practice, formulas, functions, charts and advanced analysis' },
+        { course: 'microsoft-excel-es', img: 'cursos/espanhol/trilha/microsoft-excel/slides.png', title: 'Microsoft Excel', desc: 'Ruta en español de Excel con técnicas de estudio, mecanografía, fórmulas, funciones, gráficos y análisis avanzado' },
         { course: 'enem', img: 'cursos/portugues/ensino-medio/enem/slides.png', title: 'ENEM', desc: 'Preparação completa para o Exame Nacional do Ensino Médio' },
         { course: 'accounting', img: 'cursos/ingles/graduacao/accounting/slides.png', title: 'Accounting', desc: 'Financial accounting, management, taxation, auditing and business analysis' },
         { course: 'engenharia_computacao', img: 'cursos/portugues/graduacao/engenharia-computacao/slides.png', title: 'Engenharia de Computação', desc: 'Hardware, software, sistemas embarcados e automação' },
@@ -1577,6 +1595,7 @@ console.log('[Main] Inicializando script.js v28.0...');
             name: stage.name,
             disciplines: stage.disciplines.map(discipline => ({
                 name: discipline.name,
+                type: discipline.type,
                 bio: buildDisciplineBioText(discipline),
                 videos: buildVideosFromDiscipline(discipline)
             }))
@@ -1651,7 +1670,30 @@ console.log('[Main] Inicializando script.js v28.0...');
     function buildVideosFromDiscipline(discipline) {
         if (discipline.type === 'external') {
             const duration = getDurationFromDiscipline(discipline) || 55;
-            return [{ id: 'external', title: discipline.name, url: discipline.externalUrl, platform: discipline.platformName, type: 'external', watched: false, time: 0, duration: duration }];
+            return [{
+                id: 'external',
+                title: discipline.name,
+                url: discipline.externalUrl,
+                platform: discipline.platformName,
+                type: 'external',
+                watched: false,
+                time: 0,
+                duration
+            }];
+        } else if (discipline.type === 'typing') {
+            const duration = getDurationFromDiscipline(discipline) || 30;
+            return [{
+                id: 'typing',
+                title: discipline.name,
+                typingCourseUrl: discipline.typingCourseUrl,
+                typingCourseUrls: discipline.typingCourseUrls,
+                typingLayoutUrl: discipline.typingLayoutUrl,
+                typingLayoutUrls: discipline.typingLayoutUrls,
+                type: 'typing',
+                watched: false,
+                time: 0,
+                duration
+            }];
         } else if (discipline.type === 'exercise') {
             const duration = getDurationFromDiscipline(discipline) || 30;
             return [{ id: 'exercise', title: discipline.name, type: 'exercise', description: discipline.description || t('exercise_lesson_desc'), exerciseType: discipline.exerciseType || 'practice', watched: false, time: 0, duration: duration }];
@@ -2239,7 +2281,13 @@ console.log('[Main] Inicializando script.js v28.0...');
     }
 
     function isDisciplineRequirementSatisfied(disciplineName) {
-        return isExamExemptUser() || isDisciplinePassed(disciplineName);
+        if (isExamExemptUser()) return true;
+        const discipline = stagesData
+            .flatMap(stage => stage.disciplines || [])
+            .find(item => normalizeDisciplineKey(item.name) === normalizeDisciplineKey(disciplineName));
+        return discipline?.type === 'typing'
+            ? isDisciplineCompleted(disciplineName)
+            : isDisciplinePassed(disciplineName);
     }
 
     function isDisciplineCompleted(disciplineName) {
@@ -2395,6 +2443,30 @@ console.log('[Main] Inicializando script.js v28.0...');
         if (markBtn) markBtn.addEventListener('click', () => markCurrentVideoWatched());
     }
 
+    function showTypingLesson(video) {
+        const container = document.getElementById('externalLessonContainer');
+        const youtubeWrapper = document.getElementById('youtube-player');
+        const volumeControlDiv = document.getElementById('volumeControl');
+        const videoWrapper = container?.closest('.video-wrapper');
+        if (!container) return;
+        stopAllMedia();
+        if (youtubeWrapper) youtubeWrapper.style.display = 'none';
+        if (volumeControlDiv) volumeControlDiv.style.display = 'none';
+        videoWrapper?.classList.add('typing-lesson-active');
+        container.style.display = 'flex';
+        if (typeof window.UniversidadeLivreTypingTrainer?.mount !== 'function') {
+            container.innerHTML = `<div class="typing-trainer typing-trainer--error">${t('typing_error')}</div>`;
+            return;
+        }
+        window.UniversidadeLivreTypingTrainer.mount(container, {
+            courseUrl: video.typingCourseUrl,
+            courseUrls: video.typingCourseUrls,
+            layoutUrl: video.typingLayoutUrl,
+            layoutUrls: video.typingLayoutUrls,
+            onComplete: () => markCurrentVideoWatched()
+        });
+    }
+
     function showYouTubeEmbedFallback(video) {
         const videoId = getYouTubeVideoId(video?.url);
         if (!videoId || youtubeEmbedFallbackActive) return;
@@ -2457,11 +2529,13 @@ console.log('[Main] Inicializando script.js v28.0...');
 
     function hideExternalLesson() {
         const container = document.getElementById('externalLessonContainer');
+        const videoWrapper = container?.closest('.video-wrapper');
         const youtubeWrapper = document.getElementById('youtube-player');
         const videojsElement = document.getElementById('videojs-player');
         const videojsShell = document.getElementById('videojs-player-shell');
         const volumeControlDiv = document.getElementById('volumeControl');
         const videoPlayerPercentage = document.getElementById('videoPlayerVolumePercentage');
+        videoWrapper?.classList.remove('typing-lesson-active');
         if (container) { container.style.display = 'none'; container.innerHTML = ''; }
         if (youtubeWrapper) youtubeWrapper.style.display = 'block';
         if (videojsShell) videojsShell.hidden = true;
@@ -2522,6 +2596,12 @@ console.log('[Main] Inicializando script.js v28.0...');
                 loadCourseVideoDescription(null);
                 stopAllMedia();
                 showExternalLesson(video);
+                const titleEl = document.getElementById("currentVideoTitle");
+                if (titleEl) titleEl.innerText = video.title;
+            } else if (video.type === 'typing') {
+                loadCourseVideoDescription(null);
+                stopAllMedia();
+                showTypingLesson(video);
                 const titleEl = document.getElementById("currentVideoTitle");
                 if (titleEl) titleEl.innerText = video.title;
             } else if (video.type === 'exercise') {
@@ -3581,6 +3661,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'analista-dados': 'cursos/portugues/trilha/analista-dados/analista-dados-quiz.json',
             'analista-datos': 'cursos/espanhol/trilha/analista-datos/analista-datos-quiz.json',
             'data-analyst': 'cursos/ingles/trilha/data-analyst/data-analyst-quiz.json',
+            'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/microsoft-excel-quiz.json',
+            'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/microsoft-excel-en-quiz.json',
+            'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/microsoft-excel-es-quiz.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-quiz.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-quiz.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-quiz.json',
@@ -3962,6 +4045,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'analista-dados': 'cursos/portugues/trilha/analista-dados/analista-dados-books.json',
             'analista-datos': 'cursos/espanhol/trilha/analista-datos/analista-datos-books.json',
             'data-analyst': 'cursos/ingles/trilha/data-analyst/data-analyst-books.json',
+            'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/microsoft-excel-es-books.json',
+            'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/microsoft-excel-en-books.json',
+            'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/microsoft-excel-books.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-books.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-books.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-books.json',
@@ -4229,6 +4315,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'analista-dados': 'cursos/portugues/trilha/analista-dados/team-analista-dados.json',
             'analista-datos': 'cursos/espanhol/trilha/analista-datos/team-analista-datos.json',
             'data-analyst': 'cursos/ingles/trilha/data-analyst/team-data-analyst.json',
+            'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/team-microsoft-excel.json',
+            'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/team-microsoft-excel-en.json',
+            'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/team-microsoft-excel-es.json',
             'ingles': 'cursos/portugues/idiomas/ingles/team-ingles.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/team-espanhol.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/team-espanhol-ingles.json',
@@ -4508,6 +4597,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'analista-dados': 'cursos/portugues/trilha/analista-dados/team-analista-dados.json',
             'analista-datos': 'cursos/espanhol/trilha/analista-datos/team-analista-datos.json',
             'data-analyst': 'cursos/ingles/trilha/data-analyst/team-data-analyst.json',
+            'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/team-microsoft-excel.json',
+            'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/team-microsoft-excel-en.json',
+            'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/team-microsoft-excel-es.json',
             'ingles': 'cursos/portugues/idiomas/ingles/team-ingles.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/team-espanhol.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/team-espanhol-ingles.json',

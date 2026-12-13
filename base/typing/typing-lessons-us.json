@@ -1,0 +1,2362 @@
+{
+  "lessons": [
+    {
+      "id": 0,
+      "title": "Home Row 1",
+      "description": "A S D K L ;",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "Here begins the first lesson. Pay attention to errors to avoid repeating them. In this lesson you will learn the keys a, s, d, k, l, ;",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "a",
+          "description": "Press the 'a' key with the pinky finger of your left hand",
+          "repetitions": 1
+        },
+        {
+          "id": 2,
+          "text": ";",
+          "description": "Don't forget to place your fingers on the home row and your thumbs on the spacebar. You should get used to adopting the correct position in all sessions. Press the ';' key with the pinky finger of your right hand",
+          "repetitions": 1
+        },
+        {
+          "id": 3,
+          "text": "sl",
+          "description": "Look at the screen and not at the keyboard. Press the 's' key with the ring finger of your left hand and the 'l' key with the right hand",
+          "repetitions": 1
+        },
+        {
+          "id": 4,
+          "text": "aaa ;;; a;a ;a;",
+          "description": "Now let's do some exercises with these 4 letters in the correct order. If there's any error in the line, it will have to be repeated. Don't be impatient if it doesn't work well the first time. Remember to press the spacebar between words",
+          "repetitions": 1
+        },
+        {
+          "id": 5,
+          "text": "sss lll sls lsl",
+          "description": "Now let's do some exercises with these 4 letters in the correct order. If there's any error in the line, it will have to be repeated. Don't be impatient if it doesn't work well the first time. Remember to press the spacebar between words",
+          "repetitions": 1
+        },
+        {
+          "id": 6,
+          "text": "a;sl ;als",
+          "description": "Now let's do some exercises with these 4 letters in the correct order. If there's any error in the line, it will have to be repeated. Don't be impatient if it doesn't work well the first time. Remember to press the spacebar between words",
+          "repetitions": 1
+        },
+        {
+          "id": 7,
+          "text": "sl;a lsa;",
+          "description": "Now let's do some exercises with these 4 letters in the correct order. If there's any error in the line, it will have to be repeated. Don't be impatient if it doesn't work well the first time. Remember to press the spacebar between words",
+          "repetitions": 1
+        },
+        {
+          "id": 8,
+          "text": "dk",
+          "description": "Now let's add two keys for the middle fingers; with the left hand the 'd' key and with the right the 'k'",
+          "repetitions": 1
+        },
+        {
+          "id": 9,
+          "text": "ddd kkk dkd kdk",
+          "description": "Don't forget that the spacebar is pressed with the thumb of the hand opposite to the last key pressed",
+          "repetitions": 1
+        },
+        {
+          "id": 10,
+          "text": "asd dsa kl; ;lk",
+          "description": "Don't forget that the spacebar is pressed with the thumb of the hand opposite to the last key pressed",
+          "repetitions": 1
+        },
+        {
+          "id": 11,
+          "text": "adk; sdkl",
+          "description": "Fingers should return to their position after pressing each key",
+          "repetitions": 1
+        },
+        {
+          "id": 12,
+          "text": "da;k dslk",
+          "description": "Fingers should return to their position after pressing each key",
+          "repetitions": 1
+        },
+        {
+          "id": 13,
+          "text": "ad;k dak;",
+          "description": "Fingers should return to their position after pressing each key",
+          "repetitions": 1
+        },
+        {
+          "id": 14,
+          "text": "lksd klds",
+          "description": "Press the keys with the correct fingers, even if it seems slower now",
+          "repetitions": 1
+        },
+        {
+          "id": 15,
+          "text": "a;sldk ;alskd",
+          "description": "Press the keys with the correct fingers, even if it seems slower now",
+          "repetitions": 1
+        },
+        {
+          "id": 16,
+          "text": "asdk;l ;lkdsa",
+          "description": "Now the exercises must be repeated 2 times without errors to move to the next one",
+          "repetitions": 2
+        },
+        {
+          "id": 17,
+          "text": "a;sldk kdls;a",
+          "description": "Now the exercises must be repeated 2 times without errors to move to the next one",
+          "repetitions": 2
+        },
+        {
+          "id": 18,
+          "text": "dksla; ;alskd",
+          "description": "Don't be impatient. Don't rush",
+          "repetitions": 2
+        },
+        {
+          "id": 19,
+          "text": "",
+          "description": "You have finished the first lesson and done the first exercises",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "title": "Home Row 2",
+      "description": "A S D F G H J K L ;",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "Here begins the second lesson. We're going to learn the rest of the home row and do a series of exercises with it. Remember not to look at the keyboard, but at your computer screen",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "f",
+          "description": "Press the 'f' key with the index finger of your left hand",
+          "repetitions": 1
+        },
+        {
+          "id": 2,
+          "text": "fj",
+          "description": "Press the 'f' key with the index finger of your left hand and the 'j' key with your right hand",
+          "repetitions": 1
+        },
+        {
+          "id": 3,
+          "text": "fff jjj fjf jfj",
+          "description": "You must perform each exercise twice without errors to move to the next exercise",
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "asdf ;lkj",
+          "description": "You must perform each exercise twice without errors to move to the next exercise",
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "fdsa jkl;",
+          "description": "Watch the position of your fingers when finishing each keystroke",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "afj; ljsf fdjk",
+          "description": "Watch the position of your fingers when finishing each keystroke",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "f;ja djkf jslf",
+          "description": "Are you pressing the spacebar with the appropriate thumb?",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "a;sldkfj ;alskdjf",
+          "description": "Are you pressing the spacebar with the appropriate thumb?",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "jfkdls;a fjdksla;",
+          "description": "Don't look at the keyboard, only at your computer screen",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "gh",
+          "description": "Two more keys for the same fingers. With the index finger of your left hand the 'g' key and with your right hand the 'h'",
+          "repetitions": 1
+        },
+        {
+          "id": 11,
+          "text": "ggg hhh ghg hgh",
+          "description": "Remember to maintain correct posture. Straight back, hands on the home row and thumbs on the spacebar. Continue with more exercises...",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "gjfh hfjg gkhd dhkg",
+          "description": "Remember to maintain correct posture. Straight back, hands on the home row and thumbs on the spacebar. Continue with more exercises...",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "a;sldkfjgh hgjfkdls;a",
+          "description": "Move only the index fingers, not the whole hand",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": "ghfjdksla; ;alskdjfhg",
+          "description": "Move only the index fingers, not the whole hand",
+          "repetitions": 2
+        },
+        {
+          "id": 15,
+          "text": "'",
+          "description": "Another key from this row \"'\". It's pressed with the pinky finger of your right hand, same as the ';' key, but remember not to move your hand, only the finger",
+          "repetitions": 1
+        },
+        {
+          "id": 16,
+          "text": "a;' sl' dk' fj' gh'",
+          "description": "Another key from this row \"'\". It's pressed with the pinky finger of your right hand, same as the ';' key, but remember not to move your hand, only the finger",
+          "repetitions": 1
+        },
+        {
+          "id": 17,
+          "text": ";a' ls' kd' jf' hg'",
+          "description": "Another key from this row \"'\". It's pressed with the pinky finger of your right hand, same as the ';' key, but remember not to move your hand, only the finger",
+          "repetitions": 1
+        },
+        {
+          "id": 18,
+          "text": "\\",
+          "description": "Another key from this home row would be '\\'. It's pressed with the pinky finger of your right hand, you should press SHIFT if you want to type it as '|'",
+          "repetitions": 1
+        },
+        {
+          "id": 19,
+          "text": "';a 'ls\\ 'kd 'jf 'hg",
+          "description": "Fingers should return to the home row after pressing each key",
+          "repetitions": 1
+        },
+        {
+          "id": 20,
+          "text": "'a; 'sl 'dk 'fj 'gh\\",
+          "description": "Fingers should return to the home row after pressing each key",
+          "repetitions": 1
+        },
+        {
+          "id": 21,
+          "text": "as ;l l; sa",
+          "description": "And now some review exercises from the first two lessons",
+          "repetitions": 2
+        },
+        {
+          "id": 22,
+          "text": "adgjl' ;khfs",
+          "description": "And now some review exercises from the first two lessons",
+          "repetitions": 2
+        },
+        {
+          "id": 23,
+          "text": "sfhk; 'ljgda",
+          "description": "Don't forget all the instructions we give you throughout the lesson",
+          "repetitions": 2
+        },
+        {
+          "id": 24,
+          "text": "sla; ;asl agh;",
+          "description": "Don't forget all the instructions we give you throughout the lesson",
+          "repetitions": 2
+        },
+        {
+          "id": 25,
+          "text": "f;ja' aj;f' gjhf",
+          "description": "Are your thumbs in position?",
+          "repetitions": 2
+        },
+        {
+          "id": 26,
+          "text": "asdfghjkl;'\\ ';lkjhgfdsa\\",
+          "description": "Remember to keep your hands in a relaxed position",
+          "repetitions": 2
+        },
+        {
+          "id": 27,
+          "text": "asdsa ';lkl;'",
+          "description": "Remember to keep your hands in a relaxed position",
+          "repetitions": 2
+        },
+        {
+          "id": 28,
+          "text": "",
+          "description": "Congratulations! You have finished the second lesson",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Top Row 1",
+      "description": "Q W E I O P",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "Here begins the third lesson. We're going to start with the top row, which is what we call the row above the home row",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "qp",
+          "description": "Press the 'q' key with the pinky finger of your left hand and the 'p' key with your right hand",
+          "repetitions": 1
+        },
+        {
+          "id": 2,
+          "text": "qqq ppp qpq pqp",
+          "description": "Type correctly twice",
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "wo",
+          "description": "Now press the 'w' key with the ring finger of your left hand and the 'o' key with your right hand",
+          "repetitions": 1
+        },
+        {
+          "id": 4,
+          "text": "www ooo wow owo",
+          "description": "Now press the 'w' key with the ring finger of your left hand and the 'o' key with your right hand",
+          "repetitions": 1
+        },
+        {
+          "id": 5,
+          "text": "qwop powq",
+          "description": "And now some exercises with the first four keys of this row",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "qpwo pqow",
+          "description": "And now some exercises with the first four keys of this row",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "wopq qpow",
+          "description": "You should automatically adopt the correct posture by now",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "owqp pqwo",
+          "description": "You should automatically adopt the correct posture by now",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "ei",
+          "description": "Two more keys for the middle fingers. With the left the 'e' key and with the right the 'i' key",
+          "repetitions": 1
+        },
+        {
+          "id": 10,
+          "text": "eee iii eie iei",
+          "description": "Two more keys for the middle fingers. With the left the 'e' key and with the right the 'i' key",
+          "repetitions": 1
+        },
+        {
+          "id": 11,
+          "text": "qwe ewq iop poi",
+          "description": "Don't forget the position of your thumbs on the spacebar and the rest of your fingers on the home row",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "qpwoei ieowpq",
+          "description": "Don't forget the position of your thumbs on the spacebar and the rest of your fingers on the home row",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "qiepow wopeiq",
+          "description": "Don't move your whole hand, only the fingers that are going to press",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": "eiwoqp pqowie",
+          "description": "Don't move your whole hand, only the fingers that are going to press",
+          "repetitions": 2
+        },
+        {
+          "id": 15,
+          "text": "qw ew io po pq ow ie",
+          "description": "Don't forget that the spacebar is pressed with the thumb of the hand opposite to the last key pressed",
+          "repetitions": 2
+        },
+        {
+          "id": 16,
+          "text": "ei wo qp op oi we wq",
+          "description": "Don't forget that the spacebar is pressed with the thumb of the hand opposite to the last key pressed",
+          "repetitions": 2
+        },
+        {
+          "id": 17,
+          "text": "qiwoep epwoqi",
+          "description": "Don't look at the keyboard. You should only look at the screen",
+          "repetitions": 2
+        },
+        {
+          "id": 18,
+          "text": "peowiq iqowpe",
+          "description": "Don't look at the keyboard. You should only look at the screen",
+          "repetitions": 2
+        },
+        {
+          "id": 19,
+          "text": "qweiop poiewq",
+          "description": "Don't rush. Don't hurry. You'll achieve speed in due time. Now focus on doing the exercises well",
+          "repetitions": 2
+        },
+        {
+          "id": 20,
+          "text": "pq wo ie wo pq",
+          "description": "Don't rush. Don't hurry. You'll achieve speed in due time. Now focus on doing the exercises well",
+          "repetitions": 2
+        },
+        {
+          "id": 21,
+          "text": "",
+          "description": "Congratulations! You have finished the third lesson",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Top Row 2",
+      "description": "Q W E R T Y U I O P",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "In this lesson we're going to learn the rest of the top row and do exercises with the two rows we already know",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "ru",
+          "description": "Press the 'r' key with the index finger of your left hand and the 'u' key with your right hand",
+          "repetitions": 1
+        },
+        {
+          "id": 2,
+          "text": "rrr uuu rur uru",
+          "description": "Press the 'r' key with the index finger of your left hand and the 'u' key with your right hand",
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "qpwoeiru",
+          "description": "And now with the other keys we already know in this row",
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "pqowieur",
+          "description": "And now with the other keys we already know in this row",
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "rq up rw uo re ui",
+          "description": "And now with the other keys we already know in this row",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "iu er ou wr pu qr",
+          "description": "Make sure you're pressing with the correct fingers",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "t",
+          "description": "With the index finger of your left hand press the 't' key",
+          "repetitions": 1
+        },
+        {
+          "id": 8,
+          "text": "y",
+          "description": "With the index finger of your right hand press the 'y' key",
+          "repetitions": 1
+        },
+        {
+          "id": 9,
+          "text": "qwertyuiop poiuytrewq",
+          "description": "Now some exercises",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "qpwo eiru tyru",
+          "description": "Make sure to press the keys with the correct fingers",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "ytur ieow pqow",
+          "description": "Don't forget not to move your hands but your fingers",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "ptqy orwu ieei",
+          "description": "After each keystroke your fingers should return to their correct position",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "[",
+          "description": "With the pinky finger of your right hand press the '[' key",
+          "repetitions": 1
+        },
+        {
+          "id": 14,
+          "text": "]",
+          "description": "With the same finger press the ']' key",
+          "repetitions": 1
+        },
+        {
+          "id": 15,
+          "text": "{",
+          "description": "Now we're going to use the SHIFT key. Press SHIFT with your left pinky finger and the '{' key with your right pinky",
+          "repetitions": 1
+        },
+        {
+          "id": 16,
+          "text": "}",
+          "description": "Remember that the SHIFT key is pressed with the hand opposite to the one that will press the main key and with the pinky fingers. With the same fingers and hands now press the '}' key",
+          "repetitions": 1
+        },
+        {
+          "id": 17,
+          "text": "[]{}[] {][} ][{",
+          "description": "Following the previous instructions do the following exercises",
+          "repetitions": 1
+        },
+        {
+          "id": 18,
+          "text": "qp[] wo[] ei[][ ru] ty]",
+          "description": "Don't be impatient. This exercise is complicated if you try to do it quickly and simple if you do it relaxed",
+          "repetitions": 1
+        },
+        {
+          "id": 19,
+          "text": "{} }{ p}p p{p",
+          "description": "Don't be impatient. This exercise is complicated if you try to do it quickly and simple if you do it relaxed",
+          "repetitions": 1
+        },
+        {
+          "id": 20,
+          "text": "qpq; ;qpa q}{a",
+          "description": "Now you know two complete rows. The following exercises should be considered as a review of the four lessons you've done so far. We'll start with the pinkies",
+          "repetitions": 2
+        },
+        {
+          "id": 21,
+          "text": ";apq} {' a' qp}",
+          "description": "Now you know two complete rows. The following exercises should be considered as a review of the four lessons you've done so far. We'll start with the pinkies",
+          "repetitions": 2
+        },
+        {
+          "id": 22,
+          "text": "slwo owls swol",
+          "description": "With the ring fingers",
+          "repetitions": 2
+        },
+        {
+          "id": 23,
+          "text": "deki edik eidk",
+          "description": "With the middle fingers",
+          "repetitions": 2
+        },
+        {
+          "id": 24,
+          "text": "frju rfuj rufj",
+          "description": "With the index fingers",
+          "repetitions": 1
+        },
+        {
+          "id": 25,
+          "text": "frjugthy hgjfuryt",
+          "description": "With the index fingers",
+          "repetitions": 2
+        },
+        {
+          "id": 26,
+          "text": "jfhguryt fjghruty",
+          "description": "With the index fingers",
+          "repetitions": 3
+        },
+        {
+          "id": 27,
+          "text": "qwert poiuy",
+          "description": "And with all...",
+          "repetitions": 2
+        },
+        {
+          "id": 28,
+          "text": "trewq yuiop",
+          "description": "And with all...",
+          "repetitions": 2
+        },
+        {
+          "id": 29,
+          "text": "aqwedsa",
+          "description": "Press each key with the correct fingers",
+          "repetitions": 3
+        },
+        {
+          "id": 30,
+          "text": ";]poikl;",
+          "description": "Press each key with the correct fingers",
+          "repetitions": 3
+        },
+        {
+          "id": 31,
+          "text": "asdewqa",
+          "description": "After each keystroke your fingers should return to their position on the home row",
+          "repetitions": 3
+        },
+        {
+          "id": 32,
+          "text": ";lkiop'][;",
+          "description": "After each keystroke your fingers should return to their position on the home row",
+          "repetitions": 3
+        },
+        {
+          "id": 33,
+          "text": ";lkiop;",
+          "description": "Your thumbs should be on the spacebar",
+          "repetitions": 3
+        },
+        {
+          "id": 34,
+          "text": "frtgf jhyuj",
+          "description": "Your thumbs should be on the spacebar",
+          "repetitions": 3
+        },
+        {
+          "id": 35,
+          "text": "fgtrf juyhj",
+          "description": "Your thumbs should be on the spacebar",
+          "repetitions": 3
+        },
+        {
+          "id": 36,
+          "text": "aqwertgfdsa",
+          "description": "Don't look at the keyboard",
+          "repetitions": 3
+        },
+        {
+          "id": 37,
+          "text": "]'poiuyhjkl;]",
+          "description": "Don't be in a hurry",
+          "repetitions": 3
+        },
+        {
+          "id": 38,
+          "text": "asdfgtrewqa",
+          "description": "Don't be in a hurry",
+          "repetitions": 3
+        },
+        {
+          "id": 39,
+          "text": "];lkjhyuiop]",
+          "description": "Position your body correctly",
+          "repetitions": 2
+        },
+        {
+          "id": 40,
+          "text": "aq;p swlo deki frik",
+          "description": "Position your body correctly",
+          "repetitions": 2
+        },
+        {
+          "id": 41,
+          "text": "jtuyth aq;p",
+          "description": "The palms of your hands should not rest on the table or keyboard",
+          "repetitions": 2
+        },
+        {
+          "id": 42,
+          "text": "heigwo; frt",
+          "description": "The palms of your hands should not rest on the table or keyboard",
+          "repetitions": 2
+        },
+        {
+          "id": 43,
+          "text": "huij dert",
+          "description": "Don't cross your legs; you'll avoid numbness in your limbs",
+          "repetitions": 2
+        },
+        {
+          "id": 44,
+          "text": "parade quader",
+          "description": "Now we're going to form words",
+          "repetitions": 2
+        },
+        {
+          "id": 45,
+          "text": "galore plaque",
+          "description": "Now we're going to form words",
+          "repetitions": 2
+        },
+        {
+          "id": 46,
+          "text": "poetry riot",
+          "description": "Remember that the hand position is curved and lightly touching the home row keys",
+          "repetitions": 2
+        },
+        {
+          "id": 47,
+          "text": "leopard proud",
+          "description": "Remember that the hand position is curved and lightly touching the home row keys",
+          "repetitions": 2
+        },
+        {
+          "id": 48,
+          "text": "polars store",
+          "description": "Your thumbs should be on the spacebar",
+          "repetitions": 2
+        },
+        {
+          "id": 49,
+          "text": "quarrel",
+          "description": "Your thumbs should be on the spacebar",
+          "repetitions": 2
+        },
+        {
+          "id": 50,
+          "text": "depostu outpads",
+          "description": "Don't look at the keyboard",
+          "repetitions": 2
+        },
+        {
+          "id": 51,
+          "text": "isolaud houdas",
+          "description": "Don't look at the keyboard",
+          "repetitions": 2
+        },
+        {
+          "id": 52,
+          "text": "figures aguires",
+          "description": "At this point in the course you should have the correct habits. If not, it would be advisable to review the beginner lesson",
+          "repetitions": 2
+        },
+        {
+          "id": 53,
+          "text": "faquised quoised",
+          "description": "At this point in the course you should have the correct habits. If not, it would be advisable to review the beginner lesson",
+          "repetitions": 2
+        },
+        {
+          "id": 54,
+          "text": "",
+          "description": "Congratulations! You have finished the fourth lesson",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Bottom Row 1",
+      "description": "Z X C , . /",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "We're going to start with the bottom row. You already know the method and this fifth lesson will be very easy for you.",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "z/",
+          "description": "Press 'z' with the pinky finger of your left hand and the '/' key with your right hand",
+          "repetitions": 1
+        },
+        {
+          "id": 2,
+          "text": "zzz /// z/z /z/",
+          "description": "Press 'z' with the pinky finger of your left hand and the '/' key with your right hand",
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "x.",
+          "description": "Press the 'x' key with the ring finger of your left hand and the '.' key with your right hand",
+          "repetitions": 1
+        },
+        {
+          "id": 4,
+          "text": "xxx ... x.x .x.",
+          "description": "Press the 'x' key with the ring finger of your left hand and the '.' key with your right hand",
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "zx./ /.xz",
+          "description": "After each keystroke on the bottom row, your fingers should return to their key on the home row",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "c,",
+          "description": "Press the 'c' key with the middle finger of your left hand and the ',' key with your right hand",
+          "repetitions": 1
+        },
+        {
+          "id": 7,
+          "text": "ccc ,,, c,c ,c,",
+          "description": "Press the 'c' key with the middle finger of your left hand and the ',' key with your right hand",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "zxc cxz /., ,./",
+          "description": "Your fingers move, not your hands",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "z/x.c, ,c.x/z",
+          "description": "Your fingers move, not your hands",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "zzxxcc ,,..//",
+          "description": "Your thumbs should be on the spacebar",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "//..,, ccxxzz",
+          "description": "Your thumbs should be on the spacebar",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "z, .x c/",
+          "description": "Don't forget that the spacebar is pressed with the thumb of the hand opposite to the last key pressed",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": ",z x. /c",
+          "description": "Don't forget that the spacebar is pressed with the thumb of the hand opposite to the last key pressed",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": "cc,, // zz",
+          "description": "Are you placing your fingers back in position after each keystroke?",
+          "repetitions": 2
+        },
+        {
+          "id": 15,
+          "text": "z x c , . /",
+          "description": "Are you placing your fingers back in position after each keystroke?",
+          "repetitions": 2
+        },
+        {
+          "id": 16,
+          "text": "/ . , c x z",
+          "description": "Read all the explanations and tips that appear in the lessons",
+          "repetitions": 2
+        },
+        {
+          "id": 17,
+          "text": "",
+          "description": "Congratulations! You have finished the fifth lesson",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Bottom Row 2",
+      "description": "Z X C V B N M , . /",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "With this lesson we will complete the bottom row. Then you should do some exercises with all the keys you know",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "v",
+          "description": "Press the 'v' key with the index finger of your left hand",
+          "repetitions": 1
+        },
+        {
+          "id": 2,
+          "text": "m",
+          "description": "Now press the 'm' key with the index finger of your right hand",
+          "repetitions": 1
+        },
+        {
+          "id": 3,
+          "text": "vvv mmm vmv mvm",
+          "description": "Now press the 'm' key with the index finger of your right hand",
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "bn",
+          "description": "Now with the same fingers press the 'b' key with your left hand and the 'n' key with your right hand",
+          "repetitions": 1
+        },
+        {
+          "id": 5,
+          "text": "bbb nnn bnb nbn",
+          "description": "Now with the same fingers press the 'b' key with your left hand and the 'n' key with your right hand",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "zxcvbnm,./",
+          "description": "Some exercises with the entire row",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "/.,mnbvcxz",
+          "description": "Some exercises with the entire row",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "z/ x. c, vm bn",
+          "description": "Don't forget all the habits you should have acquired in previous lessons. We will remind you of them throughout this lesson",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "/z .x ,c mv nb",
+          "description": "Don't forget all the habits you should have acquired in previous lessons. We will remind you of them throughout this lesson",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "bn vm c, x. z/",
+          "description": "Don't forget that the spacebar is pressed with the thumb of the hand opposite to the last key pressed",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "nb mv ,c .x /z",
+          "description": "Don't forget that the spacebar is pressed with the thumb of the hand opposite to the last key pressed",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "znxmc,v.b/",
+          "description": "Your back should be straight and your legs uncrossed",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "/b.v,cmxnz",
+          "description": "Your back should be straight and your legs uncrossed",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": ":",
+          "description": "There are only three keys left in this row, for which you need to press the SHIFT key with the pinky finger of your left hand. Then press ':' with the middle finger of your right hand",
+          "repetitions": 1
+        },
+        {
+          "id": 15,
+          "text": "<_",
+          "description": "Without releasing the SHIFT key, press the '<' key with the index finger and the '_' key with the pinky finger",
+          "repetitions": 1
+        },
+        {
+          "id": 16,
+          "text": ":<_:_: __:<",
+          "description": "Without releasing the SHIFT key, press the '<' key with the index finger and the '_' key with the pinky finger",
+          "repetitions": 1
+        },
+        {
+          "id": 17,
+          "text": "zxcvb /.,mn",
+          "description": "Now some review exercises with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 18,
+          "text": "bvcxz nm,./",
+          "description": "Now some review exercises with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 19,
+          "text": "azxcvbv",
+          "description": "Pressing keys on the bottom row is done by moving the corresponding finger and returning it to its position on the home row",
+          "repetitions": 3
+        },
+        {
+          "id": 20,
+          "text": ";/.,mnm",
+          "description": "Pressing keys on the bottom row is done by moving the corresponding finger and returning it to its position on the home row",
+          "repetitions": 3
+        },
+        {
+          "id": 21,
+          "text": "asdcxza",
+          "description": "Keep your thumbs on the spacebar",
+          "repetitions": 3
+        },
+        {
+          "id": 22,
+          "text": ";lk,./;",
+          "description": "Keep your thumbs on the spacebar",
+          "repetitions": 3
+        },
+        {
+          "id": 23,
+          "text": "azxcvbv ;/.,mnm",
+          "description": "Your hands should lightly touch the keys on the home row",
+          "repetitions": 2
+        },
+        {
+          "id": 24,
+          "text": "asdcxza ;lk,./;",
+          "description": "Your hands should lightly touch the keys on the home row",
+          "repetitions": 2
+        },
+        {
+          "id": 25,
+          "text": "bvcxza",
+          "description": "Don't be impatient. It doesn't matter if you do it slowly. What's important is that you do it well and correctly. Speed will come on its own",
+          "repetitions": 3
+        },
+        {
+          "id": 26,
+          "text": "nm,./;",
+          "description": "Don't be impatient. It doesn't matter if you do it slowly. What's important is that you do it well and correctly. Speed will come on its own",
+          "repetitions": 3
+        },
+        {
+          "id": 27,
+          "text": "azxcvbgfdsa",
+          "description": "Don't be impatient. It doesn't matter if you do it slowly. What's important is that you do it well and correctly. Speed will come on its own",
+          "repetitions": 3
+        },
+        {
+          "id": 28,
+          "text": ":/.,mnhjkl;:",
+          "description": "Don't be impatient. It doesn't matter if you do it slowly. What's important is that you do it well and correctly. Speed will come on its own",
+          "repetitions": 3
+        },
+        {
+          "id": 29,
+          "text": "azxcvbgfdsa :/.,mnhjkl;:",
+          "description": "Remember that each keystroke is made with the corresponding finger",
+          "repetitions": 2
+        },
+        {
+          "id": 30,
+          "text": "azqhny sxwjmu dcek,i fvrl.o gbt;/p :'",
+          "description": "Remember that each keystroke is made with the corresponding finger",
+          "repetitions": 2
+        },
+        {
+          "id": 31,
+          "text": "qazwsx edcrfv tgbyhn ujmik, ol.p;/:'",
+          "description": "Remember that each keystroke is made with the corresponding finger",
+          "repetitions": 2
+        },
+        {
+          "id": 32,
+          "text": "brave people",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 33,
+          "text": "treasury begin",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 34,
+          "text": "surpass company",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 35,
+          "text": "velocity newest",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 36,
+          "text": "rushes skinny",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 37,
+          "text": "species model",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 38,
+          "text": "square circle",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 39,
+          "text": "always invoice",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 40,
+          "text": "front parcel",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 41,
+          "text": "keyboard ours",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 42,
+          "text": "singer points",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 43,
+          "text": "much gentle",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 44,
+          "text": "advantage agreement",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 45,
+          "text": "notary friend",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 46,
+          "text": "learn unhappy",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 47,
+          "text": "sonorous much",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 48,
+          "text": "computer simple",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 49,
+          "text": "inclined man",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 50,
+          "text": "balaclava",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 51,
+          "text": "anthony forest",
+          "description": "Now some words with all three rows",
+          "repetitions": 2
+        },
+        {
+          "id": 52,
+          "text": "",
+          "description": "Congratulations! You have finished the sixth lesson",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Number Row",
+      "description": "1 2 3 4 5 6 7 8 9 0",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "In this lesson we will use the number row.",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "12",
+          "repetitions": 1,
+          "description": "With the left hand we will press the first two numbers '1' and '2', pressing '1' with the pinky finger and '2' with the ring finger"
+        },
+        {
+          "id": 2,
+          "text": "345",
+          "repetitions": 1,
+          "description": "The '3' is pressed with the middle finger, and the '4' and '5' with the index finger"
+        },
+        {
+          "id": 3,
+          "text": "12345",
+          "repetitions": 1,
+          "description": "The '3' is pressed with the middle finger, and the '4' and '5' with the index finger"
+        },
+        {
+          "id": 4,
+          "text": "54321",
+          "repetitions": 1,
+          "description": "The '3' is pressed with the middle finger, and the '4' and '5' with the index finger"
+        },
+        {
+          "id": 5,
+          "text": "12345 54321",
+          "repetitions": 2,
+          "description": "The '3' is pressed with the middle finger, and the '4' and '5' with the index finger"
+        },
+        {
+          "id": 6,
+          "text": "09",
+          "repetitions": 1,
+          "description": "Now we will practice with the fingers of the right hand, we will press '0' and '9' with the pinky and ring fingers respectively"
+        },
+        {
+          "id": 7,
+          "text": "876",
+          "repetitions": 1,
+          "description": "We will press '8' with the middle finger and '7' and '6' with the index finger"
+        },
+        {
+          "id": 8,
+          "text": "09876",
+          "repetitions": 1,
+          "description": "We will press '8' with the middle finger and '7' and '6' with the index finger"
+        },
+        {
+          "id": 9,
+          "text": "67890",
+          "repetitions": 1,
+          "description": "We will press '8' with the middle finger and '7' and '6' with the index finger"
+        },
+        {
+          "id": 10,
+          "text": "09876 67890",
+          "repetitions": 2,
+          "description": "We will press '8' with the middle finger and '7' and '6' with the index finger"
+        },
+        {
+          "id": 11,
+          "text": "1234567890",
+          "repetitions": 1,
+          "description": "Now we will use both hands, remembering that each index finger is used for two numbers"
+        },
+        {
+          "id": 12,
+          "text": "0987654321",
+          "repetitions": 1,
+          "description": "Now we will use both hands, remembering that each index finger is used for two numbers"
+        },
+        {
+          "id": 13,
+          "text": "1234567890",
+          "repetitions": 2,
+          "description": "Now we will use both hands, remembering that each index finger is used for two numbers"
+        },
+        {
+          "id": 14,
+          "text": "0987654321",
+          "repetitions": 2,
+          "description": "Now we will use both hands, remembering that each index finger is used for two numbers"
+        },
+        {
+          "id": 15,
+          "text": "135 680",
+          "repetitions": 2,
+          "description": "Remember that the finger position should be on the home row"
+        },
+        {
+          "id": 16,
+          "text": "24 79",
+          "repetitions": 2,
+          "description": "Remember that the finger position should be on the home row"
+        },
+        {
+          "id": 17,
+          "text": "135680",
+          "repetitions": 2,
+          "description": "Remember that the finger position should be on the home row"
+        },
+        {
+          "id": 18,
+          "text": "103856",
+          "repetitions": 2,
+          "description": "Remember that the finger position should be on the home row"
+        },
+        {
+          "id": 19,
+          "text": "258017",
+          "repetitions": 2,
+          "description": "Remember that the finger position should be on the home row"
+        },
+        {
+          "id": 20,
+          "text": "5647382910",
+          "repetitions": 2,
+          "description": "Remember that the finger position should be on the home row"
+        },
+        {
+          "id": 21,
+          "text": "0192837465",
+          "repetitions": 2,
+          "description": "Remember that the finger position should be on the home row"
+        },
+        {
+          "id": 22,
+          "text": "6574839201",
+          "repetitions": 2,
+          "description": "Remember that the finger position should be on the home row"
+        },
+        {
+          "id": 23,
+          "text": "1029384756",
+          "repetitions": 2,
+          "description": "Remember that the finger position should be on the home row"
+        },
+        {
+          "id": 24,
+          "text": "35689247",
+          "repetitions": 2,
+          "description": "Remember that the finger position should be on the home row"
+        },
+        {
+          "id": 25,
+          "text": "74298653",
+          "repetitions": 2,
+          "description": "Remember that the finger position should be on the home row"
+        },
+        {
+          "id": 26,
+          "text": "1092387456",
+          "repetitions": 2,
+          "description": "Remember that the finger position should be on the home row"
+        },
+        {
+          "id": 27,
+          "text": "6547832901",
+          "repetitions": 2,
+          "description": "Remember that the finger position should be on the home row"
+        },
+        {
+          "id": 28,
+          "text": "a1s2d3f4g5",
+          "repetitions": 2,
+          "description": "Let's mix letters with numbers"
+        },
+        {
+          "id": 29,
+          "text": ";0l9k8j7h6",
+          "repetitions": 2,
+          "description": "Let's mix letters with numbers"
+        },
+        {
+          "id": 30,
+          "text": "as123df45g ;l098kj76h",
+          "repetitions": 2,
+          "description": "Let's mix letters with numbers"
+        },
+        {
+          "id": 31,
+          "text": "a;10sl29",
+          "repetitions": 2,
+          "description": "Let's mix letters with numbers"
+        },
+        {
+          "id": 32,
+          "text": "dk38 83kd",
+          "repetitions": 2,
+          "description": "Let's mix letters with numbers"
+        },
+        {
+          "id": 33,
+          "text": "jf47 hg65",
+          "repetitions": 2,
+          "description": "Let's mix letters with numbers"
+        },
+        {
+          "id": 34,
+          "text": "56gh 74fj",
+          "repetitions": 2,
+          "description": "Let's mix letters with numbers"
+        },
+        {
+          "id": 35,
+          "text": "1qaz 0p;-",
+          "repetitions": 2,
+          "description": "Now we will press only with the pinky fingers"
+        },
+        {
+          "id": 36,
+          "text": "zaq1 -;p0",
+          "repetitions": 2,
+          "description": "Now we will press only with the pinky fingers"
+        },
+        {
+          "id": 37,
+          "text": "-z;apq01 01pq;a-z",
+          "repetitions": 2,
+          "description": "Now we will press only with the pinky fingers"
+        },
+        {
+          "id": 38,
+          "text": "0zpa;q-1 -1;qpa0z",
+          "repetitions": 2,
+          "description": "Now we will press only with the pinky fingers"
+        },
+        {
+          "id": 39,
+          "text": "2wsx 9ol.",
+          "repetitions": 2,
+          "description": "Now with the ring fingers of both hands"
+        },
+        {
+          "id": 40,
+          "text": ".lo9 xsw2",
+          "repetitions": 2,
+          "description": "Now with the ring fingers of both hands"
+        },
+        {
+          "id": 41,
+          "text": "9xoslw.2 2.wlsox9",
+          "repetitions": 2,
+          "description": "Now with the ring fingers of both hands"
+        },
+        {
+          "id": 42,
+          "text": ".xlsow92 29woslx.",
+          "repetitions": 2,
+          "description": "Now with the ring fingers of both hands"
+        },
+        {
+          "id": 43,
+          "text": "3edc 8ik,",
+          "repetitions": 2,
+          "description": "Now we will press with the middle fingers of both hands"
+        },
+        {
+          "id": 44,
+          "text": ",ki8 cde3",
+          "repetitions": 2,
+          "description": "Now we will press with the middle fingers of both hands"
+        },
+        {
+          "id": 45,
+          "text": "8cidke,3 3,ekdic8",
+          "repetitions": 2,
+          "description": "Now we will press with the middle fingers of both hands"
+        },
+        {
+          "id": 46,
+          "text": ",ckdie83 38eidkc,",
+          "repetitions": 2,
+          "description": "Now we will press with the middle fingers of both hands"
+        },
+        {
+          "id": 47,
+          "text": "4rfv 7ujm",
+          "repetitions": 2,
+          "description": "The index fingers are now in play"
+        },
+        {
+          "id": 48,
+          "text": "5tgb 6yhn",
+          "repetitions": 2,
+          "description": "The index fingers are now in play"
+        },
+        {
+          "id": 49,
+          "text": "mju7 vfr4",
+          "repetitions": 2,
+          "description": "The index fingers are now in play"
+        },
+        {
+          "id": 50,
+          "text": "nhy6 bgt5",
+          "repetitions": 2,
+          "description": "The index fingers are now in play"
+        },
+        {
+          "id": 51,
+          "text": "7vufjrm4 m4jruf7v",
+          "repetitions": 2,
+          "description": "Don't look at the keyboard and maintain the correct position"
+        },
+        {
+          "id": 52,
+          "text": "mvjfur74 74urjfmv",
+          "repetitions": 2,
+          "description": "Don't look at the keyboard and maintain the correct position"
+        },
+        {
+          "id": 53,
+          "text": "6byghtn5 n5htyg6b",
+          "repetitions": 2,
+          "description": "Don't look at the keyboard and maintain the correct position"
+        },
+        {
+          "id": 54,
+          "text": "nbhgyt65 56tyghbn",
+          "repetitions": 2,
+          "description": "Don't look at the keyboard and maintain the correct position"
+        },
+        {
+          "id": 55,
+          "text": "",
+          "description": "Congratulations! You have completed the seventh lesson",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Top Row Characters",
+      "description": "! @ # $ % ^ & * ( )",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "Now we are going to learn the characters in the top row",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "!) !) !)",
+          "description": "Pressing SHIFT with the little finger of the opposite hand, press '!' with the little finger of your left hand, and ')' with the little finger of your right hand",
+          "repetitions": 2
+        },
+        {
+          "id": 2,
+          "text": ")! )! )!",
+          "description": "Pressing SHIFT with the little finger of the opposite hand, press '!' with the little finger of your left hand, and ')' with the little finger of your right hand",
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "@( @( @(",
+          "description": "Continue pressing the SHIFT key with the opposite little finger and press the '@' key with the ring finger of your left hand and '(' with the ring finger of your right hand",
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "#*#*",
+          "description": "Next, press '#' with the middle finger of your left hand and '*' with the middle finger of your right hand. Don't forget to press the SHIFT key with the opposite hand",
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "@(#*",
+          "description": "Next, press '#' with the middle finger of your left hand and '*' with the middle finger of your right hand. Don't forget to press the SHIFT key with the opposite hand",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "!$% ^&()",
+          "description": "Now we will practice the rest of the characters; press '$' and '%' with the index finger of your left hand, and '^' and '&' with the index finger of your right hand",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "!)(@&%^",
+          "description": "Now we will practice the rest of the characters; press '$' and '%' with the index finger of your left hand, and '^' and '&' with the index finger of your right hand",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "!% ^)",
+          "description": "Now we will practice the rest of the characters; press '$' and '%' with the index finger of your left hand, and '^' and '&' with the index finger of your right hand",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "!^&(@)%",
+          "description": "Remember that you must press the SHIFT keys with the little finger corresponding to each hand",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": ")!(&@^%",
+          "description": "Remember that you must press the SHIFT keys with the little finger corresponding to each hand",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "^%&$()!",
+          "description": "Remember that you must press the SHIFT keys with the little finger corresponding to each hand",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "!^&$(%)",
+          "description": "Your fingers should always return to the home row",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": ")%(@&^!",
+          "description": "Your fingers should always return to the home row",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": "#",
+          "description": "To use '#' we press this key with the middle finger of the left hand while holding SHIFT with the little finger of the right hand",
+          "repetitions": 1
+        },
+        {
+          "id": 15,
+          "text": ")(&%$@!",
+          "description": "Don't forget to press SHIFT when appropriate",
+          "repetitions": 2
+        },
+        {
+          "id": 16,
+          "text": "asd#f$g% h^j&kl(;)",
+          "description": "Now we will also practice with letters",
+          "repetitions": 1
+        },
+        {
+          "id": 17,
+          "text": "%w$ #rt",
+          "description": "Now we will also practice with letters",
+          "repetitions": 2
+        },
+        {
+          "id": 18,
+          "text": "y)u(i*o&p^",
+          "description": "Now we will also practice with letters",
+          "repetitions": 2
+        },
+        {
+          "id": 19,
+          "text": "z)x(c*v&b^ nm#.$?%",
+          "description": "Now we will also practice with letters",
+          "repetitions": 2
+        },
+        {
+          "id": 20,
+          "text": "q^a&z( w)sx e#$c%",
+          "description": "Remember that to press the characters in the number row you must hold down the SHIFT key at the same time",
+          "repetitions": 2
+        },
+        {
+          "id": 21,
+          "text": "p;?# o$l%./ i%k$,*",
+          "description": "Remember that to press the characters in the number row you must hold down the SHIFT key at the same time",
+          "repetitions": 2
+        },
+        {
+          "id": 22,
+          "text": "r)f(v* ujm# t$g%b^",
+          "description": "Remember that to press the characters in the number row you must hold down the SHIFT key at the same time",
+          "repetitions": 2
+        },
+        {
+          "id": 23,
+          "text": "y&h*n(m)",
+          "description": "Remember that to press the characters in the number row you must hold down the SHIFT key at the same time",
+          "repetitions": 2
+        },
+        {
+          "id": 24,
+          "text": "1)2(3*4&5^ 098#7$6%",
+          "description": "Next we will practice all the characters in the top row",
+          "repetitions": 2
+        },
+        {
+          "id": 25,
+          "text": "09#8$7%6 )1(2*3&4^5",
+          "description": "Next we will practice all the characters in the top row",
+          "repetitions": 2
+        },
+        {
+          "id": 26,
+          "text": "6)7(8*9&0^ 543#2$1%",
+          "description": "Next we will practice all the characters in the top row",
+          "repetitions": 2
+        },
+        {
+          "id": 27,
+          "text": "zx#c )?(.*, $v%b^n&m",
+          "description": "Don't be impatient. You will acquire speed through practice. The important thing is to know at all times which finger corresponds to each key",
+          "repetitions": 2
+        },
+        {
+          "id": 28,
+          "text": "as# );(l*k $f%g^h&j",
+          "description": "Don't be impatient. You will acquire speed through practice. The important thing is to know at all times which finger corresponds to each key",
+          "repetitions": 2
+        },
+        {
+          "id": 29,
+          "text": "qw#e )p(o*i $r%t^y&u",
+          "description": "Don't be impatient. You will acquire speed through practice. The important thing is to know at all times which finger corresponds to each key",
+          "repetitions": 2
+        },
+        {
+          "id": 30,
+          "text": "",
+          "description": "Congratulations! You have completed the eighth lesson",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Special Characters",
+      "description": "- _ = + ` ~ [ ] < >",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "In this lesson we will learn more keys located on the top row of the keyboard",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "-=-=-====---=",
+          "description": "Press the ' and ! keys with the pinky finger of your right hand",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 2,
+          "text": "-=-=-=----==-",
+          "description": "Press the ' and ! keys with the pinky finger of your right hand",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "==-==-==---==",
+          "description": "Press the ' and ! keys with the pinky finger of your right hand",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "__+++_+__+ +_",
+          "description": "Press the SHIFT key with the pinky finger of your left hand and the '?' or '¿' key with your right hand",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "+_ _+ ++ __ +_+",
+          "description": "Press the SHIFT key with the pinky finger of your left hand and the '?' or '¿' key with your right hand",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "==--_+ +_-= =_+",
+          "description": "Press the SHIFT key with the pinky finger of your left hand and the '?' or '¿' key with your right hand",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "_+= _-+ _=+ +=-=_",
+          "description": "Press the SHIFT key with the pinky finger of your left hand and the '?' or '¿' key with your right hand",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "<<>> ><><><<",
+          "description": "To press '<' use the pinky finger of your left hand and to press '>' press the same key while holding SHIFT with the pinky finger of your right hand",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": ">><<><><>< >>",
+          "description": "To press '<' use the pinky finger of your left hand and to press '>' press the same key while holding SHIFT with the pinky finger of your right hand",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "__>><_+",
+          "description": "To press '<' use the pinky finger of your left hand and to press '>' press the same key while holding SHIFT with the pinky finger of your right hand",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "=-_+><=+",
+          "description": "To press '<' use the pinky finger of your left hand and to press '>' press the same key while holding SHIFT with the pinky finger of your right hand",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "><+=_-><_+",
+          "description": "To press '<' use the pinky finger of your left hand and to press '>' press the same key while holding SHIFT with the pinky finger of your right hand",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "~`~` ~~",
+          "description": "Let's learn to use the '`' key with the pinky finger of your left hand and the '~' key with the same finger while pressing SHIFT",
+          "introduction": false,
+          "repetitions": 1
+        },
+        {
+          "id": 14,
+          "text": "~ `AB `A",
+          "description": "Let's learn to use the '`' key with the pinky finger of your left hand and the '~' key with the same finger while pressing SHIFT",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 15,
+          "text": "A`B~",
+          "description": "Let's learn to use the '`' key with the pinky finger of your left hand and the '~' key with the same finger while pressing SHIFT",
+          "introduction": false,
+          "repetitions": 3
+        },
+        {
+          "id": 16,
+          "text": "<[<- -<[<",
+          "description": "The important thing is to get used to pressing with all fingers and never forget to use the spacebar only with your thumbs",
+          "introduction": false,
+          "repetitions": 1
+        },
+        {
+          "id": 17,
+          "text": ")-; ;-)",
+          "description": "Press the following keys with the pinky finger of your right hand",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 18,
+          "text": "/p0 0p/ /0p /p0",
+          "description": "Press the following keys with the pinky finger of your right hand",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 19,
+          "text": "<)/1 <)/q <)/a` <)/z~",
+          "description": "Now with the pinkies of both hands",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 20,
+          "text": "1q<~ az)` 1z/",
+          "description": "Now with the pinkies of both hands",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 21,
+          "text": "p>q ;]a .?z",
+          "description": "Now with the pinkies of both hands",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 22,
+          "text": "=q1a<z +w2>x #e3d)c",
+          "description": "Let's practice these characters along with the others learned in previous lessons, without forgetting to press SHIFT when necessary",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 23,
+          "text": "$r4f]v %t5g/b &y6h?n",
+          "description": "Let's practice these characters along with the others learned in previous lessons, without forgetting to press SHIFT when necessary",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 24,
+          "text": "^u7j<m }i8k>, *i9l).",
+          "description": "Let's practice these characters along with the others learned in previous lessons, without forgetting to press SHIFT when necessary",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 25,
+          "text": "(p0;]- /1=?+] 2<#>3]",
+          "description": "Let's practice these characters along with the others learned in previous lessons, without forgetting to press SHIFT when necessary",
+          "introduction": false,
+          "repetitions": 2
+        },
+        {
+          "id": 26,
+          "text": "",
+          "description": "Congratulations! You have finished the ninth lesson",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "General Review 1",
+      "description": "",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "In this lesson we will review most of the characters",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "quick brown jumps over lazy typing practice keyboard",
+          "description": "Type the following words",
+          "repetitions": 1
+        },
+        {
+          "id": 2,
+          "text": "hello world computer screen display",
+          "description": "Type the following words",
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "finger position correct practice typing",
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "student teacher lesson exercise training",
+          "description": "Remember to keep your fingers on the home row",
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "morning evening afternoon midnight sunrise",
+          "description": "Remember to keep your fingers on the home row",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "window desktop monitor keyboard mouse",
+          "description": "Remember to keep your fingers on the home row",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "program software hardware network system",
+          "description": "Remember to press the space bar with the thumb of the opposite hand",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "student teacher lesson practice exercise",
+          "description": "Remember to press the space bar with the thumb of the opposite hand",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "Monday Tuesday Wednesday Thursday Friday",
+          "description": "Remember to press the space bar with the thumb of the opposite hand",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "January, February, March, April",
+          "description": "Now we will also press the comma between each word, without forgetting that after the comma there is a space",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "Sunday, Monday, Tuesday, Wednesday",
+          "description": "Now we will also press the comma between each word, without forgetting that after the comma there is a space",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "morning, afternoon, evening, night",
+          "description": "Now we will also press the comma between each word, without forgetting that after the comma there is a space",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "keyboard, mouse, screen, monitor",
+          "description": "Now we will also press the comma between each word, without forgetting that after the comma there is a space",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": "student, teacher. practice; \"lesson\".",
+          "description": "Let's practice more words, separating them with period, semicolon, and quotation marks",
+          "repetitions": 2
+        },
+        {
+          "id": 15,
+          "text": "computer; keyboard, monitor, \"system\".",
+          "description": "Let's practice more words, separating them with period, semicolon, and quotation marks",
+          "repetitions": 2
+        },
+        {
+          "id": 16,
+          "text": "typing. exercise; \"practice\", training;",
+          "description": "Let's practice more words, separating them with period, semicolon, and quotation marks",
+          "repetitions": 2
+        },
+        {
+          "id": 17,
+          "text": "",
+          "description": "Congratulations! You have finished the tenth lesson",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Capital Letters",
+      "description": "",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "In this lesson we will practice capital letters",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "NeWsPaPeR HoSTaGe SeMoLiNa TyMPaNuM",
+          "description": "Type the following words with capital letters",
+          "repetitions": 2
+        },
+        {
+          "id": 2,
+          "text": "VeSiCLe VeRSaTiLe ThaMeS SuDDeN",
+          "description": "Type the following words with capital letters",
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "TaCTiCs BaRRaGe PoWeR PoETrY",
+          "description": "Type the following words with capital letters",
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "PaRTiCiPaNT PaGe MoRMoN MiNiMuM",
+          "description": "Remember to press the SHIFT keys to type capital letters",
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "MyoPiA KeYRiNG LyoN RaiN LiGHt",
+          "description": "Remember to press the SHIFT keys to type capital letters",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "HeRo, GoTHiC; \"EtHiCaL\". ExPReSS;",
+          "description": "Now we will also press the comma, semicolon, quotation marks and period keys",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "HyBRiD. EtHeR; SPiRiT, \"QuEsTioN\".",
+          "description": "Now we will also press the comma, semicolon, quotation marks and period keys",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "HuMMiNgBiRd, \"CaDiZ\". GoLDeN; AnECdoTe.",
+          "description": "Now we will also press the comma, semicolon, quotation marks and period keys",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "aCaDeMiC, AcouSTiC; ZiTHeR. \"AuToNoMy\".",
+          "description": "Don't forget that the spacebar is pressed with the thumb of the opposite hand to the last key pressed",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "HaiR; SuRGeRy, DiSTRaCTeD. FLoW;",
+          "description": "Don't forget that the spacebar is pressed with the thumb of the opposite hand to the last key pressed",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "UNeQuiVoCaL. \"LeXiCoN\"; MooN, CaRD.",
+          "description": "Don't forget that the spacebar is pressed with the thumb of the opposite hand to the last key pressed",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "Seattle, PORTLAND and Tacoma, ARE cities in WASHINGTON",
+          "description": "Now we will write short sentences mixing uppercase and lowercase. Remember that to write in uppercase you must always press the SHIFT keys",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "John DID the FoLLoWiNG: He washed, aTE and LEFT.",
+          "description": "Now we will write short sentences mixing uppercase and lowercase. Remember that to write in uppercase you must always press the SHIFT keys",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": "WASHINGTON is THE Capital of the UNITED STATES.",
+          "description": "Now we will write short sentences mixing uppercase and lowercase. Remember that to write in uppercase you must always press the SHIFT keys",
+          "repetitions": 2
+        },
+        {
+          "id": 15,
+          "text": "Hello! How are you? (Good) [Thanks] {Goodbye}",
+          "description": "We will also include some characters and numbers, in addition to continuing to write words in uppercase.",
+          "repetitions": 2
+        },
+        {
+          "id": 16,
+          "text": "Price: $100 + 21% Tax = $121 total.",
+          "description": "We will also include some characters and numbers, in addition to continuing to write words in uppercase.",
+          "repetitions": 2
+        },
+        {
+          "id": 17,
+          "text": "Email: Anna@Mail.com; Web: www.Example.com",
+          "description": "We will also include some characters and numbers, in addition to continuing to write words in uppercase.",
+          "repetitions": 2
+        },
+        {
+          "id": 18,
+          "text": "",
+          "description": "Congratulations! You have finished the eleventh lesson",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "General Review 2",
+      "description": "",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "Next we will do a general review lesson",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "How about poverty? -asked Don Quixote-",
+          "description": "Type the following sentences using all signs correctly",
+          "repetitions": 2
+        },
+        {
+          "id": 2,
+          "text": "Sir host, is there lodging? Here comes the monkey -",
+          "description": "Type the following sentences using all signs correctly",
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "- fortune teller and the puppet show of Melisendra's freedom.",
+          "description": "Type the following sentences using all signs correctly",
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "4 - 2 = 2; (8 - 6) x 7 = 14;",
+          "description": "Now let's try signs and numbers. The minus sign is written with the hyphen",
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "1$ = 70pts. 2$ = 140 pts.",
+          "description": "Now let's try signs and numbers. The minus sign is written with the hyphen",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "6 x (3+2-1) = 24. (6-4+1) x 10 = 30.",
+          "description": "Now let's try signs and numbers. The minus sign is written with the hyphen",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "abcdefghijklmnopqrstuvwxyz':.,;",
+          "description": "Remember the correct hand position",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ\";!?",
+          "description": "Remember the correct hand position",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "zyxwvutsrqponMLKJIHGFEDCBA *%",
+          "description": "Remember the correct hand position",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "Sancho did so; which being seen by the clergyman...",
+          "description": "Remember not to look at the keyboard. Pay attention to the keystrokes",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "Who goes there? What people? Is it by chance?",
+          "description": "Remember not to look at the keyboard. Pay attention to the keystrokes",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "Brave milestone!, replied the one from the Forest.",
+          "description": "Remember not to look at the keyboard. Pay attention to the keystrokes",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "ki, muj, decrvf. FVRCED; JUM. IK,",
+          "description": "Remember not to look at the keyboard. Pay attention to the keystrokes",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": "Speak with less tone -said the commissioner-,",
+          "description": "Remember not to look at the keyboard. Pay attention to the keystrokes",
+          "repetitions": 2
+        },
+        {
+          "id": 15,
+          "text": "n6umy t4vrb (r. n/kumy* t$vrbf)",
+          "description": "Remember not to look at the keyboard. Pay attention to the keystrokes",
+          "repetitions": 2
+        },
+        {
+          "id": 16,
+          "text": "1/5; 3/6; February 12, 2026.",
+          "description": "Remember not to look at the keyboard. Pay attention to the keystrokes",
+          "repetitions": 2
+        },
+        {
+          "id": 17,
+          "text": "\"10,725,845.97; > 8,945,432.56;\"",
+          "description": "Don't forget to press the SHIFT keys for capital letters and signs that require it",
+          "repetitions": 2
+        },
+        {
+          "id": 18,
+          "text": "\"There is no book so bad that it has nothing good.\"",
+          "description": "Don't forget to press the SHIFT keys for capital letters and signs that require it",
+          "repetitions": 2
+        },
+        {
+          "id": 19,
+          "text": "MiSteR GoVerNoR, VeRy WiLLinGLy.",
+          "description": "Don't forget to press the SHIFT keys for capital letters and signs that require it",
+          "repetitions": 2
+        },
+        {
+          "id": 20,
+          "text": "OMUNDIKJH WRBDFG",
+          "description": "Let's keep practicing capital letters and symbols",
+          "repetitions": 2
+        },
+        {
+          "id": 21,
+          "text": "Is hE RiGhT? WhAt HaPPeNeD? HoW hE SaiD iT!",
+          "description": "Let's keep practicing capital letters and symbols",
+          "repetitions": 2
+        },
+        {
+          "id": 22,
+          "text": "100% = 100; #3,567#, 1/6; 4 (3+5) = 32",
+          "description": "Let's keep practicing capital letters and symbols",
+          "repetitions": 2
+        },
+        {
+          "id": 23,
+          "text": "\"The LaWs FaLL BeLoW WhAt TheY ArE.\"",
+          "description": "Let's keep practicing capital letters and symbols",
+          "repetitions": 2
+        },
+        {
+          "id": 24,
+          "text": "DiD sHe AnSWeR CleArLy?; HoW eAsY!",
+          "description": "Let's keep practicing capital letters and symbols",
+          "repetitions": 2
+        },
+        {
+          "id": 25,
+          "text": "ECASWX i, nlo. (EcAs)',;.",
+          "description": "Let's keep practicing capital letters and symbols",
+          "repetitions": 2
+        },
+        {
+          "id": 26,
+          "text": "",
+          "description": "Congratulations! You have finished the twelfth lesson. From now on I recommend you practice with the speed test",
+          "introduction": true
+        }
+      ]
+    }
+  ]
+}

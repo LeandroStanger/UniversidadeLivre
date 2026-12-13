@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Aprendendo a Aprender: Como Ter Sucesso em Matemática, Ciências e Qualquer Outra Matéria",
+    "author": "Barbara Oakley",
+    "discipline": "Como estudar do jeito certo",
+    "description": "Apresenta recuperação ativa, repetição espaçada, prática intercalada, metacognição e estratégias para lidar com procrastinação e assuntos difíceis.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL34721635W"
+  },
+  {
+    "title": "Mecanografia",
+    "author": "Manuel de Jesus Alves Vilão",
+    "discipline": "Treino de digitação",
+    "description": "Livro de mecanografia em português para desenvolver posicionamento das mãos, coordenação, ritmo e precisão na digitação.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL46076103W"
+  },
+  {
+    "title": "Curso Intensivo de Excel",
+    "author": "Solon Ibanez",
+    "discipline": "Microsoft Excel: Nível Básico",
+    "description": "Introdução prática ao Excel em português, adequada para trabalhar com células, planilhas, fórmulas, formatação e operações básicas.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL31020995W"
+  },
+  {
+    "title": "Excel Fórmulas e Funções",
+    "author": "",
+    "discipline": "Microsoft Excel: Nível Intermediário",
+    "description": "Referência em português sobre fórmulas, funções e recursos de cálculo para construir análises intermediárias no Excel.",
+    "language": "Português",
+    "link": "https://openlibrary.org/books/OL13413806M"
+  },
+  {
+    "title": "Excel 2013 Macros & VBA: Curso Completo",
+    "author": "Henrique Loureiro",
+    "discipline": "Microsoft Excel: Nível Avançado",
+    "description": "Curso em português brasileiro sobre macros e VBA para automatizar tarefas, criar procedimentos e desenvolver soluções avançadas no Excel.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL37490679W"
+  }
+]

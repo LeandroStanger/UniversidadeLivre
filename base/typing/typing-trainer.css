@@ -1,0 +1,345 @@
+.typing-trainer {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .18);
+}
+
+.video-wrapper.typing-lesson-active {
+    height: auto;
+    min-height: clamp(560px, calc(100svh - 150px), 900px);
+    padding-top: 0;
+}
+
+.video-wrapper.typing-lesson-active .external-lesson-container {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    align-items: flex-start;
+    overflow: visible;
+    scrollbar-width: none;
+}
+
+.video-wrapper.typing-lesson-active .external-lesson-container::-webkit-scrollbar {
+    display: none;
+}
+
+.video-wrapper.typing-lesson-active .typing-trainer {
+    min-height: 100%;
+}
+
+.typing-trainer--loading,
+.typing-trainer--error,
+.typing-trainer--complete {
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+}
+
+.typing-trainer--complete i {
+    color: var(--accent-green);
+    font-size: 2.5rem;
+}
+
+.typing-trainer-header,
+.typing-trainer-toolbar,
+.typing-trainer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.typing-trainer-header h2 {
+    margin: .15rem 0 0;
+}
+
+.typing-trainer-kicker {
+    color: var(--accent-teal);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.typing-trainer-reset,
+.typing-trainer-nav {
+    padding: .65rem .9rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+    cursor: pointer;
+}
+
+.typing-trainer-reset:hover,
+.typing-trainer-nav:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+.typing-trainer-toolbar {
+    margin: 1rem 0;
+}
+
+.typing-trainer-toolbar label {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+}
+
+.typing-trainer-select {
+    min-width: 190px;
+    padding: .55rem .7rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+}
+
+.typing-trainer-status {
+    color: var(--text-secondary);
+    font-size: .78rem;
+}
+
+.typing-trainer-progress {
+    height: 5px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--bg-tertiary);
+}
+
+.typing-trainer-progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--gradient-primary);
+    transition: width .25s ease;
+}
+
+.typing-trainer-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.typing-trainer-copy h3 {
+    margin: 0;
+}
+
+.typing-trainer-copy p {
+    color: var(--text-secondary);
+}
+
+.typing-trainer-step {
+    min-height: 1.25rem;
+}
+
+.typing-trainer-target {
+    min-height: 3.2rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: .8rem 0;
+    padding: .8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-primary);
+    font: 600 1.35rem/1.7 monospace;
+    letter-spacing: .04em;
+}
+
+.typing-char--done {
+    color: var(--accent-green);
+}
+
+.typing-char--space {
+    min-width: .55em;
+    display: inline-block;
+    white-space: pre;
+}
+
+.typing-char--current {
+    border-bottom: 2px solid var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+.typing-trainer-input {
+    width: 100%;
+    padding: .85rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+    font: 500 1.05rem monospace;
+    outline: none;
+}
+
+.typing-trainer-input:focus {
+    border-color: var(--accent-blue);
+}
+
+.typing-trainer-input--error {
+    border-color: var(--accent-red, #ef4444);
+    animation: typing-error .32s ease;
+}
+
+@keyframes typing-error {
+    50% { transform: translateX(4px); }
+}
+
+.typing-trainer-repetition {
+    margin-top: .55rem;
+    color: var(--text-secondary);
+    font-size: .82rem;
+}
+
+.typing-trainer-stats {
+    display: grid;
+    gap: .55rem;
+}
+
+.typing-trainer-stats div {
+    min-width: 98px;
+    padding: .65rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-tertiary);
+    text-align: center;
+}
+
+.typing-trainer-stats span,
+.typing-trainer-stats strong {
+    display: block;
+}
+
+.typing-trainer-stats span {
+    color: var(--text-secondary);
+    font-size: .72rem;
+}
+
+.typing-trainer-stats strong {
+    margin-top: .2rem;
+    font-size: 1.15rem;
+}
+
+.typing-keyboard {
+    margin-top: 1.25rem;
+    padding: .8rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-primary);
+    overflow-x: auto;
+}
+
+.typing-keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: .3rem;
+    margin-bottom: .3rem;
+}
+
+.typing-keyboard-row--space {
+    margin-bottom: 0;
+}
+
+.typing-key {
+    min-width: 2.2rem;
+    height: 2.2rem;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-bottom-width: 3px;
+    border-radius: 8px;
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+    font: 600 .82rem monospace;
+    transition: transform .12s ease, border-color .12s ease, background .12s ease;
+}
+
+.typing-key--space {
+    width: min(55%, 330px);
+}
+
+.typing-key--active {
+    transform: translateY(-2px);
+    border-color: var(--accent-blue);
+    color: white;
+    background: var(--accent-blue);
+}
+
+.typing-key--shift {
+    box-shadow: 0 0 0 2px var(--accent-purple);
+}
+
+.typing-key--altgr {
+    box-shadow: 0 0 0 2px var(--accent-teal);
+}
+
+.typing-finger-left_pinky { border-bottom-color: var(--accent-red, #ef4444); }
+.typing-finger-left_ring { border-bottom-color: var(--accent-orange, #f59e0b); }
+.typing-finger-left_middle { border-bottom-color: var(--accent-yellow, #facc15); }
+.typing-finger-left_index { border-bottom-color: var(--accent-green); }
+.typing-finger-right_index { border-bottom-color: var(--accent-teal); }
+.typing-finger-right_middle { border-bottom-color: var(--accent-blue); }
+.typing-finger-right_ring { border-bottom-color: var(--accent-purple); }
+.typing-finger-right_pinky { border-bottom-color: var(--accent-pink, #ec4899); }
+.typing-finger-both_thumbs { border-bottom-color: var(--text-secondary); }
+
+.typing-trainer-footer {
+    margin-top: 1.2rem;
+}
+
+@media (max-width: 720px) {
+    .video-wrapper.typing-lesson-active {
+        min-height: clamp(520px, calc(100svh - 110px), 760px);
+    }
+
+    .video-wrapper.typing-lesson-active .external-lesson-container {
+        padding: .65rem;
+    }
+
+    .typing-trainer {
+        padding: .9rem;
+    }
+
+    .typing-trainer-header,
+    .typing-trainer-toolbar,
+    .typing-trainer-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .typing-trainer-toolbar label {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .typing-trainer-select {
+        width: 100%;
+    }
+
+    .typing-trainer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .typing-trainer-stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .typing-key {
+        min-width: 1.65rem;
+        height: 1.95rem;
+        font-size: .72rem;
+    }
+}

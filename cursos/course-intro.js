@@ -133,7 +133,10 @@
         'portugues-brasileiro': 'portugues-brasileiro',
         // Trilhas
         'analista-dados': 'analista-dados',
-        'analista-datos': 'analista-datos'
+        'analista-datos': 'analista-datos',
+        'microsoft-excel': 'microsoft-excel',
+        'microsoft-excel-en': 'microsoft-excel-en',
+        'microsoft-excel-es': 'microsoft-excel-es'
     };
 
     // Lista de todos os cursos com suporte a introdução
@@ -145,7 +148,9 @@
         'math',
         'accounting',
         'portugues-brasileiro',
-        'data-analyst'
+        'data-analyst',
+        'microsoft-excel-en',
+        'microsoft-excel-es'
     ]);
 
     function isEnglishCourse(courseId) {
@@ -435,6 +440,9 @@
 
     const curriculumCourseIds = new Set([
         'analista-dados',
+        'microsoft-excel',
+        'microsoft-excel-en',
+        'microsoft-excel-es',
         'data-analyst',
         'analista-datos',
         'ciencias-de-la-computacion',
@@ -446,6 +454,9 @@
     ]);
     const courseCurriculumMap = {
         'analista-dados': 'cursos/portugues/trilha/analista-dados/analista-dados-data.json',
+        'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/microsoft-excel-data.json',
+        'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/microsoft-excel-en-data.json',
+        'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/microsoft-excel-es-data.json',
         'data-analyst': 'cursos/ingles/trilha/data-analyst/data-analyst-data.json',
         'analista-datos': 'cursos/espanhol/trilha/analista-datos/analista-datos-data.json',
         'ciencias-de-la-computacion': 'cursos/espanhol/graduacao/ciencias-de-la-computacion/ciencias-de-la-computacion-data.json',
@@ -892,18 +903,34 @@
             : (curriculumStagesData || []).flatMap(stage =>
                 (stage.disciplines || []).map(discipline => discipline.name)
             );
-        learningList.replaceChildren(...learningNames.map(name => {
+        const isMicrosoftExcel = ['microsoft-excel', 'microsoft-excel-en', 'microsoft-excel-es'].includes(courseId);
+        const normalizedLearningNames = isMicrosoftExcel
+            ? learningNames
+                .map(name => name.replace(/\s*\([^()]*\)/g, '').trim())
+                .filter(Boolean)
+            : learningNames;
+        learningList.replaceChildren(...normalizedLearningNames.map(name => {
             const listItem = document.createElement('li');
             listItem.textContent = name;
             return listItem;
         }));
+        learningList.classList.toggle(
+            'course-intro-card-learning-list--column-first',
+            isMicrosoftExcel
+        );
+        if (isMicrosoftExcel) {
+            const rowCount = Math.ceil(normalizedLearningNames.length / 2);
+            learningList.style.gridTemplateRows = `repeat(${rowCount}, auto)`;
+        } else {
+            learningList.style.removeProperty('grid-template-rows');
+        }
         const learningSection = learningList.closest('.course-intro-card-learning');
         if (learningSection) {
             learningSection.hidden = ['analista-dados', 'data-analyst', 'analista-datos'].includes(courseId);
         }
         curriculum.hidden = true;
         curriculumStages.replaceChildren();
-        if (curriculumStagesData) {
+        if (curriculumStagesData && !isMicrosoftExcel) {
             const isTrack = ['analista-dados', 'data-analyst', 'analista-datos'].includes(courseId);
             curriculumHeading.textContent = useEnglishLabels
                 ? 'Study plan'

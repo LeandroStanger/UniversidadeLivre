@@ -29,6 +29,11 @@ const PHP_TARGETS = {
         combination: 'spc-max',
         archive: `php-${PHP_VERSION}-cli-win.zip`,
         sha256: '91c01427f7de2a1c8c65b56c70b48d5a815281f91cb0b1a0a2c9253c78212322'
+    },
+    'win32-arm64': {
+        combination: 'spc-max',
+        archive: `php-${PHP_VERSION}-cli-win.zip`,
+        sha256: '91c01427f7de2a1c8c65b56c70b48d5a815281f91cb0b1a0a2c9253c78212322'
     }
 };
 
@@ -125,8 +130,14 @@ function verifyPhp(executablePath, platform = process.platform, architecture = p
     }
 
     const runPhp = args => {
-        const command = platform === 'win32' && process.platform !== 'win32' ? 'wine' : executablePath;
-        const commandArgs = command === 'wine' ? [executablePath, ...args] : args;
+        const command = platform === 'win32' && process.platform !== 'win32'
+            ? 'wine'
+            : platform === 'linux' && architecture === 'arm64' && process.arch !== 'arm64'
+                ? 'qemu-aarch64'
+                : executablePath;
+        const commandArgs = command === 'wine' || command === 'qemu-aarch64'
+            ? [executablePath, ...args]
+            : args;
         const result = spawnSync(command, commandArgs, { encoding: 'utf8' });
         if (result.error) throw new Error(`Não foi possível executar o PHP portátil: ${result.error.message}`, { cause: result.error });
         return result;
