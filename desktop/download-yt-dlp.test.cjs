@@ -3,7 +3,11 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
-const { findSha256, isPeArchitecture } = require('./download-yt-dlp.cjs');
+const {
+    findSha256,
+    formatExecutionDiagnostics,
+    isPeArchitecture
+} = require('./download-yt-dlp.cjs');
 
 const checksum = 'a0c3101b4158d1dfb7d6a78a7bf0f3de80c96bb423c152beec8beb22786f2238';
 const denoChecksum = `Algorithm : SHA256
@@ -47,4 +51,17 @@ test('identifies Windows ARM64 executables from their PE headers', async () => {
     } finally {
         await fs.promises.rm(temporaryDirectory, { recursive: true, force: true });
     }
+});
+
+test('preserves subprocess diagnostics when runtime validation fails', () => {
+    assert.equal(
+        formatExecutionDiagnostics({
+            error: null,
+            status: 1,
+            signal: null,
+            stdout: '',
+            stderr: 'qemu failed'
+        }),
+        'exit code: 1\nstderr: qemu failed'
+    );
 });

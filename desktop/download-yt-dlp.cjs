@@ -120,6 +120,17 @@ function isPeArchitecture(filePath, architecture) {
     }
 }
 
+function formatExecutionDiagnostics(result) {
+    const diagnostics = [
+        result.error && `spawn error: ${result.error.message}`,
+        `exit code: ${result.status ?? 'unavailable'}`,
+        result.signal && `signal: ${result.signal}`,
+        typeof result.stdout === 'string' && result.stdout.trim() && `stdout: ${result.stdout.trim()}`,
+        typeof result.stderr === 'string' && result.stderr.trim() && `stderr: ${result.stderr.trim()}`
+    ];
+    return diagnostics.filter(Boolean).join('\n');
+}
+
 async function downloadVerified(url, filePath, expectedSha256) {
     const temporaryPath = `${filePath}.download`;
     try {
@@ -233,13 +244,17 @@ async function prepareBinaries(platform = process.platform, architecture = proce
                 throw new Error('Os binários Windows ARM64 preparados não passaram na inspeção de arquitetura.');
             }
         } else if (ytDlpVersion.status !== 0 || !ytDlpVersion.stdout.trim().startsWith(YT_DLP_VERSION)) {
-            throw new Error('O binário yt-dlp preparado não passou na verificação de versão.');
+            throw new Error(
+                `O binário yt-dlp preparado não passou na verificação de versão.\n${formatExecutionDiagnostics(ytDlpVersion)}`
+            );
         }
         if (
             !(platform === 'win32' && architecture === 'arm64')
             && (denoVersion.status !== 0 || !denoVersion.stdout.includes(`deno ${DENO_VERSION}`))
         ) {
-            throw new Error('O runtime Deno preparado não passou na verificação de versão.');
+            throw new Error(
+                `O runtime Deno preparado não passou na verificação de versão.\n${formatExecutionDiagnostics(denoVersion)}`
+            );
         }
         await fs.promises.writeFile(markerPath, JSON.stringify({ ytDlp: YT_DLP_VERSION, deno: DENO_VERSION }));
         console.log(`yt-dlp ${YT_DLP_VERSION} and Deno ${DENO_VERSION} prepared for ${platform}-${architecture}.`);
@@ -256,4 +271,11 @@ if (require.main === module) {
     });
 }
 
-module.exports = { findSha256, getBuildTarget, getPlatformDirectory, isPeArchitecture, prepareBinaries };
+module.exports = {
+    findSha256,
+    formatExecutionDiagnostics,
+    getBuildTarget,
+    getPlatformDirectory,
+    isPeArchitecture,
+    prepareBinaries
+};
