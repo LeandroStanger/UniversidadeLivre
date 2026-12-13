@@ -24,6 +24,10 @@ O site Universidade Livre foi concebido como um ambiente de divulgação acadêm
 
 O site é majoritariamente estático, construído com tecnologias web padrão, e serve como base para portfólios educacionais ou para evolução para sistemas mais complexos. A busca sem chave das descrições do YouTube no Auditório é um recurso opcional da versão web servida por PHP.
 
+## Treino de digitação integrado
+
+A trilha Microsoft Excel inclui um treino de digitação integrado ao fluxo de estudo. A implementação é feita em JavaScript e funciona tanto na versão web quanto no aplicativo desktop, com teclado visual, lições progressivas, precisão, PPM e progresso local. Os exercícios e layouts foram importados dos cursos de português (Brasil), português (Portugal), inglês e espanhol do [Teclas](https://github.com/nacho/teclas), sob GPLv3. Quando o endpoint PHP `api/typing-progress.php` está disponível, o progresso também pode ser sincronizado no servidor; sem PHP, o navegador mantém o progresso em `localStorage`.
+
 ## Tecnologias Utilizadas
 
 - HTML5

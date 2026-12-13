@@ -62,6 +62,14 @@
         'ciencia-da-computacao': {
             directory: 'ciencia-computacao',
             file: 'ciencia-computacao'
+        },
+        'microsoft-excel-en': {
+            directory: 'microsoft-excel',
+            file: 'microsoft-excel-en'
+        },
+        'microsoft-excel-es': {
+            directory: 'microsoft-excel',
+            file: 'microsoft-excel-es'
         }
     };
     const ENGLISH_COURSE_IDS = new Set([
@@ -1030,9 +1038,10 @@
         if (!course) return '../cursos/imagen-card.png';
         const alias = COURSE_PATH_ALIASES[courseId];
         const directory = alias ? alias.directory : courseId.replace(/_/g, '-');
-        const language = course.language === 'es'
+        const languageCode = getCourseLanguage(course);
+        const language = languageCode === 'es'
             ? 'espanhol'
-            : ENGLISH_COURSE_IDS.has(course.id)
+            : languageCode === 'en'
                 ? 'ingles'
                 : 'portugues';
         const basePath = course.courseLevel
@@ -1087,9 +1096,10 @@
                 const alias = COURSE_PATH_ALIASES[id];
                 const directory = alias ? alias.directory : id.replace(/_/g, '-');
                 const file = alias ? alias.file : directory;
-                const language = course.language === 'es'
+                const languageCode = getCourseLanguage(course);
+                const language = languageCode === 'es'
                     ? 'espanhol'
-                    : ENGLISH_COURSE_IDS.has(id)
+                    : languageCode === 'en'
                         ? 'ingles'
                         : 'portugues';
                 if (level === 'graduacao') dataPath = `${language}/graduacao/${directory}/${file}-data.json`;

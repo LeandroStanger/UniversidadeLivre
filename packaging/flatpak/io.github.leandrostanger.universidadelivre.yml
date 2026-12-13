@@ -34,6 +34,7 @@ modules:
       - install -Dm644 desktop-preload.cjs /app/main/app/desktop/preload.cjs
       - install -Dm644 auditorio.js /app/main/app/auditorio/auditorio.js
       - install -Dm644 youtube-description.php /app/main/resources/api/youtube-description.php
+      - install -Dm644 typing-progress.php /app/main/resources/api/typing-progress.php
       - install -Dm755 php/php /app/main/resources/php/php
       - cp -a php/licenses /app/main/resources/php/
       - install -Dm755 run.sh /app/bin/universidade-livre
@@ -69,6 +70,9 @@ modules:
       - type: file
         path: ../../api/youtube-description.php
         dest-filename: youtube-description.php
+      - type: file
+        path: ../../api/typing-progress.php
+        dest-filename: typing-progress.php
       - type: file
         path: ../../auditorio/auditorio.js
         dest-filename: auditorio.js

@@ -1,0 +1,2362 @@
+{
+  "lessons": [
+    {
+      "id": 0,
+      "title": "Fila base 1",
+      "description": "A S D K L Ñ",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "Aquí empieza la primera lección. Fíjese en los errores para no repetirlos. En esta lección aprenderá las teclas a, s, d, k, l, ñ",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "a",
+          "description": "Pulse la tecla 'a' con el dedo meñique de la mano izquierda",
+          "repetitions": 1
+        },
+        {
+          "id": 2,
+          "text": "ñ",
+          "description": "No olvide colocar los dedos sobre la línea base y los pulgares sobre la barra espaciadora. Debe acostumbrarse a adoptar la posición correcta en todas las sesiones. Pulse la tecla 'ñ' con el dedo meñique de la mano derecha",
+          "repetitions": 1
+        },
+        {
+          "id": 3,
+          "text": "sl",
+          "description": "Mire la pantalla y no el teclado. Pulse la tecla 's' con el dedo anular de la mano izquierda y la tecla 'l' con el de la mano derecha",
+          "repetitions": 1
+        },
+        {
+          "id": 4,
+          "text": "aaa ñññ aña ñañ",
+          "description": "Ahora vamos a hacer unos ejercicios con estas 4 letras en el orden correcto. Si hay algún error en la línea habrá que repetirla. No se impaciente si no sale bien a la primera. Recuerde pulsar la barra espaciadora entre palabras",
+          "repetitions": 1
+        },
+        {
+          "id": 5,
+          "text": "sss lll sls lsl",
+          "description": "Ahora vamos a hacer unos ejercicios con estas 4 letras en el orden correcto. Si hay algún error en la línea habrá que repetirla. No se impaciente si no sale bien a la primera. Recuerde pulsar la barra espaciadora entre palabras",
+          "repetitions": 1
+        },
+        {
+          "id": 6,
+          "text": "añsl ñals",
+          "description": "Ahora vamos a hacer unos ejercicios con estas 4 letras en el orden correcto. Si hay algún error en la línea habrá que repetirla. No se impaciente si no sale bien a la primera. Recuerde pulsar la barra espaciadora entre palabras",
+          "repetitions": 1
+        },
+        {
+          "id": 7,
+          "text": "slña lsañ",
+          "description": "Ahora vamos a hacer unos ejercicios con estas 4 letras en el orden correcto. Si hay algún error en la línea habrá que repetirla. No se impaciente si no sale bien a la primera. Recuerde pulsar la barra espaciadora entre palabras",
+          "repetitions": 1
+        },
+        {
+          "id": 8,
+          "text": "dk",
+          "description": "Ahora vamos a añadir dos teclas para los dedos corazón; con la mano izquierda la tecla 'd' y con la derecha la 'k'",
+          "repetitions": 1
+        },
+        {
+          "id": 9,
+          "text": "ddd kkk dkd kdk",
+          "description": "No olvide que la barra espaciadora se pulsa con el dedo pulgar de la mano contraria a la última tecla pulsada",
+          "repetitions": 1
+        },
+        {
+          "id": 10,
+          "text": "asd dsa klñ ñlk",
+          "description": "No olvide que la barra espaciadora se pulsa con el dedo pulgar de la mano contraria a la última tecla pulsada",
+          "repetitions": 1
+        },
+        {
+          "id": 11,
+          "text": "adkñ sdkl",
+          "description": "Los dedos deben volver a su posición después de pulsar cada tecla",
+          "repetitions": 1
+        },
+        {
+          "id": 12,
+          "text": "dañk dslk",
+          "description": "Los dedos deben volver a su posición después de pulsar cada tecla",
+          "repetitions": 1
+        },
+        {
+          "id": 13,
+          "text": "adñk dakñ",
+          "description": "Los dedos deben volver a su posición después de pulsar cada tecla",
+          "repetitions": 1
+        },
+        {
+          "id": 14,
+          "text": "lksd klds",
+          "description": "Pulse las teclas con los dedos correctos, aunque ahora le parezca que es más lento",
+          "repetitions": 1
+        },
+        {
+          "id": 15,
+          "text": "añsldk ñalskd",
+          "description": "Pulse las teclas con los dedos correctos, aunque ahora le parezca que es más lento",
+          "repetitions": 1
+        },
+        {
+          "id": 16,
+          "text": "asdklñ ñlkdsa",
+          "description": "Ahora los ejercicios hay que repetirlos 2 veces sin errores para poder pasar al siguiente",
+          "repetitions": 2
+        },
+        {
+          "id": 17,
+          "text": "añsldk kdlsña",
+          "description": "Ahora los ejercicios hay que repetirlos 2 veces sin errores para poder pasar al siguiente",
+          "repetitions": 2
+        },
+        {
+          "id": 18,
+          "text": "dkslañ ñalskd",
+          "description": "No se impaciente. No corra",
+          "repetitions": 2
+        },
+        {
+          "id": 19,
+          "text": "",
+          "description": "Ya ha terminado la primera lección y ha hecho los primeros ejercicios",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "title": "Fila base 2",
+      "description": "A S D F G H J K L Ñ",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "Aquí empieza la segunda lección. Vamos a aprender el resto de la línea base y hacer una serie de ejercicios con ella. Recuerde que no debe mirar el teclado, sino la pantalla de su ordenador",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "f",
+          "description": "Pulse la tecla 'f' con el dedo índice de la mano izquierda",
+          "repetitions": 1
+        },
+        {
+          "id": 2,
+          "text": "fj",
+          "description": "Pulse la tecla 'f' con el dedo índice de la mano izquierda y la tecla 'j' con el de la mano derecha",
+          "repetitions": 1
+        },
+        {
+          "id": 3,
+          "text": "fff jjj fjf jfj",
+          "description": "Debe realizar cada ejercicio dos veces sin errores para poder pasar al siguiente ejercicio",
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "asdf ñlkj",
+          "description": "Debe realizar cada ejercicio dos veces sin errores para poder pasar al siguiente ejercicio",
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "fdsa jklñ",
+          "description": "Vigile la posición de los dedos al terminar cada pulsación",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "afjñ ljsf fdjk",
+          "description": "Vigile la posición de los dedos al terminar cada pulsación",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "fñja djkf jslf",
+          "description": "¿Está pulsando la barra espaciadora con el pulgar adecuado?",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "añsldkfj ñalskdjf",
+          "description": "¿Está pulsando la barra espaciadora con el pulgar adecuado?",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "jfkdlsña fjdkslañ",
+          "description": "No mire el teclado, sólo la pantalla de su ordenador",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "gh",
+          "description": "Dos teclas más para los mismos dedos. Con el índice de la mano izquierda la tecla 'g' y con el de la mano derecha la 'h'",
+          "repetitions": 1
+        },
+        {
+          "id": 11,
+          "text": "ggg hhh ghg hgh",
+          "description": "Recuerde que debe mantener la postura correcta. La espalda recta, las manos sobre la línea base y los pulgares sobre la barra espaciadora. Continúe con más ejercicios...",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "gjfh hfjg gkhd dhkg",
+          "description": "Recuerde que debe mantener la postura correcta. La espalda recta, las manos sobre la línea base y los pulgares sobre la barra espaciadora. Continúe con más ejercicios...",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "añsldkfjgh hgjfkdlsña",
+          "description": "Desplace sólo los dedos índices, no toda la mano",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": "ghfjdkslañ ñalskdjfhg",
+          "description": "Desplace sólo los dedos índices, no toda la mano",
+          "repetitions": 2
+        },
+        {
+          "id": 15,
+          "text": "´",
+          "description": "Otra tecla de esta línea '´'. Se pulsa con el dedo meñique de la mano derecha, igual que la tecla 'ñ', pero recuerde que no debe desplazar la mano, sólo el dedo",
+          "repetitions": 1
+        },
+        {
+          "id": 16,
+          "text": "añ´ sl´ dk´ fj´ gh´",
+          "description": "Otra tecla de esta línea '´'. Se pulsa con el dedo meñique de la mano derecha, igual que la tecla 'ñ', pero recuerde que no debe desplazar la mano, sólo el dedo",
+          "repetitions": 1
+        },
+        {
+          "id": 17,
+          "text": "ña´ ls´ kd´ jf´ hg´",
+          "description": "Otra tecla de esta línea '´'. Se pulsa con el dedo meñique de la mano derecha, igual que la tecla 'ñ', pero recuerde que no debe desplazar la mano, sólo el dedo",
+          "repetitions": 1
+        },
+        {
+          "id": 18,
+          "text": "çÇ",
+          "description": "Otra tecla de esta línea base sería 'ç'. Se pulsa con el dedo meñique de la mano derecha, debiendo tener pulsada la tecla SHIFT si quiere pulsarla en mayúsculas 'Ç'",
+          "repetitions": 1
+        },
+        {
+          "id": 19,
+          "text": "´ña ´lsç ´kd ´jf ´hg",
+          "description": "Los dedos deben volver a la línea base después de pulsar cada tecla",
+          "repetitions": 1
+        },
+        {
+          "id": 20,
+          "text": "´añ ´sl ´dk ´fj ´ghç",
+          "description": "Los dedos deben volver a la línea base después de pulsar cada tecla",
+          "repetitions": 1
+        },
+        {
+          "id": 21,
+          "text": "as ñl lñ sa",
+          "description": "Y ahora unos ejercicios de repaso de las dos primeras lecciones",
+          "repetitions": 2
+        },
+        {
+          "id": 22,
+          "text": "adgjl´ ñkhfs",
+          "description": "Y ahora unos ejercicios de repaso de las dos primeras lecciones",
+          "repetitions": 2
+        },
+        {
+          "id": 23,
+          "text": "sfhkñ ´ljgda",
+          "description": "No olvide todas las indicaciones que le damos a lo largo de la lección",
+          "repetitions": 2
+        },
+        {
+          "id": 24,
+          "text": "slañ ñasl aghñ",
+          "description": "No olvide todas las indicaciones que le damos a lo largo de la lección",
+          "repetitions": 2
+        },
+        {
+          "id": 25,
+          "text": "fñjaç ajñfç gjhf",
+          "description": "¿Están los pulgares en su posición?",
+          "repetitions": 2
+        },
+        {
+          "id": 26,
+          "text": "asdfghjklñ´ç ´ñlkjhgfdsaç",
+          "description": "Recuerde tener las manos en una posición relajada",
+          "repetitions": 2
+        },
+        {
+          "id": 27,
+          "text": "asdsa ´ñlklñ´",
+          "description": "Recuerde tener las manos en una posición relajada",
+          "repetitions": 2
+        },
+        {
+          "id": 28,
+          "text": "",
+          "description": "¡Enhorabuena! Ha acabado la segunda lección",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Fila dominante 1",
+      "description": "Q W E I O P",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "Aquí empieza la tercera lección. Vamos a empezar con la línea dominante, que es como se llama a la que está sobre la línea base",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "qp",
+          "description": "Pulse la tecla 'q' con el dedo meñique de la mano izquierda y la 'p' con el de la mano derecha",
+          "repetitions": 1
+        },
+        {
+          "id": 2,
+          "text": "qqq ppp qpq pqp",
+          "description": "Teclee dos veces correctamente",
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "wo",
+          "description": "Ahora pulse la tecla 'w' con el dedo anular de la mano izquierda y la 'o' con el de la mano derecha",
+          "repetitions": 1
+        },
+        {
+          "id": 4,
+          "text": "www ooo wow owo",
+          "description": "Ahora pulse la tecla 'w' con el dedo anular de la mano izquierda y la 'o' con el de la mano derecha",
+          "repetitions": 1
+        },
+        {
+          "id": 5,
+          "text": "qwop powq",
+          "description": "Y ahora unos ejercicios con las cuatro primeras teclas de esta línea",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "qpwo pqow",
+          "description": "Y ahora unos ejercicios con las cuatro primeras teclas de esta línea",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "wopq qpow",
+          "description": "Ya debe adoptar automáticamente la postura correcta",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "owqp pqwo",
+          "description": "Ya debe adoptar automáticamente la postura correcta",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "ei",
+          "description": "Dos teclas más para los dedos corazón. Con la izquierda la tecla 'e' y con la derecha la tecla 'i'",
+          "repetitions": 1
+        },
+        {
+          "id": 10,
+          "text": "eee iii eie iei",
+          "description": "Dos teclas más para los dedos corazón. Con la izquierda la tecla 'e' y con la derecha la tecla 'i'",
+          "repetitions": 1
+        },
+        {
+          "id": 11,
+          "text": "qwe ewq iop poi",
+          "description": "No olvide la posición de los pulgares sobre la barra espaciadora y el resto de los dedos sobre la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "qpwoei ieowpq",
+          "description": "No olvide la posición de los pulgares sobre la barra espaciadora y el resto de los dedos sobre la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "qiepow wopeiq",
+          "description": "No desplace toda la mano, sólo los dedos que van a pulsar",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": "eiwoqp pqowie",
+          "description": "No desplace toda la mano, sólo los dedos que van a pulsar",
+          "repetitions": 2
+        },
+        {
+          "id": 15,
+          "text": "qw ew io po pq ow ie",
+          "description": "No olvide que la barra espaciadora se pulsa con el dedo pulgar de la mano contraria a la última tecla pulsada",
+          "repetitions": 2
+        },
+        {
+          "id": 16,
+          "text": "ei wo qp op oi we wq",
+          "description": "No olvide que la barra espaciadora se pulsa con el dedo pulgar de la mano contraria a la última tecla pulsada",
+          "repetitions": 2
+        },
+        {
+          "id": 17,
+          "text": "qiwoep epwoqi",
+          "description": "No mire al teclado. Sólo debe mirar la pantalla",
+          "repetitions": 2
+        },
+        {
+          "id": 18,
+          "text": "peowiq iqowpe",
+          "description": "No mire al teclado. Sólo debe mirar la pantalla",
+          "repetitions": 2
+        },
+        {
+          "id": 19,
+          "text": "qweiop poiewq",
+          "description": "No se precipite. No corra. Ya alcanzará velocidad a su debido tiempo. Ahora concéntrese en hacer los ejercicios bien",
+          "repetitions": 2
+        },
+        {
+          "id": 20,
+          "text": "pq wo ie wo pq",
+          "description": "No se precipite. No corra. Ya alcanzará velocidad a su debido tiempo. Ahora concéntrese en hacer los ejercicios bien",
+          "repetitions": 2
+        },
+        {
+          "id": 21,
+          "text": "",
+          "description": "¡Enhorabuena! Ha acabado la tercera lección",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Fila dominante 2",
+      "description": "Q W E R T Y I O P",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "En esta lección vamos a aprender el resto de la línea dominante y haremos ejercicios con las dos líneas que ya conocemos",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "ru",
+          "description": "Pulse la tecla 'r' con el dedo índice de la mano izquierda y la tecla 'u' con el de la mano derecha",
+          "repetitions": 1
+        },
+        {
+          "id": 2,
+          "text": "rrr uuu rur uru",
+          "description": "Pulse la tecla 'r' con el dedo índice de la mano izquierda y la tecla 'u' con el de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "qpwoeiru",
+          "description": "Y ahora con las demás teclas que ya conocemos en esta línea",
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "pqowieur",
+          "description": "Y ahora con las demás teclas que ya conocemos en esta línea",
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "rq up rw uo re ui",
+          "description": "Y ahora con las demás teclas que ya conocemos en esta línea",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "iu er ou wr pu qr",
+          "description": "Asegúrese de que está pulsando con los dedos correctos",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "t",
+          "description": "Con el dedo índice de la mano izquierda pulse la tecla 't'",
+          "repetitions": 1
+        },
+        {
+          "id": 8,
+          "text": "y",
+          "description": "Con el dedo índice de la mano derecha pulse la tecla 'y'",
+          "repetitions": 1
+        },
+        {
+          "id": 9,
+          "text": "qwertyuiop poiuytrewq",
+          "description": "Ahora unos ejercicios",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "qpwo eiru tyru",
+          "description": "Asegúrese de pulsar las teclas con los dedos correctos",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "ytur ieow pqow",
+          "description": "No olvide no desplazar las manos sino los dedos",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "ptqy orwu ieei",
+          "description": "Después de cada pulsación los dedos deben volver a su posición correcta",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "`",
+          "description": "Con el dedo meñique de la mano derecha pulse la tecla '`' que se indica y después la barra espaciadora para que aparezca la tilde, ya que se trata de una tecla muerta ya que necesita otra tecla para aparecer",
+          "repetitions": 1
+        },
+        {
+          "id": 14,
+          "text": "+",
+          "description": "Con el mismo dedo pulse la tecla '+'",
+          "repetitions": 1
+        },
+        {
+          "id": 15,
+          "text": "*",
+          "description": "Ahora vamos a utilizar la tecla SHIFT o mayúsculas. Pulse SHIFT con el dedo meñique izquierdo y la tecla '*' con el dedo meñique derecho",
+          "repetitions": 1
+        },
+        {
+          "id": 16,
+          "text": "^",
+          "description": "Recuerde que la tecla SHIFT se pulsa con la mano contraria a la que va a pulsar la tecla principal y con los dedos meñiques. Con los mismos dedos y manos ahora pulse la tecla '^' y la barra espaciadora",
+          "repetitions": 1
+        },
+        {
+          "id": 17,
+          "text": "`^+`*`+^^ `+*``",
+          "description": "Siguiendo las instrucciones anteriores haga los ejercicios siguientes",
+          "repetitions": 1
+        },
+        {
+          "id": 18,
+          "text": "qp+` wo+` ei+`+ ru` ty`",
+          "description": "No se impaciente. Este ejercicio es complicado si se intenta hacer deprisa y sencillo si se hace relajadamente",
+          "repetitions": 1
+        },
+        {
+          "id": 19,
+          "text": "^* *^ p*p p^p",
+          "description": "No se impaciente. Este ejercicio es complicado si se intenta hacer deprisa y sencillo si se hace relajadamente",
+          "repetitions": 1
+        },
+        {
+          "id": 20,
+          "text": "qpqñ ñqpa q*^a",
+          "description": "Ahora ya conoce dos líneas completas. Los siguientes ejercicios deben considerarse como un repaso de las cuatro lecciones que lleva hasta el momento. Empezaremos con los meñiques",
+          "repetitions": 2
+        },
+        {
+          "id": 21,
+          "text": "ñapq^ *ç aç qp^",
+          "description": "Ahora ya conoce dos líneas completas. Los siguientes ejercicios deben considerarse como un repaso de las cuatro lecciones que lleva hasta el momento. Empezaremos con los meñiques",
+          "repetitions": 2
+        },
+        {
+          "id": 22,
+          "text": "slwo owls swol",
+          "description": "Con los anulares",
+          "repetitions": 2
+        },
+        {
+          "id": 23,
+          "text": "deki edik eidk",
+          "description": "Con los dedos corazón",
+          "repetitions": 2
+        },
+        {
+          "id": 24,
+          "text": "frju rfuj rufj",
+          "description": "Con los dedos índice",
+          "repetitions": 1
+        },
+        {
+          "id": 25,
+          "text": "frjugthy hgjfuryt",
+          "description": "Con los dedos índice",
+          "repetitions": 2
+        },
+        {
+          "id": 26,
+          "text": "jfhguryt fjghruty",
+          "description": "Con los dedos índice",
+          "repetitions": 3
+        },
+        {
+          "id": 27,
+          "text": "qwert poiuy",
+          "description": "Y con todos...",
+          "repetitions": 2
+        },
+        {
+          "id": 28,
+          "text": "trewq yuiop",
+          "description": "Y con todos...",
+          "repetitions": 2
+        },
+        {
+          "id": 29,
+          "text": "aqwedsa",
+          "description": "Pulse con los dedos correctos cada tecla",
+          "repetitions": 3
+        },
+        {
+          "id": 30,
+          "text": "ñ^`poiklñ",
+          "description": "Pulse con los dedos correctos cada tecla",
+          "repetitions": 3
+        },
+        {
+          "id": 31,
+          "text": "asdewqa",
+          "description": "Después de cada pulsación deben volver los dedos a su posición en la línea base",
+          "repetitions": 3
+        },
+        {
+          "id": 32,
+          "text": "ñlkiop´`^ñ",
+          "description": "Después de cada pulsación deben volver los dedos a su posición en la línea base",
+          "repetitions": 3
+        },
+        {
+          "id": 33,
+          "text": "ñlkiopñ",
+          "description": "Los pulgares deben estar sobre la barra espaciadora",
+          "repetitions": 3
+        },
+        {
+          "id": 34,
+          "text": "frtgf jhyuj",
+          "description": "Los pulgares deben estar sobre la barra espaciadora",
+          "repetitions": 3
+        },
+        {
+          "id": 35,
+          "text": "fgtrf juyhj",
+          "description": "Los pulgares deben estar sobre la barra espaciadora",
+          "repetitions": 3
+        },
+        {
+          "id": 36,
+          "text": "aqwertgfdsa",
+          "description": "No mire el teclado",
+          "repetitions": 3
+        },
+        {
+          "id": 37,
+          "text": "`´poiuyhjklñ`",
+          "description": "No tenga prisa",
+          "repetitions": 3
+        },
+        {
+          "id": 38,
+          "text": "asdfgtrewqa",
+          "description": "No tenga prisa",
+          "repetitions": 3
+        },
+        {
+          "id": 39,
+          "text": "+ñlkjhyuiop`",
+          "description": "Coloque el cuerpo en la posición correcta",
+          "repetitions": 2
+        },
+        {
+          "id": 40,
+          "text": "aqñp swlo deki frik",
+          "description": "Coloque el cuerpo en la posición correcta",
+          "repetitions": 2
+        },
+        {
+          "id": 41,
+          "text": "jtuyth aqñp",
+          "description": "Las palmas de las manos no deben apoyarse sobre la mesa o el teclado",
+          "repetitions": 2
+        },
+        {
+          "id": 42,
+          "text": "heigwoñ frt",
+          "description": "Las palmas de las manos no deben apoyarse sobre la mesa o el teclado",
+          "repetitions": 2
+        },
+        {
+          "id": 43,
+          "text": "huij dert",
+          "description": "No cruce las piernas; evitará entumecimiento de los miembros",
+          "repetitions": 2
+        },
+        {
+          "id": 44,
+          "text": "parque parada",
+          "description": "Ahora vamos a formar palabras",
+          "repetitions": 2
+        },
+        {
+          "id": 45,
+          "text": "golpea porque",
+          "description": "Ahora vamos a formar palabras",
+          "repetitions": 2
+        },
+        {
+          "id": 46,
+          "text": "perito joyero",
+          "description": "Recuerde que la posición de las manos es curvada y rozando levemente las teclas de la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 47,
+          "text": "pleura dedo",
+          "description": "Recuerde que la posición de las manos es curvada y rozando levemente las teclas de la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 48,
+          "text": "pelota tres",
+          "description": "Los pulgares deben estar sobre la barra espaciadora",
+          "repetitions": 2
+        },
+        {
+          "id": 49,
+          "text": "aquelarre",
+          "description": "Los pulgares deben estar sobre la barra espaciadora",
+          "repetitions": 2
+        },
+        {
+          "id": 50,
+          "text": "deseado supuesto",
+          "description": "No mire el teclado",
+          "repetitions": 2
+        },
+        {
+          "id": 51,
+          "text": "aislado huido",
+          "description": "No mire el teclado",
+          "repetitions": 2
+        },
+        {
+          "id": 52,
+          "text": "fragua seguir",
+          "description": "A estas alturas del curso ya debe tener los hábitos correctos. Si no es así sería aconsejable repasar la lección para principiantes",
+          "repetitions": 2
+        },
+        {
+          "id": 53,
+          "text": "fresa querido",
+          "description": "A estas alturas del curso ya debe tener los hábitos correctos. Si no es así sería aconsejable repasar la lección para principiantes",
+          "repetitions": 2
+        },
+        {
+          "id": 54,
+          "text": "",
+          "description": "¡Enhorabuena! Ha acabado la cuarta lección",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Fila inferior 1",
+      "description": "Z - X . C ,",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "Vamos a comenzar con la línea inferior. Ya conoce el método y le será muy fácil esta quinta lección.",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "z-",
+          "description": "Pulse 'z' con el dedo meñique de la mano izquierda y la tecla '-' con el de la mano derecha",
+          "repetitions": 1
+        },
+        {
+          "id": 2,
+          "text": "zzz --- z-z -z-",
+          "description": "Pulse 'z' con el dedo meñique de la mano izquierda y la tecla '-' con el de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "x.",
+          "description": "Pulse la tecla 'x' con el dedo anular de la mano izquierda y la tecla '.' con el de la mano derecha",
+          "repetitions": 1
+        },
+        {
+          "id": 4,
+          "text": "xxx ... x.x .x.",
+          "description": "Pulse la tecla 'x' con el dedo anular de la mano izquierda y la tecla '.' con el de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "zx.- -.xz",
+          "description": "Después de cada pulsación en la fila inferior los dedos deben volver a su tecla de la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "c,",
+          "description": "Pulse la tecla 'c' con el dedo corazón de la mano izquierda y la tecla ',' con el de la mano derecha",
+          "repetitions": 1
+        },
+        {
+          "id": 7,
+          "text": "ccc ,,, c,c ,c,",
+          "description": "Pulse la tecla 'c' con el dedo corazón de la mano izquierda y la tecla ',' con el de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "zxc cxz -., ,.-",
+          "description": "Los dedos son los que se desplazan no las manos",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "z-x.c, ,c.x-z",
+          "description": "Los dedos son los que se desplazan no las manos",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "zzxxcc ,,..--",
+          "description": "Los pulgares deben estar sobre la barra espaciadora",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "--..,, ccxxzz",
+          "description": "Los pulgares deben estar sobre la barra espaciadora",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "z, .x c-",
+          "description": "No olvide que la barra espaciadora se pulsa con el dedo pulgar de la mano contraria a la última tecla pulsada",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": ",z x. -c",
+          "description": "No olvide que la barra espaciadora se pulsa con el dedo pulgar de la mano contraria a la última tecla pulsada",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": "cc,, -- zz",
+          "description": "¿Está colocando los dedos en su sitio después de cada pulsación?",
+          "repetitions": 2
+        },
+        {
+          "id": 15,
+          "text": "z x c , . -",
+          "description": "¿Está colocando los dedos en su sitio después de cada pulsación?",
+          "repetitions": 2
+        },
+        {
+          "id": 16,
+          "text": "- . , c x z",
+          "description": "Lea todas las explicaciones y consejos que aparecen en las lecciones",
+          "repetitions": 2
+        },
+        {
+          "id": 17,
+          "text": "",
+          "description": "¡Enhorabuena! Ha acabado la quinta lección",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Fila inferior 2",
+      "description": "Z - X . C , V M B N",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "Con esta lección completaremos la línea inferior. Después deberá hacer unos ejercicios con todas las teclas que conoce",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "v",
+          "description": "Pulse la tecla 'v' con el dedo índice de la mano izquierda",
+          "repetitions": 1
+        },
+        {
+          "id": 2,
+          "text": "m",
+          "description": "A continuación la tecla 'm' con el dedo índice de la mano derecha",
+          "repetitions": 1
+        },
+        {
+          "id": 3,
+          "text": "vvv mmm vmv mvm",
+          "description": "A continuación la tecla 'm' con el dedo índice de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "bn",
+          "description": "Ahora con los mismos dedos pulse con la izquierda la tecla 'b' y con la derecha la tecla 'n'",
+          "repetitions": 1
+        },
+        {
+          "id": 5,
+          "text": "bbb nnn bnb nbn",
+          "description": "Ahora con los mismos dedos pulse con la izquierda la tecla 'b' y con la derecha la tecla 'n'",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "zxcvbnm,.-",
+          "description": "Unos ejercicios con toda la línea",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "-.,mnbvcxz",
+          "description": "Unos ejercicios con toda la línea",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "z- x. c, vm bn",
+          "description": "No olvide todos los hábitos que debe haber adquirido en las lecciones anteriores. De cualquier manera se los iremos recordando en esta lección",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "-z .x ,c mv nb",
+          "description": "No olvide todos los hábitos que debe haber adquirido en las lecciones anteriores. De cualquier manera se los iremos recordando en esta lección",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "bn vm c, x. z-",
+          "description": "No olvide que la barra espaciadora se pulsa con el dedo pulgar de la mano contraria a la última tecla pulsada",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "nb mv ,c .x -z",
+          "description": "No olvide que la barra espaciadora se pulsa con el dedo pulgar de la mano contraria a la última tecla pulsada",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "znxmc,v.b-",
+          "description": "La espalda debe estar recta y las piernas sin cruzar",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "-b.v,cmxnz",
+          "description": "La espalda debe estar recta y las piernas sin cruzar",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": ";",
+          "description": "Quedan sólo tres teclas de esta línea, para las cuales hay que pulsar la tecla SHIFT (mayúsculas) con el dedo meñique de la mano izquierda. Pulse a continuación ';' con el dedo corazón de la mano derecha",
+          "repetitions": 1
+        },
+        {
+          "id": 15,
+          "text": ":_",
+          "description": "Sin soltar la tecla SHIFT pulse la tecla ':' con el dedo índice y la tecla '_' con el dedo meñique",
+          "repetitions": 1
+        },
+        {
+          "id": 16,
+          "text": ";:_:_; __:;",
+          "description": "Sin soltar la tecla SHIFT pulse la tecla ':' con el dedo índice y la tecla '_' con el dedo meñique",
+          "repetitions": 1
+        },
+        {
+          "id": 17,
+          "text": "zxcvb -.,mn",
+          "description": "Ahora unos ejercicios de repaso con las tres líneas completas",
+          "repetitions": 2
+        },
+        {
+          "id": 18,
+          "text": "bvcxz nm,.-",
+          "description": "Ahora unos ejercicios de repaso con las tres líneas completas",
+          "repetitions": 2
+        },
+        {
+          "id": 19,
+          "text": "azxcvbv",
+          "description": "La pulsación en la línea inferior se hace desplazando el dedo correspondiente y volviéndolo a su posición en la línea base",
+          "repetitions": 3
+        },
+        {
+          "id": 20,
+          "text": "ñ-.,mnm",
+          "description": "La pulsación en la línea inferior se hace desplazando el dedo correspondiente y volviéndolo a su posición en la línea base",
+          "repetitions": 3
+        },
+        {
+          "id": 21,
+          "text": "asdcxza",
+          "description": "Mantenga los pulgares sobre la barra espaciadora",
+          "repetitions": 3
+        },
+        {
+          "id": 22,
+          "text": "ñlk,.-ñ",
+          "description": "Mantenga los pulgares sobre la barra espaciadora",
+          "repetitions": 3
+        },
+        {
+          "id": 23,
+          "text": "azxcvbv ñ-.,mnm",
+          "description": "Las manos deben rozar levemente las teclas de la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 24,
+          "text": "asdcxza ñlk,.-ñ",
+          "description": "Las manos deben rozar levemente las teclas de la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 25,
+          "text": "bvcxza",
+          "description": "No se impaciente. No importa que lo haga despacio. Lo importante es que lo haga bien y correctamente. La velocidad ya vendrá sola",
+          "repetitions": 3
+        },
+        {
+          "id": 26,
+          "text": "nm,.-ñ",
+          "description": "No se impaciente. No importa que lo haga despacio. Lo importante es que lo haga bien y correctamente. La velocidad ya vendrá sola",
+          "repetitions": 3
+        },
+        {
+          "id": 27,
+          "text": "azxcvbgfdsa",
+          "description": "No se impaciente. No importa que lo haga despacio. Lo importante es que lo haga bien y correctamente. La velocidad ya vendrá sola",
+          "repetitions": 3
+        },
+        {
+          "id": 28,
+          "text": ";-.,mnhjklñ;",
+          "description": "No se impaciente. No importa que lo haga despacio. Lo importante es que lo haga bien y correctamente. La velocidad ya vendrá sola",
+          "repetitions": 3
+        },
+        {
+          "id": 29,
+          "text": "azxcvbgfdsa ;-.,mnhjklñ;",
+          "description": "Recuerde que cada pulsación se hace con el dedo correspondiente",
+          "repetitions": 2
+        },
+        {
+          "id": 30,
+          "text": "azqhny sxwjmu dcek,i fvrl.o gbtñ-p ;`",
+          "description": "Recuerde que cada pulsación se hace con el dedo correspondiente",
+          "repetitions": 2
+        },
+        {
+          "id": 31,
+          "text": "qazwsx edcrfv tgbyhn ujmik, ol.pñ-;`",
+          "description": "Recuerde que cada pulsación se hace con el dedo correspondiente",
+          "repetitions": 2
+        },
+        {
+          "id": 32,
+          "text": "bravo pueblo",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 33,
+          "text": "hacienda comenzar",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 34,
+          "text": "sobrepasa empresa",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 35,
+          "text": "velocidad nuevos",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 36,
+          "text": "juncos flacos",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 37,
+          "text": "especie modelo",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 38,
+          "text": "cuadrado circulo",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 39,
+          "text": "siempre factura",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 40,
+          "text": "frente parcela",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 41,
+          "text": "teclado nuestro",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 42,
+          "text": "cantante señala",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 43,
+          "text": "tanto gentil",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 44,
+          "text": "ventaja acuerdo",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 45,
+          "text": "notario amigo",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 46,
+          "text": "aprender infeliz",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 47,
+          "text": "sonoras mucho",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 48,
+          "text": "ordenador sencillo",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 49,
+          "text": "inclinada hombre",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 50,
+          "text": "pasamontañas",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 51,
+          "text": "antonio bosque",
+          "description": "Ahora algunas palabras con las tres líneas",
+          "repetitions": 2
+        },
+        {
+          "id": 52,
+          "text": "después balcón",
+          "description": "Algunas palabras con tilde. Pulse la tilde y después la letra correspondiente",
+          "repetitions": 2
+        },
+        {
+          "id": 53,
+          "text": "será esdrújula",
+          "description": "Algunas palabras con tilde. Pulse la tilde y después la letra correspondiente",
+          "repetitions": 2
+        },
+        {
+          "id": 54,
+          "text": "señoría aguijón",
+          "description": "Algunas palabras con tilde. Pulse la tilde y después la letra correspondiente",
+          "repetitions": 2
+        },
+        {
+          "id": 55,
+          "text": "lección más",
+          "description": "Algunas palabras con tilde. Pulse la tilde y después la letra correspondiente",
+          "repetitions": 2
+        },
+        {
+          "id": 56,
+          "text": "",
+          "description": "¡Enhorabuena! Ha acabado la sexta lección",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Fila de números",
+      "description": "1 2 3 4 5 6 7 8 9 0",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "En esta lección vamos a utilizar la línea de números.",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "12",
+          "description": "Con la mano izquierda vamos a pulsar los dos primeros números '1' y '2', pulsando con el dedo meñique el '1' y con el dedo anular el '2'",
+          "repetitions": 1
+        },
+        {
+          "id": 2,
+          "text": "345",
+          "description": "Con el dedo corazón se pulsa el '3', y con el dedo índice el '4' y el '5'",
+          "repetitions": 1
+        },
+        {
+          "id": 3,
+          "text": "12345",
+          "description": "Con el dedo corazón se pulsa el '3', y con el dedo índice el '4' y el '5'",
+          "repetitions": 1
+        },
+        {
+          "id": 4,
+          "text": "54321",
+          "description": "Con el dedo corazón se pulsa el '3', y con el dedo índice el '4' y el '5'",
+          "repetitions": 1
+        },
+        {
+          "id": 5,
+          "text": "12345 54321",
+          "description": "Con el dedo corazón se pulsa el '3', y con el dedo índice el '4' y el '5'",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "09",
+          "description": "Ahora vamos a practicar con los dedos de la mano derecha, vamos a pulsar el '0' y el '9' con los dedos meñique y anular respectivamente",
+          "repetitions": 1
+        },
+        {
+          "id": 7,
+          "text": "876",
+          "description": "Con el dedo corazón pulsaremos el '8' y con el índice el '7' y el '6'",
+          "repetitions": 1
+        },
+        {
+          "id": 8,
+          "text": "09876",
+          "description": "Con el dedo corazón pulsaremos el '8' y con el índice el '7' y el '6'",
+          "repetitions": 1
+        },
+        {
+          "id": 9,
+          "text": "67890",
+          "description": "Con el dedo corazón pulsaremos el '8' y con el índice el '7' y el '6'",
+          "repetitions": 1
+        },
+        {
+          "id": 10,
+          "text": "09876 67890",
+          "description": "Con el dedo corazón pulsaremos el '8' y con el índice el '7' y el '6'",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "1234567890",
+          "description": "Ahora utilizaremos ambas manos, recordando que cada dedo índice sirve para dos números",
+          "repetitions": 1
+        },
+        {
+          "id": 12,
+          "text": "0987654321",
+          "description": "Ahora utilizaremos ambas manos, recordando que cada dedo índice sirve para dos números",
+          "repetitions": 1
+        },
+        {
+          "id": 13,
+          "text": "1234567890",
+          "description": "Ahora utilizaremos ambas manos, recordando que cada dedo índice sirve para dos números",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": "0987654321",
+          "description": "Ahora utilizaremos ambas manos, recordando que cada dedo índice sirve para dos números",
+          "repetitions": 2
+        },
+        {
+          "id": 15,
+          "text": "135 680",
+          "description": "Recuerde que la posición de los dedos debe ser en la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 16,
+          "text": "24 79",
+          "description": "Recuerde que la posición de los dedos debe ser en la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 17,
+          "text": "135680",
+          "description": "Recuerde que la posición de los dedos debe ser en la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 18,
+          "text": "103856",
+          "description": "Recuerde que la posición de los dedos debe ser en la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 19,
+          "text": "258017",
+          "description": "Recuerde que la posición de los dedos debe ser en la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 20,
+          "text": "5647382910",
+          "description": "Recuerde que la posición de los dedos debe ser en la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 21,
+          "text": "0192837465",
+          "description": "Recuerde que la posición de los dedos debe ser en la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 22,
+          "text": "6574839201",
+          "description": "Recuerde que la posición de los dedos debe ser en la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 23,
+          "text": "1029384756",
+          "description": "Recuerde que la posición de los dedos debe ser en la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 24,
+          "text": "35689247",
+          "description": "Recuerde que la posición de los dedos debe ser en la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 25,
+          "text": "74298653",
+          "description": "Recuerde que la posición de los dedos debe ser en la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 26,
+          "text": "1092387456",
+          "description": "Recuerde que la posición de los dedos debe ser en la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 27,
+          "text": "6547832901",
+          "description": "Recuerde que la posición de los dedos debe ser en la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 28,
+          "text": "a1s2d3f4g5",
+          "description": "Vamos a mezclar letras con números",
+          "repetitions": 2
+        },
+        {
+          "id": 29,
+          "text": "ñ0l9k8j7h6",
+          "description": "Vamos a mezclar letras con números",
+          "repetitions": 2
+        },
+        {
+          "id": 30,
+          "text": "as123df45g ñl098kj76h",
+          "description": "Vamos a mezclar letras con números",
+          "repetitions": 2
+        },
+        {
+          "id": 31,
+          "text": "añ10sl29",
+          "description": "Vamos a mezclar letras con números",
+          "repetitions": 2
+        },
+        {
+          "id": 32,
+          "text": "dk38 83kd",
+          "description": "Vamos a mezclar letras con números",
+          "repetitions": 2
+        },
+        {
+          "id": 33,
+          "text": "jf47 hg65",
+          "description": "Vamos a mezclar letras con números",
+          "repetitions": 2
+        },
+        {
+          "id": 34,
+          "text": "56gh 74fj",
+          "description": "Vamos a mezclar letras con números",
+          "repetitions": 2
+        },
+        {
+          "id": 35,
+          "text": "1qaz 0pñ-",
+          "description": "Ahora pulsaremos sólo con los dedos meñiques",
+          "repetitions": 2
+        },
+        {
+          "id": 36,
+          "text": "zaq1 -ñp0",
+          "description": "Ahora pulsaremos sólo con los dedos meñiques",
+          "repetitions": 2
+        },
+        {
+          "id": 37,
+          "text": "-zñapq01 01pqña-z",
+          "description": "Ahora pulsaremos sólo con los dedos meñiques",
+          "repetitions": 2
+        },
+        {
+          "id": 38,
+          "text": "0zpañq-1 -1ñqpa0z",
+          "description": "Ahora pulsaremos sólo con los dedos meñiques",
+          "repetitions": 2
+        },
+        {
+          "id": 39,
+          "text": "2wsx 9ol.",
+          "description": "Ahora con los dedos anulares de ambas manos",
+          "repetitions": 2
+        },
+        {
+          "id": 40,
+          "text": ".lo9 xsw2",
+          "description": "Ahora con los dedos anulares de ambas manos",
+          "repetitions": 2
+        },
+        {
+          "id": 41,
+          "text": "9xoslw.2 2.wlsox9",
+          "description": "Ahora con los dedos anulares de ambas manos",
+          "repetitions": 2
+        },
+        {
+          "id": 42,
+          "text": ".xlsow92 29woslx.",
+          "description": "Ahora con los dedos anulares de ambas manos",
+          "repetitions": 2
+        },
+        {
+          "id": 43,
+          "text": "3edc 8ik,",
+          "description": "Ahora pulsaremos con los dedos corazón de ambas manos",
+          "repetitions": 2
+        },
+        {
+          "id": 44,
+          "text": ",ki8 cde3",
+          "description": "Ahora pulsaremos con los dedos corazón de ambas manos",
+          "repetitions": 2
+        },
+        {
+          "id": 45,
+          "text": "8cidke,3 3,ekdic8",
+          "description": "Ahora pulsaremos con los dedos corazón de ambas manos",
+          "repetitions": 2
+        },
+        {
+          "id": 46,
+          "text": ",ckdie83 38eidkc,",
+          "description": "Ahora pulsaremos con los dedos corazón de ambas manos",
+          "repetitions": 2
+        },
+        {
+          "id": 47,
+          "text": "4rfv 7ujm",
+          "description": "Los índices son los que ahora entran en juego",
+          "repetitions": 2
+        },
+        {
+          "id": 48,
+          "text": "5tgb 6yhn",
+          "description": "Los índices son los que ahora entran en juego",
+          "repetitions": 2
+        },
+        {
+          "id": 49,
+          "text": "mju7 vfr4",
+          "description": "Los índices son los que ahora entran en juego",
+          "repetitions": 2
+        },
+        {
+          "id": 50,
+          "text": "nhy6 bgt5",
+          "description": "Los índices son los que ahora entran en juego",
+          "repetitions": 2
+        },
+        {
+          "id": 51,
+          "text": "7vufjrm4 m4jruf7v",
+          "description": "No mire el teclado y manténgase en la posición correcta",
+          "repetitions": 2
+        },
+        {
+          "id": 52,
+          "text": "mvjfur74 74urjfmv",
+          "description": "No mire el teclado y manténgase en la posición correcta",
+          "repetitions": 2
+        },
+        {
+          "id": 53,
+          "text": "6byghtn5 n5htyg6b",
+          "description": "No mire el teclado y manténgase en la posición correcta",
+          "repetitions": 2
+        },
+        {
+          "id": 54,
+          "text": "nbhgyt65 56tyghbn",
+          "description": "No mire el teclado y manténgase en la posición correcta",
+          "repetitions": 2
+        },
+        {
+          "id": 55,
+          "text": "",
+          "description": "¡Enhorabuena! Ha acabado la séptima lección",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Caracteres en la fila superior",
+      "description": "! \" · $ % & / ( ) =",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "Ahora vamos a conocer los caracteres de la fila superior",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "!= != !=",
+          "description": "Pulsando con el dedo meñique de la mano derecha SHIFT pulse con el de la izquierda '!' y al contrario '='",
+          "repetitions": 2
+        },
+        {
+          "id": 2,
+          "text": "=! =! =!",
+          "description": "Pulsando con el dedo meñique de la mano derecha SHIFT pulse con el de la izquierda '!' y al contrario '='",
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "\") \") \")",
+          "description": "Siga pulsando con el dedo meñique correspondiente la tecla SHIFT y con el dedo anular de la mano izquierda la tecla '\"' y con el dedo anular de la mano derecha ')'",
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "((((",
+          "description": "A continuación pulse con el dedo corazón de la mano derecha '('. No olvide pulsar la tecla SHIFT con la mano izquierda",
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "=\")(",
+          "description": "A continuación pulse con el dedo corazón de la mano derecha '('. No olvide pulsar la tecla SHIFT con la mano izquierda",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "!$% /&()",
+          "description": "Ahora practicaremos el resto de los caracteres; pulse con el dedo índice de la mano izquierda '$' y '%', y con el dedo índice de la mano derecha '/' y '&'",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "!)($&%/",
+          "description": "Ahora practicaremos el resto de los caracteres; pulse con el dedo índice de la mano izquierda '$' y '%', y con el dedo índice de la mano derecha '/' y '&'",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "!% /)",
+          "description": "Ahora practicaremos el resto de los caracteres; pulse con el dedo índice de la mano izquierda '$' y '%', y con el dedo índice de la mano derecha '/' y '&'",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "!/&($)%",
+          "description": "Recuerde que debe pulsar las teclas SHIFT con el dedo meñique correspondiente a cada mano",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": ")!(&$/%",
+          "description": "Recuerde que debe pulsar las teclas SHIFT con el dedo meñique correspondiente a cada mano",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "/%&$()!",
+          "description": "Recuerde que debe pulsar las teclas SHIFT con el dedo meñique correspondiente a cada mano",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "!/&$(%)",
+          "description": "Los dedos siempre deben volver a la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": ")%($&/!",
+          "description": "Los dedos siempre deben volver a la línea base",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": "#",
+          "description": "Para poder utilizar '#' debemos pulsar esta tecla con el dedo corazón de la mano izquierda y pulsar ALTGR con el dedo corazón de la mano derecha",
+          "repetitions": 1
+        },
+        {
+          "id": 15,
+          "text": ")(&%$\"!",
+          "description": "No olvide pulsar SHIFT cuando corresponda",
+          "repetitions": 2
+        },
+        {
+          "id": 16,
+          "text": "asd#f$g% h/j&kl(ñ)",
+          "description": "Ahora vamos a practicar también con letras",
+          "repetitions": 1
+        },
+        {
+          "id": 17,
+          "text": "%w$ #rt",
+          "description": "Ahora vamos a practicar también con letras",
+          "repetitions": 2
+        },
+        {
+          "id": 18,
+          "text": "y)u(i*o&p/",
+          "description": "Ahora vamos a practicar también con letras",
+          "repetitions": 2
+        },
+        {
+          "id": 19,
+          "text": "z)x(c*v&b/ nm#.$´%",
+          "description": "Ahora vamos a practicar también con letras",
+          "repetitions": 2
+        },
+        {
+          "id": 20,
+          "text": "q/a&z( w)sx e#$c%",
+          "description": "Recuerde que para pulsar los caracteres de la línea de números debe mantener pulsada la tecla SHIFT al mismo tiempo",
+          "repetitions": 2
+        },
+        {
+          "id": 21,
+          "text": "pñ´# o$l%./ i%k$,*",
+          "description": "Recuerde que para pulsar los caracteres de la línea de números debe mantener pulsada la tecla SHIFT al mismo tiempo",
+          "repetitions": 2
+        },
+        {
+          "id": 22,
+          "text": "r)f(v* ujm# t$g%b/",
+          "description": "Recuerde que para pulsar los caracteres de la línea de números debe mantener pulsada la tecla SHIFT al mismo tiempo",
+          "repetitions": 2
+        },
+        {
+          "id": 23,
+          "text": "y&h*n(m)",
+          "description": "Recuerde que para pulsar los caracteres de la línea de números debe mantener pulsada la tecla SHIFT al mismo tiempo",
+          "repetitions": 2
+        },
+        {
+          "id": 24,
+          "text": "1)2(3=4&5/ 098#7$6%",
+          "description": "A continuación vamos a practicar todos los caracteres de la línea superior",
+          "repetitions": 2
+        },
+        {
+          "id": 25,
+          "text": "09#8$7%6 )1(2=3&4/5",
+          "description": "A continuación vamos a practicar todos los caracteres de la línea superior",
+          "repetitions": 2
+        },
+        {
+          "id": 26,
+          "text": "6)7(8=9&0/ 543#2$1%",
+          "description": "A continuación vamos a practicar todos los caracteres de la línea superior",
+          "repetitions": 2
+        },
+        {
+          "id": 27,
+          "text": "zx#c )´(.*, $v%b/n&m",
+          "description": "No se impaciente. La velocidad ya la adquirirá a través de la práctica. Lo importante es saber en todo momento qué dedo corresponde a cada tecla",
+          "repetitions": 2
+        },
+        {
+          "id": 28,
+          "text": "as# )ñ(l=k $f%g/h&j",
+          "description": "No se impaciente. La velocidad ya la adquirirá a través de la práctica. Lo importante es saber en todo momento qué dedo corresponde a cada tecla",
+          "repetitions": 2
+        },
+        {
+          "id": 29,
+          "text": "qw#e )p(o=i $r%t/y&u",
+          "description": "No se impaciente. La velocidad ya la adquirirá a través de la práctica. Lo importante es saber en todo momento qué dedo corresponde a cada tecla",
+          "repetitions": 2
+        },
+        {
+          "id": 30,
+          "text": "",
+          "description": "¡Enhorabuena! Ha acabado la octava lección",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Caracteres especiales",
+      "description": "¡ ¿ ' ? < > º ª",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "En esta lección vamos a conocer más teclas situadas en la línea superior del teclado",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "'¡'¡'¡¡¡¡'''¡",
+          "description": "Pulse las teclas ' y '¡' con el dedo meñique de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 2,
+          "text": "'¡'¡'¡''''¡¡'",
+          "description": "Pulse las teclas ' y '¡' con el dedo meñique de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "¡¡'¡¡'¡¡'''¡¡",
+          "description": "Pulse las teclas ' y '¡' con el dedo meñique de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "??¿¿¿?¿??¿ ¿?",
+          "description": "Pulse con el dedo meñique de la mano izquierda la tecla SHIFT y con el de la mano derecha '?' o '¿'",
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "¿? ?¿ ¿¿ ?? ¿?¿",
+          "description": "Pulse con el dedo meñique de la mano izquierda la tecla SHIFT y con el de la mano derecha '?' o '¿'",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "¡¡''?¿ ¿?'¡ ¡?¿",
+          "description": "Pulse con el dedo meñique de la mano izquierda la tecla SHIFT y con el de la mano derecha '?' o '¿'",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "?¿¡ ?'¿ ?¡¿ ¿¡'¡?",
+          "description": "Pulse con el dedo meñique de la mano izquierda la tecla SHIFT y con el de la mano derecha '?' o '¿'",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "<<>> ><><><<",
+          "description": "Para pulsar '<' se utiliza el dedo meñique de la mano izquierda y para pulsar '>' se pulsa de igual forma además de pulsar la tecla SHIFT con el dedo meñique de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": ">><<><><>< >>",
+          "description": "Para pulsar '<' se utiliza el dedo meñique de la mano izquierda y para pulsar '>' se pulsa de igual forma además de pulsar la tecla SHIFT con el dedo meñique de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "??>><?¿",
+          "description": "Para pulsar '<' se utiliza el dedo meñique de la mano izquierda y para pulsar '>' se pulsa de igual forma además de pulsar la tecla SHIFT con el dedo meñique de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "¡'?¿><¡¿",
+          "description": "Para pulsar '<' se utiliza el dedo meñique de la mano izquierda y para pulsar '>' se pulsa de igual forma además de pulsar la tecla SHIFT con el dedo meñique de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "><¿¡?'><?¿",
+          "description": "Para pulsar '<' se utiliza el dedo meñique de la mano izquierda y para pulsar '>' se pulsa de igual forma además de pulsar la tecla SHIFT con el dedo meñique de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "ªºªº ªª",
+          "description": "Vamos a aprender a utilizar la tecla 'º' con el dedo meñique de la mano izquierda y la tecla 'ª' con el mismo dedo pulsando la tecla SHIFT",
+          "repetitions": 1
+        },
+        {
+          "id": 14,
+          "text": "ª ºAB ºA",
+          "description": "Vamos a aprender a utilizar la tecla 'º' con el dedo meñique de la mano izquierda y la tecla 'ª' con el mismo dedo pulsando la tecla SHIFT",
+          "repetitions": 2
+        },
+        {
+          "id": 15,
+          "text": "AºBª",
+          "description": "Vamos a aprender a utilizar la tecla 'º' con el dedo meñique de la mano izquierda y la tecla 'ª' con el mismo dedo pulsando la tecla SHIFT",
+          "repetitions": 3
+        },
+        {
+          "id": 16,
+          "text": "<`;' ';`<",
+          "description": "Lo interesante es que se acostumbre a pulsar con todos los dedos y no se olvide nunca de utilizar la barra espaciadora sólo con los pulgares",
+          "repetitions": 1
+        },
+        {
+          "id": 17,
+          "text": "='ñ ñ'=",
+          "description": "Pulse las siguientes teclas con el dedo meñique de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 18,
+          "text": "-p0 0p- -0p -p0",
+          "description": "Pulse las siguientes teclas con el dedo meñique de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 19,
+          "text": "<=-1 <=-q <=-aº <=-zª",
+          "description": "Ahora con los meñiques de ambas manos",
+          "repetitions": 2
+        },
+        {
+          "id": 20,
+          "text": "1q<ª az=º 1z-",
+          "description": "Ahora con los meñiques de ambas manos",
+          "repetitions": 2
+        },
+        {
+          "id": 21,
+          "text": "p>q ñ+a ._z",
+          "description": "Ahora con los meñiques de ambas manos",
+          "repetitions": 2
+        },
+        {
+          "id": 22,
+          "text": "¡q1a<z ¿w2>x #e3d=c",
+          "description": "Practiquemos estos caracteres junto con los demás del teclado aprendidos en las lecciones anteriores, sin olvidarse de pulsar la tecla SHIFT cuando sea necesario",
+          "repetitions": 2
+        },
+        {
+          "id": 23,
+          "text": "$r4f+v %t5g-b /y6h_n",
+          "description": "Practiquemos estos caracteres junto con los demás del teclado aprendidos en las lecciones anteriores, sin olvidarse de pulsar la tecla SHIFT cuando sea necesario",
+          "repetitions": 2
+        },
+        {
+          "id": 24,
+          "text": "&u7j<m *i8k>, (i9l=.",
+          "description": "Practiquemos estos caracteres junto con los demás del teclado aprendidos en las lecciones anteriores, sin olvidarse de pulsar la tecla SHIFT cuando sea necesario",
+          "repetitions": 2
+        },
+        {
+          "id": 25,
+          "text": ")p0ñ+' -1¡_¿+ 2<#>3+",
+          "description": "Practiquemos estos caracteres junto con los demás del teclado aprendidos en las lecciones anteriores, sin olvidarse de pulsar la tecla SHIFT cuando sea necesario",
+          "repetitions": 2
+        },
+        {
+          "id": 26,
+          "text": "",
+          "description": "¡Enhorabuena! Ha acabado la novena lección",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Repaso general 1",
+      "description": "",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "En esta lección repasaremos la mayoría de los caracteres",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "fácil fajín limón mitológico patólogo gráfica desposeído",
+          "description": "Teclee las siguientes palabras con tilde",
+          "repetitions": 1
+        },
+        {
+          "id": 2,
+          "text": "cólico calcáreo cúspide maniático",
+          "description": "Teclee las siguientes palabras con tilde",
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "árbol esdrújula péndulo marrón",
+          "description": "Teclee las siguientes palabras con tilde",
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "mejillón insólito médula tendón",
+          "description": "Recuerde que la tilde se pulsa con el dedo meñique de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "santiamén néctar gramófono demócrata",
+          "description": "Recuerde que la tilde se pulsa con el dedo meñique de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "efusión fogón elástico joyería",
+          "description": "Recuerde que la tilde se pulsa con el dedo meñique de la mano derecha",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "náutico patíbulo recíproca telón",
+          "description": "No olvide que la barra espaciadora se pulsa con el dedo pulgar de la mano contraria a la última tecla pulsada",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "témpano xenón vudú xilófono",
+          "description": "No olvide que la barra espaciadora se pulsa con el dedo pulgar de la mano contraria a la última tecla pulsada",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "Tánger sánscrito ramplón quemazón",
+          "description": "No olvide que la barra espaciadora se pulsa con el dedo pulgar de la mano contraria a la última tecla pulsada",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "París, motín, ingrávido, gramática",
+          "description": "Ahora también pulsaremos la coma entre cada palabra, sin olvidar que después de la coma va un espacio",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "explícito, cadáver, éxito, avión",
+          "description": "Ahora también pulsaremos la coma entre cada palabra, sin olvidar que después de la coma va un espacio",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "automóvil, blasón, cuádruple, básico",
+          "description": "Ahora también pulsaremos la coma entre cada palabra, sin olvidar que después de la coma va un espacio",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "bisoñé, flautín, frívolo, góndola",
+          "description": "Ahora también pulsaremos la coma entre cada palabra, sin olvidar que después de la coma va un espacio",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": "gorrón, incómodo. láctico; \"malévolo\".",
+          "description": "Practiquemos más palabras con tilde, separándolas con la tecla punto y coma, punto y comillas",
+          "repetitions": 2
+        },
+        {
+          "id": 15,
+          "text": "Niágara; nítrico, plátano, \"prólogo\".",
+          "description": "Practiquemos más palabras con tilde, separándolas con la tecla punto y coma, punto y comillas",
+          "repetitions": 2
+        },
+        {
+          "id": 16,
+          "text": "rápido. rebeldía; \"sábado\", somnífero;",
+          "description": "Practiquemos más palabras con tilde, separándolas con la tecla punto y coma, punto y comillas",
+          "repetitions": 2
+        },
+        {
+          "id": 17,
+          "text": "",
+          "description": "¡Enhorabuena! Ha acabado la décima lección",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Letras mayúsculas",
+      "description": "",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "En esta lección vamos a practicar las letras mayúsculas",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "PeRióDiCo rEhéN SémOLA témPANO",
+          "description": "Teclee las siguientes palabras con letras mayúsculas",
+          "repetitions": 2
+        },
+        {
+          "id": 2,
+          "text": "VesíCulA veRSátiL TáMesis SúbITo",
+          "description": "Teclee las siguientes palabras con letras mayúsculas",
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "táCTicA ráFaGA POdERío PoESíA",
+          "description": "Teclee las siguientes palabras con letras mayúsculas",
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "PArtíCiPE PáGINa mORmóN MíNiMo",
+          "description": "Recuerde que debe pulsar las teclas SHIFT para pulsar las mayúsculas",
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "MIoPíA LLavíN LyóN lluVIa luZ",
+          "description": "Recuerde que debe pulsar las teclas SHIFT para pulsar las mayúsculas",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "HéROe, GóTIcO; \"éTico\". EXprés;",
+          "description": "Ahora también vamos a pulsar la tecla de la coma, punto y coma, comillas y punto",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "HíBrIDo. éTeR; ESPíriTu, \"CUesTIón\".",
+          "description": "Ahora también vamos a pulsar la tecla de la coma, punto y coma, comillas y punto",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "cOlIBrí, \"CáDiZ\". áUReO; AnéCdOTa.",
+          "description": "Ahora también vamos a pulsar la tecla de la coma, punto y coma, comillas y punto",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "aCadéMiCO, ACúStiCo; CíTArA. \"AuTOnoMía\".",
+          "description": "No se olvide que la barra espaciadora se pulsa con el dedo pulgar de la mano contraria a la última tecla pulsada",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "CaBeLLo; CiruGíA, DisTRaíDo. FLuIr;",
+          "description": "No se olvide que la barra espaciadora se pulsa con el dedo pulgar de la mano contraria a la última tecla pulsada",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "INeQuíVoCO. \"LéXiCo\"; LuNa, NAiPe.",
+          "description": "No se olvide que la barra espaciadora se pulsa con el dedo pulgar de la mano contraria a la última tecla pulsada",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "Sanxenxo, MARÍN y Meaño, SON municipios de PONTEVEDRA",
+          "description": "Ahora vamos a ir escribiendo pequeñas frases mezclando mayúsculas y minúsculas. Recuerde que para escribir en mayúsculas debe pulsar siempre las teclas SHIFT",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "Juan HIZO lo SiGuIENte: Se lavó, coMió y SE fue.",
+          "description": "Ahora vamos a ir escribiendo pequeñas frases mezclando mayúsculas y minúsculas. Recuerde que para escribir en mayúsculas debe pulsar siempre las teclas SHIFT",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": "MADRID es LA Capital de ESPAÑA.",
+          "description": "Ahora vamos a ir escribiendo pequeñas frases mezclando mayúsculas y minúsculas. Recuerde que para escribir en mayúsculas debe pulsar siempre las teclas SHIFT",
+          "repetitions": 2
+        },
+        {
+          "id": 15,
+          "text": "¡Hola! ¿Qué tal? (Bien) [Gracias] {Adiós}",
+          "description": "También vamos a incluir algunos caracteres y números, además de seguir escribiendo palabras en mayúsculas.",
+          "repetitions": 2
+        },
+        {
+          "id": 16,
+          "text": "Precio: 100€ + 21% IVA = 121€ total.",
+          "description": "También vamos a incluir algunos caracteres y números, además de seguir escribiendo palabras en mayúsculas.",
+          "repetitions": 2
+        },
+        {
+          "id": 17,
+          "text": "Email: Ana@Correo.es; Web: www.Ejemplo.com",
+          "description": "También vamos a incluir algunos caracteres y números, además de seguir escribiendo palabras en mayúsculas.",
+          "repetitions": 2
+        },
+        {
+          "id": 18,
+          "text": "",
+          "description": "¡Enhorabuena! Ha acabado la onceava lección",
+          "introduction": true
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Repaso general 2",
+      "description": "",
+      "steps": [
+        {
+          "id": 0,
+          "text": "",
+          "description": "A continuación haremos una lección de repaso general",
+          "introduction": true
+        },
+        {
+          "id": 1,
+          "text": "¿Cómo la pobreza? -preguntó Don Quijote-",
+          "description": "Escriba las frases siguientes empleando correctamente todos los signos",
+          "repetitions": 2
+        },
+        {
+          "id": 2,
+          "text": "Señor huésped, ¿hay posada? Que viene aquí el mono -",
+          "description": "Escriba las frases siguientes empleando correctamente todos los signos",
+          "repetitions": 2
+        },
+        {
+          "id": 3,
+          "text": "- adivino y el retablo de la libertad de Melisendra.",
+          "description": "Escriba las frases siguientes empleando correctamente todos los signos",
+          "repetitions": 2
+        },
+        {
+          "id": 4,
+          "text": "4 - 2 = 2; (8 - 6) x 7 = 14;",
+          "description": "Ahora vamos a probar con los signos y números. El signo menos se escribe con el guión",
+          "repetitions": 2
+        },
+        {
+          "id": 5,
+          "text": "1$ = 70pts. 2$ = 140 pts.",
+          "description": "Ahora vamos a probar con los signos y números. El signo menos se escribe con el guión",
+          "repetitions": 2
+        },
+        {
+          "id": 6,
+          "text": "6 x (3+2-1) = 24. (6-4+1) x 10 = 30.",
+          "description": "Ahora vamos a probar con los signos y números. El signo menos se escribe con el guión",
+          "repetitions": 2
+        },
+        {
+          "id": 7,
+          "text": "abcdefghijklmnñopqrstuvwxyz':.,;",
+          "description": "Recuerde la posición correcta de las manos",
+          "repetitions": 2
+        },
+        {
+          "id": 8,
+          "text": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ\";!?",
+          "description": "Recuerde la posición correcta de las manos",
+          "repetitions": 2
+        },
+        {
+          "id": 9,
+          "text": "zyxwvutsrqpoñNMLKJIHGFEDCBA *%¿",
+          "description": "Recuerde la posición correcta de las manos",
+          "repetitions": 2
+        },
+        {
+          "id": 10,
+          "text": "Hízolo así Sancho; lo cual visto por el eclesiástico...",
+          "description": "Recuerde que no debe mirar al teclado. Atienda a las pulsaciones",
+          "repetitions": 2
+        },
+        {
+          "id": 11,
+          "text": "¿Quién va allá? ¿Qué gente? ¿Es por ventura?",
+          "description": "Recuerde que no debe mirar al teclado. Atienda a las pulsaciones",
+          "repetitions": 2
+        },
+        {
+          "id": 12,
+          "text": "¡Bravo mojón!, respondió el del Bosque.",
+          "description": "Recuerde que no debe mirar al teclado. Atienda a las pulsaciones",
+          "repetitions": 2
+        },
+        {
+          "id": 13,
+          "text": "ki, muj, decrvf. FVRCED; JUM. IK,",
+          "description": "Recuerde que no debe mirar al teclado. Atienda a las pulsaciones",
+          "repetitions": 2
+        },
+        {
+          "id": 14,
+          "text": "Hable con menos tono -dijo el comisario-,",
+          "description": "Recuerde que no debe mirar al teclado. Atienda a las pulsaciones",
+          "repetitions": 2
+        },
+        {
+          "id": 15,
+          "text": "n6umy t4vrb (r. n/kumy* t$vrbf)",
+          "description": "Recuerde que no debe mirar al teclado. Atienda a las pulsaciones",
+          "repetitions": 2
+        },
+        {
+          "id": 16,
+          "text": "1/5; 3/6; 12 de Febrero de 2026.",
+          "description": "Recuerde que no debe mirar al teclado. Atienda a las pulsaciones",
+          "repetitions": 2
+        },
+        {
+          "id": 17,
+          "text": "\"10.725.845,97; > 8.945.432,56;\"",
+          "description": "No olvide pulsar las teclas SHIFT para las mayúsculas y signos que lo requieran",
+          "repetitions": 2
+        },
+        {
+          "id": 18,
+          "text": "\"No hay libro tan malo, que no tenga algo bueno.\"",
+          "description": "No olvide pulsar las teclas SHIFT para las mayúsculas y signos que lo requieran",
+          "repetitions": 2
+        },
+        {
+          "id": 19,
+          "text": "SEñor GoBerNaDor, De MuY BueNA GaNa.",
+          "description": "No olvide pulsar las teclas SHIFT para las mayúsculas y signos que lo requieran",
+          "repetitions": 2
+        },
+        {
+          "id": 20,
+          "text": "OMUNDIKJH WRBDFG",
+          "description": "Sigamos practicando mayúsculas y símbolos",
+          "repetitions": 2
+        },
+        {
+          "id": 21,
+          "text": "¿TienE rAzóN? ¿QUé pASó? ¡CóMo lO dIjo!",
+          "description": "Sigamos practicando mayúsculas y símbolos",
+          "repetitions": 2
+        },
+        {
+          "id": 22,
+          "text": "100% = 100; #3.567#, 1/6; 4 (3+5) = 32",
+          "description": "Sigamos practicando mayúsculas y símbolos",
+          "repetitions": 2
+        },
+        {
+          "id": 23,
+          "text": "\"Las leyes CAen DebAJo de Lo Que SOn.\"",
+          "description": "Sigamos practicando mayúsculas y símbolos",
+          "repetitions": 2
+        },
+        {
+          "id": 24,
+          "text": "¿ReSPonDIó ClARa?; ¡QUé fáCIl!",
+          "description": "Sigamos practicando mayúsculas y símbolos",
+          "repetitions": 2
+        },
+        {
+          "id": 25,
+          "text": "ECASWX i, nlo. (EcAs)',;.",
+          "description": "Sigamos practicando mayúsculas y símbolos",
+          "repetitions": 2
+        },
+        {
+          "id": 26,
+          "text": "",
+          "description": "¡Enhorabuena! Ha acabado la doceava lección. A partir de ahora le recomiendo que practique con la prueba de velocidad",
+          "introduction": true
+        }
+      ]
+    }
+  ]
+}

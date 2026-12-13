@@ -89,6 +89,9 @@
         'analista-dados': 'analista-dados',
         'analista-datos': 'analista-datos',
         'data-analyst': 'data-analyst',
+        'microsoft-excel': 'microsoft-excel',
+        'microsoft-excel-en': 'microsoft-excel-en',
+        'microsoft-excel-es': 'microsoft-excel-es',
         // Pós-Graduação
         'ciencia_de_dados': 'ciencia_de_dados',
         'computacao_grafica': 'computacao_grafica',
@@ -110,6 +113,39 @@
 
     // Lista de cursos com suporte a ajuda
     const supportedCourses = Object.keys(courseIdToKeyMap);
+
+    const englishCourseIds = new Set([
+        'accounting',
+        'computer-science',
+        'data-analyst',
+        'espanhol-ingles',
+        'japones-ingles',
+        'math',
+        'microsoft-excel-en',
+        'portugues-brasileiro'
+    ]);
+    const spanishCourseIds = new Set([
+        'analista-datos',
+        'ciencias-de-la-computacion',
+        'espanhol',
+        'matematica-em-espanhol',
+        'matematicas',
+        'microsoft-excel-es'
+    ]);
+
+    function getOfficeShortcut() {
+        const language = englishCourseIds.has(currentCourse)
+            ? 'en'
+            : spanishCourseIds.has(currentCourse)
+                ? 'es'
+                : 'pt';
+        const locale = language === 'en' ? 'en-US' : language === 'es' ? 'es-ES' : 'pt-BR';
+        const label = language === 'en' ? 'Open Microsoft Office' : 'Abrir Microsoft Office';
+        return {
+            url: `https://www.office.com/?auth=1&homeload=1&locale=${locale}`,
+            label
+        };
+    }
 
     // ========== CARREGAMENTO DE DADOS ==========
     async function loadHelpData() {
@@ -175,9 +211,7 @@
         const courseData = data[dataKey];
 
         if (!courseData) {
-            modalBody.innerHTML = `<p>${t('help_unavailable')}</p>`;
-            console.warn(`[Ajuda] Curso "${currentCourse}" (chave: ${dataKey}) não encontrado no JSON.`);
-            return;
+            console.warn(`[Ajuda] Curso "${currentCourse}" (chave: ${dataKey}) não encontrado no JSON. Exibindo somente o atalho do Office.`);
         }
 
         // Atualizar o título com o idioma atual, sem reutilizar o título fixo do JSON.
@@ -189,7 +223,13 @@
                 ? 'Help - Data Analyst'
                 : currentCourse === 'analista-datos'
                     ? 'Ayuda - Analista de Datos'
-                    : t('help_modal_title', { course: localizedCourseName });
+                    : currentCourse === 'microsoft-excel'
+                        ? 'FAQ — Microsoft Excel'
+                        : currentCourse === 'microsoft-excel-en'
+                            ? 'FAQ — Microsoft Excel'
+                            : currentCourse === 'microsoft-excel-es'
+                                ? 'FAQ — Microsoft Excel'
+                                : t('help_modal_title', { course: localizedCourseName });
             modalTitle.innerHTML = `<i class="fas fa-circle-question" aria-hidden="true"></i><span>${escapeHtml(title)}</span>`;
             modal.setAttribute(
                 'aria-label',
@@ -197,13 +237,15 @@
                     ? 'Course help'
                     : currentCourse === 'analista-datos'
                         ? 'Ayuda del curso'
-                        : t('help_modal_aria')
+                        : currentCourse.startsWith('microsoft-excel')
+                            ? 'Microsoft Excel FAQ'
+                            : t('help_modal_aria')
             );
         }
 
         // Construir HTML a partir das seções
         let html = '';
-        if (courseData.sections && courseData.sections.length) {
+        if (courseData?.sections && courseData.sections.length) {
             courseData.sections.forEach(section => {
                 // Heading
                 if (section.heading) {
@@ -252,8 +294,50 @@
                     html += '</div>';
                 }
             });
-        } else {
+        } else if (courseData) {
             html = `<p>${t('help_unavailable')}</p>`;
+        }
+
+        if (courseData?.faqCategories?.length) {
+            html += '<div class="faq-categories">';
+            courseData.faqCategories.forEach(category => {
+                html += `<section class="faq-category">
+                    <h3>${escapeHtml(category.heading || '')}</h3>`;
+                if (category.content) {
+                    html += `<p>${escapeHtml(category.content)}</p>`;
+                }
+                if (category.subsections?.length) {
+                    category.subsections.forEach(sub => {
+                        html += `<div class="faq-item">
+                            <h4>${escapeHtml(sub.heading || '')}</h4>
+                            <p>${escapeHtml(sub.content || '')}</p>
+                        </div>`;
+                    });
+                }
+                if (category.links?.length) {
+                    html += '<div class="links-grid">';
+                    category.links.forEach(link => {
+                        html += `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">
+                            <i class="${escapeHtml(link.icon || 'fab fa-microsoft')}"></i>
+                            ${escapeHtml(link.text)}
+                        </a>`;
+                    });
+                    html += '</div>';
+                }
+                html += '</section>';
+            });
+            html += '</div>';
+        }
+
+        const isExcelCourse = currentCourse.startsWith('microsoft-excel');
+        if (!isExcelCourse) {
+            const office = getOfficeShortcut();
+            html += `<h3>Microsoft Office</h3>
+                <div class="links-grid">
+                    <a href="${escapeHtml(office.url)}" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-microsoft"></i> ${escapeHtml(office.label)}
+                    </a>
+                </div>`;
         }
 
         modalBody.innerHTML = html;
@@ -336,7 +420,9 @@
                 ? 'Help'
                 : courseId === 'analista-datos'
                     ? 'Ayuda'
-                    : t('help_button');
+                    : courseId.startsWith('microsoft-excel')
+                        ? 'FAQ'
+                        : t('help_button');
             helpButton.textContent = label;
             helpButton.setAttribute('aria-label', label);
         }

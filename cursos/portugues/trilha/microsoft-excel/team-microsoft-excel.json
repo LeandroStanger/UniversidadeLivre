@@ -1,0 +1,28 @@
+{
+  "course": "Microsoft Excel",
+  "time": [
+    {
+      "name": "Leandro Stanger",
+      "github": "https://github.com/LeandroStanger",
+      "role": "Fundador da Universidade Livre",
+      "image": "https://avatars.githubusercontent.com/u/26097419?v=4"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Programação Dinâmica",
+      "url": "https://www.youtube.com/@pgdinamica",
+      "image": "https://yt3.ggpht.com/ytc/AIdro_lNaZXEMQi5BwwiSLGg43lJg4DFqKphdxylYeRBUREufg=s48-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "name": "Ignacio Casal Quinteiro",
+      "url": "https://github.com/nacho",
+      "image": "https://avatars.githubusercontent.com/u/18858?v=4"
+    },
+    {
+      "name": "Hashtag Treinamentos",
+      "url": "https://www.youtube.com/@HashtagTreinamentos",
+      "image": "https://yt3.ggpht.com/vt0ITBdar63Z3XU9rljDCUWK-cPCBRutKGD_ctqMuMAAxZo6S-VO1Yy-uE-QnQutd9_NyGxyUlg=s48-c-k-c0x00ffffff-no-rj"
+    }
+  ]
+}

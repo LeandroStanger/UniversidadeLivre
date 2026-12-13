@@ -41,7 +41,9 @@ const MIME_TYPES = {
 const OFFLINE_MEDIA_PATTERN = /^\/offline-media\/([a-f0-9]{64})\.(mp4|webm)$/;
 const OFFLINE_SUBTITLE_PATTERN = /^\/offline-subtitles\/([a-f0-9]{64})\.(pt|en|es)\.vtt$/;
 const PHP_DESCRIPTION_ENDPOINT = '/api/youtube-description.php';
+const PHP_TYPING_PROGRESS_ENDPOINT = '/api/typing-progress.php';
 const PHP_RESPONSE_MARKER = '__ULIVRE_HTTP_STATUS__:';
+const MAX_REQUEST_BODY_BYTES = 65_536;
 
 function sendError(response, statusCode, message) {
     response.writeHead(statusCode, {
@@ -180,7 +182,7 @@ async function serveOfflineSubtitle(request, response, pathname, offlineDirector
     stream.pipe(response);
 }
 
-function servePhpEndpoint(request, response, root, phpExecutable, phpEndpointPath) {
+function servePhpEndpoint(request, response, root, phpExecutable, phpEndpointPath, options = {}) {
     if (!phpExecutable) {
         sendError(response, 503, 'PHP runtime is unavailable');
         return;
@@ -199,7 +201,9 @@ function servePhpEndpoint(request, response, root, phpExecutable, phpEndpointPat
             ...process.env,
             REQUEST_METHOD: request.method,
             QUERY_STRING: queryString,
-            ULIVRE_PHP_ENDPOINT: phpEndpoint
+            ULIVRE_PHP_ENDPOINT: phpEndpoint,
+            ULIVRE_REQUEST_BODY: options.requestBody || '',
+            CONTENT_TYPE: request.headers['content-type'] || ''
         },
         stdio: ['ignore', 'pipe', 'pipe']
     });
@@ -228,7 +232,7 @@ function servePhpEndpoint(request, response, root, phpExecutable, phpEndpointPat
     child.once('error', error => {
         completed = true;
         clearTimeout(timeout);
-        console.error('Unable to run the bundled PHP description endpoint:', error);
+        console.error('Unable to run the bundled PHP endpoint:', error);
         sendError(response, 503, 'PHP runtime is unavailable');
     });
     child.once('close', (exitCode, signal) => {
@@ -239,21 +243,21 @@ function servePhpEndpoint(request, response, root, phpExecutable, phpEndpointPat
 
         const statusMatch = new RegExp(`${PHP_RESPONSE_MARKER}(\\d{3})\\s*$`).exec(diagnostics);
         if (timedOut || outputSize > 1_048_576 || exitCode !== 0 || !statusMatch) {
-            console.error('PHP description endpoint failed.', {
+            console.error('PHP endpoint failed.', {
                 exitCode,
                 signal,
                 timedOut,
                 outputSize,
                 diagnostics: diagnostics.replace(new RegExp(`${PHP_RESPONSE_MARKER}\\d{3}\\s*$`), '').trim()
             });
-            sendError(response, timedOut ? 504 : 502, 'Unable to load video description');
+            sendError(response, timedOut ? 504 : 502, 'Unable to run PHP endpoint');
             return;
         }
 
         const statusCode = Number(statusMatch[1]);
         response.writeHead(statusCode, {
             'Content-Type': 'application/json; charset=utf-8',
-            'Cache-Control': 'public, max-age=3600',
+            'Cache-Control': options.cacheControl || 'public, max-age=3600',
             'X-Content-Type-Options': 'nosniff'
         });
         response.end(request.method === 'HEAD' ? undefined : Buffer.concat(output));
@@ -264,24 +268,44 @@ function servePhpEndpoint(request, response, root, phpExecutable, phpEndpointPat
     });
 }
 
-function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath) {
+async function readRequestBody(request) {
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of request) {
+        size += chunk.length;
+        if (size > MAX_REQUEST_BODY_BYTES) {
+            const error = new Error('Request body too large');
+            error.statusCode = 413;
+            throw error;
+        }
+        chunks.push(chunk);
+    }
+    return Buffer.concat(chunks).toString('utf8');
+}
+
+function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath, typingProgressEndpointPath) {
     const root = path.resolve(rootDirectory);
 
     return http.createServer(async (request, response) => {
         response.setHeader('X-Content-Type-Options', 'nosniff');
         response.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 
-        if (request.method !== 'GET' && request.method !== 'HEAD') {
-            response.setHeader('Allow', 'GET, HEAD');
-            sendError(response, 405, 'Method not allowed');
-            return;
-        }
-
         let pathname;
         try {
             pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
         } catch {
             sendError(response, 400, 'Invalid URL');
+            return;
+        }
+
+        const isTypingProgressRequest = pathname === PHP_TYPING_PROGRESS_ENDPOINT;
+        if (
+            request.method !== 'GET'
+            && request.method !== 'HEAD'
+            && !(request.method === 'POST' && isTypingProgressRequest)
+        ) {
+            response.setHeader('Allow', isTypingProgressRequest ? 'GET, HEAD, POST' : 'GET, HEAD');
+            sendError(response, 405, 'Method not allowed');
             return;
         }
 
@@ -295,6 +319,26 @@ function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpE
         }
         if (pathname === PHP_DESCRIPTION_ENDPOINT) {
             servePhpEndpoint(request, response, root, phpExecutable, phpEndpointPath);
+            return;
+        }
+        if (pathname === PHP_TYPING_PROGRESS_ENDPOINT) {
+            let requestBody = '';
+            if (request.method === 'POST') {
+                try {
+                    requestBody = await readRequestBody(request);
+                } catch (error) {
+                    sendError(response, error.statusCode || 400, error.statusCode === 413 ? 'Request body too large' : 'Invalid request body');
+                    return;
+                }
+            }
+            servePhpEndpoint(
+                request,
+                response,
+                root,
+                phpExecutable,
+                typingProgressEndpointPath || path.join(root, 'api', 'typing-progress.php'),
+                { requestBody, cacheControl: 'no-store' }
+            );
             return;
         }
         if (path.extname(pathname).toLowerCase() === '.php') {
@@ -357,8 +401,14 @@ function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpE
     });
 }
 
-function startStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath) {
-    const server = createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath);
+function startStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath, typingProgressEndpointPath) {
+    const server = createStaticServer(
+        rootDirectory,
+        offlineDirectory,
+        phpExecutable,
+        phpEndpointPath,
+        typingProgressEndpointPath
+    );
 
     return new Promise((resolve, reject) => {
         server.once('error', reject);

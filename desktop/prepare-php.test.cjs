@@ -11,6 +11,7 @@ test('resolves bundled PHP targets for the supported desktop builds', () => {
     assert.equal(getPhpTarget('linux', 'arm64').archive, 'php-8.5.13-cli-linux-aarch64.tar.gz');
     assert.equal(getPhpTarget('darwin', 'arm64').archive, 'php-8.5.13-cli-macos-aarch64.tar.gz');
     assert.equal(getPhpTarget('win32', 'x64').executableName, 'php.exe');
+    assert.equal(getPhpTarget('win32', 'arm64').archive, 'php-8.5.13-cli-win.zip');
 });
 
 test('builds the portable PHP runtime from source on Intel macOS', () => {
@@ -18,7 +19,7 @@ test('builds the portable PHP runtime from source on Intel macOS', () => {
 });
 
 test('reports desktop targets without a PHP runtime', () => {
-    assert.throws(() => getPhpTarget('win32', 'arm64'), /Não há um pacote PHP portátil/);
+    assert.throws(() => getPhpTarget('freebsd', 'x64'), /Não há um pacote PHP portátil/);
 });
 
 test('patches the Intel Mac CMake toolchain for bundled OpenSSL', {

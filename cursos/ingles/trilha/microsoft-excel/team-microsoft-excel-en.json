@@ -1,0 +1,29 @@
+{
+  "course": "Microsoft Excel",
+  "time": [
+    {
+      "name": "Leandro Stanger",
+      "github": "https://github.com/LeandroStanger",
+      "role": "Founder of Universidade Livre",
+      "description": "Founder of Universidade Livre, responsible for the structure and vision of the project.",
+      "image": "https://avatars.githubusercontent.com/u/26097419?v=4"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Be Creative & Artistic",
+      "url": "https://www.youtube.com/@becreativeartistic658",
+      "image": "https://yt3.ggpht.com/ytc/AIdro_l4YRoc7RmGE7DeT2RM4ZIJpbM7QvKNq87eNmRLIhws9vQ=s48-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "name": "Ignacio Casal Quinteiro",
+      "url": "https://github.com/nacho",
+      "image": "https://avatars.githubusercontent.com/u/18858?v=4"
+    },
+    {
+      "name": "Technology for Teachers and Students",
+      "url": "https://www.youtube.com/@techteachersandstudents",
+      "image": "https://yt3.ggpht.com/GmBPCK65DWh0T27fEjzR7f1CTvQhxL11_D-OuK9EvSylp5XauvcfcuygquaD07fpf79qdgiX=s48-c-k-c0x00ffffff-no-rj"
+    }
+  ]
+}

@@ -119,19 +119,20 @@ async function downloadVerified(url, filePath, expectedSha256) {
     }
 }
 
-function extractDenoArchive(archivePath, destinationDirectory) {
-    if (process.platform === 'win32') {
+function extractDenoArchive(archivePath, destinationDirectory, platform = process.platform) {
+    if (platform === 'win32' && process.platform === 'win32') {
         execFileSync('tar', ['-xf', archivePath, '-C', destinationDirectory], { stdio: 'inherit' });
         return;
     }
-    execFileSync('unzip', ['-o', '-q', archivePath, 'deno', '-d', destinationDirectory], { stdio: 'inherit' });
+    const denoName = platform === 'win32' ? 'deno.exe' : 'deno';
+    execFileSync('unzip', ['-o', '-q', archivePath, denoName, '-d', destinationDirectory], { stdio: 'inherit' });
 }
 
-async function prepareBinaries() {
-    const target = getBuildTarget();
-    const binaryDirectory = path.join(__dirname, 'bin', 'yt-dlp', getPlatformDirectory(process.platform, process.arch));
-    const executableName = process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp';
-    const denoName = process.platform === 'win32' ? 'deno.exe' : 'deno';
+async function prepareBinaries(platform = process.platform, architecture = process.arch) {
+    const target = getBuildTarget(platform, architecture);
+    const binaryDirectory = path.join(__dirname, 'bin', 'yt-dlp', getPlatformDirectory(platform, architecture));
+    const executableName = platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp';
+    const denoName = platform === 'win32' ? 'deno.exe' : 'deno';
     const markerPath = path.join(binaryDirectory, '.versions.json');
     const temporaryDirectory = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'ulivre-yt-dlp-'));
     try {
@@ -178,9 +179,9 @@ async function prepareBinaries() {
 
         const denoExtractionDirectory = path.join(temporaryDirectory, 'deno');
         await fs.promises.mkdir(denoExtractionDirectory);
-        extractDenoArchive(denoArchivePath, denoExtractionDirectory);
+        extractDenoArchive(denoArchivePath, denoExtractionDirectory, platform);
         await fs.promises.copyFile(path.join(denoExtractionDirectory, denoName), path.join(binaryDirectory, denoName));
-        if (process.platform !== 'win32') {
+        if (platform !== 'win32') {
             await Promise.all([
                 fs.promises.chmod(ytDlpPath, 0o755),
                 fs.promises.chmod(path.join(binaryDirectory, denoName), 0o755)
@@ -193,16 +194,33 @@ async function prepareBinaries() {
             downloadFile(`${DENO_REPOSITORY}/LICENSE.md`, path.join(binaryDirectory, 'LICENSE.deno.md'))
         ]);
 
-        const ytDlpVersion = spawnSync(ytDlpPath, ['--version'], { encoding: 'utf8' });
-        const denoVersion = spawnSync(path.join(binaryDirectory, denoName), ['--version'], { encoding: 'utf8' });
-        if (ytDlpVersion.status !== 0 || !ytDlpVersion.stdout.trim().startsWith(YT_DLP_VERSION)) {
+        const runCrossPlatform = (executablePath, args) => {
+            if (platform === 'linux' && architecture === 'arm64' && process.arch !== 'arm64') {
+                return spawnSync('qemu-aarch64', ['-L', '/usr/aarch64-linux-gnu', executablePath, ...args], { encoding: 'utf8' });
+            }
+            if (platform === 'win32' && process.platform !== 'win32') {
+                return spawnSync('wine', [executablePath, ...args], { encoding: 'utf8' });
+            }
+            return spawnSync(executablePath, args, { encoding: 'utf8' });
+        };
+        const ytDlpVersion = runCrossPlatform(ytDlpPath, ['--version']);
+        const denoVersion = runCrossPlatform(path.join(binaryDirectory, denoName), ['--version']);
+        if (platform === 'win32' && architecture === 'arm64') {
+            const inspected = spawnSync('file', [ytDlpPath, path.join(binaryDirectory, denoName)], { encoding: 'utf8' });
+            if (inspected.status !== 0 || !inspected.stdout.includes('ARM64')) {
+                throw new Error('Os binários Windows ARM64 preparados não passaram na inspeção de arquitetura.');
+            }
+        } else if (ytDlpVersion.status !== 0 || !ytDlpVersion.stdout.trim().startsWith(YT_DLP_VERSION)) {
             throw new Error('O binário yt-dlp preparado não passou na verificação de versão.');
         }
-        if (denoVersion.status !== 0 || !denoVersion.stdout.includes(`deno ${DENO_VERSION}`)) {
+        if (
+            !(platform === 'win32' && architecture === 'arm64')
+            && (denoVersion.status !== 0 || !denoVersion.stdout.includes(`deno ${DENO_VERSION}`))
+        ) {
             throw new Error('O runtime Deno preparado não passou na verificação de versão.');
         }
         await fs.promises.writeFile(markerPath, JSON.stringify({ ytDlp: YT_DLP_VERSION, deno: DENO_VERSION }));
-        console.log(`yt-dlp ${YT_DLP_VERSION} and Deno ${DENO_VERSION} prepared for ${process.platform}-${process.arch}.`);
+        console.log(`yt-dlp ${YT_DLP_VERSION} and Deno ${DENO_VERSION} prepared for ${platform}-${architecture}.`);
     } finally {
         await fs.promises.rm(temporaryDirectory, { recursive: true, force: true });
     }

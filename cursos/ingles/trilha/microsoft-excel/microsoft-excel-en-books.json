@@ -1,0 +1,35 @@
+[
+  {
+    "title": "Make It Stick: The Science of Successful Learning",
+    "author": "Peter C. Brown; Henry L. Roediger III; Mark A. McDaniel",
+    "discipline": "How to study the right way",
+    "edition": "1st edition",
+    "description": "Research-based learning strategies for retrieval practice, spaced review, deliberate practice, and long-term retention.",
+    "year": "2014",
+    "publisher": "The Belknap Press of Harvard University Press",
+    "language": "en",
+    "category": "Learning strategies",
+    "link": "https://www.hup.harvard.edu/books/9780674729018"
+  },
+  {
+    "title": "Touch Typing in Ten Lessons",
+    "author": "Ruth Brandon",
+    "discipline": "Typing practice",
+    "description": "A home-study typing course for beginners and professionals, using progressive lessons to develop accuracy, rhythm, and touch typing.",
+    "language": "en",
+    "category": "Typing",
+    "link": "https://openlibrary.org/isbn/9780399506297"
+  },
+  {
+    "title": "Microsoft Excel Data Analysis and Business Modeling",
+    "author": "Wayne L. Winston",
+    "discipline": "Microsoft Excel",
+    "edition": "7th edition",
+    "description": "A practical guide to Excel formulas, functions, data analysis, business modeling, and decision-making.",
+    "year": "2022",
+    "publisher": "Microsoft Press",
+    "language": "en",
+    "category": "Spreadsheet analysis",
+    "link": "https://www.microsoftpressstore.com/store/microsoft-excel-data-analysis-and-business-modeling-9780137613663"
+  }
+]

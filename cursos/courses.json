@@ -19,6 +19,16 @@
     "bio": "Data Analyst is a free, English-language learning track designed to develop practical skills for collecting, organizing, analyzing, visualizing, and communicating data. It brings together Excel, SQL Server, Power BI, Tableau, basic statistics, Python, Git, and study techniques in a progressive curriculum."
   },
   {
+    "id": "microsoft-excel-en",
+    "name": "Microsoft Excel",
+    "courseLevel": "trilha",
+    "courseType": null,
+    "language": "en",
+    "icon": "fa-file-excel",
+    "description": "English-language Microsoft Excel track covering study techniques, typing practice, spreadsheet fundamentals, formulas, functions, formatting, charts, and advanced analysis.",
+    "bio": "Microsoft Excel is a spreadsheet application for organizing, calculating, analyzing, and visualizing data. Its cell-based workspace supports formulas, functions, references, filters, tables, charts, data transformation, and automation. This English-language track combines effective study strategies, typing practice, spreadsheet fundamentals, formulas, functions, formatting, charts, and advanced analysis."
+  },
+  {
     "id": "analista-datos",
     "name": "Analista de Datos",
     "courseLevel": "trilha",
@@ -27,6 +37,26 @@
     "icon": "fa-chart-line",
     "description": "El recorrido conecta Excel y SQL Server con Power BI y Tableau, y continúa con estadística básica, Python para datos y control de versiones con Git y GitHub.",
     "bio": "Analista de Datos es una ruta de aprendizaje gratuita en español, organizada en tres etapas progresivas. Incluye técnicas de estudio, Excel, SQL Server, Power BI, Tableau, estadística básica, Python para datos y Git y GitHub."
+  },
+  {
+    "id": "microsoft-excel-es",
+    "name": "Microsoft Excel",
+    "courseLevel": "trilha",
+    "courseType": null,
+    "language": "es",
+    "icon": "fa-file-excel",
+    "description": "Ruta en español para aprender Microsoft Excel mediante técnicas de estudio, práctica de mecanografía, fundamentos, fórmulas, funciones, gráficos y análisis avanzado.",
+    "bio": "Microsoft Excel es una aplicación de hojas de cálculo para organizar, calcular, analizar y visualizar datos. Su entorno basado en celdas permite crear fórmulas y funciones, trabajar con referencias, filtros, tablas y gráficos, transformar información y automatizar tareas. Esta ruta en español combina técnicas de estudio, práctica de mecanografía, fundamentos de hojas de cálculo, fórmulas, funciones, formato, gráficos y análisis avanzado."
+  },
+  {
+    "id": "microsoft-excel",
+    "name": "Microsoft Excel",
+    "courseLevel": "trilha",
+    "courseType": null,
+    "language": "pt",
+    "icon": "fa-file-excel",
+    "description": "Trilha em português para aprender Microsoft Excel do nível básico ao avançado, com uma etapa introdutória e treino de digitação.",
+    "bio": "O Microsoft Excel é o aplicativo de planilhas da Microsoft para organizar, calcular, analisar e visualizar dados. Em uma grade de células, o usuário pode criar fórmulas e funções, trabalhar com referências, filtros, tabelas e gráficos, além de automatizar processos e integrar informações. A ferramenta é usada em finanças, administração, engenharia, educação, ciência de dados e outras áreas que dependem de decisões baseadas em dados. Esta trilha em português apresenta o Excel do nível básico ao avançado, com técnicas de estudo, treino de digitação, funções, análises intermediárias e recursos avançados como tabelas dinâmicas, Power Query, Power Pivot e DAX."
   },
   {
     "id": "administracao",

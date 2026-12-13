@@ -89,11 +89,15 @@ app.whenReady().then(async () => {
         const phpEndpoint = app.isPackaged
             ? path.join(process.resourcesPath, 'api', 'youtube-description.php')
             : path.join(app.getAppPath(), 'api', 'youtube-description.php');
+        const typingProgressEndpoint = app.isPackaged
+            ? path.join(process.resourcesPath, 'api', 'typing-progress.php')
+            : path.join(app.getAppPath(), 'api', 'typing-progress.php');
         const result = await startStaticServer(
             app.getAppPath(),
             path.join(app.getPath('userData'), 'offline-videos'),
             phpExecutable,
-            phpEndpoint
+            phpEndpoint,
+            typingProgressEndpoint
         );
         staticServer = result.server;
         applicationOrigin = result.url;

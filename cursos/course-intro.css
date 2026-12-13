@@ -218,6 +218,10 @@
     padding-left: 1.1rem;
 }
 
+.course-intro-card-learning-list--column-first {
+    grid-auto-flow: column;
+}
+
 .course-intro-card-learning li {
     line-height: 1.35;
 }

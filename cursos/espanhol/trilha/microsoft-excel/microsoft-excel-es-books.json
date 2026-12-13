@@ -1,0 +1,38 @@
+[
+  {
+    "title": "¿Cómo aprendemos? Los cuatro pilares con los que la educación puede potenciar los talentos de nuestro cerebro",
+    "author": "Stanislas Dehaene",
+    "discipline": "Cómo estudiar de la manera correcta",
+    "description": "Presenta principios cognitivos del aprendizaje, la atención, la práctica y la consolidación de conocimientos.",
+    "language": "Español",
+    "category": "Estrategias de aprendizaje",
+    "link": "https://books.google.com/books?q=Stanislas+Dehaene+Como+aprendemos"
+  },
+  {
+    "title": "Teclado desarrollado",
+    "author": "Marisa Ceca",
+    "discipline": "Práctica de mecanografía",
+    "description": "Plantilla española de teclado para practicar la posición de las manos, la coordinación y la mecanografía desde la etapa inicial.",
+    "language": "Español",
+    "category": "Mecanografía",
+    "link": "https://archive.org/details/TECLADODESARROLLADO"
+  },
+  {
+    "title": "Microsoft Excel Avanzado",
+    "author": "Claudio Sanchez",
+    "discipline": "Microsoft Excel",
+    "description": "Referencia en español para profundizar en hojas de cálculo, fórmulas, funciones y herramientas de análisis de Excel.",
+    "language": "Español",
+    "category": "Hojas de cálculo",
+    "link": "https://openlibrary.org/works/OL9137257W"
+  },
+  {
+    "title": "La biblia de Excel",
+    "author": "Carola Kessler; Marcelo Ruiz; Claudio Sanchez",
+    "discipline": "Microsoft Excel",
+    "description": "Guía de consulta en español sobre funciones, organización de hojas y herramientas de Microsoft Excel.",
+    "language": "Español",
+    "category": "Hojas de cálculo",
+    "link": "https://openlibrary.org/works/OL18443227W"
+  }
+]
