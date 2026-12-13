@@ -17,15 +17,35 @@ jobs:
         include:
           - os: windows-latest
             platform: windows
+            electron_platform: win
+            node_platform: win32
             architecture: x64
-          - os: ubuntu-26.04
+          - os: windows-latest
+            platform: windows
+            electron_platform: win
+            node_platform: win32
+            architecture: arm64
+          - os: ubuntu-24.04
             platform: linux
+            electron_platform: linux
+            node_platform: linux
             architecture: x64
+            flatpak_architecture: x86_64
+          - os: ubuntu-24.04
+            platform: linux
+            electron_platform: linux
+            node_platform: linux
+            architecture: arm64
+            flatpak_architecture: aarch64
           - os: macos-15-intel
             platform: macos
+            electron_platform: mac
+            node_platform: darwin
             architecture: x64
           - os: macos-15
             platform: macos
+            electron_platform: mac
+            node_platform: darwin
             architecture: arm64
     runs-on: ${{ matrix.os }}
 
@@ -36,29 +56,34 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run prepare:php
-      - run: npm run test:desktop
       - name: Install Linux packaging tools
         if: matrix.platform == 'linux'
         run: |
           sudo apt-get update
-          sudo apt-get install --yes flatpak flatpak-builder rpm
+          sudo apt-get install --yes flatpak flatpak-builder rpm qemu-user libc6-arm64-cross
           flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-      - run: npm run dist -- --${{ matrix.architecture }}
+      - run: npm run build:iconify-icons
+      - run: npm run build:desktop-player
+      - run: node desktop/download-yt-dlp.cjs ${{ matrix.node_platform }} ${{ matrix.architecture }}
+      - run: node desktop/prepare-php.cjs ${{ matrix.node_platform }} ${{ matrix.architecture }}
+      - run: npm run test:desktop
+      - run: npx electron-builder --publish never --${{ matrix.electron_platform }} --${{ matrix.architecture }}
       - name: Build Flatpak
         if: matrix.platform == 'linux'
         run: |
           flatpak-builder --user --install-deps-from=flathub --force-clean \
+            --arch=${{ matrix.flatpak_architecture }} \
             --default-branch stable \
-            --state-dir=/tmp/universidade-livre-flatpak-state \
-            --repo=/tmp/universidade-livre-flatpak-repo \
-            /tmp/universidade-livre-flatpak-build \
+            --state-dir=/tmp/universidade-livre-flatpak-state-${{ matrix.architecture }} \
+            --repo=/tmp/universidade-livre-flatpak-repo-${{ matrix.architecture }} \
+            /tmp/universidade-livre-flatpak-build-${{ matrix.architecture }} \
             packaging/flatpak/io.github.leandrostanger.universidadelivre.yml
-          flatpak build-bundle /tmp/universidade-livre-flatpak-repo \
-            release/Universidade_Livre-1.6.0.flatpak \
+          flatpak build-bundle --arch=${{ matrix.flatpak_architecture }} \
+            /tmp/universidade-livre-flatpak-repo-${{ matrix.architecture }} \
+            "release/Universidade_Livre-$(node -p "require('./package.json').version")-${{ matrix.architecture }}.flatpak" \
             io.github.leandrostanger.universidadelivre stable
       - uses: actions/upload-artifact@v7
         with:
-          name: universidade-livre-${{ matrix.platform }}-${{ matrix.architecture }}
+          name: universidade-livre-1.6.2-${{ matrix.platform }}-${{ matrix.architecture }}
           path: release/*
           if-no-files-found: error

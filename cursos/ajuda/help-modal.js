@@ -17,7 +17,6 @@
     let modalBody = null;
     let modalTitle = null;
     let helpButton = null;
-    let courseIntroHelpButton = null;
     let lastHelpTrigger = null;
 
     let currentCourse = null;               // ID do curso (ex: 'ciencia_computacao')
@@ -437,12 +436,6 @@
                 helpButton.setAttribute('disabled', 'true');
             }
         }
-        if (courseIntroHelpButton) {
-            const showCourseIntroHelp = courseId === 'data-analyst';
-            courseIntroHelpButton.style.display = showCourseIntroHelp ? 'inline-flex' : 'none';
-            courseIntroHelpButton.disabled = !showCourseIntroHelp;
-        }
-
         console.log(`[Ajuda] Curso definido: ${currentCourse} (original: ${courseId})`);
 
         // Se o modal estiver aberto, recarregar conteúdo
@@ -482,7 +475,6 @@
             return clonedButton;
         };
         helpButton = bindHelpButton(document.getElementById('helpButton'));
-        courseIntroHelpButton = bindHelpButton(document.getElementById('courseIntroHelpButton'));
 
         // Expor função para definir curso
         window.setCurrentCourseForHelp = setCurrentCourse;
