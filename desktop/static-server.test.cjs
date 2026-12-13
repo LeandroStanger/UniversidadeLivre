@@ -6,6 +6,39 @@ const test = require('node:test');
 const { getPhpTarget } = require('./prepare-php.cjs');
 const { startStaticServer } = require('./static-server.cjs');
 
+test('serves organized offline media and existing flat downloads', async t => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ulivre-static-offline-'));
+    t.after(async () => fs.rm(root, { recursive: true, force: true }));
+    const offlineDirectory = path.join(root, 'Documents', 'Universidade Livre');
+    const legacyDirectory = path.join(root, 'user-data', 'offline-videos');
+    const hash = 'a'.repeat(64);
+    const organizedDirectory = path.join(offlineDirectory, 'Português', 'Trilhas', 'Analista de Dados', 'Etapa 1', 'Excel');
+    await fs.mkdir(organizedDirectory, { recursive: true });
+    await fs.mkdir(legacyDirectory, { recursive: true });
+    await fs.writeFile(path.join(organizedDirectory, `${hash}.mp4`), 'organized video');
+    await fs.writeFile(path.join(legacyDirectory, `${hash}.webm`), 'legacy video');
+
+    const { server, url } = await startStaticServer(root, offlineDirectory, null, null, null, legacyDirectory);
+    t.after(async () => {
+        await new Promise((resolve, reject) => {
+            server.close(error => error ? reject(error) : resolve());
+        });
+    });
+
+    const organizedResponse = await fetch(
+        `${url}/offline-media/Portugu%C3%AAs/Trilhas/Analista%20de%20Dados/Etapa%201/Excel/${hash}.mp4`
+    );
+    assert.equal(organizedResponse.status, 200);
+    assert.equal(await organizedResponse.text(), 'organized video');
+
+    const legacyResponse = await fetch(`${url}/offline-media/${hash}.webm`);
+    assert.equal(legacyResponse.status, 200);
+    assert.equal(await legacyResponse.text(), 'legacy video');
+
+    const traversalResponse = await fetch(`${url}/offline-media/..%2F${hash}.mp4`);
+    assert.equal(traversalResponse.status, 404);
+});
+
 test('executes bundled PHP endpoints and keeps other PHP files private', async t => {
     const target = getPhpTarget();
     const phpExecutable = path.join(__dirname, 'bin', 'php', target.platformDirectory, target.executableName);

@@ -9,7 +9,8 @@ const { Transform } = require('node:stream');
 const { pipeline } = require('node:stream/promises');
 
 const MAX_VIDEO_BYTES = 5 * 1024 * 1024 * 1024;
-const MAX_DOWNLOADABLE_STAGE_VIDEOS = 500;
+const MAX_DOWNLOADABLE_STAGE_VIDEOS = 1500;
+const MAX_CONCURRENT_DOWNLOAD_STATUS_CHECKS = 16;
 const MAX_DOWNLOAD_ATTEMPTS = 3;
 const SUBTITLE_RATE_LIMIT_COOLDOWN_MS = 15 * 60 * 1000;
 const YOUTUBE_PLAYBACK_FORMAT_VERSION = 2;
@@ -17,6 +18,14 @@ const YOUTUBE_MAX_HEIGHT = 1080;
 const DOWNLOADABLE_EXTENSIONS = ['.mp4', '.webm'];
 const MEDIA_EXTENSIONS = new Set(['.mp4', '.webm']);
 const CAPTION_LANGUAGES = new Set(['pt', 'en', 'es']);
+const LANGUAGE_DIRECTORIES = { pt: 'Português', en: 'English', es: 'Español' };
+const CATEGORY_DIRECTORIES = {
+    graduacao: 'Graduação',
+    idiomas: 'Idiomas',
+    'pos-graduacao': 'Pós-graduação',
+    'ensino-medio': 'Ensino Médio',
+    trilha: 'Trilhas'
+};
 const YOUTUBE_FORMAT = [
     `bestvideo[height<=${YOUTUBE_MAX_HEIGHT}][ext=mp4][vcodec^=avc1]+bestaudio[ext=m4a]`,
     `best[height<=${YOUTUBE_MAX_HEIGHT}][ext=mp4][vcodec^=avc1]`,
@@ -63,6 +72,46 @@ function getYouTubeVideoId(value) {
     }
 }
 
+function sanitizeDirectoryName(value, fallback) {
+    const name = String(value || '')
+        .normalize('NFC')
+        .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-')
+        .replace(/\s+/g, ' ')
+        .replace(/[. ]+$/g, '')
+        .slice(0, 100);
+    if (!name || name === '.' || name === '..') return fallback;
+    return /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(name) ? `_${name}` : name;
+}
+
+function normalizeStorageLocation(location, language) {
+    if (!location) {
+        return {
+            language,
+            category: 'outros',
+            course: 'Mídias',
+            stage: 'Downloads',
+            discipline: 'Mídias'
+        };
+    }
+    if (
+        !['pt', 'en', 'es'].includes(location.language)
+        || typeof location.category !== 'string'
+        || typeof location.course !== 'string'
+        || typeof location.stage !== 'string'
+        || typeof location.discipline !== 'string'
+        || (!Object.hasOwn(CATEGORY_DIRECTORIES, location.category) && location.category !== 'outros')
+    ) {
+        throw new Error('Local de armazenamento do download inválido.');
+    }
+    return {
+        language: location.language,
+        category: location.category,
+        course: sanitizeDirectoryName(location.course, 'Curso'),
+        stage: sanitizeDirectoryName(location.stage, 'Etapa'),
+        discipline: sanitizeDirectoryName(location.discipline, 'Disciplina')
+    };
+}
+
 function getDownloadableStageVideos(stage) {
     if (
         !stage
@@ -79,7 +128,11 @@ function getDownloadableStageVideos(stage) {
         && video.title.length <= 300
         && typeof video.url === 'string'
         && (getMediaDetails(video.url) || getYouTubeVideoId(video.url))
-    ).map(video => ({ ...video, subtitleLanguage: stage.language }));
+    ).map(video => ({
+        ...video,
+        subtitleLanguage: stage.language,
+        location: normalizeStorageLocation(video.location, stage.language)
+    }));
 }
 
 function isPublicAddress(address) {
@@ -212,9 +265,12 @@ function createSizeLimit(maxBytes, onProgress, totalBytes) {
     });
 }
 
-function createOfflineDownloads(directory, origin, tools = {}) {
+function createOfflineDownloads(directory, origin, tools = {}, legacyDirectory = null) {
     const offlineDirectory = path.resolve(directory);
+    const legacyOfflineDirectory = legacyDirectory ? path.resolve(legacyDirectory) : null;
     const downloadJobs = new Map();
+    const migrationJobs = new Map();
+    const videoDirectories = new Map();
     const ytDlpPath = tools.ytDlpPath;
     const denoPath = tools.denoPath;
 
@@ -225,100 +281,331 @@ function createOfflineDownloads(directory, origin, tools = {}) {
             : crypto.createHash('sha256').update(value).digest('hex');
     }
 
-    async function hasCompatibleYoutubeDownload(value) {
+    function getStorageDirectory(location) {
+        return path.join(
+            offlineDirectory,
+            LANGUAGE_DIRECTORIES[location.language],
+            CATEGORY_DIRECTORIES[location.category] || 'Outros',
+            location.course,
+            location.stage,
+            location.discipline
+        );
+    }
+
+    function relativeDirectory(directoryPath) {
+        const relative = path.relative(offlineDirectory, directoryPath);
+        if (!relative || relative.startsWith(`..${path.sep}`) || relative === '..' || path.isAbsolute(relative)) {
+            throw new Error('O caminho do download está fora da pasta da biblioteca.');
+        }
+        return relative.split(path.sep).join('/');
+    }
+
+    async function ensureStorageDirectory(directoryPath) {
+        await fs.promises.mkdir(directoryPath, { recursive: true });
+        const [realRoot, realDirectory] = await Promise.all([
+            fs.promises.realpath(offlineDirectory),
+            fs.promises.realpath(directoryPath)
+        ]);
+        const relative = path.relative(realRoot, realDirectory);
+        if (!relative || relative.startsWith(`..${path.sep}`) || relative === '..' || path.isAbsolute(relative)) {
+            throw new Error('O caminho do download está fora da pasta da biblioteca.');
+        }
+    }
+
+    function addKnownDirectory(hash, directoryPath) {
+        const relative = relativeDirectory(directoryPath);
+        const directories = videoDirectories.get(hash) || new Set();
+        directories.add(relative);
+        videoDirectories.set(hash, directories);
+    }
+
+    function removeKnownDirectory(hash, directoryPath) {
+        const relative = relativeDirectory(directoryPath);
+        const directories = videoDirectories.get(hash);
+        directories?.delete(relative);
+        if (directories?.size === 0) videoDirectories.delete(hash);
+    }
+
+    function knownDirectories(hash, preferredDirectory = null) {
+        const directories = [...(videoDirectories.get(hash) || [])]
+            .map(relative => path.join(offlineDirectory, ...relative.split('/')));
+        if (preferredDirectory) {
+            return [preferredDirectory, ...directories.filter(item => item !== preferredDirectory)];
+        }
+        return directories;
+    }
+
+    async function scanOfflineLibrary() {
+        async function scanDirectory(directoryPath) {
+            let entries;
+            try {
+                entries = await fs.promises.readdir(directoryPath, { withFileTypes: true });
+            } catch (error) {
+                if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return;
+                throw error;
+            }
+            for (const entry of entries) {
+                const entryPath = path.join(directoryPath, entry.name);
+                if (entry.isDirectory()) {
+                    await scanDirectory(entryPath);
+                    continue;
+                }
+                const match = /^([a-f0-9]{64})\.(?:mp4|webm)$/.exec(entry.name);
+                if (entry.isFile() && match) addKnownDirectory(match[1], directoryPath);
+            }
+        }
+        await scanDirectory(offlineDirectory);
+    }
+    const libraryReady = scanOfflineLibrary();
+
+    function offlineUrl(route, filePath) {
+        const relative = relativeDirectory(path.dirname(filePath));
+        const fileName = path.basename(filePath);
+        const encodedPath = [...relative.split('/'), fileName].map(encodeURIComponent).join('/');
+        return `${origin}/${route}/${encodedPath}`;
+    }
+
+    function isMissingFileError(error) {
+        return error.code === 'ENOENT' || error.code === 'ENOTDIR';
+    }
+
+    async function hasCompatibleYoutubeDownload(value, directoryPath) {
         if (!getYouTubeVideoId(value)) return true;
-        const markerPath = path.join(offlineDirectory, `${getVideoKey(value)}.playback.json`);
+        const markerPath = path.join(directoryPath, `${getVideoKey(value)}.playback.json`);
         try {
             const marker = JSON.parse(await fs.promises.readFile(markerPath, 'utf8'));
             return marker.formatVersion === YOUTUBE_PLAYBACK_FORMAT_VERSION;
         } catch (error) {
-            if (error.code === 'ENOENT' || error.code === 'ENOTDIR' || error instanceof SyntaxError) return false;
+            if (isMissingFileError(error) || error instanceof SyntaxError) return false;
             throw error;
         }
     }
 
-    async function resolveVideo(value) {
+    async function resolveVideoInDirectory(value, directoryPath) {
         if (!getMediaDetails(value) && !getYouTubeVideoId(value)) return null;
-        if (!await hasCompatibleYoutubeDownload(value)) return null;
+        if (!await hasCompatibleYoutubeDownload(value, directoryPath)) return null;
         const hash = getVideoKey(value);
         for (const extension of DOWNLOADABLE_EXTENSIONS) {
             const fileName = `${hash}${extension}`;
             try {
-                const stats = await fs.promises.stat(path.join(offlineDirectory, fileName));
-                if (stats.isFile() && stats.size > 0) return `${origin}/offline-media/${fileName}`;
+                const filePath = path.join(directoryPath, fileName);
+                const stats = await fs.promises.stat(filePath);
+                if (stats.isFile() && stats.size > 0) {
+                    if (directoryPath === legacyOfflineDirectory) {
+                        return `${origin}/offline-media/${fileName}`;
+                    }
+                    return offlineUrl('offline-media', filePath);
+                }
             } catch (error) {
-                if (error.code !== 'ENOENT' && error.code !== 'ENOTDIR') throw error;
+                if (!isMissingFileError(error)) throw error;
             }
         }
         return null;
     }
 
-    function getCaptionPaths(value, language) {
+    async function resolveVideo(value, location = null) {
+        await libraryReady;
+        if (!getMediaDetails(value) && !getYouTubeVideoId(value)) return null;
+        const hash = getVideoKey(value);
+        const preferredDirectory = location ? getStorageDirectory(location) : null;
+        for (const directoryPath of knownDirectories(hash, preferredDirectory)) {
+            const resolved = await resolveVideoInDirectory(value, directoryPath);
+            if (resolved) return resolved;
+        }
+        if (legacyOfflineDirectory) {
+            return resolveVideoInDirectory(value, legacyOfflineDirectory);
+        }
+        return null;
+    }
+
+    function getCaptionPaths(value, language, directoryPath) {
         if (!CAPTION_LANGUAGES.has(language)) throw new Error('Idioma de legenda inválido.');
         const hash = getVideoKey(value);
         return {
             hash,
-            captionPath: path.join(offlineDirectory, `${hash}.${language}.vtt`),
-            statusPath: path.join(offlineDirectory, `${hash}.${language}.captions.json`)
+            captionPath: path.join(directoryPath, `${hash}.${language}.vtt`),
+            statusPath: path.join(directoryPath, `${hash}.${language}.captions.json`)
         };
     }
 
     async function resolveOfflineSubtitle(value, language) {
+        await libraryReady;
         if (!getYouTubeVideoId(value)) return null;
-        const { hash, captionPath } = getCaptionPaths(value, language);
+        const hash = getVideoKey(value);
+        for (const directoryPath of knownDirectories(hash)) {
+            const { captionPath } = getCaptionPaths(value, language, directoryPath);
+            try {
+                const stats = await fs.promises.stat(captionPath);
+                if (stats.isFile() && stats.size > 0) return offlineUrl('offline-subtitles', captionPath);
+            } catch (error) {
+                if (!isMissingFileError(error)) throw error;
+            }
+        }
+        if (legacyOfflineDirectory) {
+            const { captionPath } = getCaptionPaths(value, language, legacyOfflineDirectory);
+            try {
+                const stats = await fs.promises.stat(captionPath);
+                if (stats.isFile() && stats.size > 0) return `${origin}/offline-subtitles/${path.basename(captionPath)}`;
+            } catch (error) {
+                if (!isMissingFileError(error)) throw error;
+            }
+        }
+        return null;
+    }
+
+    async function transferVideoFiles(hash, sourceDirectory, destinationDirectory, move) {
+        const suffixes = [
+            ...DOWNLOADABLE_EXTENSIONS,
+            '.playback.json',
+            '.pt.vtt', '.en.vtt', '.es.vtt',
+            '.pt.captions.json', '.en.captions.json', '.es.captions.json'
+        ];
+        await ensureStorageDirectory(destinationDirectory);
+        let transferred = false;
+        for (const suffix of suffixes) {
+            const sourcePath = path.join(sourceDirectory, `${hash}${suffix}`);
+            const destinationPath = path.join(destinationDirectory, `${hash}${suffix}`);
+            let sourceStats;
+            try {
+                sourceStats = await fs.promises.stat(sourcePath);
+            } catch (error) {
+                if (isMissingFileError(error)) continue;
+                throw error;
+            }
+            if (!sourceStats.isFile()) continue;
+            let destinationStats;
+            try {
+                destinationStats = await fs.promises.stat(destinationPath);
+            } catch (error) {
+                if (!isMissingFileError(error)) throw error;
+            }
+            if (destinationStats) {
+                if (!destinationStats.isFile() || destinationStats.size !== sourceStats.size) {
+                    throw new Error(`O arquivo offline de destino já existe e é diferente: ${destinationPath}`);
+                }
+                if (move) await fs.promises.rm(sourcePath);
+                transferred = true;
+                continue;
+            }
+            if (move) {
+                try {
+                    await fs.promises.rename(sourcePath, destinationPath);
+                } catch (error) {
+                    if (error.code !== 'EXDEV') throw error;
+                    await fs.promises.copyFile(sourcePath, destinationPath, fs.constants.COPYFILE_EXCL);
+                    const copiedStats = await fs.promises.stat(destinationPath);
+                    if (!copiedStats.isFile() || copiedStats.size !== sourceStats.size) {
+                        await fs.promises.rm(destinationPath, { force: true });
+                        throw new Error(`Não foi possível verificar a migração do arquivo: ${sourcePath}`);
+                    }
+                    await fs.promises.rm(sourcePath);
+                }
+            } else {
+                await fs.promises.copyFile(sourcePath, destinationPath, fs.constants.COPYFILE_EXCL);
+            }
+            transferred = true;
+        }
+        return transferred;
+    }
+
+    async function performVideoMigration(video, directoryPath) {
+        const hash = getVideoKey(video.url);
+        if (await resolveVideoInDirectory(video.url, directoryPath)) {
+            addKnownDirectory(hash, directoryPath);
+            return;
+        }
+        const sources = knownDirectories(hash, directoryPath).filter(source => source !== directoryPath);
+        for (const sourceDirectory of sources) {
+            if (!await resolveVideoInDirectory(video.url, sourceDirectory)) continue;
+            if (await transferVideoFiles(hash, sourceDirectory, directoryPath, false)) {
+                addKnownDirectory(hash, directoryPath);
+                return;
+            }
+        }
+        if (!legacyOfflineDirectory || legacyOfflineDirectory === offlineDirectory) return;
+        if (await transferVideoFiles(hash, legacyOfflineDirectory, directoryPath, true)) {
+            addKnownDirectory(hash, directoryPath);
+        }
+    }
+
+    async function migrateLegacyVideo(video, directoryPath) {
+        const hash = getVideoKey(video.url);
+        const activeMigration = migrationJobs.get(hash);
+        if (activeMigration) await activeMigration;
+        const migration = performVideoMigration(video, directoryPath);
+        migrationJobs.set(hash, migration);
         try {
-            const stats = await fs.promises.stat(captionPath);
-            if (!stats.isFile() || stats.size === 0) return null;
-            return `${origin}/offline-subtitles/${hash}.${language}.vtt`;
-        } catch (error) {
-            if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return null;
-            throw error;
+            await migration;
+        } finally {
+            if (migrationJobs.get(hash) === migration) migrationJobs.delete(hash);
         }
     }
 
     async function getStageDownloadStatus(videos) {
-        const downloadedVideos = await Promise.all(
-            videos.map(video => resolveVideo(video.url))
-        );
+        await libraryReady;
+        const downloadedVideos = [];
+        for (let index = 0; index < videos.length; index += MAX_CONCURRENT_DOWNLOAD_STATUS_CHECKS) {
+            const batch = videos.slice(index, index + MAX_CONCURRENT_DOWNLOAD_STATUS_CHECKS);
+            downloadedVideos.push(...await Promise.all(batch.map(async video => {
+                const directoryPath = getStorageDirectory(video.location);
+                await migrateLegacyVideo(video, directoryPath);
+                const resolved = await resolveVideoInDirectory(video.url, directoryPath);
+                if (resolved) addKnownDirectory(getVideoKey(video.url), directoryPath);
+                return resolved;
+            })));
+        }
         return {
             downloadedIndexes: downloadedVideos.flatMap((url, index) => url ? [index] : [])
         };
     }
 
     async function removeStageDownloads(videos) {
+        await libraryReady;
         const hashes = new Set(videos.map(video => getVideoKey(video.url)));
         const activeJobs = [...downloadJobs.entries()]
             .filter(([key]) => [...hashes].some(hash => key.startsWith(`${hash}:`)))
             .map(([, job]) => job.promise);
         await Promise.allSettled(activeJobs);
 
-        let fileNames;
-        try {
-            fileNames = await fs.promises.readdir(offlineDirectory);
-        } catch (error) {
-            if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return { removedCount: 0 };
-            throw error;
+        let removedCount = 0;
+        const directoriesByHash = new Map();
+        for (const video of videos) {
+            const hash = getVideoKey(video.url);
+            const directoryPath = getStorageDirectory(video.location);
+            const directories = directoriesByHash.get(hash) || new Set();
+            directories.add(directoryPath);
+            directoriesByHash.set(hash, directories);
         }
-
-        const filesToRemove = fileNames.filter(fileName => {
-            const hash = fileName.split('.')[0];
-            if (!hashes.has(hash)) return false;
-            return DOWNLOADABLE_EXTENSIONS.some(extension => fileName.endsWith(extension))
-                || fileName.endsWith('.playback.json')
-                || /\.(pt|en|es)\.(vtt|captions\.json)$/.test(fileName)
-                || fileName.endsWith('.part')
-                || fileName.endsWith('.ytdl');
-        });
-        await Promise.all(filesToRemove.map(fileName =>
-            fs.promises.rm(path.join(offlineDirectory, fileName), { force: true })
-        ));
-        return { removedCount: filesToRemove.length };
+        for (const [hash, directories] of directoriesByHash) {
+            for (const directoryPath of directories) {
+                let fileNames;
+                try {
+                    fileNames = await fs.promises.readdir(directoryPath);
+                } catch (error) {
+                    if (isMissingFileError(error)) continue;
+                    throw error;
+                }
+                const filesToRemove = fileNames.filter(fileName =>
+                    fileName.startsWith(`${hash}.`)
+                    && (DOWNLOADABLE_EXTENSIONS.some(extension => fileName.endsWith(extension))
+                        || /\.(?:playback\.json|(?:pt|en|es)\.(?:vtt|captions\.json))$/.test(fileName)
+                        || fileName.endsWith('.part')
+                        || fileName.endsWith('.ytdl'))
+                );
+                await Promise.all(filesToRemove.map(fileName =>
+                    fs.promises.rm(path.join(directoryPath, fileName), { force: true })
+                ));
+                removedCount += filesToRemove.length;
+                removeKnownDirectory(hash, directoryPath);
+            }
+        }
+        return { removedCount };
     }
 
-    async function downloadYoutubeSubtitle(value, language) {
+    async function downloadYoutubeSubtitle(value, language, directoryPath) {
         const youtubeId = getYouTubeVideoId(value);
         if (!youtubeId) return null;
-        const { hash, captionPath, statusPath } = getCaptionPaths(value, language);
+        const { hash, captionPath, statusPath } = getCaptionPaths(value, language, directoryPath);
         const existingCaption = await resolveOfflineSubtitle(value, language);
         if (existingCaption) {
             await fs.promises.writeFile(statusPath, JSON.stringify({ checked: true, available: true }));
@@ -332,8 +619,8 @@ function createOfflineDownloads(directory, origin, tools = {}) {
         }
 
         if (!ytDlpPath || !denoPath) throw new Error('O yt-dlp ou o runtime JavaScript não está instalado.');
-        await fs.promises.mkdir(offlineDirectory, { recursive: true });
-        const outputPrefix = path.join(offlineDirectory, `${hash}.captions-${crypto.randomUUID()}`);
+        await ensureStorageDirectory(directoryPath);
+        const outputPrefix = path.join(directoryPath, `${hash}.captions-${crypto.randomUUID()}`);
         try {
             await new Promise((resolve, reject) => {
                 const args = [
@@ -364,29 +651,29 @@ function createOfflineDownloads(directory, origin, tools = {}) {
             });
 
             const temporaryPrefix = path.basename(outputPrefix);
-            const matchingCaption = (await fs.promises.readdir(offlineDirectory))
+            const matchingCaption = (await fs.promises.readdir(directoryPath))
                 .filter(fileName => fileName.startsWith(`${temporaryPrefix}.${language}`)
                 && fileName.toLowerCase().endsWith('.vtt'))
                 .sort((first, second) => first.length - second.length)[0];
             if (matchingCaption) {
-                await fs.promises.rename(path.join(offlineDirectory, matchingCaption), captionPath);
+                await fs.promises.rename(path.join(directoryPath, matchingCaption), captionPath);
             }
             const available = Boolean(await resolveOfflineSubtitle(value, language));
             await fs.promises.writeFile(statusPath, JSON.stringify({ checked: true, available }));
-            return available ? `${origin}/offline-subtitles/${hash}.${language}.vtt` : null;
+            return available ? offlineUrl('offline-subtitles', captionPath) : null;
         } finally {
             const temporaryPrefix = path.basename(outputPrefix);
-            const temporaryFiles = (await fs.promises.readdir(offlineDirectory))
+            const temporaryFiles = (await fs.promises.readdir(directoryPath))
                 .filter(fileName => fileName.startsWith(`${temporaryPrefix}.`));
             await Promise.all(temporaryFiles.map(fileName =>
-                fs.promises.rm(path.join(offlineDirectory, fileName), { force: true })
+                fs.promises.rm(path.join(directoryPath, fileName), { force: true })
             ));
         }
     }
 
-    async function downloadYoutubeSubtitleIfAvailable(value, language) {
+    async function downloadYoutubeSubtitleIfAvailable(value, language, directoryPath) {
         try {
-            return await downloadYoutubeSubtitle(value, language);
+            return await downloadYoutubeSubtitle(value, language, directoryPath);
         } catch (error) {
             const rateLimited = /\b429\b|too many requests/i.test(error.message);
             if (rateLimited) {
@@ -394,7 +681,7 @@ function createOfflineDownloads(directory, origin, tools = {}) {
             } else {
                 console.warn(`Unable to download offline subtitles for "${value}" (${language}); keeping the video download:`, error);
             }
-            const { statusPath } = getCaptionPaths(value, language);
+            const { statusPath } = getCaptionPaths(value, language, directoryPath);
             try {
                 await fs.promises.writeFile(statusPath, JSON.stringify({
                     checked: false,
@@ -408,16 +695,21 @@ function createOfflineDownloads(directory, origin, tools = {}) {
         }
     }
 
-    async function downloadVideo(value, language, onProgress = () => {}) {
+    async function downloadVideo(video, language, onProgress = () => {}) {
+        const value = video.url;
         const details = getMediaDetails(value);
         const youtubeId = getYouTubeVideoId(value);
         if (!details && !youtubeId) throw new Error('URL de vídeo não suportada.');
 
-        await fs.promises.mkdir(offlineDirectory, { recursive: true });
+        await libraryReady;
+        const directoryPath = getStorageDirectory(video.location);
+        await ensureStorageDirectory(directoryPath);
         const hash = getVideoKey(value);
-        const existing = await resolveVideo(value);
+        await migrateLegacyVideo(video, directoryPath);
+        const existing = await resolveVideoInDirectory(value, directoryPath);
         if (existing) {
-            if (youtubeId) await downloadYoutubeSubtitleIfAvailable(value, language);
+            addKnownDirectory(hash, directoryPath);
+            if (youtubeId) await downloadYoutubeSubtitleIfAvailable(value, language, directoryPath);
             onProgress({
                 downloadedBytes: null,
                 totalBytes: null,
@@ -430,19 +722,19 @@ function createOfflineDownloads(directory, origin, tools = {}) {
 
         if (youtubeId) {
             if (!ytDlpPath || !denoPath) throw new Error('O yt-dlp ou o runtime JavaScript não está instalado.');
-            const outputPrefix = path.join(offlineDirectory, `${hash}.download-${crypto.randomUUID()}`);
-            if (!await hasCompatibleYoutubeDownload(value)) {
-                const staleVideos = (await fs.promises.readdir(offlineDirectory))
+            const outputPrefix = path.join(directoryPath, `${hash}.download-${crypto.randomUUID()}`);
+            if (!await hasCompatibleYoutubeDownload(value, directoryPath)) {
+                const staleVideos = (await fs.promises.readdir(directoryPath))
                     .filter(fileName => fileName.startsWith(`${hash}.`)
                         && DOWNLOADABLE_EXTENSIONS.includes(path.extname(fileName).toLowerCase()));
                 await Promise.all(staleVideos.map(fileName =>
-                    fs.promises.rm(path.join(offlineDirectory, fileName), { force: true })
+                    fs.promises.rm(path.join(directoryPath, fileName), { force: true })
                 ));
             }
-            const temporaryParts = (await fs.promises.readdir(offlineDirectory))
+            const temporaryParts = (await fs.promises.readdir(directoryPath))
                 .filter(fileName => fileName.startsWith(`${hash}.`) && fileName.endsWith('.part'));
             await Promise.all(temporaryParts.map(fileName =>
-                fs.promises.rm(path.join(offlineDirectory, fileName), { force: true })
+                fs.promises.rm(path.join(directoryPath, fileName), { force: true })
             ));
             try {
                 await new Promise((resolve, reject) => {
@@ -502,21 +794,21 @@ function createOfflineDownloads(directory, origin, tools = {}) {
                 });
 
                 const temporaryPrefix = path.basename(outputPrefix);
-                const temporaryFileName = (await fs.promises.readdir(offlineDirectory))
+                const temporaryFileName = (await fs.promises.readdir(directoryPath))
                     .find(candidate => candidate.startsWith(`${temporaryPrefix}.`)
                         && DOWNLOADABLE_EXTENSIONS.includes(path.extname(candidate).toLowerCase())
                         && !candidate.endsWith('.part'));
                 if (!temporaryFileName
-                    || (await fs.promises.stat(path.join(offlineDirectory, temporaryFileName))).size === 0) {
+                    || (await fs.promises.stat(path.join(directoryPath, temporaryFileName))).size === 0) {
                     throw new Error('yt-dlp terminou sem produzir um vídeo MP4 ou WebM.');
                 }
                 const extension = path.extname(temporaryFileName).toLowerCase();
                 const fileName = `${hash}${extension}`;
                 await fs.promises.rename(
-                    path.join(offlineDirectory, temporaryFileName),
-                    path.join(offlineDirectory, fileName)
+                    path.join(directoryPath, temporaryFileName),
+                    path.join(directoryPath, fileName)
                 );
-                const markerPath = path.join(offlineDirectory, `${hash}.playback.json`);
+                const markerPath = path.join(directoryPath, `${hash}.playback.json`);
                 const temporaryMarkerPath = `${markerPath}.${crypto.randomUUID()}.tmp`;
                 try {
                     await fs.promises.writeFile(
@@ -528,20 +820,21 @@ function createOfflineDownloads(directory, origin, tools = {}) {
                     await fs.promises.rm(temporaryMarkerPath, { force: true });
                     throw error;
                 }
-                await downloadYoutubeSubtitleIfAvailable(value, language);
-                return `${origin}/offline-media/${fileName}`;
+                addKnownDirectory(hash, directoryPath);
+                await downloadYoutubeSubtitleIfAvailable(value, language, directoryPath);
+                return offlineUrl('offline-media', path.join(directoryPath, fileName));
             } finally {
-                const incompleteFiles = (await fs.promises.readdir(offlineDirectory))
+                const incompleteFiles = (await fs.promises.readdir(directoryPath))
                     .filter(fileName => fileName.startsWith(path.basename(outputPrefix))
                         || (fileName.startsWith(`${hash}.`) && fileName.endsWith('.ytdl')));
                 await Promise.all(incompleteFiles.map(fileName =>
-                    fs.promises.rm(path.join(offlineDirectory, fileName), { force: true })
+                    fs.promises.rm(path.join(directoryPath, fileName), { force: true })
                 ));
             }
         }
 
         const fileName = `${hash}${details.extension}`;
-        const destination = path.join(offlineDirectory, fileName);
+        const destination = path.join(directoryPath, fileName);
         const temporaryPath = `${destination}.part`;
         try {
             await fs.promises.rm(temporaryPath, { force: true });
@@ -566,7 +859,8 @@ function createOfflineDownloads(directory, origin, tools = {}) {
             const stats = await fs.promises.stat(temporaryPath);
             if (stats.size === 0) throw new Error('O servidor forneceu um arquivo vazio.');
             await fs.promises.rename(temporaryPath, destination);
-            return `${origin}/offline-media/${fileName}`;
+            addKnownDirectory(hash, directoryPath);
+            return offlineUrl('offline-media', destination);
         } catch (error) {
             await fs.promises.rm(temporaryPath, { force: true });
             throw error;
@@ -652,13 +946,14 @@ function createOfflineDownloads(directory, origin, tools = {}) {
             let downloaded = false;
             for (let attempt = 1; attempt <= MAX_DOWNLOAD_ATTEMPTS; attempt += 1) {
                 try {
-                    const key = `${getVideoKey(video.url)}:${video.subtitleLanguage}`;
+                    const directory = relativeDirectory(getStorageDirectory(video.location));
+                    const key = `${getVideoKey(video.url)}:${video.subtitleLanguage}:${directory}`;
                     let job = downloadJobs.get(key);
                     const onJobProgress = progress => reportVideoProgress(progress);
                     if (!job) {
                         job = { listeners: new Set(), promise: null };
                         job.listeners.add(onJobProgress);
-                        job.promise = downloadVideo(video.url, video.subtitleLanguage, progress => {
+                        job.promise = downloadVideo(video, video.subtitleLanguage, progress => {
                             for (const listener of job.listeners) listener(progress);
                         }).finally(() => downloadJobs.delete(key));
                         downloadJobs.set(key, job);

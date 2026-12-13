@@ -1,0 +1,110 @@
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const fs = require('node:fs/promises');
+const os = require('node:os');
+const path = require('node:path');
+const test = require('node:test');
+const { createOfflineDownloads, getDownloadableStageVideos } = require('./offline-downloads.cjs');
+
+const courseStages = [
+    {
+        language: 'pt',
+        file: '../cursos/portugues/trilha/analista-dados/analista-dados-data.json',
+        stageName: '1ª Etapa · Fundamentos de análise de dados'
+    },
+    {
+        language: 'en',
+        file: '../cursos/ingles/trilha/data-analyst/data-analyst-data.json',
+        stageName: 'Stage 1 · Data analysis foundations'
+    }
+];
+
+for (const { language, file, stageName } of courseStages) {
+    test(`checks downloads for the ${language} data-analysis stage with over 500 lessons`, async t => {
+        const course = JSON.parse(await fs.readFile(path.join(__dirname, file), 'utf8'));
+        const stage = course.stages.find(item => item.name === stageName);
+        assert.ok(stage, `Missing course stage: ${stageName}`);
+
+        const videos = getDownloadableStageVideos({
+            language,
+            videos: stage.disciplines.flatMap(discipline =>
+                (discipline.videoIds || []).map((id, index) => ({
+                    title: `${discipline.name} - Lesson ${index + 1}`,
+                    url: `https://www.youtube.com/embed/${id}`,
+                    location: {
+                        language,
+                        category: 'trilha',
+                        course: course.name,
+                        stage: stage.name,
+                        discipline: discipline.name
+                    }
+                }))
+            )
+        });
+        assert.ok(videos.length > 500);
+
+        const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'ulivre-download-status-'));
+        t.after(() => fs.rm(directory, { recursive: true, force: true }));
+        const downloads = createOfflineDownloads(directory, 'http://localhost');
+
+        assert.deepEqual(await downloads.getStageDownloadStatus(videos), { downloadedIndexes: [] });
+    });
+}
+
+test('moves legacy downloads into the course, stage, and discipline folders', async t => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ulivre-download-migration-'));
+    t.after(() => fs.rm(root, { recursive: true, force: true }));
+    const libraryDirectory = path.join(root, 'Documents', 'Universidade Livre');
+    const legacyDirectory = path.join(root, 'user-data', 'offline-videos');
+    await fs.mkdir(legacyDirectory, { recursive: true });
+
+    const videoId = 'rwbho0CgEAE';
+    const videoUrl = `https://www.youtube.com/embed/${videoId}`;
+    const hash = crypto.createHash('sha256').update(`youtube:${videoId}`).digest('hex');
+    await fs.writeFile(path.join(legacyDirectory, `${hash}.mp4`), 'video data');
+    await fs.writeFile(path.join(legacyDirectory, `${hash}.playback.json`), JSON.stringify({ formatVersion: 2 }));
+    await fs.writeFile(path.join(legacyDirectory, `${hash}.pt.vtt`), 'WEBVTT\n');
+
+    const videos = getDownloadableStageVideos({
+        language: 'pt',
+        videos: [{
+            title: 'Excel - Aula 1',
+            url: videoUrl,
+            location: {
+                language: 'pt',
+                category: 'trilha',
+                course: 'Análise de Dados',
+                stage: '1ª Etapa',
+                discipline: 'Excel'
+            }
+        }]
+    });
+    const downloads = createOfflineDownloads(libraryDirectory, 'http://localhost', {}, legacyDirectory);
+
+    assert.deepEqual(await downloads.getStageDownloadStatus(videos), { downloadedIndexes: [0] });
+    const destinationDirectory = path.join(
+        libraryDirectory,
+        'Português',
+        'Trilhas',
+        'Análise de Dados',
+        '1ª Etapa',
+        'Excel'
+    );
+    assert.equal(await fs.readFile(path.join(destinationDirectory, `${hash}.mp4`), 'utf8'), 'video data');
+    await assert.rejects(fs.access(path.join(legacyDirectory, `${hash}.mp4`)), { code: 'ENOENT' });
+    assert.match(
+        await downloads.resolveVideo(videoUrl),
+        /\/offline-media\/Portugu%C3%AAs\/Trilhas\/An%C3%A1lise%20de%20Dados\/1%C2%AA%20Etapa\/Excel\//
+    );
+    assert.match(
+        await downloads.resolveOfflineSubtitle(videoUrl, 'pt'),
+        /\/offline-subtitles\/Portugu%C3%AAs\/Trilhas\/An%C3%A1lise%20de%20Dados\/1%C2%AA%20Etapa\/Excel\//
+    );
+    const restartedDownloads = createOfflineDownloads(libraryDirectory, 'http://localhost');
+    assert.match(
+        await restartedDownloads.resolveVideo(videoUrl),
+        /\/offline-media\/Portugu%C3%AAs\/Trilhas\/An%C3%A1lise%20de%20Dados\/1%C2%AA%20Etapa\/Excel\//
+    );
+    assert.equal((await downloads.removeStageDownloads(videos)).removedCount, 3);
+    assert.deepEqual(await downloads.getStageDownloadStatus(videos), { downloadedIndexes: [] });
+});
