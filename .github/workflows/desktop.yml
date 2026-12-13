@@ -59,8 +59,9 @@ jobs:
       - name: Install Linux packaging tools
         if: matrix.platform == 'linux'
         run: |
+          sudo dpkg --add-architecture arm64
           sudo apt-get update
-          sudo apt-get install --yes flatpak flatpak-builder rpm qemu-user libc6-arm64-cross libarchive-tools
+          sudo apt-get install --yes flatpak flatpak-builder rpm qemu-user libc6-arm64-cross libarchive-tools zlib1g:arm64
           flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
       - run: npm run build:iconify-icons
       - run: npm run build:desktop-player
