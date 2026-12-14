@@ -468,7 +468,7 @@ a:hover {
 .stats > #profileBtn::before,
 .app-actions > #profileBtn::before,
 .profile-header-dropdown > #profileBtn::before {
-    content: "v.8.3.2-Vega";
+    content: "v.8.3.3-Vega";
     position: absolute;
     left: 50%;
     bottom: calc(100% + 0.35rem);
