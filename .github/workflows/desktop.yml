@@ -60,8 +60,14 @@ jobs:
         if: matrix.platform == 'linux'
         run: |
           sudo apt-get update
-          sudo apt-get install --yes flatpak flatpak-builder rpm qemu-user libc6-arm64-cross libgcc-s1-arm64-cross libarchive-tools
+          sudo apt-get install --yes flatpak flatpak-builder rpm qemu-user-binfmt libc6-arm64-cross libgcc-s1-arm64-cross libarchive-tools
+          sudo systemctl restart systemd-binfmt
           flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+      - name: Verify ARM64 binfmt support
+        if: matrix.platform == 'linux' && matrix.architecture == 'arm64'
+        run: |
+          grep -q '^enabled' /proc/sys/fs/binfmt_misc/qemu-aarch64
+          grep -Eq '^flags:.*F' /proc/sys/fs/binfmt_misc/qemu-aarch64
       - name: Add ARM64 zlib to the QEMU sysroot
         if: matrix.platform == 'linux' && matrix.architecture == 'arm64'
         run: |
