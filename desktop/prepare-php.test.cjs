@@ -4,7 +4,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
 const test = require('node:test');
-const { createDarwinCmakeWrapper, getPhpTarget } = require('./prepare-php.cjs');
+const { createDarwinCmakeWrapper, getPhpTarget, runStaticPhpBuild } = require('./prepare-php.cjs');
 
 test('resolves bundled PHP targets for the supported desktop builds', () => {
     assert.equal(getPhpTarget('linux', 'x64').archive, 'php-8.5.13-cli-linux-x86_64.tar.gz');
@@ -16,6 +16,42 @@ test('resolves bundled PHP targets for the supported desktop builds', () => {
 
 test('builds the portable PHP runtime from source on Intel macOS', () => {
     assert.equal(getPhpTarget('darwin', 'x64').compileFromSource, true);
+});
+
+test('retries transient StaticPHP download failures but not other errors', async () => {
+    const temporaryDirectory = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'php-build-retry-'));
+    const script = [
+        "const fs = require('node:fs');",
+        'const counterPath = process.argv[1];',
+        'const exitCode = Number(process.argv[2]);',
+        "const attempts = Number(fs.existsSync(counterPath) ? fs.readFileSync(counterPath, 'utf8') : 0) + 1;",
+        "fs.writeFileSync(counterPath, String(attempts));",
+        'if (attempts === 1) process.exit(exitCode);'
+    ].join('\n');
+    try {
+        const downloadFailureCounter = path.join(temporaryDirectory, 'download-attempts');
+        await runStaticPhpBuild(
+            process.execPath,
+            ['-e', script, downloadFailureCounter, '75'],
+            { stdio: 'ignore' },
+            0
+        );
+        assert.equal(await fs.promises.readFile(downloadFailureCounter, 'utf8'), '2');
+
+        const buildFailureCounter = path.join(temporaryDirectory, 'build-attempts');
+        await assert.rejects(
+            runStaticPhpBuild(
+                process.execPath,
+                ['-e', script, buildFailureCounter, '1'],
+                { stdio: 'ignore' },
+                0
+            ),
+            error => error.status === 1
+        );
+        assert.equal(await fs.promises.readFile(buildFailureCounter, 'utf8'), '1');
+    } finally {
+        await fs.promises.rm(temporaryDirectory, { recursive: true, force: true });
+    }
 });
 
 test('reports desktop targets without a PHP runtime', () => {
