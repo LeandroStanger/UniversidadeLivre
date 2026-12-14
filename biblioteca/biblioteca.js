@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         'https://api.allorigins.win/raw?url='
     ];
 
-    const DOWNLOAD_EXTENSIONS = ['.pdf', '.epub', '.mobi', '.doc', '.docx', '.zip', '.rar'];
+    const DOWNLOAD_EXTENSIONS = ['.pdf', '.epub', '.mobi', '.doc', '.docx', '.txt.utf-8', '.txt', '.zip', '.rar'];
     const AUDIO_EXTENSIONS = ['.mp3', '.m4b', '.ogg', '.wav', '.flac', '.aac', '.m4a'];
 
     const GOOGLE_BOOKS_API_KEY_STORAGE_KEY = 'ulivre_google_books_api_key';
@@ -145,6 +145,7 @@ const RECENT_AUDIOBOOKS_STORAGE_KEY = 'audiobook_recently_listened';
                 'marked_as_read': 'Marcado como lido',
                 'profile': 'Perfil',
                 'download_book': 'Baixar Livro',
+                'download_audiobook': 'Baixar Audiobook',
                 'read_book': 'Ler livro',
                 'reader_loading': 'Carregando PDF...',
                 'reader_page': '{{page}} / {{total}}',
@@ -467,10 +468,26 @@ const RECENT_AUDIOBOOKS_STORAGE_KEY = 'audiobook_recently_listened';
         try {
             const urlObj = new URL(url);
             const pathname = urlObj.pathname.toLowerCase();
+            if (AUDIO_EXTENSIONS.some(ext => pathname.endsWith(ext))) return t('download_audiobook');
             if (DOWNLOAD_EXTENSIONS.some(ext => pathname.endsWith(ext))) return t('download_book');
             if (urlObj.hostname.includes('docs.google.com') || urlObj.hostname.includes('drive.google.com')) return t('access_online');
             return t('access_online');
         } catch { return t('access_online'); }
+    }
+
+    function getDownloadExtension(url) {
+        try {
+            const pathname = new URL(url, window.location.href).pathname.toLowerCase();
+            return [...DOWNLOAD_EXTENSIONS, ...AUDIO_EXTENSIONS]
+                .find(extension => pathname.endsWith(extension)) || '.pdf';
+        } catch {
+            return '.pdf';
+        }
+    }
+
+    function getDownloadFilename(title, url) {
+        const baseName = String(title || 'documento').replace(/[^a-z0-9]/gi, '_') || 'documento';
+        return `${baseName}${getDownloadExtension(url)}`;
     }
 
     function isPdfUrl(url) {
@@ -486,7 +503,8 @@ const RECENT_AUDIOBOOKS_STORAGE_KEY = 'audiobook_recently_listened';
         if (!url) return false;
         try {
             const pathname = new URL(url, window.location.href).pathname.toLowerCase();
-            return DOWNLOAD_EXTENSIONS.some(extension => pathname.endsWith(extension));
+            return [...DOWNLOAD_EXTENSIONS, ...AUDIO_EXTENSIONS]
+                .some(extension => pathname.endsWith(extension));
         } catch {
             return false;
         }
@@ -1921,8 +1939,10 @@ const RECENT_AUDIOBOOKS_STORAGE_KEY = 'audiobook_recently_listened';
     }
 
     function createActionButton(book) {
-        const label = book.downloadLabel;
         const url = book.download;
+        const label = AUDIO_EXTENSIONS.includes(getDownloadExtension(url))
+            ? t('download_audiobook')
+            : book.downloadLabel;
         const repoLink = book.repositoryLink;
         if (!url && !repoLink) {
             const disabled = document.createElement('span');
@@ -1940,7 +1960,7 @@ const RECENT_AUDIOBOOKS_STORAGE_KEY = 'audiobook_recently_listened';
         if (isDirectDownload) {
             btn.addEventListener('click', async (e) => {
                 e.preventDefault();
-                await forceDownload(url, (book.title || 'documento').replace(/[^a-z0-9]/gi, '_') + '.pdf', repoLink);
+                await forceDownload(url, getDownloadFilename(book.title, url), repoLink);
             });
         } else {
             btn.target = '_blank';
@@ -3099,7 +3119,7 @@ const RECENT_AUDIOBOOKS_STORAGE_KEY = 'audiobook_recently_listened';
             if (downloadButton && offlineMedia) {
                 offlineMedia.bindButton(downloadButton, videoUrl, currentTitle || 'Audiobook', () => {
                     if (currentPartIndex === index) playPart(index);
-                });
+                }, 'biblioteca-audio');
             }
             let offlineUrl = null;
             if (!forceOnline && offlineMedia?.isSupported(videoUrl)) {
@@ -3279,7 +3299,7 @@ const RECENT_AUDIOBOOKS_STORAGE_KEY = 'audiobook_recently_listened';
                     if (currentPartIndex === startPartIndex) {
                         playPart(currentPartIndex).catch(error => console.error('[Player] Não foi possível abrir a mídia offline:', error));
                     }
-                });
+                }, 'biblioteca-audio');
             }
             if (!forceOnline && partVideoId && offlineMedia?.isSupported(partUrl)) {
                 try {
@@ -3308,7 +3328,7 @@ const RECENT_AUDIOBOOKS_STORAGE_KEY = 'audiobook_recently_listened';
             if (offlineButton && offlineMedia) {
                 offlineMedia.bindButton(offlineButton, videoUrl, currentTitle || 'Audiobook', offlineUrl => {
                     if (offlineUrl) playMultimedia(videoId, currentTitle, currentDescription, [], currentAudiobookMeta);
-                });
+                }, 'biblioteca-audio');
             }
             if (!forceOnline && offlineMedia?.isSupported(videoUrl)) {
                 try {

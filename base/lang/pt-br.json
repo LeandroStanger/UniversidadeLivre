@@ -449,6 +449,7 @@
   "book_details": "Ver Mais Informações",
   "go_to_library": "Ir para Biblioteca",
   "download_book": "Baixar Livro",
+  "download_audiobook": "Baixar Audiobook",
   "read_book": "Ler livro",
   "reader_loading": "Carregando PDF...",
   "reader_page": "{{page}} / {{total}}",

@@ -86,12 +86,19 @@ function sanitizeDirectoryName(value, fallback) {
 function normalizeStorageLocation(location, language) {
     if (!location) {
         return {
+            type: 'generic',
             language,
             category: 'outros',
             course: 'Mídias',
             stage: 'Downloads',
             discipline: 'Mídias'
         };
+    }
+    if (location.type !== undefined) {
+        if (!['auditorio', 'biblioteca-audio'].includes(location.type)) {
+            throw new Error('Local de armazenamento do download inválido.');
+        }
+        return { type: location.type };
     }
     if (
         !['pt', 'en', 'es'].includes(location.language)
@@ -104,6 +111,7 @@ function normalizeStorageLocation(location, language) {
         throw new Error('Local de armazenamento do download inválido.');
     }
     return {
+        type: 'course',
         language: location.language,
         category: location.category,
         course: sanitizeDirectoryName(location.course, 'Curso'),
@@ -282,6 +290,23 @@ function createOfflineDownloads(directory, origin, tools = {}, legacyDirectory =
     }
 
     function getStorageDirectory(location) {
+        if (location.type === 'auditorio') {
+            return path.join(offlineDirectory, 'Auditório');
+        }
+        if (location.type === 'biblioteca-audio') {
+            return path.join(offlineDirectory, 'Biblioteca', 'Áudio');
+        }
+        if (location.type === 'course') {
+            return path.join(
+                offlineDirectory,
+                'Cursos',
+                LANGUAGE_DIRECTORIES[location.language],
+                CATEGORY_DIRECTORIES[location.category] || 'Outros',
+                location.course,
+                location.stage,
+                location.discipline
+            );
+        }
         return path.join(
             offlineDirectory,
             LANGUAGE_DIRECTORIES[location.language],
@@ -356,7 +381,56 @@ function createOfflineDownloads(directory, origin, tools = {}, legacyDirectory =
         }
         await scanDirectory(offlineDirectory);
     }
-    const libraryReady = scanOfflineLibrary();
+    async function migrateCourseDirectories() {
+        await fs.promises.mkdir(offlineDirectory, { recursive: true });
+        const realRoot = await fs.promises.realpath(offlineDirectory);
+        for (const languageDirectory of Object.values(LANGUAGE_DIRECTORIES)) {
+            for (const categoryDirectory of Object.values(CATEGORY_DIRECTORIES)) {
+                const sourceDirectory = path.join(offlineDirectory, languageDirectory, categoryDirectory);
+                const destinationDirectory = path.join(offlineDirectory, 'Cursos', languageDirectory, categoryDirectory);
+                let sourceStats;
+                try {
+                    sourceStats = await fs.promises.lstat(sourceDirectory);
+                } catch (error) {
+                    if (isMissingFileError(error)) continue;
+                    throw error;
+                }
+                if (!sourceStats.isDirectory() || sourceStats.isSymbolicLink()) continue;
+                if (!await isInsideStorageRoot(realRoot, sourceDirectory)) continue;
+
+                try {
+                    await fs.promises.lstat(destinationDirectory);
+                    continue;
+                } catch (error) {
+                    if (!isMissingFileError(error)) throw error;
+                }
+
+                await fs.promises.mkdir(path.dirname(destinationDirectory), { recursive: true });
+                if (!await isInsideStorageRoot(realRoot, path.dirname(destinationDirectory))) continue;
+                await fs.promises.rename(sourceDirectory, destinationDirectory);
+            }
+            const languageRoot = path.join(offlineDirectory, languageDirectory);
+            try {
+                const languageStats = await fs.promises.lstat(languageRoot);
+                if (languageStats.isDirectory() && !languageStats.isSymbolicLink()) {
+                    await fs.promises.rmdir(languageRoot);
+                }
+            } catch (error) {
+                if (!['ENOENT', 'ENOTEMPTY'].includes(error.code)) throw error;
+            }
+        }
+    }
+
+    async function isInsideStorageRoot(realRoot, directoryPath) {
+        const realDirectory = await fs.promises.realpath(directoryPath);
+        const relative = path.relative(realRoot, realDirectory);
+        return Boolean(relative)
+            && relative !== '..'
+            && !relative.startsWith(`..${path.sep}`)
+            && !path.isAbsolute(relative);
+    }
+
+    const libraryReady = migrateCourseDirectories().then(scanOfflineLibrary);
 
     function offlineUrl(route, filePath) {
         const relative = relativeDirectory(path.dirname(filePath));

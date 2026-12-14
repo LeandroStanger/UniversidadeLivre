@@ -1,7 +1,9 @@
-const { app, BrowserWindow, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, session, shell } = require('electron');
+const fsSync = require('node:fs');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { startStaticServer } = require('./static-server.cjs');
+const { getDownloadDestination } = require('./download-destinations.cjs');
 const { createOfflineDownloads, getDownloadableStageVideos } = require('./offline-downloads.cjs');
 const { getPhpTarget } = require('./prepare-php.cjs');
 
@@ -10,6 +12,7 @@ app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 let staticServer;
 let applicationOrigin;
 let offlineDownloads;
+const reservedDownloadPaths = new Set();
 
 function isApplicationUrl(value) {
     try {
@@ -40,6 +43,69 @@ function openExternalUrl(value) {
 
     shell.openExternal(value).catch(error => {
         console.error(`Unable to open external URL ${value}:`, error);
+    });
+}
+
+function getAvailableDownloadPath(destination) {
+    const extension = path.extname(destination);
+    const baseName = path.basename(destination, extension);
+    const directory = path.dirname(destination);
+    let candidate = destination;
+    let suffix = 1;
+    while (true) {
+        if (reservedDownloadPaths.has(candidate)) {
+            candidate = path.join(directory, `${baseName} (${suffix})${extension}`);
+            suffix += 1;
+            continue;
+        }
+        try {
+            fsSync.lstatSync(candidate);
+            candidate = path.join(directory, `${baseName} (${suffix})${extension}`);
+            suffix += 1;
+        } catch (error) {
+            if (error.code === 'ENOENT') {
+                reservedDownloadPaths.add(candidate);
+                return candidate;
+            }
+            throw error;
+        }
+    }
+}
+
+function organizeBrowserDownloads(directory) {
+    session.defaultSession.on('will-download', (event, item, webContents) => {
+        const pageUrl = webContents?.getURL() || '';
+        if (!isApplicationUrl(pageUrl)) return;
+        const destination = getDownloadDestination(
+            directory,
+            new URL(pageUrl).pathname,
+            item.getMimeType(),
+            item.getFilename()
+        );
+        if (!destination) return;
+
+        let savePath;
+        try {
+            fsSync.mkdirSync(path.dirname(destination), { recursive: true });
+            const root = fsSync.realpathSync(directory);
+            const destinationDirectory = fsSync.realpathSync(path.dirname(destination));
+            const relative = path.relative(root, destinationDirectory);
+            if (
+                !relative
+                || relative.startsWith(`..${path.sep}`)
+                || relative === '..'
+                || path.isAbsolute(relative)
+            ) {
+                throw new Error('A pasta de destino do download está fora de Universidade Livre.');
+            }
+            savePath = getAvailableDownloadPath(destination);
+            item.once('done', () => reservedDownloadPaths.delete(savePath));
+            item.setSavePath(savePath);
+        } catch (error) {
+            if (savePath) reservedDownloadPaths.delete(savePath);
+            event.preventDefault();
+            console.error(`Unable to save library download ${destination}:`, error);
+        }
     });
 }
 
@@ -106,6 +172,7 @@ app.whenReady().then(async () => {
         );
         staticServer = result.server;
         applicationOrigin = result.url;
+        organizeBrowserDownloads(offlineDirectory);
         const platformNames = { darwin: 'mac', win32: 'win', linux: 'linux' };
         const toolDirectory = app.isPackaged
             ? path.join(process.resourcesPath, 'yt-dlp')
