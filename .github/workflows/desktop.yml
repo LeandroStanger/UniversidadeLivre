@@ -60,7 +60,7 @@ jobs:
         if: matrix.platform == 'linux'
         run: |
           sudo apt-get update
-          sudo apt-get install --yes flatpak flatpak-builder rpm qemu-user libc6-arm64-cross libarchive-tools
+          sudo apt-get install --yes flatpak flatpak-builder rpm qemu-user libc6-arm64-cross libgcc-s1-arm64-cross libarchive-tools
           flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
       - name: Add ARM64 zlib to the QEMU sysroot
         if: matrix.platform == 'linux' && matrix.architecture == 'arm64'
