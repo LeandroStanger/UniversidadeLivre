@@ -6,6 +6,8 @@ const { execFileSync, spawnSync } = require('node:child_process');
 
 const PHP_VERSION = '8.5.13';
 const SPC_VERSION = '3.0.0';
+const SPC_BUILD_ATTEMPTS = 3;
+const SPC_RETRY_DELAY_MS = 5000;
 const SPC_MAC_X64_SHA256 = '50a4d1dc834cfefd6dfbd9b26feed6bb02beff8760a0788366f93b7cfdf5eb97';
 const STATIC_PHP_BUILDER_URL = `https://dl.static-php.dev/v3/spc-bin/${SPC_VERSION}/spc-macos-x86_64`;
 const LICENSE_BASE_URL = 'https://dl.static-php.dev/v3/php-bin/common/license';
@@ -193,6 +195,19 @@ async function createDarwinCmakeWrapper(temporaryDirectory, cmakePath) {
     return wrapperDirectory;
 }
 
+async function runStaticPhpBuild(spcPath, args, options, retryDelayMs = SPC_RETRY_DELAY_MS) {
+    for (let attempt = 1; attempt <= SPC_BUILD_ATTEMPTS; attempt++) {
+        try {
+            execFileSync(spcPath, args, options);
+            return;
+        } catch (error) {
+            if (error.status !== 75 || attempt === SPC_BUILD_ATTEMPTS) throw error;
+            console.warn(`StaticPHP download failed (attempt ${attempt}/${SPC_BUILD_ATTEMPTS}); retrying.`);
+            await new Promise(resolve => setTimeout(resolve, retryDelayMs));
+        }
+    }
+}
+
 async function buildMacIntelPhp(temporaryDirectory) {
     const spcPath = path.join(temporaryDirectory, 'spc');
     const spc = await fetchBuffer(STATIC_PHP_BUILDER_URL);
@@ -209,13 +224,13 @@ async function buildMacIntelPhp(temporaryDirectory) {
         PATH: `${cmakeWrapperDirectory}${path.delimiter}${process.env.PATH || ''}`
     };
     try {
-        execFileSync(spcPath, [
+        await runStaticPhpBuild(spcPath, [
             'build:php',
             'curl,openssl,zlib',
             '--build-cli',
             `--dl-with-php=${PHP_VERSION}`,
             '--dl-prefer-binary',
-            '--dl-parallel=10',
+            '--dl-parallel=2',
             '--dl-retry=5'
         ], { cwd: temporaryDirectory, env: environment, stdio: 'inherit' });
     } catch (error) {
@@ -321,4 +336,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { createDarwinCmakeWrapper, getPhpTarget, preparePhp };
+module.exports = { createDarwinCmakeWrapper, getPhpTarget, preparePhp, runStaticPhpBuild };
