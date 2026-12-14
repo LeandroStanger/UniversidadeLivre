@@ -62,6 +62,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes flatpak flatpak-builder rpm qemu-user libc6-arm64-cross libgcc-s1-arm64-cross libarchive-tools
           flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+      - name: Reset ARM64 binfmt registration
+        if: matrix.platform == 'linux' && matrix.architecture == 'arm64'
+        run: |
+          if [ -e /proc/sys/fs/binfmt_misc/qemu-aarch64 ]; then
+            echo -1 | sudo tee /proc/sys/fs/binfmt_misc/qemu-aarch64 >/dev/null
+          fi
       - uses: docker/setup-qemu-action@v3
         if: matrix.platform == 'linux' && matrix.architecture == 'arm64'
         with:
