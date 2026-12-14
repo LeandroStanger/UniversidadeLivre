@@ -1402,7 +1402,7 @@ function playVideo(videoId, title, description, sourceUrl = `https://www.youtube
     if (button && offlineMedia) {
         offlineMedia.bindButton(button, sourceUrl, title, offlineUrl => {
             if (offlineUrl) playVideo(videoId, title, description, sourceUrl, fetchYouTubeDescription);
-        });
+        }, 'auditorio');
     }
     if (deleteButton && offlineMedia) {
         offlineMedia.bindDeleteButton(deleteButton, sourceUrl, title, () => {
@@ -1410,7 +1410,7 @@ function playVideo(videoId, title, description, sourceUrl = `https://www.youtube
             if (currentVideoId === videoId && offlineVideo && !offlineVideo.hidden) {
                 playVideoOnline(videoId, title, description, sourceUrl);
             }
-        });
+        }, 'auditorio');
     }
     if (offlineMedia?.isSupported(sourceUrl)) {
         offlineMedia.resolve(sourceUrl).then(offlineUrl => {

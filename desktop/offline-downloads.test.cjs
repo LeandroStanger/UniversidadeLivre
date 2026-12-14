@@ -84,6 +84,7 @@ test('moves legacy downloads into the course, stage, and discipline folders', as
     assert.deepEqual(await downloads.getStageDownloadStatus(videos), { downloadedIndexes: [0] });
     const destinationDirectory = path.join(
         libraryDirectory,
+        'Cursos',
         'Português',
         'Trilhas',
         'Análise de Dados',
@@ -94,17 +95,77 @@ test('moves legacy downloads into the course, stage, and discipline folders', as
     await assert.rejects(fs.access(path.join(legacyDirectory, `${hash}.mp4`)), { code: 'ENOENT' });
     assert.match(
         await downloads.resolveVideo(videoUrl),
-        /\/offline-media\/Portugu%C3%AAs\/Trilhas\/An%C3%A1lise%20de%20Dados\/1%C2%AA%20Etapa\/Excel\//
+        /\/offline-media\/Cursos\/Portugu%C3%AAs\/Trilhas\/An%C3%A1lise%20de%20Dados\/1%C2%AA%20Etapa\/Excel\//
     );
     assert.match(
         await downloads.resolveOfflineSubtitle(videoUrl, 'pt'),
-        /\/offline-subtitles\/Portugu%C3%AAs\/Trilhas\/An%C3%A1lise%20de%20Dados\/1%C2%AA%20Etapa\/Excel\//
+        /\/offline-subtitles\/Cursos\/Portugu%C3%AAs\/Trilhas\/An%C3%A1lise%20de%20Dados\/1%C2%AA%20Etapa\/Excel\//
     );
     const restartedDownloads = createOfflineDownloads(libraryDirectory, 'http://localhost');
     assert.match(
         await restartedDownloads.resolveVideo(videoUrl),
-        /\/offline-media\/Portugu%C3%AAs\/Trilhas\/An%C3%A1lise%20de%20Dados\/1%C2%AA%20Etapa\/Excel\//
+        /\/offline-media\/Cursos\/Portugu%C3%AAs\/Trilhas\/An%C3%A1lise%20de%20Dados\/1%C2%AA%20Etapa\/Excel\//
     );
     assert.equal((await downloads.removeStageDownloads(videos)).removedCount, 3);
     assert.deepEqual(await downloads.getStageDownloadStatus(videos), { downloadedIndexes: [] });
 });
+
+test('moves existing course folders under Cursos on startup', async t => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ulivre-course-folder-migration-'));
+    t.after(() => fs.rm(root, { recursive: true, force: true }));
+    const videoUrl = 'https://www.youtube.com/embed/rwbho0CgEAE';
+    const hash = crypto.createHash('sha256').update('youtube:rwbho0CgEAE').digest('hex');
+    const oldDirectory = path.join(root, 'Português', 'Trilhas', 'Análise de Dados', '1ª Etapa', 'Excel');
+    await fs.mkdir(oldDirectory, { recursive: true });
+    await fs.writeFile(path.join(oldDirectory, `${hash}.mp4`), 'video data');
+    await fs.writeFile(path.join(oldDirectory, `${hash}.playback.json`), JSON.stringify({ formatVersion: 2 }));
+
+    const videos = getDownloadableStageVideos({
+        language: 'pt',
+        videos: [{
+            title: 'Excel - Aula 1',
+            url: videoUrl,
+            location: {
+                language: 'pt',
+                category: 'trilha',
+                course: 'Análise de Dados',
+                stage: '1ª Etapa',
+                discipline: 'Excel'
+            }
+        }]
+    });
+    const downloads = createOfflineDownloads(root, 'http://localhost');
+    assert.deepEqual(await downloads.getStageDownloadStatus(videos), { downloadedIndexes: [0] });
+
+    const destinationDirectory = path.join(root, 'Cursos', 'Português', 'Trilhas', 'Análise de Dados', '1ª Etapa', 'Excel');
+    assert.equal(await fs.readFile(path.join(destinationDirectory, `${hash}.mp4`), 'utf8'), 'video data');
+    await assert.rejects(fs.access(oldDirectory), { code: 'ENOENT' });
+});
+
+for (const { type, directory } of [
+    { type: 'auditorio', directory: ['Auditório'] },
+    { type: 'biblioteca-audio', directory: ['Biblioteca', 'Áudio'] }
+]) {
+    test(`stores ${type} offline videos in their own folder`, async t => {
+        const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ulivre-special-media-'));
+        t.after(() => fs.rm(root, { recursive: true, force: true }));
+        const videoId = 'rwbho0CgEAE';
+        const videoUrl = `https://www.youtube.com/embed/${videoId}`;
+        const hash = crypto.createHash('sha256').update(`youtube:${videoId}`).digest('hex');
+        const mediaDirectory = path.join(root, ...directory);
+        await fs.mkdir(mediaDirectory, { recursive: true });
+        await fs.writeFile(path.join(mediaDirectory, `${hash}.mp4`), 'video data');
+        await fs.writeFile(path.join(mediaDirectory, `${hash}.playback.json`), JSON.stringify({ formatVersion: 2 }));
+
+        const videos = getDownloadableStageVideos({
+            language: 'pt',
+            videos: [{ title: 'Mídia', url: videoUrl, location: { type } }]
+        });
+        const downloads = createOfflineDownloads(root, 'http://localhost');
+
+        assert.deepEqual(await downloads.getStageDownloadStatus(videos), { downloadedIndexes: [0] });
+        assert.match(await downloads.resolveVideo(videoUrl), new RegExp(
+            `/offline-media/${directory.map(segment => encodeURIComponent(segment)).join('/')}/`
+        ));
+    });
+}

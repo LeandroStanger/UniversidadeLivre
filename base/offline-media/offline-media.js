@@ -108,6 +108,12 @@
         return 'pt';
     }
 
+    function getStagePayload(url, title, locationType) {
+        const video = { title: String(title || 'Mídia').slice(0, 300), url };
+        if (locationType) video.location = { type: locationType };
+        return { videos: [video], language: getLanguage() };
+    }
+
     function getMessage(key, percent) {
         const messages = {
             pt: {
@@ -163,7 +169,7 @@
         return api.resolveOfflineVideo(url);
     }
 
-    function bindButton(button, url, title, onDownloaded) {
+    function bindButton(button, url, title, onDownloaded, locationType = null) {
         const previousDispose = controlBindings.get(button);
         previousDispose?.();
         const api = getApi();
@@ -194,10 +200,7 @@
 
         const refreshStatus = async () => {
             try {
-                const status = await api.getStageDownloadStatus({
-                    videos: [{ title: String(title || 'Mídia').slice(0, 300), url }],
-                    language: getLanguage()
-                });
+                const status = await api.getStageDownloadStatus(getStagePayload(url, title, locationType));
                 if (disposed) return;
                 downloaded = status.downloadedIndexes.includes(0);
                 setLabel(
@@ -222,8 +225,7 @@
             });
             try {
                 await api.downloadStage({
-                    videos: [{ title: String(title || 'Mídia').slice(0, 300), url }],
-                    language: getLanguage(),
+                    ...getStagePayload(url, title, locationType),
                     downloadId
                 });
                 if (disposed) return;
@@ -256,7 +258,7 @@
         refreshStatus();
     }
 
-    function bindDeleteButton(button, url, title, onDeleting) {
+    function bindDeleteButton(button, url, title, onDeleting, locationType = null) {
         const previousDispose = controlBindings.get(button);
         previousDispose?.();
         const api = getApi();
@@ -284,10 +286,7 @@
 
         const refreshStatus = async () => {
             try {
-                const status = await api.getStageDownloadStatus({
-                    videos: [{ title: String(title || 'Mídia').slice(0, 300), url }],
-                    language: getLanguage()
-                });
+                const status = await api.getStageDownloadStatus(getStagePayload(url, title, locationType));
                 if (disposed) return;
                 downloaded = status.downloadedIndexes.includes(0);
                 setVisible(downloaded);
@@ -304,10 +303,7 @@
             setVisible(true);
             try {
                 onDeleting?.();
-                await api.removeStageDownloads({
-                    videos: [{ title: String(title || 'Mídia').slice(0, 300), url }],
-                    language: getLanguage()
-                });
+                await api.removeStageDownloads(getStagePayload(url, title, locationType));
                 if (disposed) return;
                 downloaded = false;
                 setVisible(false);

@@ -43,6 +43,7 @@
       "desktop/main.cjs",
       "desktop/preload.cjs",
       "desktop/offline-downloads.cjs",
+      "desktop/download-destinations.cjs",
       "desktop/prepare-php.cjs",
       "desktop/static-server.cjs",
       "package.json"

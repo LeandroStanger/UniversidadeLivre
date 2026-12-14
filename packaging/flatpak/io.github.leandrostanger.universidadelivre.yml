@@ -30,6 +30,7 @@ modules:
       - install -Dm644 desktop-main.cjs /app/main/app/desktop/main.cjs
       - install -Dm644 desktop-static-server.cjs /app/main/app/desktop/static-server.cjs
       - install -Dm644 desktop-prepare-php.cjs /app/main/app/desktop/prepare-php.cjs
+      - install -Dm644 desktop-download-destinations.cjs /app/main/app/desktop/download-destinations.cjs
       - install -Dm644 desktop-offline-downloads.cjs /app/main/app/desktop/offline-downloads.cjs
       - install -Dm644 desktop-preload.cjs /app/main/app/desktop/preload.cjs
       - install -Dm644 auditorio.js /app/main/app/auditorio/auditorio.js
@@ -85,6 +86,9 @@ modules:
       - type: file
         path: ../../desktop/prepare-php.cjs
         dest-filename: desktop-prepare-php.cjs
+      - type: file
+        path: ../../desktop/download-destinations.cjs
+        dest-filename: desktop-download-destinations.cjs
       - type: file
         path: ../../desktop/offline-downloads.cjs
         dest-filename: desktop-offline-downloads.cjs
