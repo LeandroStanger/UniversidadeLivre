@@ -3,7 +3,7 @@ const path = require('node:path');
 const test = require('node:test');
 const { getDownloadDestination } = require('./download-destinations.cjs');
 
-const root = path.join(path.sep, 'Documents', 'Universidade Livre');
+const root = path.resolve(path.sep, 'Documents', 'Universidade Livre');
 
 test('stores auditorium downloads directly under Auditório', () => {
     assert.equal(
