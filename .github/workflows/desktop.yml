@@ -61,11 +61,36 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes flatpak flatpak-builder rpm qemu-user libc6-arm64-cross libarchive-tools
-          sudo dpkg --add-architecture arm64
-          printf 'deb [arch=arm64] https://ports.ubuntu.com/ubuntu-ports noble main\n' | sudo tee /etc/apt/sources.list.d/arm64.list
-          sudo apt-get update -o Dir::Etc::sourcelist="sources.list.d/arm64.list" -o Dir::Etc::sourceparts="-" -o APT::Get::List-Cleanup="0"
-          sudo apt-get install --yes zlib1g:arm64
           flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+      - name: Add ARM64 zlib to the QEMU sysroot
+        if: matrix.platform == 'linux' && matrix.architecture == 'arm64'
+        run: |
+          package_metadata="$(
+            curl --fail --silent --show-error https://ports.ubuntu.com/ubuntu-ports/dists/noble/main/binary-arm64/Packages.gz |
+              gzip --decompress |
+              awk 'BEGIN { RS = ""; FS = "\n" }
+                $1 == "Package: zlib1g" {
+                  architecture = ""
+                  filename = ""
+                  sha256 = ""
+                  for (i = 1; i <= NF; i++) {
+                    if ($i == "Architecture: arm64") architecture = "arm64"
+                    if (index($i, "Filename: ") == 1) filename = substr($i, 11)
+                    if (index($i, "SHA256: ") == 1) sha256 = substr($i, 9)
+                  }
+                  if (architecture == "arm64" && filename != "" && sha256 != "") {
+                    print filename "|" sha256
+                    exit
+                  }
+                }'
+          )"
+          IFS='|' read -r package_path package_sha256 <<< "$package_metadata"
+          test -n "$package_path"
+          test -n "$package_sha256"
+          curl --fail --silent --show-error "https://ports.ubuntu.com/ubuntu-ports/$package_path" --output "$RUNNER_TEMP/zlib1g-arm64.deb"
+          printf '%s  %s\n' "$package_sha256" "$RUNNER_TEMP/zlib1g-arm64.deb" | sha256sum --check --status
+          dpkg-deb --extract "$RUNNER_TEMP/zlib1g-arm64.deb" "$RUNNER_TEMP/zlib1g-arm64"
+          sudo cp -a "$RUNNER_TEMP/zlib1g-arm64"/usr/lib/aarch64-linux-gnu/libz.so* /usr/aarch64-linux-gnu/lib/
       - run: npm run build:iconify-icons
       - run: npm run build:desktop-player
       - run: node desktop/download-yt-dlp.cjs ${{ matrix.node_platform }} ${{ matrix.architecture }}
