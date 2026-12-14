@@ -59,9 +59,12 @@ jobs:
       - name: Install Linux packaging tools
         if: matrix.platform == 'linux'
         run: |
-          sudo dpkg --add-architecture arm64
           sudo apt-get update
-          sudo apt-get install --yes flatpak flatpak-builder rpm qemu-user libc6-arm64-cross libarchive-tools zlib1g:arm64
+          sudo apt-get install --yes flatpak flatpak-builder rpm qemu-user libc6-arm64-cross libarchive-tools
+          sudo dpkg --add-architecture arm64
+          printf 'deb [arch=arm64] https://ports.ubuntu.com/ubuntu-ports noble main\n' | sudo tee /etc/apt/sources.list.d/arm64.list
+          sudo apt-get update -o Dir::Etc::sourcelist="sources.list.d/arm64.list" -o Dir::Etc::sourceparts="-" -o APT::Get::List-Cleanup="0"
+          sudo apt-get install --yes zlib1g:arm64
           flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
       - run: npm run build:iconify-icons
       - run: npm run build:desktop-player
