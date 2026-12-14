@@ -109,7 +109,10 @@ jobs:
       - run: npm run build:iconify-icons
       - run: npm run build:desktop-player
       - run: node desktop/download-yt-dlp.cjs ${{ matrix.node_platform }} ${{ matrix.architecture }}
-      - run: node desktop/prepare-php.cjs ${{ matrix.node_platform }} ${{ matrix.architecture }}
+      - name: Prepare PHP runtime
+        run: node desktop/prepare-php.cjs ${{ matrix.node_platform }} ${{ matrix.architecture }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: npm run test:desktop
       - run: npx electron-builder --publish never --${{ matrix.electron_platform }} --${{ matrix.architecture }}
       - name: Build Flatpak
