@@ -227,7 +227,11 @@ async function prepareBinaries(platform = process.platform, architecture = proce
 
         const runCrossPlatform = (executablePath, args) => {
             if (platform === 'linux' && architecture === 'arm64' && process.arch !== 'arm64') {
-                return spawnSync('qemu-aarch64', ['-L', '/usr/aarch64-linux-gnu', executablePath, ...args], { encoding: 'utf8' });
+                const qemuLdPrefix = '/usr/aarch64-linux-gnu';
+                return spawnSync('qemu-aarch64', ['-L', qemuLdPrefix, executablePath, ...args], {
+                    encoding: 'utf8',
+                    env: { ...process.env, QEMU_LD_PREFIX: qemuLdPrefix }
+                });
             }
             if (platform === 'win32' && process.platform !== 'win32') {
                 return spawnSync('wine', [executablePath, ...args], { encoding: 'utf8' });
