@@ -11659,7 +11659,7 @@
         ]
       }
     ],
-    "Interpretação de Texto": [
+    "Interpretação de Texto em Inglês": [
       {
         "id": "espcex-pt-art-interpretacao-de-texto-1-S8W9uzhtzv0",
         "afterVideoId": "S8W9uzhtzv0",
@@ -12604,7 +12604,9 @@
             ]
           }
         ]
-      },
+      }
+    ],
+    "Interpretação de Texto": [
       {
         "id": "espcex-pt-art-interpretacao-de-texto-portugues-1-CtT-66SG_78",
         "afterVideoId": "CtT-66SG_78",
