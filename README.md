@@ -85,7 +85,7 @@ Execute o comando na plataforma de destino:
 npm run dist
 ```
 
-Os arquivos são gerados na pasta `release/`. Para a versão 1.7.0:
+Os arquivos são gerados na pasta `release/`. Para a versão 1.7.2:
 
 - **Windows:** instalador `.exe` (NSIS).
 - **Linux:** `.AppImage`, `.pacman`, `.deb`, `.rpm` e bundle `.flatpak`, para x86_64 e ARM64.

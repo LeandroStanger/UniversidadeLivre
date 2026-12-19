@@ -3470,7 +3470,7 @@
         "details": "Revise o conteúdo central desta aula e sua relação com questões da EsPCEx. Confirme dados, contexto, palavras-chave e possíveis alternativas incorretas. Depois, resolva um exemplo curto e explique por que sua resposta é sustentada."
       }
     ],
-    "Interpretação de Texto": [
+    "Interpretação de Texto em Inglês": [
       {
         "id": "espcex-pt-card-interpretacao-de-texto-1-S8W9uzhtzv0",
         "afterVideoId": "S8W9uzhtzv0",
@@ -3750,7 +3750,9 @@
         "hint": "Depois da aula 35 de Interpretação de Texto, qual conceito ou habilidade está em foco e quais dados, evidências ou etapas você deve confirmar?",
         "answer": "Identifique o que o enunciado pede, selecione o conceito adequado e valide a resposta com dados, evidências e o contexto da questão.",
         "details": "Revise o conteúdo central desta aula e sua relação com questões da EsPCEx. Confirme dados, contexto, palavras-chave e possíveis alternativas incorretas. Depois, resolva um exemplo curto e explique por que sua resposta é sustentada."
-      },
+      }
+    ],
+    "Interpretação de Texto": [
       {
         "id": "espcex-pt-card-interpretacao-de-texto-portugues-1-CtT-66SG_78",
         "afterVideoId": "CtT-66SG_78",
