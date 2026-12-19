@@ -10,35 +10,44 @@ const courseStages = [
     {
         language: 'pt',
         file: '../cursos/portugues/trilha/analista-dados/analista-dados-data.json',
-        stageName: '1ª Etapa · Fundamentos de análise de dados'
+        stageNames: ['5ª Etapa · Power BI']
     },
     {
         language: 'en',
         file: '../cursos/ingles/trilha/data-analyst/data-analyst-data.json',
-        stageName: 'Stage 1 · Data analysis foundations'
+        stageNames: [
+            'Stage 1 · Excel',
+            'Stage 2 · SQL Server',
+            'Stage 3 · Power BI'
+        ]
     }
 ];
 
-for (const { language, file, stageName } of courseStages) {
-    test(`checks downloads for the ${language} data-analysis stage with over 500 lessons`, async t => {
+for (const { language, file, stageNames } of courseStages) {
+    test(`checks downloads for the ${language} data-analysis material with over 500 lessons`, async t => {
         const course = JSON.parse(await fs.readFile(path.join(__dirname, file), 'utf8'));
-        const stage = course.stages.find(item => item.name === stageName);
-        assert.ok(stage, `Missing course stage: ${stageName}`);
+        const stages = stageNames.map(stageName => {
+            const stage = course.stages.find(item => item.name === stageName);
+            assert.ok(stage, `Missing course stage: ${stageName}`);
+            return stage;
+        });
 
         const videos = getDownloadableStageVideos({
             language,
-            videos: stage.disciplines.flatMap(discipline =>
-                (discipline.videoIds || []).map((id, index) => ({
-                    title: `${discipline.name} - Lesson ${index + 1}`,
-                    url: `https://www.youtube.com/embed/${id}`,
-                    location: {
-                        language,
-                        category: 'trilha',
-                        course: course.name,
-                        stage: stage.name,
-                        discipline: discipline.name
-                    }
-                }))
+            videos: stages.flatMap(stage =>
+                stage.disciplines.flatMap(discipline =>
+                    (discipline.videoIds || []).map((id, index) => ({
+                        title: `${discipline.name} - Lesson ${index + 1}`,
+                        url: `https://www.youtube.com/embed/${id}`,
+                        location: {
+                            language,
+                            category: 'trilha',
+                            course: course.name,
+                            stage: stage.name,
+                            discipline: discipline.name
+                        }
+                    }))
+                )
             )
         });
         assert.ok(videos.length > 500);
