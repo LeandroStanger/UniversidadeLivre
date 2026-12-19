@@ -1050,5 +1050,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "letras-cards.json",
+  "articlesFile": "letras-articles.json",
   "bio": "Letras é uma formação em licenciatura estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Curso de Licenciatura em Letras com formação ampla em língua, literatura e linguística, preparando para o ensino de língua portuguesa e literatura na Educação Básica. Abrange desde fundamentos da educação até práticas de ensino, com ênfase em análise linguística, produção textual e estudos literários."
 }

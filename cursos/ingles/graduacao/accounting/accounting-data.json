@@ -2873,5 +2873,7 @@
         }
       ]
     }
-  ]
+  ],
+  "memoryCardsFile": "accounting-cards.json",
+  "articlesFile": "accounting-articles.json"
 }

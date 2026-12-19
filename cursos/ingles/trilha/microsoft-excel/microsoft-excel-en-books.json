@@ -4,10 +4,10 @@
     "author": "Peter C. Brown; Henry L. Roediger III; Mark A. McDaniel",
     "discipline": "How to study the right way",
     "edition": "1st edition",
-    "description": "Research-based learning strategies for retrieval practice, spaced review, deliberate practice, and long-term retention.",
+    "description": "Research-based strategies for retrieval practice, spaced review, deliberate practice, and long-term retention.",
     "year": "2014",
     "publisher": "The Belknap Press of Harvard University Press",
-    "language": "en",
+    "language": "English",
     "category": "Learning strategies",
     "link": "https://www.hup.harvard.edu/books/9780674729018"
   },
@@ -15,21 +15,80 @@
     "title": "Touch Typing in Ten Lessons",
     "author": "Ruth Brandon",
     "discipline": "Typing practice",
-    "description": "A home-study typing course for beginners and professionals, using progressive lessons to develop accuracy, rhythm, and touch typing.",
-    "language": "en",
+    "description": "A progressive typing course for developing accuracy, rhythm, and touch-typing skills.",
+    "language": "English",
     "category": "Typing",
     "link": "https://openlibrary.org/isbn/9780399506297"
   },
   {
+    "title": "Excel 365 Bible",
+    "author": "Michael Alexander; Dick Kusleika; John Walkenbach",
+    "year": "2022",
+    "discipline": "Microsoft Excel Basics · Foundations and Navigation",
+    "description": "A comprehensive reference for Excel workbooks, worksheets, interface features, and everyday spreadsheet work.",
+    "language": "English",
+    "category": "Excel foundations",
+    "link": "https://openlibrary.org/works/OL25803961W"
+  },
+  {
+    "title": "Excel 365 Bible",
+    "author": "Michael Alexander; Dick Kusleika; John Walkenbach",
+    "year": "2022",
+    "discipline": "Microsoft Excel Basics · Formatting and Page Layout",
+    "description": "Covers worksheet presentation, formatting options, and page setup for clear, useful spreadsheets.",
+    "language": "English",
+    "category": "Formatting and page layout",
+    "link": "https://openlibrary.org/works/OL25803961W"
+  },
+  {
+    "title": "Excel Formulas & Functions For Dummies",
+    "author": "Ken Bluttman",
+    "discipline": "Microsoft Excel Basics · Formulas and Functions",
+    "description": "A practical guide to building Excel formulas and using functions for common spreadsheet tasks.",
+    "language": "English",
+    "category": "Formulas and functions",
+    "link": "https://openlibrary.org/works/OL20015555W"
+  },
+  {
+    "title": "Excel 2013 Pivot Table Data Crunching",
+    "author": "Bill Jelen; Michael Alexander",
+    "year": "2013",
+    "discipline": "Microsoft Excel Intermediate · Data Management and Analysis",
+    "description": "Explains how to organize, summarize, and analyze spreadsheet data using PivotTables and related tools.",
+    "language": "English",
+    "category": "Data management and analysis",
+    "link": "https://openlibrary.org/works/OL17577385W"
+  },
+  {
+    "title": "Data Visualization with Excel Dashboards and Reports",
+    "author": "Dick Kusleika",
+    "year": "2021",
+    "discipline": "Microsoft Excel Intermediate · Charts and Dashboards",
+    "description": "Shows how to turn spreadsheet data into clear visualizations, dashboards, and reports.",
+    "language": "English",
+    "category": "Charts and dashboards",
+    "link": "https://openlibrary.org/works/OL21676275W"
+  },
+  {
+    "title": "Microsoft Excel 2019 VBA and Macros",
+    "author": "Bill Jelen; Tracy Syrstad",
+    "year": "2018",
+    "discipline": "Microsoft Excel Productivity · Shortcuts and Automation",
+    "description": "A hands-on reference for automating repetitive Excel work with macros and VBA.",
+    "language": "English",
+    "category": "Productivity and automation",
+    "link": "https://openlibrary.org/works/OL20822911W"
+  },
+  {
     "title": "Microsoft Excel Data Analysis and Business Modeling",
     "author": "Wayne L. Winston",
-    "discipline": "Microsoft Excel",
     "edition": "7th edition",
-    "description": "A practical guide to Excel formulas, functions, data analysis, business modeling, and decision-making.",
     "year": "2022",
     "publisher": "Microsoft Press",
-    "language": "en",
-    "category": "Spreadsheet analysis",
+    "discipline": "Microsoft Excel Projects · Practical Applications",
+    "description": "Uses practical examples to apply Excel formulas, data analysis, and business modeling to real-world problems.",
+    "language": "English",
+    "category": "Practical Excel projects",
     "link": "https://www.microsoftpressstore.com/store/microsoft-excel-data-analysis-and-business-modeling-9780137613663"
   }
 ]

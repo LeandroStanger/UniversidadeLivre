@@ -2057,5 +2057,7 @@
     }
   ],
   "language": "es",
+  "memoryCardsFile": "matematicas-cards.json",
+  "articlesFile": "matematicas-articles.json",
   "bio": "La Licenciatura en Matemáticas forma profesionales con sólidos fundamentos en cálculo, álgebra, geometría, análisis, probabilidades, lógica y modelado matemático, además de capacidad para enseñar y comunicar ideas matemáticas con rigor."
 }

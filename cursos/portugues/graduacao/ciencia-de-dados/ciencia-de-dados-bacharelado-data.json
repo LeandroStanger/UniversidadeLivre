@@ -1114,5 +1114,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "ciencia-de-dados-bacharelado-cards.json",
+  "articlesFile": "ciencia-de-dados-bacharelado-articles.json",
   "bio": "Ciência de Dados é uma formação em bacharelado estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Curso de Bacharelado em Ciência de Dados com formação abrangente em programação, matemática, estatística, aprendizado de máquina, visualização e infraestrutura para análise de dados. Preparação para atuar como cientista de dados em organizações de diversos setores."
 }

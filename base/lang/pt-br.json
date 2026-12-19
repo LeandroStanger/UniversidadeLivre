@@ -174,6 +174,7 @@
   "discipline_completed": "Disciplina {{name}} concluída!",
   "lesson_completed": "Aula {{id}} concluída!",
   "lesson_label": "Aula",
+  "lesson_items": "conteúdos",
   "videos": "vídeos",
   "week": "Semana",
   "lesson_locked": "Aula bloqueada.",

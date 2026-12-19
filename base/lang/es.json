@@ -173,6 +173,7 @@
   "discipline_completed": "¡Asunto {{name}} completado!",
   "lesson_completed": "¡Lección {{id}} completada!",
   "lesson_label": "Clase",
+  "lesson_items": "elementos",
   "videos": "vídeo",
   "week": "Semana",
   "lesson_locked": "Clase bloqueada.",

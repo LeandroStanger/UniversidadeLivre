@@ -363,5 +363,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "desenvolvimento-web-cards.json",
+  "articlesFile": "desenvolvimento-web-articles.json",
   "bio": "Desenvolvimento Web é uma formação em pós-graduação estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Curso baseado no cronograma oficial: HTML/CSS, JavaScript, Node.js, React, TypeScript, REST APIs e muito mais."
 }

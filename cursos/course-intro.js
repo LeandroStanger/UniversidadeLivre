@@ -134,6 +134,8 @@
         // Trilhas
         'analista-dados': 'analista-dados',
         'analista-datos': 'analista-datos',
+        'power-bi-en': 'power-bi-en',
+        'power-bi-es': 'power-bi-es',
         'microsoft-excel': 'microsoft-excel',
         'microsoft-excel-en': 'microsoft-excel-en',
         'microsoft-excel-es': 'microsoft-excel-es'
@@ -149,6 +151,7 @@
         'accounting',
         'portugues-brasileiro',
         'data-analyst',
+        'power-bi-en',
         'microsoft-excel-en',
         'microsoft-excel-es'
     ]);
@@ -440,6 +443,9 @@
 
     const curriculumCourseIds = new Set([
         'analista-dados',
+        'power-bi',
+        'power-bi-en',
+        'power-bi-es',
         'microsoft-excel',
         'microsoft-excel-en',
         'microsoft-excel-es',
@@ -450,10 +456,14 @@
         'matematicas',
         'matematica',
         'matematica-licenciatura',
-        'espanhol'
+        // O curso de Espanhol em português mantém seus itens de aprendizagem,
+        // mas não mostra o currículo no card de apresentação.
     ]);
     const courseCurriculumMap = {
         'analista-dados': 'cursos/portugues/trilha/analista-dados/analista-dados-data.json',
+        'power-bi': 'cursos/portugues/trilha/power-bi/power-bi-data.json',
+        'power-bi-en': 'cursos/ingles/trilha/power-bi/power-bi-en-data.json',
+        'power-bi-es': 'cursos/espanhol/trilha/power-bi/power-bi-es-data.json',
         'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/microsoft-excel-data.json',
         'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/microsoft-excel-en-data.json',
         'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/microsoft-excel-es-data.json',
@@ -464,7 +474,6 @@
         'matematicas': 'cursos/espanhol/graduacao/matematicas/matematicas-data.json',
         'matematica': 'cursos/portugues/graduacao/matematica/matematica-data.json',
         'matematica-licenciatura': 'cursos/portugues/graduacao/matematica-licenciatura/matematica-licenciatura-data.json',
-        'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-data.json'
     };
     const courseCurriculumCache = {};
 
@@ -757,7 +766,7 @@
         currentCardCourseId = courseId;
         currentCardCourseInfo = resolvedCourseInfo;
         const englishCourse = isEnglishCourse(courseId);
-        const spanishCourse = ['analista-datos', 'ciencias-de-la-computacion', 'matematica-em-espanhol', 'matematicas', 'espanhol', 'espanhol-ingles'].includes(courseId);
+        const spanishCourse = ['analista-datos', 'ciencias-de-la-computacion', 'matematica-em-espanhol', 'matematicas', 'espanhol', 'espanhol-ingles', 'power-bi-es'].includes(courseId);
         // The course language takes precedence over the interface language.
         // This keeps the complete course summary consistent with its content.
         const useEnglishLabels = englishCourse;
@@ -903,6 +912,7 @@
             : (curriculumStagesData || []).flatMap(stage =>
                 (stage.disciplines || []).map(discipline => discipline.name)
             );
+        const isPowerBi = ['power-bi', 'power-bi-en', 'power-bi-es'].includes(courseId);
         const isMicrosoftExcel = ['microsoft-excel', 'microsoft-excel-en', 'microsoft-excel-es'].includes(courseId);
         const normalizedLearningNames = isMicrosoftExcel
             ? learningNames
@@ -916,9 +926,9 @@
         }));
         learningList.classList.toggle(
             'course-intro-card-learning-list--column-first',
-            isMicrosoftExcel
+            isMicrosoftExcel || isPowerBi
         );
-        if (isMicrosoftExcel) {
+        if (isMicrosoftExcel || isPowerBi) {
             const rowCount = Math.ceil(normalizedLearningNames.length / 2);
             learningList.style.gridTemplateRows = `repeat(${rowCount}, auto)`;
         } else {
@@ -930,7 +940,7 @@
         }
         curriculum.hidden = true;
         curriculumStages.replaceChildren();
-        if (curriculumStagesData && !isMicrosoftExcel) {
+        if (curriculumStagesData && !isMicrosoftExcel && !isPowerBi) {
             const isTrack = ['analista-dados', 'data-analyst', 'analista-datos'].includes(courseId);
             curriculumHeading.textContent = useEnglishLabels
                 ? 'Study plan'

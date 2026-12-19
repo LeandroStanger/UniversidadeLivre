@@ -1213,5 +1213,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "engenharia-computacao-cards.json",
+  "articlesFile": "engenharia-computacao-articles.json",
   "bio": "Engenharia de Computação é uma formação em bacharelado estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Curso de Engenharia de Computação com formação sólida em hardware, software, sistemas embarcados, redes, automação e inteligência computacional. Abrange desde fundamentos matemáticos e físicos até projetos práticos em IoT, desenvolvimento web e algoritmos avançados."
 }

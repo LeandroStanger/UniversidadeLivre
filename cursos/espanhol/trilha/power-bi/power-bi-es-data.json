@@ -1,0 +1,230 @@
+{
+  "name": "Power BI",
+  "type": "Trilha",
+  "icon": "fa-chart-column",
+  "language": "es",
+  "memoryCardsFile": "power-bi-es-cards.json",
+  "articlesFile": "power-bi-es-articles.json",
+  "description": "Trilha em espanhol de Power BI com técnicas de estudo, prática de mecanografia e videoaulas sobre fundamentos, preparación de datos, modelado, DAX, visualizaciones y publicación.",
+  "stages": [
+    {
+      "name": "Etapa 0 · Cómo estudiar de la manera correcta",
+      "disciplines": [
+        {
+          "name": "Cómo estudiar de la manera correcta",
+          "videoIds": [
+            "iAalMWJmGNI",
+            "FkCAmSggHBI",
+            "6yv430-n5sY",
+            "C0xdmbsfKys",
+            "Q2I96FgZUHA",
+            "iTquug-8urc",
+            "mJzOLghzUwA",
+            "GU_lSE_dlK4",
+            "2iGNEak6PE4",
+            "STAtmg5N_tE",
+            "PVj3DjuFGs4",
+            "y0dsv4SjWds",
+            "FP04a7za8Ts",
+            "Q9EJr9PTIoY",
+            "UALqjHGgajQ",
+            "1A1sLzNNa-4",
+            "6UNAdZ6AaGY",
+            "SnWGwITaW-k",
+            "TOcxLWkd9Po",
+            "WZNig2VCaZs",
+            "Z7C2zo7YZGE",
+            "ozCu1-Gqozk",
+            "WGy3Fan4dUs",
+            "Vk_ky6MVxso",
+            "YYtv1qC-eTM",
+            "Mnod1JPXfY4",
+            "yXOsocNyIsg",
+            "uXHQteqT7Gg",
+            "NSg975Dq9p8",
+            "5casJtm4-pI",
+            "lH7sr-IC3H0",
+            "FjQ65ob9xPQ",
+            "SrM4rABMSSQ",
+            "AH1Rxe7BbIc",
+            "Jj09VNL9BVw",
+            "mfhWiazDo28",
+            "hwnZEhRnee0",
+            "VZZSQk5IKj4",
+            "VZwyc4vqegw",
+            "zETZx0X_HwQ",
+            "wy265Se-mzg",
+            "1SGQOUMXQFw",
+            "zVkjTyuIUFY",
+            "FlCGNESTc5E",
+            "BwAtqPAnHu4",
+            "nGi3ZQ_rHu4",
+            "-vBrzC_eS4I",
+            "KrGOqmUlf0Y"
+          ],
+          "bio": "Esta disciplina presenta métodos de aprendizaje aplicados al estudio de Power BI: recuperación activa, repetición espaciada, práctica intercalada, metacognición y práctica deliberada. Aprenderás a fijar objetivos por sesión, comprobar lo que recuerdas antes de consultar el material, registrar errores y volver a los temas difíciles en intervalos crecientes."
+        },
+        {
+          "name": "Práctica de mecanografía",
+          "type": "typing",
+          "time": "50 min",
+          "typingCourseUrls": {
+            "pt-br": "base/typing/typing-lessons.json",
+            "pt": "base/typing/typing-lessons-pt.json",
+            "us": "base/typing/typing-lessons-us.json",
+            "es": "base/typing/typing-lessons-es.json"
+          },
+          "typingLayoutUrls": {
+            "pt-br": "base/typing/typing-layout.json",
+            "pt": "base/typing/typing-layout-pt.json",
+            "us": "base/typing/typing-layout-us.json",
+            "es": "base/typing/typing-layout-es.json"
+          },
+          "videoIds": [],
+          "bio": "Esta disciplina desarrolla precisión, ritmo y coordinación al escribir mediante ejercicios progresivos. Practicarás la posición inicial, las filas superior e inferior, los dedos correspondientes, mayúsculas, puntuación y números. La práctica se realiza en el entrenador integrado y prioriza la precisión antes de aumentar la velocidad."
+        }
+      ]
+    },
+    {
+      "name": "Etapa 1 · Power BI",
+      "disciplines": [
+        {
+          "key": "foundations",
+          "name": "Fundamentos de Power BI",
+          "bio": "Conoce qué es Power BI, cómo instalarlo, cómo se relacionan Desktop y el servicio, y cómo usar su interfaz y configuraciones básicas.",
+          "videoIds": [
+            "IM2iduG5Klk",
+            "6VKJXQoGvxc",
+            "SEqRPD7kyww",
+            "xlEDiKxTNzY",
+            "Gk9FD-mj7jg",
+            "evtfeCJ-Fh4",
+            "ksAixZ7iY28",
+            "ZIieZqev6lQ"
+          ]
+        },
+        {
+          "key": "query",
+          "name": "Obtención de datos y Power Query",
+          "bio": "Conecta archivos y otras fuentes, limpia y transforma datos, crea columnas y prepara consultas reproducibles con Power Query.",
+          "videoIds": [
+            "p2ewyOKQS7w",
+            "C47X8Vr74lo",
+            "iIkq4Em9XNg",
+            "gfIzwWBLQOs",
+            "bfvXPHwTVnc",
+            "NcA8o79kZUI",
+            "4vTTt11RPRs",
+            "RvNrrStLyNE",
+            "Yj296tRLnQI",
+            "xTuN_V4eYPU",
+            "GmKAfMnu1p4",
+            "6O5hoslq-xI",
+            "5XDf3lB9bjE",
+            "c-MUF5UgcQQ",
+            "6PcU4Rxmf7A",
+            "oUOsYfQei68"
+          ]
+        },
+        {
+          "key": "model",
+          "name": "Modelado de datos",
+          "bio": "Organiza tablas, relaciones y modelos en estrella para crear una base analítica clara y consistente.",
+          "videoIds": [
+            "Vox4UcyBscg",
+            "HSYy6iCsSNo",
+            "GjVUVIcbE2s",
+            "raEYVjnmqTw"
+          ]
+        },
+        {
+          "key": "dax",
+          "name": "DAX",
+          "bio": "Crea medidas y cálculos con funciones DAX, contextos de filtro, fechas, texto, lógica y tablas calendario.",
+          "videoIds": [
+            "2ztgPMxFeBQ",
+            "KL3BoCW4r04",
+            "zz69txcrK-c",
+            "IFhs6jSY5tg",
+            "lZuXqvV50Hg",
+            "LYzaNay_CyA",
+            "f2brq4iV_jA",
+            "3cQ6elJvdOE",
+            "4Y1oUR5wHKk",
+            "iXcAzyCmjvo",
+            "2F0O6wNf3tA",
+            "oOXoWOi9NNg",
+            "wmHxol4zW74",
+            "JiMbswHtbd8",
+            "_ZQzqIXtSAk",
+            "w4d729bosms",
+            "cTE-CPiIhVc",
+            "00I2ern-PQE",
+            "2PEN9q_GlO4",
+            "JLNJYCTpYdc",
+            "Hdlo43GyTvs",
+            "rKsQ_qPCr3s",
+            "nfKZNFzSi_s",
+            "X3HyBVfeAmk",
+            "tEmVlRpEiHM",
+            "mXlDFdCe86E"
+          ]
+        },
+        {
+          "key": "visuals",
+          "name": "Informes y visualizaciones",
+          "bio": "Diseña informes interactivos con gráficos, tarjetas, tablas, mapas, filtros, jerarquías, formato y elementos de navegación.",
+          "videoIds": [
+            "zYqYF-9VyCQ",
+            "N8a1xZnAYWc",
+            "9QDs3RliyjU",
+            "Er9Ucuu8kFs",
+            "Oe5c1E5kKhE",
+            "ouCKI9PqoVw",
+            "Zev9RTtNilU",
+            "BdzX_yrXPyE",
+            "E4mSBFHStOQ",
+            "HUZk7b6Rmwc",
+            "-CDYIO77BcQ",
+            "r1F4f8xcIKI",
+            "VFjDfW4n-6M",
+            "eO23f4ahda8",
+            "H05tUYiBJsA",
+            "hB1TG5imZgs",
+            "cSH0ajkGF7s",
+            "YggtoK8WcsM",
+            "Jky6TQ6qda4",
+            "0USL6Va7TfE",
+            "546Z_vD_zII",
+            "aevKqt6x4_8",
+            "koXWjiRZAQk",
+            "JjxXKIH7J7U",
+            "yGOGaBP4I0M",
+            "qySv5-xbO54"
+          ]
+        },
+        {
+          "key": "sharing",
+          "name": "Publicación y uso compartido",
+          "bio": "Inicia sesión en el servicio, publica informes, comparte enlaces y administra comentarios y respuestas.",
+          "videoIds": [
+            "fmOYi7hB08E",
+            "0q3UhU0A3Ew",
+            "G_E2ZXDvowo",
+            "L5J3gy_cVAU"
+          ]
+        },
+        {
+          "key": "chatgpt",
+          "name": "ChatGPT para Power BI",
+          "bio": "Utiliza ChatGPT para formular preguntas, crear cuentas y generar funciones DAX con mayor rapidez.",
+          "videoIds": [
+            "TK6EsyThj9c",
+            "UXTzGhblbbI",
+            "4v_gGOoPqWk"
+          ]
+        }
+      ]
+    }
+  ]
+}

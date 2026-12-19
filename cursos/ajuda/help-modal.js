@@ -91,6 +91,7 @@
         'microsoft-excel': 'microsoft-excel',
         'microsoft-excel-en': 'microsoft-excel-en',
         'microsoft-excel-es': 'microsoft-excel-es',
+        'power-bi-es': 'power-bi-es',
         // Pós-Graduação
         'ciencia_de_dados': 'ciencia_de_dados',
         'computacao_grafica': 'computacao_grafica',
@@ -129,7 +130,8 @@
         'espanhol',
         'matematica-em-espanhol',
         'matematicas',
-        'microsoft-excel-es'
+        'microsoft-excel-es',
+        'power-bi-es'
     ]);
 
     function getOfficeShortcut() {

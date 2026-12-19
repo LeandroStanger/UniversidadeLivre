@@ -131,6 +131,6 @@ jobs:
             io.github.leandrostanger.universidadelivre stable
       - uses: actions/upload-artifact@v7
         with:
-          name: universidade-livre-1.6.2-${{ matrix.platform }}-${{ matrix.architecture }}
+          name: universidade-livre-1.7.0-${{ matrix.platform }}-${{ matrix.architecture }}
           path: release/*
           if-no-files-found: error

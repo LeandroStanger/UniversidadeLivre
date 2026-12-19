@@ -3,6 +3,8 @@
   "type": "Trilha",
   "icon": "fa-file-excel",
   "language": "es",
+  "memoryCardsFile": "microsoft-excel-es-cards.json",
+  "articlesFile": "microsoft-excel-es-articles.json",
   "description": "Trilha em espanhol de Microsoft Excel com técnicas de estudo, prática de mecanografia, fundamentos, fórmulas, funções, gráficos e análise avançada.",
   "stages": [
     {
@@ -87,7 +89,8 @@
       "name": "Etapa 1 · Microsoft Excel",
       "disciplines": [
         {
-          "name": "Microsoft Excel",
+          "name": "Microsoft Excel · Fundamentos, interfaz y gestión de libros",
+          "bio": "Conoce la interfaz de Excel y aprende a crear, guardar, recuperar y organizar libros y hojas de cálculo.",
           "videoIds": [
             "5RK6s5eB37o",
             "txl0fE6GDU4",
@@ -96,56 +99,29 @@
             "PAhm2LyzZc4",
             "3DQq--hJt_k",
             "4Xw7cGAGYBc",
-            "wHO67LAvkZM",
             "bj4z81p29k0",
             "20YiiTmCmvE",
             "ICf01e9r4As",
-            "nUEoLCrDZjI",
-            "aaPy_up5Ph4",
-            "MZ-xuLIhbNk",
-            "9jnPzmWg678",
-            "eFb6MbIwVf0",
-            "V-SHCSQhYHc",
-            "l10X-ZxPm_s",
             "IQ9JBMsWYP0",
             "z3dvnQMQn2s",
             "JNfgclJmj2o",
             "SWa7qrf61UA",
             "UqK9pT1zPZE",
-            "goy3NoF0JBI",
-            "HR41r6ptdX0",
-            "WSPU5ghdQTk",
-            "4tkuAlLjmWE",
-            "MQIaE2vRoKM",
-            "uGtDEClnW94",
-            "csmSOHC_1Sw",
-            "O7ta1U_TuBU",
-            "L75K-cKhdaE",
-            "pcXJgpGLnuo",
-            "0BGclXl29xc",
+            "goy3NoF0JBI"
+          ]
+        },
+        {
+          "name": "Microsoft Excel · Formato y diseño de hojas",
+          "bio": "Da formato a los datos y prepara hojas claras para imprimir, con opciones de presentación y configuración de página.",
+          "videoIds": [
+            "nUEoLCrDZjI",
+            "aaPy_up5Ph4",
+            "MZ-xuLIhbNk",
+            "V-SHCSQhYHc",
+            "l10X-ZxPm_s",
             "MH9fRDyzX9I",
             "1eJY6R4k56g",
             "Tcp0WAOM_Bk",
-            "-DIaAArEHGE",
-            "5p8a1drU7F8",
-            "BlJNPepSZP8",
-            "fyCcm2fcHuY",
-            "hmGC25bhYAI",
-            "xHE1W8zSkiw",
-            "WEoTkcJpoWU",
-            "hGDleQflD7Y",
-            "6e7zCGcIXpI",
-            "CQj-Gq_wChs",
-            "jZ5TZzX93ko",
-            "Jote4NWYvrk",
-            "cwBDnaaqOJo",
-            "qDHNBELgyBs",
-            "xWbC3CViLUE",
-            "BvrUyy2e0ks",
-            "MGZJrq5_7eg",
-            "b7pIkO88WNQ",
-            "V74p__ZkiRw",
-            "gO7BtWVPqv4",
             "1eRPgv8ZslQ",
             "d7Iz4pg5z_E",
             "WqyxXXU284k",
@@ -156,23 +132,47 @@
             "uvz-9dVJTDc",
             "WDINj-RyyWo",
             "HV8hgvcvXbA",
-            "NcXFSro0PNc",
-            "D4iN8mpThPw",
-            "85yRpFpOxek",
-            "kf1J39-Jo2o",
-            "KqgzQ4Nlzmc",
-            "OURintYzIuc",
-            "emHj-VlhwWQ",
-            "ShrOtbm1wqE",
-            "W_98sVDgs9E",
-            "2GW4paDOyJE",
-            "2coNgjaSeLw",
-            "oBEz8uvf_4U",
-            "T9ddURcp3Dk",
-            "zarxmRm34w8",
-            "is5zQ-0wIj0",
-            "tN6_ZEaqYBo",
-            "Uwz-7EZBUbM",
+            "NcXFSro0PNc"
+          ]
+        },
+        {
+          "name": "Microsoft Excel · Fórmulas y funciones esenciales",
+          "bio": "Domina las referencias, los operadores y las funciones esenciales para realizar cálculos fiables en Excel.",
+          "videoIds": [
+            "HR41r6ptdX0",
+            "WSPU5ghdQTk",
+            "4tkuAlLjmWE",
+            "MQIaE2vRoKM",
+            "uGtDEClnW94",
+            "csmSOHC_1Sw",
+            "O7ta1U_TuBU",
+            "L75K-cKhdaE",
+            "pcXJgpGLnuo",
+            "0BGclXl29xc"
+          ]
+        },
+        {
+          "name": "Microsoft Excel · Validación de datos y tablas",
+          "bio": "Organiza listas y tablas, valida entradas y administra datos con ordenación, filtros y herramientas de tabla.",
+          "videoIds": [
+            "-DIaAArEHGE",
+            "5p8a1drU7F8",
+            "BlJNPepSZP8",
+            "fyCcm2fcHuY",
+            "hmGC25bhYAI",
+            "xHE1W8zSkiw",
+            "WEoTkcJpoWU",
+            "hGDleQflD7Y",
+            "6e7zCGcIXpI"
+          ]
+        },
+        {
+          "name": "Microsoft Excel · Lógica y fórmulas condicionales",
+          "bio": "Aplica funciones lógicas y criterios para crear cálculos que respondan a distintas condiciones.",
+          "videoIds": [
+            "CQj-Gq_wChs",
+            "jZ5TZzX93ko",
+            "Jote4NWYvrk",
             "OpWe0l_mOhI",
             "pXiuao_sMis",
             "Qv40rDnnVa8",
@@ -187,7 +187,20 @@
             "47aIbTVeIFc",
             "UetKJwCmEuw",
             "EJNvt9DrhBQ",
-            "u_-ZKHP-0VU",
+            "u_-ZKHP-0VU"
+          ]
+        },
+        {
+          "name": "Microsoft Excel · Búsquedas, conteos y funciones avanzadas",
+          "bio": "Encuentra registros, combina funciones de búsqueda y cuenta datos con criterios y referencias avanzadas.",
+          "videoIds": [
+            "cwBDnaaqOJo",
+            "qDHNBELgyBs",
+            "xWbC3CViLUE",
+            "BvrUyy2e0ks",
+            "MGZJrq5_7eg",
+            "b7pIkO88WNQ",
+            "V74p__ZkiRw",
             "Qw24Pctp4Jw",
             "4X9kEcwWmDw",
             "gf-oT96Iawg",
@@ -207,7 +220,35 @@
             "QaA7K-WF8C4",
             "r_bXucSqCLo",
             "NvxQ4AAORLk",
-            "UdChNmY5mWg",
+            "UdChNmY5mWg"
+          ]
+        },
+        {
+          "name": "Microsoft Excel · Gráficos y paneles de control",
+          "bio": "Elige visualizaciones adecuadas y crea gráficos y paneles para comunicar patrones y resultados.",
+          "videoIds": [
+            "kf1J39-Jo2o",
+            "KqgzQ4Nlzmc",
+            "OURintYzIuc",
+            "emHj-VlhwWQ",
+            "ShrOtbm1wqE",
+            "W_98sVDgs9E",
+            "2GW4paDOyJE",
+            "2coNgjaSeLw",
+            "oBEz8uvf_4U",
+            "T9ddURcp3Dk",
+            "zarxmRm34w8",
+            "is5zQ-0wIj0",
+            "tN6_ZEaqYBo",
+            "Uwz-7EZBUbM"
+          ]
+        },
+        {
+          "name": "Microsoft Excel · Análisis de datos y herramientas interactivas",
+          "bio": "Analiza datos con filtros, subtotales, controles, Solver y otras herramientas interactivas de Excel.",
+          "videoIds": [
+            "D4iN8mpThPw",
+            "85yRpFpOxek",
             "MN_sCrWM8VA",
             "mko_TM-rDm8",
             "aDPdcY_utrM",
@@ -221,7 +262,13 @@
             "bxgJbBuZ51g",
             "sm0dF0LX_N8",
             "zqxYrMjgZik",
-            "_MBLwSnqnao",
+            "_MBLwSnqnao"
+          ]
+        },
+        {
+          "name": "Microsoft Excel · Power Query y transformación de datos",
+          "bio": "Importa, limpia, combina y transforma datos mediante consultas repetibles en Power Query.",
+          "videoIds": [
             "RnjIng-mHkU",
             "PlFerHbt9lA",
             "T94Ur34vb5A",
@@ -255,7 +302,13 @@
             "3jpRrpoemn8",
             "qAVu8XTl36k",
             "lxz2u8whyNM",
-            "336XetymBpE",
+            "336XetymBpE"
+          ]
+        },
+        {
+          "name": "Microsoft Excel · Power Pivot, modelado y DAX",
+          "bio": "Construye modelos de datos relacionados y crea medidas y cálculos con Power Pivot y DAX.",
+          "videoIds": [
             "mRD4i12Cxl8",
             "SxhBrWQNHmk",
             "EgP8BiifC2I",
@@ -275,12 +328,21 @@
             "mm5akVlHOZI",
             "2v7IVEGt1p0",
             "IjHRlr4dlog",
-            "kUPXYKD5emM",
+            "kUPXYKD5emM"
+          ]
+        },
+        {
+          "name": "Microsoft Excel · Productividad, atajos y automatización",
+          "bio": "Acelera tareas repetitivas con atajos, relleno, macros, VBA y scripts de Excel.",
+          "videoIds": [
+            "wHO67LAvkZM",
+            "9jnPzmWg678",
+            "eFb6MbIwVf0",
+            "gO7BtWVPqv4",
             "AXSV6lorMvY",
             "3Y3hMiGUIkk",
             "334M2_iqq60"
-          ],
-          "bio": "Esta disciplina desarrolla el uso de Microsoft Excel desde los fundamentos de las hojas de cálculo hasta fórmulas, funciones, referencias, formato, filtros, tablas, gráficos y análisis de datos. También incluye herramientas avanzadas para transformar datos, crear modelos, automatizar tareas y comunicar resultados con claridad."
+          ]
         }
       ]
     }

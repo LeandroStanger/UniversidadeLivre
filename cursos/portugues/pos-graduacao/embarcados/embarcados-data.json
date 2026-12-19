@@ -775,5 +775,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "embarcados-cards.json",
+  "articlesFile": "embarcados-articles.json",
   "bio": "Embarcados é uma formação em pós-graduação estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Pós-graduação focada em microeletrônica e eletrônica embarcada, integrando teoria, hardware e software embarcado com conteúdos externos."
 }

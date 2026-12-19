@@ -1111,5 +1111,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "administracao-cards.json",
+  "articlesFile": "administracao-articles.json",
   "bio": "Administração é uma formação em bacharelado estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Curso de Administração com formação abrangente em gestão de pessoas, finanças, marketing, operações, estratégia, economia digital e inovação. Desenvolve competências para liderar organizações em um ambiente de negócios dinâmico e tecnológico."
 }

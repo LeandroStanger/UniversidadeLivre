@@ -875,5 +875,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "ciencia-computacao-cards.json",
+  "articlesFile": "ciencia-computacao-articles.json",
   "bio": "Ciência da Computação é uma formação em bacharelado estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Curso completo de Ciência da Computação, organizado por etapas progressivas, disciplinas e aulas estruturadas para formação acadêmica sólida."
 }

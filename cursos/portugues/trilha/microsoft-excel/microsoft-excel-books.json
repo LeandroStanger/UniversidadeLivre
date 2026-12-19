@@ -16,26 +16,74 @@
     "link": "https://openlibrary.org/works/OL46076103W"
   },
   {
-    "title": "Curso Intensivo de Excel",
+    "title": "Microsoft Excel Básico",
     "author": "Solon Ibanez",
-    "discipline": "Microsoft Excel: Nível Básico",
-    "description": "Introdução prática ao Excel em português, adequada para trabalhar com células, planilhas, fórmulas, formatação e operações básicas.",
+    "discipline": "Microsoft Excel Básico · Interfaces e células",
+    "description": "Introdução prática às interfaces, células, intervalos, planilhas, navegação e organização de dados no Microsoft Excel.",
     "language": "Português",
-    "link": "https://openlibrary.org/works/OL31020995W"
+    "link": "https://openlibrary.org/search?q=Curso+Intensivo+de+Excel+Solon+Ibanez"
+  },
+  {
+    "title": "Excel: Formatação e Visualização",
+    "author": "Microsoft",
+    "discipline": "Microsoft Excel Básico · Formatação",
+    "description": "Material de apoio em português para aplicar formatos numéricos, estilos, alinhamento, bordas, cores e formatação condicional.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Microsoft+Excel+Formatacao"
   },
   {
     "title": "Excel Fórmulas e Funções",
-    "author": "",
-    "discipline": "Microsoft Excel: Nível Intermediário",
-    "description": "Referência em português sobre fórmulas, funções e recursos de cálculo para construir análises intermediárias no Excel.",
+    "author": "Paul McFedries",
+    "discipline": "Microsoft Excel Básico · Fórmulas básicas",
+    "description": "Referência sobre fórmulas, operadores, referências, funções básicas, precedência e correção de cálculos no Excel.",
     "language": "Português",
-    "link": "https://openlibrary.org/books/OL13413806M"
+    "link": "https://openlibrary.org/search?q=Excel+Formulas+e+Funcoes"
   },
   {
-    "title": "Excel 2013 Macros & VBA: Curso Completo",
+    "title": "Excel Fórmulas e Funções",
+    "author": "Paul McFedries",
+    "discipline": "Microsoft Excel Intermediário · Funções",
+    "description": "Apoio para trabalhar com funções de pesquisa, condição, texto, data, contagem, soma, média e matrizes.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Excel+Formulas+e+Funcoes"
+  },
+  {
+    "title": "Análise de Dados com Microsoft Excel",
+    "author": "Microsoft",
+    "discipline": "Microsoft Excel Intermediário · Tabelas e filtros",
+    "description": "Conteúdo de referência para tabelas estruturadas, filtros, ordenação, validação, segmentações e tabelas dinâmicas.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Analise+de+Dados+com+Microsoft+Excel"
+  },
+  {
+    "title": "Storytelling com Dados",
+    "author": "Cole Nussbaumer Knaflic",
+    "discipline": "Microsoft Excel Intermediário · Gráficos",
+    "description": "Guia para escolher visualizações adequadas, destacar informações, criar gráficos claros e comunicar resultados.",
+    "language": "Português",
+    "link": "https://altabooks.com.br/produto/storytelling-com-dados-2/"
+  },
+  {
+    "title": "Microsoft Excel: Tabelas Dinâmicas",
+    "author": "Microsoft",
+    "discipline": "Microsoft Excel Avançado · Tabelas dinâmicas",
+    "description": "Material de apoio para criar resumos, configurar campos e valores, agrupar informações e atualizar tabelas dinâmicas.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Microsoft+Excel+Tabelas+Dinâmicas"
+  },
+  {
+    "title": "Power Query para Microsoft Excel",
+    "author": "Microsoft",
+    "discipline": "Microsoft Excel Avançado · Power Query",
+    "description": "Referência para importar dados, aplicar transformações, combinar consultas, atualizar resultados e preparar informações.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Power+Query+Microsoft+Excel"
+  },
+  {
+    "title": "Microsoft Excel 2013 Macros & VBA",
     "author": "Henrique Loureiro",
-    "discipline": "Microsoft Excel: Nível Avançado",
-    "description": "Curso em português brasileiro sobre macros e VBA para automatizar tarefas, criar procedimentos e desenvolver soluções avançadas no Excel.",
+    "discipline": "Microsoft Excel Avançado · Power Pivot e DAX",
+    "description": "Curso em português sobre macros e VBA, complementado por conhecimentos de modelo de dados, medidas e automação avançada.",
     "language": "Português",
     "link": "https://openlibrary.org/works/OL37490679W"
   }

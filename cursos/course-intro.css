@@ -301,6 +301,10 @@
         grid-template-columns: 1fr;
     }
 
+    .course-intro-card-learning-list--column-first {
+        grid-auto-flow: row;
+    }
+
 }
 
 /* ========== MODAL PRINCIPAL ========== */

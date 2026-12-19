@@ -265,5 +265,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "cybersecurity-cards.json",
+  "articlesFile": "cybersecurity-articles.json",
   "bio": "CyberSecurity é uma formação em pós-graduação estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Pós-graduação focada em segurança cibernética, abrangendo proteção de sistemas, análise de vulnerabilidades, engenharia reversa, testes de invasão e conformidade com normas de segurança."
 }

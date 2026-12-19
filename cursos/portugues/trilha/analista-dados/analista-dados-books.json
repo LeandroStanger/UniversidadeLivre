@@ -118,5 +118,133 @@
     "description": "Livro completo sobre controle de versão com Git, incluindo repositórios, commits, branches, merges e colaboração. O texto em português está disponível gratuitamente.",
     "language": "Português",
     "link": "https://git-scm.com/book/pt-br/v2"
+  },
+  {
+    "title": "Mecanografia",
+    "author": "Manuel de Jesus Alves Vilão",
+    "discipline": "Treino de digitação",
+    "description": "Livro de mecanografia em português para desenvolver posicionamento das mãos, coordenação, ritmo e precisão na digitação.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL46076103W"
+  },
+  {
+    "title": "Microsoft Excel Básico",
+    "author": "Solon Ibanez",
+    "discipline": "Microsoft Excel Básico · Interfaces e células",
+    "description": "Introdução prática às interfaces, células, intervalos, planilhas, navegação e organização de dados no Microsoft Excel.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Curso+Intensivo+de+Excel+Solon+Ibanez"
+  },
+  {
+    "title": "Excel: Formatação e Visualização",
+    "author": "Microsoft",
+    "discipline": "Microsoft Excel Básico · Formatação",
+    "description": "Material de apoio em português para aplicar formatos numéricos, estilos, alinhamento, bordas, cores e formatação condicional.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Microsoft+Excel+Formatacao"
+  },
+  {
+    "title": "Excel Fórmulas e Funções",
+    "author": "Paul McFedries",
+    "discipline": "Microsoft Excel Básico · Fórmulas básicas",
+    "description": "Referência sobre fórmulas, operadores, referências, funções básicas, precedência e correção de cálculos no Excel.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Excel+Formulas+e+Funcoes"
+  },
+  {
+    "title": "Excel Fórmulas e Funções",
+    "author": "Paul McFedries",
+    "discipline": "Microsoft Excel Intermediário · Funções",
+    "description": "Apoio para trabalhar com funções de pesquisa, condição, texto, data, contagem, soma, média e matrizes.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Excel+Formulas+e+Funcoes"
+  },
+  {
+    "title": "Análise de Dados com Microsoft Excel",
+    "author": "Microsoft",
+    "discipline": "Microsoft Excel Intermediário · Tabelas e filtros",
+    "description": "Conteúdo de referência para tabelas estruturadas, filtros, ordenação, validação, segmentações e tabelas dinâmicas.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Analise+de+Dados+com+Microsoft+Excel"
+  },
+  {
+    "title": "Storytelling com Dados",
+    "author": "Cole Nussbaumer Knaflic",
+    "discipline": "Microsoft Excel Intermediário · Gráficos",
+    "description": "Guia para escolher visualizações adequadas, destacar informações, criar gráficos claros e comunicar resultados.",
+    "language": "Português",
+    "link": "https://altabooks.com.br/produto/storytelling-com-dados-2/"
+  },
+  {
+    "title": "Microsoft Excel: Tabelas Dinâmicas",
+    "author": "Microsoft",
+    "discipline": "Microsoft Excel Avançado · Tabelas dinâmicas",
+    "description": "Material de apoio para criar resumos, configurar campos e valores, agrupar informações e atualizar tabelas dinâmicas.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Microsoft+Excel+Tabelas+Dinâmicas"
+  },
+  {
+    "title": "Power Query para Microsoft Excel",
+    "author": "Microsoft",
+    "discipline": "Microsoft Excel Avançado · Power Query",
+    "description": "Referência para importar dados, aplicar transformações, combinar consultas, atualizar resultados e preparar informações.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Power+Query+Microsoft+Excel"
+  },
+  {
+    "title": "Microsoft Excel 2013 Macros & VBA",
+    "author": "Henrique Loureiro",
+    "discipline": "Microsoft Excel Avançado · Power Pivot e DAX",
+    "description": "Curso em português sobre macros e VBA, complementado por conhecimentos de modelo de dados, medidas e automação avançada.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL37490679W"
+  },
+  {
+    "title": "Microsoft Power BI Para Leigos",
+    "author": "Jack Hyman",
+    "discipline": "Power BI · Fundamentos",
+    "description": "Introdução ao Power BI para importar dados, criar modelos, construir visualizações e compartilhar painéis.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Microsoft+Power+BI+Para+Leigos"
+  },
+  {
+    "title": "Power BI em 100 Páginas",
+    "author": "Roger F. Silva",
+    "discipline": "Power BI · Obtenção de dados e Power Query",
+    "description": "Referência introdutória em português para compreender o fluxo de dados no Power BI, incluindo obtenção e preparação de informações para análise.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL30495031W"
+  },
+  {
+    "title": "Projeto de Banco de Dados",
+    "author": "Carlos A. Heuser",
+    "discipline": "Power BI · Modelagem de dados",
+    "description": "Apresenta conceitos de modelagem e projeto de bancos de dados, úteis para estruturar tabelas, chaves e relacionamentos analíticos.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL19823390W"
+  },
+  {
+    "title": "Microsoft Power BI Para Leigos",
+    "author": "Jack Hyman",
+    "discipline": "Power BI · DAX",
+    "description": "Leitura introdutória em português para contextualizar cálculos e análises no Power BI dentro da criação de relatórios.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Microsoft+Power+BI+Para+Leigos"
+  },
+  {
+    "title": "Storytelling com Dados: Um Guia sobre Visualização de Dados para Profissionais de Negócios",
+    "author": "Cole Nussbaumer Knaflic",
+    "discipline": "Power BI · Relatórios e visualizações",
+    "description": "Ensina a escolher gráficos e comunicar conclusões com clareza, complementando a criação de relatórios e visuais no Power BI.",
+    "language": "Português",
+    "link": "https://altabooks.com.br/produto/storytelling-com-dados-2/"
+  },
+  {
+    "title": "Power BI em 100 Páginas",
+    "author": "Roger F. Silva",
+    "discipline": "Power BI · Publicação e compartilhamento",
+    "description": "Visão geral em português dos recursos do Power BI, útil como apoio para compreender o ciclo de criação, distribuição e uso de relatórios.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL30495031W"
   }
 ]

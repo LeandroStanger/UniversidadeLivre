@@ -3,7 +3,7 @@
     "title": "¿Cómo aprendemos? Los cuatro pilares con los que la educación puede potenciar los talentos de nuestro cerebro",
     "author": "Stanislas Dehaene",
     "discipline": "Cómo estudiar de la manera correcta",
-    "description": "Presenta principios cognitivos del aprendizaje, la atención, la práctica y la consolidación de conocimientos.",
+    "description": "Explica principios cognitivos del aprendizaje, la atención, la práctica y la consolidación de conocimientos.",
     "language": "Español",
     "category": "Estrategias de aprendizaje",
     "link": "https://books.google.com/books?q=Stanislas+Dehaene+Como+aprendemos"
@@ -12,27 +12,119 @@
     "title": "Teclado desarrollado",
     "author": "Marisa Ceca",
     "discipline": "Práctica de mecanografía",
-    "description": "Plantilla española de teclado para practicar la posición de las manos, la coordinación y la mecanografía desde la etapa inicial.",
+    "description": "Material en español para practicar la posición de las manos, la coordinación y la mecanografía desde la etapa inicial.",
     "language": "Español",
     "category": "Mecanografía",
     "link": "https://archive.org/details/TECLADODESARROLLADO"
   },
   {
-    "title": "Microsoft Excel Avanzado",
-    "author": "Claudio Sanchez",
-    "discipline": "Microsoft Excel",
-    "description": "Referencia en español para profundizar en hojas de cálculo, fórmulas, funciones y herramientas de análisis de Excel.",
+    "title": "Excel 2019 Paso a Paso",
+    "author": "Handz Valentin",
+    "year": "2018",
+    "discipline": "Microsoft Excel · Fundamentos, interfaz y gestión de libros",
+    "description": "Introducción práctica en español a la interfaz, las hojas, los libros y las operaciones fundamentales de Excel.",
     "language": "Español",
-    "category": "Hojas de cálculo",
-    "link": "https://openlibrary.org/works/OL9137257W"
+    "category": "Fundamentos de Excel",
+    "link": "https://openlibrary.org/works/OL29942744W"
   },
   {
-    "title": "La biblia de Excel",
-    "author": "Carola Kessler; Marcelo Ruiz; Claudio Sanchez",
-    "discipline": "Microsoft Excel",
-    "description": "Guía de consulta en español sobre funciones, organización de hojas y herramientas de Microsoft Excel.",
+    "title": "Excel 2019 Paso a Paso",
+    "author": "Handz Valentin",
+    "year": "2018",
+    "discipline": "Microsoft Excel · Formato y diseño de hojas",
+    "description": "Guía en español para trabajar con hojas de cálculo, formato de celdas y presentación clara de la información.",
     "language": "Español",
-    "category": "Hojas de cálculo",
-    "link": "https://openlibrary.org/works/OL18443227W"
+    "category": "Formato de hojas",
+    "link": "https://openlibrary.org/works/OL29942744W"
+  },
+  {
+    "title": "Microsoft Excel. Fórmulas y funciones",
+    "author": "Libros Científicos",
+    "year": "2016",
+    "discipline": "Microsoft Excel · Fórmulas y funciones esenciales",
+    "description": "Referencia en español para comprender y aplicar fórmulas y funciones habituales de Excel.",
+    "language": "Español",
+    "category": "Fórmulas y funciones",
+    "link": "https://openlibrary.org/works/OL41001117W"
+  },
+  {
+    "title": "Gestión de datos gráficos y tablas dinámicas con Excel",
+    "author": "Johnny Martín Pacheco Contreras",
+    "year": "2015",
+    "discipline": "Microsoft Excel · Validación de datos y tablas",
+    "description": "Aborda la organización de datos, las tablas y las tablas dinámicas en Excel.",
+    "language": "Español",
+    "category": "Gestión de datos",
+    "link": "https://openlibrary.org/works/OL27716686W"
+  },
+  {
+    "title": "Domina las funciones de Excel desde cero",
+    "author": "Xavi Llunell",
+    "year": "2021",
+    "discipline": "Microsoft Excel · Lógica y fórmulas condicionales",
+    "description": "Explica funciones de Excel con ejemplos prácticos, incluidas las fórmulas que permiten resolver condiciones.",
+    "language": "Español",
+    "category": "Funciones de Excel",
+    "link": "https://openlibrary.org/works/OL35899804W"
+  },
+  {
+    "title": "Excel Avanzado",
+    "author": "Antonio P. Peralta C.",
+    "year": "2018",
+    "discipline": "Microsoft Excel · Búsquedas, conteos y funciones avanzadas",
+    "description": "Referencia en español sobre funciones avanzadas para localizar, contar y analizar datos en hojas de cálculo.",
+    "language": "Español",
+    "category": "Funciones avanzadas",
+    "link": "https://openlibrary.org/works/OL29634078W"
+  },
+  {
+    "title": "Diseñar cuadros de mando con Excel utilizando las tablas dinámicas",
+    "author": "Luis Muñiz González",
+    "year": "2012",
+    "discipline": "Microsoft Excel · Gráficos y paneles de control",
+    "description": "Presenta técnicas para resumir información y diseñar cuadros de mando con tablas dinámicas en Excel.",
+    "language": "Español",
+    "category": "Gráficos y cuadros de mando",
+    "link": "https://openlibrary.org/works/OL37488364W"
+  },
+  {
+    "title": "Autoservicio de Transformación y de análisis de Datos",
+    "author": "José Samos Jiménez",
+    "year": "2019",
+    "discipline": "Microsoft Excel · Análisis de datos y herramientas interactivas",
+    "description": "Introduce procesos de transformación y análisis de datos de autoservicio, aplicables al trabajo analítico con Excel.",
+    "language": "Español",
+    "category": "Análisis de datos",
+    "link": "https://openlibrary.org/works/OL30410421W"
+  },
+  {
+    "title": "Autoservicio de Transformación y de análisis de Datos",
+    "author": "José Samos Jiménez",
+    "year": "2019",
+    "discipline": "Microsoft Excel · Power Query y transformación de datos",
+    "description": "Recurso en español sobre transformación de datos y preparación de procesos de análisis reproducibles.",
+    "language": "Español",
+    "category": "Power Query y transformación de datos",
+    "link": "https://openlibrary.org/works/OL30410421W"
+  },
+  {
+    "title": "Fórmulas DAX para PowerPivot",
+    "author": "Rob Collie; Miguel Escobar",
+    "year": "2014",
+    "discipline": "Microsoft Excel · Power Pivot, modelado y DAX",
+    "description": "Guía en español para crear y comprender fórmulas DAX dentro de modelos de datos de PowerPivot.",
+    "language": "Español",
+    "category": "Power Pivot y DAX",
+    "link": "https://openlibrary.org/works/OL27356000W"
+  },
+  {
+    "title": "Programando Excel 2016 con VBA",
+    "author": "Alejandro Chavez Castillo",
+    "year": "2017",
+    "discipline": "Microsoft Excel · Productividad, atajos y automatización",
+    "description": "Introduce la automatización de Excel mediante macros y programación con VBA.",
+    "language": "Español",
+    "category": "Productividad y automatización",
+    "link": "https://openlibrary.org/works/OL29708752W"
   }
 ]

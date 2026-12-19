@@ -70,6 +70,10 @@
         'microsoft-excel-es': {
             directory: 'microsoft-excel',
             file: 'microsoft-excel-es'
+        },
+        'power-bi-es': {
+            directory: 'power-bi',
+            file: 'power-bi-es'
         }
     };
     const ENGLISH_COURSE_IDS = new Set([

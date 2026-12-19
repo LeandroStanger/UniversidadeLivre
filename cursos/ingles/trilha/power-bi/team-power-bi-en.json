@@ -1,0 +1,30 @@
+{
+  "course": "Power BI",
+  "time": [
+    {
+      "name": "Leandro Stanger",
+      "github": "https://github.com/LeandroStanger",
+      "role": "Founder of Universidade Livre",
+      "year": "2026",
+      "description": "Founder of Universidade Livre, responsible for the structure and vision of the project.",
+      "image": "https://avatars.githubusercontent.com/u/26097419?v=4"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Bo Eason",
+      "url": "https://www.youtube.com/@MrBoEason",
+      "image": "https://yt3.ggpht.com/J9E4i5dM7ExF8_zrhHsIKbpfC-oXwFXk5VnqKgGDsJBsedl9E0vaJnW7okkQECeWgVF_kHjQ=s48-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "name": "Ignacio Casal Quinteiro",
+      "url": "https://github.com/nacho",
+      "image": "https://avatars.githubusercontent.com/u/18858?v=4"
+    },
+    {
+      "name": "Analytics with Nags",
+      "url": "https://www.youtube.com/@AnalyticswithNags",
+      "image": "https://yt3.ggpht.com/GEwRk3G2wttkkB8FckOaGgbpcCMZa6S1QA0M6nd-XdLFHqKn4Km6_r0V4GGrYRpY5Hun4XQn7Q=s48-c-k-c0x00ffffff-no-rj"
+    }
+  ]
+}

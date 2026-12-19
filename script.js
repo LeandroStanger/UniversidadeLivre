@@ -161,6 +161,9 @@ console.log('[Main] Inicializando script.js v28.0...');
         'microsoft-excel': { pt: 'Microsoft Excel', en: 'Microsoft Excel' },
         'microsoft-excel-en': { pt: 'Microsoft Excel', en: 'Microsoft Excel' },
         'microsoft-excel-es': { pt: 'Microsoft Excel', en: 'Microsoft Excel', es: 'Microsoft Excel' },
+        'power-bi': { pt: 'Power BI', en: 'Power BI', es: 'Power BI' },
+        'power-bi-en': { pt: 'Power BI', en: 'Power BI' },
+        'power-bi-es': { pt: 'Power BI', en: 'Power BI', es: 'Power BI' },
         'administracao': { pt: 'Administração', en: 'Administration' },
         'biologia': { pt: 'Biologia', en: 'Biology' },
         'accounting': { pt: 'Accounting', en: 'Accounting' },
@@ -208,6 +211,7 @@ console.log('[Main] Inicializando script.js v28.0...');
         'japones-ingles',
         'portugues-brasileiro',
         'data-analyst',
+        'power-bi-en',
         'microsoft-excel-en',
         'microsoft-excel-es'
     ]);
@@ -268,6 +272,7 @@ console.log('[Main] Inicializando script.js v28.0...');
     const CAPTION_LANGUAGE_STORAGE_KEY = 'captionLanguage';
     const TEST_USER_MATRICULA = '20260815064514840';
     let currentDiscipline = null;
+    let legacyProgressOrders = [];
     const COMMUNITY_CONTEXT_KEY = 'comunidade_current_study_context';
 
     function persistCommunityStudyContext() {
@@ -367,6 +372,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/microsoft-excel-data.json',
             'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/microsoft-excel-en-data.json',
             'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/microsoft-excel-es-data.json',
+            'power-bi': 'cursos/portugues/trilha/power-bi/power-bi-data.json',
+            'power-bi-en': 'cursos/ingles/trilha/power-bi/power-bi-en-data.json',
+            'power-bi-es': 'cursos/espanhol/trilha/power-bi/power-bi-es-data.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-data.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-data.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-data.json',
@@ -578,6 +586,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'analista-datos': 'cursos/espanhol/trilha/analista-datos/',
             'data-analyst': 'cursos/ingles/trilha/data-analyst/',
             'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/',
+            'power-bi': 'cursos/portugues/trilha/power-bi/',
+            'power-bi-en': 'cursos/ingles/trilha/power-bi/',
+            'power-bi-es': 'cursos/espanhol/trilha/power-bi/',
             'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/',
             'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/',
             'ingles': 'cursos/portugues/idiomas/ingles/',
@@ -633,6 +644,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/microsoft-excel-data.json',
             'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/microsoft-excel-en-data.json',
             'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/microsoft-excel-es-data.json',
+            'power-bi': 'cursos/portugues/trilha/power-bi/power-bi-data.json',
+            'power-bi-en': 'cursos/ingles/trilha/power-bi/power-bi-en-data.json',
+            'power-bi-es': 'cursos/espanhol/trilha/power-bi/power-bi-es-data.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-data.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-data.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-data.json',
@@ -656,7 +670,92 @@ console.log('[Main] Inicializando script.js v28.0...');
         try {
             const response = await fetch(fileName, { cache: 'no-store' });
             if (!response.ok) throw new Error('Erro ao carregar dados do curso');
-            return await response.json();
+            const courseData = await response.json();
+            if (courseData.memoryCardsFile !== undefined) {
+                if (typeof courseData.memoryCardsFile !== 'string' || !/^[^/\\]+\.json$/.test(courseData.memoryCardsFile)) {
+                    throw new Error('Arquivo de cards de memorização inválido.');
+                }
+                const cardsUrl = new URL(courseData.memoryCardsFile, new URL(fileName, window.location.href));
+                const cardsResponse = await fetch(cardsUrl, { cache: 'no-store' });
+                if (!cardsResponse.ok) throw new Error(`Erro ao carregar cards de memorização: HTTP ${cardsResponse.status}`);
+                const cardsData = await cardsResponse.json();
+                if (!cardsData?.disciplines || typeof cardsData.disciplines !== 'object' || Array.isArray(cardsData.disciplines)) {
+                    throw new Error('Arquivo de cards de memorização inválido.');
+                }
+                const disciplines = (courseData.stages || []).flatMap(stage => stage.disciplines || []);
+                for (const [disciplineName, cards] of Object.entries(cardsData.disciplines)) {
+                    const discipline = disciplines.find(item => item.name === disciplineName);
+                    if (!discipline || !Array.isArray(cards)) {
+                        throw new Error(`Cards inválidos para a disciplina ${disciplineName}.`);
+                    }
+                    discipline.memoryCards = cards;
+                }
+            }
+            if (courseData.articlesFile !== undefined) {
+                if (typeof courseData.articlesFile !== 'string' || !/^[^/\\]+\.json$/.test(courseData.articlesFile)) {
+                    throw new Error('Arquivo de artigos inválido.');
+                }
+                const articlesUrl = new URL(courseData.articlesFile, new URL(fileName, window.location.href));
+                const articlesResponse = await fetch(articlesUrl, { cache: 'no-store' });
+                if (!articlesResponse.ok) throw new Error(`Erro ao carregar artigos: HTTP ${articlesResponse.status}`);
+                const articlesData = await articlesResponse.json();
+                if (!articlesData?.disciplines || typeof articlesData.disciplines !== 'object' || Array.isArray(articlesData.disciplines)) {
+                    throw new Error('Arquivo de artigos inválido.');
+                }
+                const disciplines = (courseData.stages || []).flatMap(stage => stage.disciplines || []);
+                for (const [disciplineName, articles] of Object.entries(articlesData.disciplines)) {
+                    const discipline = disciplines.find(item => item.name === disciplineName);
+                    if (!discipline || !Array.isArray(articles)) {
+                        throw new Error(`Artigos inválidos para a disciplina ${disciplineName}.`);
+                    }
+                    const articleIds = new Set();
+                    for (const article of articles) {
+                        let sourceUrl;
+                        try {
+                            sourceUrl = new URL(article?.sourceUrl);
+                        } catch {
+                            throw new Error(`URL de fonte inválida em artigo da disciplina ${disciplineName}.`);
+                        }
+                        if (
+                            !article
+                            || typeof article.id !== 'string'
+                            || !article.id.trim()
+                            || articleIds.has(article.id)
+                            || Boolean(article.beforeVideoId) === Boolean(article.afterVideoId)
+                            || typeof article.title !== 'string'
+                            || !article.title.trim()
+                            || typeof article.sourceName !== 'string'
+                            || !article.sourceName.trim()
+                            || typeof article.sourceTitle !== 'string'
+                            || !article.sourceTitle.trim()
+                            || typeof article.relatedVideoTitle !== 'string'
+                            || !article.relatedVideoTitle.trim()
+                            || sourceUrl.protocol !== 'https:'
+                            || sourceUrl.username
+                            || sourceUrl.password
+                            || !Number.isInteger(article.readingTimeMinutes)
+                            || article.readingTimeMinutes < 1
+                            || typeof article.summary !== 'string'
+                            || !article.summary.trim()
+                            || !Array.isArray(article.sections)
+                            || article.sections.length === 0
+                            || article.sections.some(section =>
+                                !section
+                                || typeof section.heading !== 'string'
+                                || !section.heading.trim()
+                                || !Array.isArray(section.paragraphs)
+                                || section.paragraphs.length === 0
+                                || section.paragraphs.some(paragraph => typeof paragraph !== 'string' || !paragraph.trim())
+                            )
+                        ) {
+                            throw new Error(`Artigo inválido na disciplina ${disciplineName}.`);
+                        }
+                        articleIds.add(article.id);
+                    }
+                    discipline.articles = articles;
+                }
+            }
+            return courseData;
         } catch (error) {
             console.error('Falha ao carregar dados do curso:', error);
             return null;
@@ -1200,6 +1299,9 @@ console.log('[Main] Inicializando script.js v28.0...');
         { course: 'microsoft-excel', img: 'cursos/portugues/trilha/microsoft-excel/slides.png', title: 'Microsoft Excel', desc: 'Aprenda Excel do nível básico ao avançado' },
         { course: 'microsoft-excel-en', img: 'cursos/ingles/trilha/microsoft-excel/slides.png', title: 'Microsoft Excel', desc: 'English Excel track with study techniques, typing practice, formulas, functions, charts and advanced analysis' },
         { course: 'microsoft-excel-es', img: 'cursos/espanhol/trilha/microsoft-excel/slides.png', title: 'Microsoft Excel', desc: 'Ruta en español de Excel con técnicas de estudio, mecanografía, fórmulas, funciones, gráficos y análisis avanzado' },
+        { course: 'power-bi', img: 'cursos/portugues/trilha/power-bi/slides.png', title: 'Power BI', desc: 'Aprenda Power BI com modelagem, DAX, visualização e publicação de relatórios' },
+        { course: 'power-bi-en', img: 'cursos/ingles/trilha/power-bi/slides.png', title: 'Power BI', desc: 'English-language Power BI track covering foundations, Power Query, data modeling, DAX, reports, and sharing' },
+        { course: 'power-bi-es', img: 'cursos/espanhol/trilha/power-bi/slides.png', title: 'Power BI', desc: 'Ruta en español de Power BI con preparación de datos, modelado, DAX, visualizaciones y publicación' },
         { course: 'enem', img: 'cursos/portugues/ensino-medio/enem/slides.png', title: 'ENEM', desc: 'Preparação completa para o Exame Nacional do Ensino Médio' },
         { course: 'accounting', img: 'cursos/ingles/graduacao/accounting/slides.png', title: 'Accounting', desc: 'Financial accounting, management, taxation, auditing and business analysis' },
         { course: 'engenharia_computacao', img: 'cursos/portugues/graduacao/engenharia-computacao/slides.png', title: 'Engenharia de Computação', desc: 'Hardware, software, sistemas embarcados e automação' },
@@ -1638,39 +1740,11 @@ console.log('[Main] Inicializando script.js v28.0...');
         return `${baseBio} ${guidance}`;
     }
 
-    function getBooksForDiscipline(disciplineName) {
-        const books = booksCache.get(currentCourse) || [];
-        const normalizedDiscipline = normalize(disciplineName);
-        if (!normalizedDiscipline) return [];
-        return books.filter(book => {
-            const bookDiscipline = normalize(book.discipline);
-            return bookDiscipline === normalizedDiscipline
-                || bookDiscipline.includes(normalizedDiscipline)
-                || normalizedDiscipline.includes(bookDiscipline);
-        });
-    }
-
-    function buildDisciplineBioWithBooks(discipline) {
-        const bio = String(discipline?.bio || '').trim();
-        const books = getBooksForDiscipline(discipline?.name);
-        if (!books.length) return bio;
-
-        const readings = books
-            .slice(0, 6)
-            .map(book => `${book.title}${book.author ? `, de ${book.author}` : ''}`)
-            .join('; ');
-        const readingLabel = books[0]?.language === 'Español'
-            ? 'Lecturas recomendadas'
-            : books[0]?.language === 'English'
-                ? 'Recommended readings'
-                : 'Leituras recomendadas';
-        return `${bio} ${readingLabel}: ${readings}.`;
-    }
-
     function buildVideosFromDiscipline(discipline) {
+        let videos;
         if (discipline.type === 'external') {
             const duration = getDurationFromDiscipline(discipline) || 55;
-            return [{
+            videos = [{
                 id: 'external',
                 title: discipline.name,
                 url: discipline.externalUrl,
@@ -1682,7 +1756,7 @@ console.log('[Main] Inicializando script.js v28.0...');
             }];
         } else if (discipline.type === 'typing') {
             const duration = getDurationFromDiscipline(discipline) || 30;
-            return [{
+            videos = [{
                 id: 'typing',
                 title: discipline.name,
                 typingCourseUrl: discipline.typingCourseUrl,
@@ -1696,30 +1770,159 @@ console.log('[Main] Inicializando script.js v28.0...');
             }];
         } else if (discipline.type === 'exercise') {
             const duration = getDurationFromDiscipline(discipline) || 30;
-            return [{ id: 'exercise', title: discipline.name, type: 'exercise', description: discipline.description || t('exercise_lesson_desc'), exerciseType: discipline.exerciseType || 'practice', watched: false, time: 0, duration: duration }];
-        }
-        const directVideoUrls = Array.isArray(discipline.videoUrls)
-            ? discipline.videoUrls.filter(url => typeof url === 'string' && url.trim())
-            : [];
-        if (directVideoUrls.length) {
-            return directVideoUrls
-                .map((url, idx) => ({
+            videos = [{ id: 'exercise', title: discipline.name, type: 'exercise', description: discipline.description || t('exercise_lesson_desc'), exerciseType: discipline.exerciseType || 'practice', watched: false, time: 0, duration: duration }];
+        } else {
+            const directVideoUrls = Array.isArray(discipline.videoUrls)
+                ? discipline.videoUrls.filter(url => typeof url === 'string' && url.trim())
+                : [];
+            videos = directVideoUrls.length
+                ? directVideoUrls.map((url, idx) => ({
                     id: discipline.videoIds?.[idx] || `media-${idx + 1}`,
                     title: `${discipline.name} - Aula ${idx + 1}`,
                     url: url.trim(),
                     duration: 10 + (idx % 25) + 5,
                     watched: false,
                     time: 0
-                }));
+                }))
+                : buildVideosFromIds(discipline.videoIds, discipline.name);
         }
-        return buildVideosFromIds(discipline.videoIds, discipline.name);
+        const videosWithCards = addMemoryCardsToVideos(videos, discipline.memoryCards, discipline.name);
+        return addArticlesToVideos(videosWithCards, discipline.articles, discipline.name);
     }
 
     function buildVideosFromIds(ids, baseTitle) {
         return ids.map((id, idx) => ({ id, title: `${baseTitle} - Aula ${idx+1}`, url: `https://www.youtube.com/embed/${id}`, duration: 10 + (idx % 25) + 5, watched: false, time: 0 }));
     }
 
+    function addMemoryCardsToVideos(videos, memoryCards, disciplineName) {
+        if (memoryCards === undefined) return videos;
+        if (!Array.isArray(memoryCards)) {
+            throw new Error(`Lista de cards de memorização inválida na disciplina ${disciplineName}.`);
+        }
+        if (memoryCards.length === 0) return videos;
+
+        const cardsByVideoId = new Map();
+        const cardIds = new Set();
+        memoryCards.forEach(card => {
+            const beforeVideoId = typeof card?.beforeVideoId === 'string' ? card.beforeVideoId.trim() : '';
+            const afterVideoId = typeof card?.afterVideoId === 'string' ? card.afterVideoId.trim() : '';
+            if (
+                !card
+                || typeof card.id !== 'string'
+                || !card.id.trim()
+                || Boolean(beforeVideoId) === Boolean(afterVideoId)
+                || typeof card.title !== 'string'
+                || !card.title.trim()
+                || typeof card.hint !== 'string'
+                || !card.hint.trim()
+                || typeof card.answer !== 'string'
+                || !card.answer.trim()
+                || typeof card.details !== 'string'
+                || !card.details.trim()
+            ) {
+                throw new Error(`Card de memorização inválido na disciplina ${disciplineName}.`);
+            }
+            if (cardIds.has(card.id)) {
+                throw new Error(`ID de card de memorização duplicado na disciplina ${disciplineName}: ${card.id}`);
+            }
+            const referenceVideoId = beforeVideoId || afterVideoId;
+            if (!videos.some(video => video.id === referenceVideoId)) {
+                throw new Error(`Item de referência do card não encontrado na disciplina ${disciplineName}: ${referenceVideoId}`);
+            }
+            cardIds.add(card.id);
+            const placements = cardsByVideoId.get(referenceVideoId) || { before: [], after: [] };
+            placements[beforeVideoId ? 'before' : 'after'].push(card);
+            cardsByVideoId.set(referenceVideoId, placements);
+        });
+
+        return videos.flatMap(video => {
+            const placements = cardsByVideoId.get(video.id) || { before: [], after: [] };
+            const createMemoryCard = card => ({
+                id: `memory-card:${card.id}`,
+                title: `${disciplineName} - ${card.title}`,
+                type: 'memory-card',
+                cardTitle: card.title,
+                hint: card.hint,
+                answer: card.answer,
+                details: card.details,
+                duration: 0,
+                watched: false,
+                time: 0
+            });
+            return [
+                ...placements.before.map(createMemoryCard),
+                video,
+                ...placements.after.map(createMemoryCard)
+            ];
+        });
+    }
+
+    function addArticlesToVideos(videos, articles, disciplineName) {
+        if (articles === undefined) return videos;
+        if (!Array.isArray(articles)) {
+            throw new Error(`Lista de artigos inválida na disciplina ${disciplineName}.`);
+        }
+        if (articles.length === 0) return videos;
+
+        const articlesByVideoId = new Map();
+        const articleIds = new Set();
+        articles.forEach(article => {
+            const beforeVideoId = typeof article?.beforeVideoId === 'string' ? article.beforeVideoId.trim() : '';
+            const afterVideoId = typeof article?.afterVideoId === 'string' ? article.afterVideoId.trim() : '';
+            if (
+                !article
+                || typeof article.id !== 'string'
+                || !article.id.trim()
+                || Boolean(beforeVideoId) === Boolean(afterVideoId)
+                || typeof article.title !== 'string'
+                || !article.title.trim()
+                || typeof article.relatedVideoTitle !== 'string'
+                || !article.relatedVideoTitle.trim()
+                || typeof article.sourceUrl !== 'string'
+                || !isValidUrl(article.sourceUrl)
+                || typeof article.summary !== 'string'
+                || !article.summary.trim()
+                || !Array.isArray(article.sections)
+                || article.sections.length === 0
+            ) {
+                throw new Error(`Artigo inválido na disciplina ${disciplineName}.`);
+            }
+            if (articleIds.has(article.id)) {
+                throw new Error(`ID de artigo duplicado na disciplina ${disciplineName}: ${article.id}`);
+            }
+            const referenceVideoId = beforeVideoId || afterVideoId;
+            if (!videos.some(video => video.id === referenceVideoId)) {
+                throw new Error(`Item de referência do artigo não encontrado na disciplina ${disciplineName}: ${referenceVideoId}`);
+            }
+            articleIds.add(article.id);
+            const placements = articlesByVideoId.get(referenceVideoId) || { before: [], after: [] };
+            placements[beforeVideoId ? 'before' : 'after'].push(article);
+            articlesByVideoId.set(referenceVideoId, placements);
+        });
+
+        return videos.flatMap(video => {
+            const placements = articlesByVideoId.get(video.id) || { before: [], after: [] };
+            const createArticle = article => ({
+                id: `article:${article.id}`,
+                title: `${disciplineName} - ${article.title}`,
+                type: 'article',
+                article,
+                duration: article.readingTimeMinutes,
+                watched: false,
+                time: 0
+            });
+            return [
+                ...placements.before.map(createArticle),
+                video,
+                ...placements.after.map(createArticle)
+            ];
+        });
+    }
+
     function initCourse(courseData) {
+        legacyProgressOrders = Array.isArray(courseData.legacyProgressOrders)
+            ? courseData.legacyProgressOrders
+            : [];
         stagesData = convertStages(courseData.stages);
         activeStageIndex = 0;
         const contentList = document.getElementById('unifiedContentList');
@@ -1849,9 +2052,41 @@ console.log('[Main] Inicializando script.js v28.0...');
         if (saved) {
             try {
                 const data = JSON.parse(saved);
-                data.watchedMap?.forEach((w, idx) => { if (allVideosFlat[idx]) allVideosFlat[idx].watched = w; });
-                if (data.currentLessonId !== undefined) currentLessonId = data.currentLessonId;
-                if (data.currentVideoInLesson !== undefined) currentVideoInLesson = data.currentVideoInLesson;
+                let migratedLegacyProgress = false;
+                if (Array.isArray(data.watchedVideoKeys)) {
+                    const watchedKeys = new Set(data.watchedVideoKeys.filter(id => typeof id === 'string'));
+                    getVideoProgressKeys(allVideosFlat).forEach((id, idx) => {
+                        allVideosFlat[idx].watched = watchedKeys.has(id);
+                    });
+                } else {
+                    const legacyOrder = legacyProgressOrders.find(order =>
+                        Array.isArray(order?.videoIds)
+                        && Array.isArray(data.watchedMap)
+                        && order.videoIds.length === data.watchedMap?.length
+                    );
+                    if (legacyOrder) {
+                        const watchedById = new Map(
+                            legacyOrder.videoIds.map((id, idx) => [id, data.watchedMap[idx] === true])
+                        );
+                        allVideosFlat.forEach(video => {
+                            video.watched = watchedById.get(video.id) === true;
+                        });
+                        migratedLegacyProgress = true;
+                    } else {
+                        data.watchedMap?.forEach((watched, idx) => {
+                            if (allVideosFlat[idx]) allVideosFlat[idx].watched = watched;
+                        });
+                    }
+                }
+                if (migratedLegacyProgress) {
+                    currentLessonId = lessons.findIndex(lesson => lesson.videos.some(video => !video.watched));
+                    if (currentLessonId < 0) currentLessonId = 0;
+                    currentVideoInLesson = lessons[currentLessonId]?.videos.findIndex(video => !video.watched) ?? 0;
+                    if (currentVideoInLesson < 0) currentVideoInLesson = 0;
+                } else {
+                    if (data.currentLessonId !== undefined) currentLessonId = data.currentLessonId;
+                    if (data.currentVideoInLesson !== undefined) currentVideoInLesson = data.currentVideoInLesson;
+                }
                 if (!lessons[currentLessonId]) currentLessonId = 0;
                 if (!lessons[currentLessonId]?.videos[currentVideoInLesson]) currentVideoInLesson = 0;
                 refreshLessonUnlocks();
@@ -1865,6 +2100,16 @@ console.log('[Main] Inicializando script.js v28.0...');
             } catch (e) { console.error(`[Progresso] Erro ao parsear dados para ${courseId}:`, e); resetProgressForNewCourse(); }
         } else { resetProgressForNewCourse(); }
         saveAllProgress();
+    }
+
+    function getVideoProgressKeys(videos) {
+        const occurrences = new Map();
+        return videos.map(video => {
+            const id = String(video.id);
+            const occurrence = occurrences.get(id) || 0;
+            occurrences.set(id, occurrence + 1);
+            return `${id}:${occurrence}`;
+        });
     }
 
     function resetProgressForNewCourse() {
@@ -1903,6 +2148,7 @@ console.log('[Main] Inicializando script.js v28.0...');
         const timeUpdated = now;
         const newData = {
             watchedMap,
+            watchedVideoKeys: getVideoProgressKeys(allVideosFlat).filter((_, idx) => watchedMap[idx]),
             completedLessons: lessons.map(lesson => lesson.completed === true),
             currentLessonId,
             currentVideoInLesson,
@@ -2022,6 +2268,7 @@ console.log('[Main] Inicializando script.js v28.0...');
     const DISCIPLINE_QUIZ_TIME_LIMIT_MS = 3 * 60 * 60 * 1000;
     const FINAL_EXAM_TIME_LIMIT_MS = 5 * 60 * 60 * 1000;
     const DISCIPLINE_PASS_PERCENT = 70;
+    const POWER_BI_DISCIPLINE_QUESTION_COUNT = 20;
     const QUIZ_RETRY_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
     let activeDisciplineQuizTimer = null;
 
@@ -2527,8 +2774,121 @@ console.log('[Main] Inicializando script.js v28.0...');
         if (markBtn) markBtn.addEventListener('click', () => markCurrentVideoWatched());
     }
 
+    function showArticleLesson(video) {
+        const container = document.getElementById('externalLessonContainer');
+        const youtubeWrapper = document.getElementById('youtube-player');
+        const volumeControlDiv = document.getElementById('volumeControl');
+        if (!container) {
+            console.error('[Aula] Contêiner do artigo não encontrado.');
+            return;
+        }
+        stopAllMedia();
+        if (youtubeWrapper) youtubeWrapper.style.display = 'none';
+        if (volumeControlDiv) volumeControlDiv.style.display = 'none';
+        container.classList.add('article-lesson-container');
+        container.style.display = 'flex';
+
+        const article = video.article;
+        const sections = article.sections.map(section => `
+            <section class="article-reader-section">
+                <h3>${escapeHtml(section.heading)}</h3>
+                ${section.paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}
+            </section>
+        `).join('');
+        container.innerHTML = `
+            <article class="article-reader" aria-labelledby="articleReaderTitle">
+                <header class="article-reader-header">
+                    <span class="article-reader-label"><i class="fas fa-newspaper" aria-hidden="true"></i> Artigo</span>
+                    <h2 id="articleReaderTitle">${escapeHtml(article.title)}</h2>
+                    <span class="article-reader-time"><i class="fas fa-clock" aria-hidden="true"></i> ${article.readingTimeMinutes} min de leitura</span>
+                    <p class="article-reader-related">Leitura complementar à aula: ${escapeHtml(article.relatedVideoTitle)}</p>
+                </header>
+                <p class="article-reader-summary">${escapeHtml(article.summary)}</p>
+                ${sections}
+                <footer class="article-reader-footer">
+                    <p>Fonte: ${escapeHtml(article.sourceName)} — <a href="${safeAttr(article.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.sourceTitle)}</a></p>
+                    <p>Esta leitura é um resumo didático. Consulte a publicação original para ver o conteúdo completo e atualizado.</p>
+                    <button id="markArticleReadBtn" class="external-btn external-btn-primary" type="button"><i class="fas fa-check" aria-hidden="true"></i> Marcar artigo como lido</button>
+                </footer>
+            </article>
+        `;
+        document.getElementById('markArticleReadBtn')
+            ?.addEventListener('click', () => markCurrentVideoWatched());
+    }
+
+    function showMemoryCardLesson(card) {
+        const container = document.getElementById('lessonMemoryCardContainer');
+        if (!container) {
+            console.error('[Aula] Contêiner do card de memorização não encontrado.');
+            return;
+        }
+
+        stopAllMedia();
+        const youtubeWrapper = document.getElementById('youtube-player');
+        const videojsShell = document.getElementById('videojs-player-shell');
+        const videojsElement = document.getElementById('videojs-player');
+        const videoPlayerPercentage = document.getElementById('videoPlayerVolumePercentage');
+        const volumeControlDiv = document.getElementById('volumeControl');
+        if (youtubeWrapper) youtubeWrapper.style.display = 'none';
+        if (videojsShell) videojsShell.hidden = true;
+        if (videojsElement) videojsElement.hidden = true;
+        if (videoPlayerPercentage) videoPlayerPercentage.hidden = true;
+        if (volumeControlDiv) volumeControlDiv.style.display = 'none';
+
+        const lesson = lessons[currentLessonId];
+        const nextItem = lesson?.videos[currentVideoInLesson + 1];
+        const nextActionLabel = nextItem?.type === 'memory-card'
+            ? 'Ver próximo card'
+            : nextItem?.type === 'article'
+                ? 'Avançar para o artigo'
+                : nextItem?.type === 'typing'
+                    ? 'Iniciar treino de digitação'
+                    : nextItem
+                        ? 'Avançar para o próximo vídeo'
+                        : 'Concluir card';
+        container.innerHTML = `
+            <section class="lesson-memory-card" aria-labelledby="lessonMemoryCardTitle">
+                <header class="lesson-memory-card-heading">
+                    <span><i class="fas fa-lightbulb" aria-hidden="true"></i> Memorização</span>
+                    <h2 id="lessonMemoryCardTitle">${escapeHtml(card.cardTitle)}</h2>
+                    <p>Tente lembrar a resposta antes de virar o card.</p>
+                </header>
+                <button class="lesson-memory-card-flip" type="button" aria-pressed="false">
+                    <span class="lesson-memory-card-inner">
+                        <span class="lesson-memory-card-face lesson-memory-card-front" data-memory-card-side="front" aria-hidden="false">
+                            <span class="lesson-memory-card-label">Dica</span>
+                            <strong>${escapeHtml(card.hint)}</strong>
+                            <span class="lesson-memory-card-action">Virar para conferir <i class="fas fa-rotate" aria-hidden="true"></i></span>
+                        </span>
+                        <span class="lesson-memory-card-face lesson-memory-card-back" data-memory-card-side="back" aria-hidden="true">
+                            <span class="lesson-memory-card-label">Resposta</span>
+                            <strong>${escapeHtml(card.answer)}</strong>
+                            <p class="lesson-memory-card-details">${escapeHtml(card.details)}</p>
+                            <span class="lesson-memory-card-action">Voltar à dica <i class="fas fa-rotate" aria-hidden="true"></i></span>
+                        </span>
+                    </span>
+                </button>
+                <button class="lesson-memory-card-next" type="button">
+                    ${nextActionLabel} <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+            </section>
+        `;
+        container.hidden = false;
+
+        const flipButton = container.querySelector('.lesson-memory-card-flip');
+        flipButton?.addEventListener('click', () => {
+            const isFlipped = flipButton.getAttribute('aria-pressed') !== 'true';
+            flipButton.setAttribute('aria-pressed', String(isFlipped));
+            flipButton.classList.toggle('is-flipped', isFlipped);
+            container.querySelector('[data-memory-card-side="front"]')?.setAttribute('aria-hidden', String(isFlipped));
+            container.querySelector('[data-memory-card-side="back"]')?.setAttribute('aria-hidden', String(!isFlipped));
+        });
+        container.querySelector('.lesson-memory-card-next')?.addEventListener('click', nextVideo);
+    }
+
     function hideExternalLesson() {
         const container = document.getElementById('externalLessonContainer');
+        const memoryCardContainer = document.getElementById('lessonMemoryCardContainer');
         const videoWrapper = container?.closest('.video-wrapper');
         const youtubeWrapper = document.getElementById('youtube-player');
         const videojsElement = document.getElementById('videojs-player');
@@ -2536,7 +2896,12 @@ console.log('[Main] Inicializando script.js v28.0...');
         const volumeControlDiv = document.getElementById('volumeControl');
         const videoPlayerPercentage = document.getElementById('videoPlayerVolumePercentage');
         videoWrapper?.classList.remove('typing-lesson-active');
-        if (container) { container.style.display = 'none'; container.innerHTML = ''; }
+        if (container) {
+            container.style.display = 'none';
+            container.classList.remove('article-lesson-container');
+            container.innerHTML = '';
+        }
+        if (memoryCardContainer) { memoryCardContainer.hidden = true; memoryCardContainer.innerHTML = ''; }
         if (youtubeWrapper) youtubeWrapper.style.display = 'block';
         if (videojsShell) videojsShell.hidden = true;
         if (videojsElement) videojsElement.hidden = true;
@@ -2592,10 +2957,23 @@ console.log('[Main] Inicializando script.js v28.0...');
         if (!lesson || !lesson.unlocked) return;
         let video = lesson.videos[currentVideoInLesson] || lesson.videos[0];
         if (video) {
-            if (video.type === 'external') {
+            const markWatchedBtn = document.getElementById('markWatchedBtn');
+            if (markWatchedBtn) markWatchedBtn.hidden = video.type === 'memory-card' || video.type === 'article';
+            if (video.type === 'memory-card') {
+                loadCourseVideoDescription(null);
+                showMemoryCardLesson(video);
+                const titleEl = document.getElementById("currentVideoTitle");
+                if (titleEl) titleEl.innerText = video.title;
+            } else if (video.type === 'external') {
                 loadCourseVideoDescription(null);
                 stopAllMedia();
                 showExternalLesson(video);
+                const titleEl = document.getElementById("currentVideoTitle");
+                if (titleEl) titleEl.innerText = video.title;
+            } else if (video.type === 'article') {
+                loadCourseVideoDescription(null);
+                stopAllMedia();
+                showArticleLesson(video);
                 const titleEl = document.getElementById("currentVideoTitle");
                 if (titleEl) titleEl.innerText = video.title;
             } else if (video.type === 'typing') {
@@ -2997,6 +3375,13 @@ console.log('[Main] Inicializando script.js v28.0...');
 
     function nextVideo() {
         let lesson = lessons[currentLessonId];
+        if (!lesson) return;
+        const currentItem = lesson.videos[currentVideoInLesson];
+        if (currentItem?.type === 'memory-card' && !currentItem.watched) {
+            currentItem.watched = true;
+            syncVideosWatched();
+            updateLessonCompletion(currentLessonId);
+        }
         if (currentVideoInLesson + 1 < lesson.videos.length) {
             currentVideoInLesson++;
             loadCurrentLesson();
@@ -3007,6 +3392,7 @@ console.log('[Main] Inicializando script.js v28.0...');
         } else {
             alert(t('next_locked'));
         }
+        if (currentItem?.type === 'memory-card') saveAllProgress();
     }
     function prevVideo() {
         if (currentVideoInLesson > 0) {
@@ -3043,9 +3429,11 @@ console.log('[Main] Inicializando script.js v28.0...');
         if (!lesson) { container.innerHTML = `<p>${t('loading')}</p>`; return; }
         let watched = lesson.videos.filter(v => v.watched).length;
         let percent = (watched / lesson.videos.length) * 100;
+        const hasNonVideoContent = lesson.videos.some(video => video.type === 'memory-card' || video.type === 'article');
+        const lessonItemLabel = t(hasNonVideoContent ? 'lesson_items' : 'videos');
         let html = `<div class="current-lesson-info">
                         <strong>${t('lesson_label')} ${currentLessonId + 1}</strong> · ${Math.round(lesson.totalDuration)} min<br>
-                        <small>${watched}/${lesson.videos.length} ${t('videos')}</small>
+                        <small>${watched}/${lesson.videos.length} ${lessonItemLabel}</small>
                         <div class="lesson-progress-bar" style="margin-top:4px;">
                             <div class="lesson-progress-fill" style="width:${percent}%;"></div>
                         </div>
@@ -3329,6 +3717,7 @@ console.log('[Main] Inicializando script.js v28.0...');
                             .filter(video =>
                                 video.type !== 'external'
                                 && video.type !== 'exercise'
+                                && video.type !== 'article'
                                 && typeof video.title === 'string'
                                 && video.title.length <= 300
                                 && isOfflineDownloadableVideo(video.url)
@@ -3554,10 +3943,8 @@ console.log('[Main] Inicializando script.js v28.0...');
             const disciplineUnlocked = isDisciplineUnlocked(discipline.name);
             const card = document.createElement('article');
             card.className = `discipline-card ${disciplineUnlocked ? '' : 'discipline-locked'} ${disciplinePassed ? 'discipline-passed' : ''}`;
-            const disciplineBio = buildDisciplineBioWithBooks(discipline);
             card.innerHTML = `
                 <button class="discipline-card-heading" type="button" ${disciplineUnlocked ? '' : 'disabled'}><span class="discipline-card-icon"><i class="fas ${disciplinePassed ? 'fa-check' : 'fa-book-open'}"></i></span><span><strong>${escapeHtml(discipline.name)}</strong><small>${t('discipline_content_progress', { percent: discPercent })}</small></span></button>
-                ${disciplineBio ? `<div class="discipline-card-bio"><strong>${t('discipline_bio_title')}</strong><p>${escapeHtml(disciplineBio)}</p></div>` : ''}
                 <div class="discipline-progress-track"><span style="width:${discPercent}%"></span></div>
                 <div class="discipline-card-actions">
                     <button class="discipline-lessons-btn" type="button" ${disciplineUnlocked ? '' : 'disabled'}><i class="fas fa-play"></i> ${t('view_lessons')}</button>
@@ -3677,6 +4064,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/microsoft-excel-quiz.json',
             'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/microsoft-excel-en-quiz.json',
             'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/microsoft-excel-es-quiz.json',
+            'power-bi': 'cursos/portugues/trilha/power-bi/power-bi-quiz.json',
+            'power-bi-en': 'cursos/ingles/trilha/power-bi/power-bi-en-quiz.json',
+            'power-bi-es': 'cursos/espanhol/trilha/power-bi/power-bi-es-quiz.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-quiz.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-quiz.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-quiz.json',
@@ -3777,9 +4167,18 @@ console.log('[Main] Inicializando script.js v28.0...');
         return [];
     }
 
-    function buildQuizStateFromQuestions(disciplineName, questions) {
+    function sampleQuizQuestions(questions, count) {
+        const shuffled = [...questions];
+        for (let index = shuffled.length - 1; index > 0; index--) {
+            const swapIndex = Math.floor(Math.random() * (index + 1));
+            [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+        }
+        return shuffled.slice(0, count);
+    }
+
+    function buildQuizStateFromQuestions(disciplineName, questions, questionCount = 10) {
         const pool = Array.isArray(questions) && questions.length ? questions : createFallbackQuizQuestions(disciplineName, 50);
-        const selected = [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
+        const selected = [...pool].sort(() => Math.random() - 0.5).slice(0, questionCount);
         return {
             disciplineName,
             questions: selected,
@@ -3821,7 +4220,13 @@ console.log('[Main] Inicializando script.js v28.0...');
             if (!questions.length) {
                 questions = createFallbackQuizQuestions(disciplineName, 50);
             }
-            const state = buildQuizStateFromQuestions(disciplineName, questions);
+            if (courseId === 'power-bi' || courseId === 'power-bi-en' || courseId === 'power-bi-es') {
+                questions = sampleQuizQuestions(questions, POWER_BI_DISCIPLINE_QUESTION_COUNT);
+            }
+            const questionCount = courseId === 'power-bi' || courseId === 'power-bi-en' || courseId === 'power-bi-es'
+                ? POWER_BI_DISCIPLINE_QUESTION_COUNT
+                : 10;
+            const state = buildQuizStateFromQuestions(disciplineName, questions, questionCount);
             title.textContent = `${disciplineName} · ${t('discipline_quiz_title')}`;
             modal.dataset.quizState = JSON.stringify(state);
             modal.setAttribute('aria-hidden', 'false');
@@ -4061,6 +4466,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/microsoft-excel-es-books.json',
             'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/microsoft-excel-en-books.json',
             'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/microsoft-excel-books.json',
+            'power-bi': 'cursos/portugues/trilha/power-bi/power-bi-books.json',
+            'power-bi-en': 'cursos/ingles/trilha/power-bi/power-bi-en-books.json',
+            'power-bi-es': 'cursos/espanhol/trilha/power-bi/power-bi-es-books.json',
             'ingles': 'cursos/portugues/idiomas/ingles/ingles-books.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/espanhol-books.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/espanhol-ingles-books.json',
@@ -4331,6 +4739,9 @@ console.log('[Main] Inicializando script.js v28.0...');
             'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/team-microsoft-excel.json',
             'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/team-microsoft-excel-en.json',
             'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/team-microsoft-excel-es.json',
+            'power-bi': 'cursos/portugues/trilha/power-bi/team-power-bi.json',
+            'power-bi-en': 'cursos/ingles/trilha/power-bi/team-power-bi-en.json',
+            'power-bi-es': 'cursos/espanhol/trilha/power-bi/team-power-bi-es.json',
             'ingles': 'cursos/portugues/idiomas/ingles/team-ingles.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/team-espanhol.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/team-espanhol-ingles.json',
@@ -4613,6 +5024,8 @@ console.log('[Main] Inicializando script.js v28.0...');
             'microsoft-excel': 'cursos/portugues/trilha/microsoft-excel/team-microsoft-excel.json',
             'microsoft-excel-en': 'cursos/ingles/trilha/microsoft-excel/team-microsoft-excel-en.json',
             'microsoft-excel-es': 'cursos/espanhol/trilha/microsoft-excel/team-microsoft-excel-es.json',
+            'power-bi-en': 'cursos/ingles/trilha/power-bi/team-power-bi-en.json',
+            'power-bi-es': 'cursos/espanhol/trilha/power-bi/team-power-bi-es.json',
             'ingles': 'cursos/portugues/idiomas/ingles/team-ingles.json',
             'espanhol': 'cursos/portugues/idiomas/espanhol/team-espanhol.json',
             'espanhol-ingles': 'cursos/ingles/idiomas/espanhol-ingles/team-espanhol-ingles.json',
@@ -5199,7 +5612,7 @@ console.log('[Main] Inicializando script.js v28.0...');
 
     function onPlayerStateChange(state) {
         const currentVideo = lessons[currentLessonId]?.videos[currentVideoInLesson];
-        if (currentVideo && (currentVideo.type === 'external' || currentVideo.type === 'exercise')) return;
+        if (currentVideo && (currentVideo.type === 'external' || currentVideo.type === 'exercise' || currentVideo.type === 'memory-card' || currentVideo.type === 'article')) return;
         if (state === 'playing') {
             if (updateInterval) clearInterval(updateInterval);
         } else if (state === 'pause' || state === 'ended') {

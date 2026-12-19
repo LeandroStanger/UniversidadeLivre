@@ -849,5 +849,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "processos-gerenciais-cards.json",
+  "articlesFile": "processos-gerenciais-articles.json",
   "bio": "Processos Gerenciais é uma formação em tecnólogo estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Curso de Tecnologia em Processos Gerenciais com formação abrangente em gestão de pessoas, processos, finanças, marketing, estratégia e inovação. Desenvolve competências para atuar na gestão de organizações, com foco em melhoria de processos e tomada de decisão."
 }

@@ -11,7 +11,7 @@
   {
     "title": "Microsoft Excel Avanzado",
     "author": "Claudio Sanchez",
-    "discipline": "Excel",
+    "discipline": "Microsoft Excel · Búsquedas, conteos y funciones avanzadas",
     "description": "Referencia en español para profundizar en el uso de hojas de cálculo, fórmulas y herramientas de análisis de Excel.",
     "language": "Español",
     "category": "Hojas de cálculo",
@@ -20,7 +20,7 @@
   {
     "title": "La biblia de Excel",
     "author": "Carola Kessler; Marcelo Ruiz; Claudio Sanchez",
-    "discipline": "Excel",
+    "discipline": "Microsoft Excel · Fundamentos, interfaz y gestión de libros",
     "description": "Guía de consulta en español sobre funciones, organización de hojas y herramientas de Excel.",
     "language": "Español",
     "category": "Hojas de cálculo",
@@ -47,7 +47,7 @@
   {
     "title": "Power BI Desktop para Principiantes",
     "author": "Alejandro Chavez Castillo",
-    "discipline": "Power BI",
+    "discipline": "Fundamentos de Power BI",
     "description": "Introducción en español a Power BI Desktop y a la creación de análisis e informes visuales.",
     "language": "Español",
     "category": "Inteligencia de negocios",
@@ -106,5 +106,232 @@
     "language": "Español",
     "category": "Control de versiones",
     "link": "https://git-scm.com/book/es/v2"
+  },
+  {
+    "title": "Teclado desarrollado",
+    "author": "Marisa Ceca",
+    "discipline": "Práctica de mecanografía",
+    "description": "Material en español para practicar la posición de las manos, la coordinación y la mecanografía desde la etapa inicial.",
+    "language": "Español",
+    "category": "Mecanografía",
+    "link": "https://archive.org/details/TECLADODESARROLLADO"
+  },
+  {
+    "title": "Excel 2019 Paso a Paso",
+    "author": "Handz Valentin",
+    "year": "2018",
+    "discipline": "Microsoft Excel · Fundamentos, interfaz y gestión de libros",
+    "description": "Introducción práctica en español a la interfaz, las hojas, los libros y las operaciones fundamentales de Excel.",
+    "language": "Español",
+    "category": "Fundamentos de Excel",
+    "link": "https://openlibrary.org/works/OL29942744W"
+  },
+  {
+    "title": "Excel 2019 Paso a Paso",
+    "author": "Handz Valentin",
+    "year": "2018",
+    "discipline": "Microsoft Excel · Formato y diseño de hojas",
+    "description": "Guía en español para trabajar con hojas de cálculo, formato de celdas y presentación clara de la información.",
+    "language": "Español",
+    "category": "Formato de hojas",
+    "link": "https://openlibrary.org/works/OL29942744W"
+  },
+  {
+    "title": "Microsoft Excel. Fórmulas y funciones",
+    "author": "Libros Científicos",
+    "year": "2016",
+    "discipline": "Microsoft Excel · Fórmulas y funciones esenciales",
+    "description": "Referencia en español para comprender y aplicar fórmulas y funciones habituales de Excel.",
+    "language": "Español",
+    "category": "Fórmulas y funciones",
+    "link": "https://openlibrary.org/works/OL41001117W"
+  },
+  {
+    "title": "Gestión de datos gráficos y tablas dinámicas con Excel",
+    "author": "Johnny Martín Pacheco Contreras",
+    "year": "2015",
+    "discipline": "Microsoft Excel · Validación de datos y tablas",
+    "description": "Aborda la organización de datos, las tablas y las tablas dinámicas en Excel.",
+    "language": "Español",
+    "category": "Gestión de datos",
+    "link": "https://openlibrary.org/works/OL27716686W"
+  },
+  {
+    "title": "Domina las funciones de Excel desde cero",
+    "author": "Xavi Llunell",
+    "year": "2021",
+    "discipline": "Microsoft Excel · Lógica y fórmulas condicionales",
+    "description": "Explica funciones de Excel con ejemplos prácticos, incluidas las fórmulas que permiten resolver condiciones.",
+    "language": "Español",
+    "category": "Funciones de Excel",
+    "link": "https://openlibrary.org/works/OL35899804W"
+  },
+  {
+    "title": "Excel Avanzado",
+    "author": "Antonio P. Peralta C.",
+    "year": "2018",
+    "discipline": "Microsoft Excel · Búsquedas, conteos y funciones avanzadas",
+    "description": "Referencia en español sobre funciones avanzadas para localizar, contar y analizar datos en hojas de cálculo.",
+    "language": "Español",
+    "category": "Funciones avanzadas",
+    "link": "https://openlibrary.org/works/OL29634078W"
+  },
+  {
+    "title": "Diseñar cuadros de mando con Excel utilizando las tablas dinámicas",
+    "author": "Luis Muñiz González",
+    "year": "2012",
+    "discipline": "Microsoft Excel · Gráficos y paneles de control",
+    "description": "Presenta técnicas para resumir información y diseñar cuadros de mando con tablas dinámicas en Excel.",
+    "language": "Español",
+    "category": "Gráficos y cuadros de mando",
+    "link": "https://openlibrary.org/works/OL37488364W"
+  },
+  {
+    "title": "Autoservicio de Transformación y de análisis de Datos",
+    "author": "José Samos Jiménez",
+    "year": "2019",
+    "discipline": "Microsoft Excel · Análisis de datos y herramientas interactivas",
+    "description": "Introduce procesos de transformación y análisis de datos de autoservicio, aplicables al trabajo analítico con Excel.",
+    "language": "Español",
+    "category": "Análisis de datos",
+    "link": "https://openlibrary.org/works/OL30410421W"
+  },
+  {
+    "title": "Autoservicio de Transformación y de análisis de Datos",
+    "author": "José Samos Jiménez",
+    "year": "2019",
+    "discipline": "Microsoft Excel · Power Query y transformación de datos",
+    "description": "Recurso en español sobre transformación de datos y preparación de procesos de análisis reproducibles.",
+    "language": "Español",
+    "category": "Power Query y transformación de datos",
+    "link": "https://openlibrary.org/works/OL30410421W"
+  },
+  {
+    "title": "Fórmulas DAX para PowerPivot",
+    "author": "Rob Collie; Miguel Escobar",
+    "year": "2014",
+    "discipline": "Microsoft Excel · Power Pivot, modelado y DAX",
+    "description": "Guía en español para crear y comprender fórmulas DAX dentro de modelos de datos de PowerPivot.",
+    "language": "Español",
+    "category": "Power Pivot y DAX",
+    "link": "https://openlibrary.org/works/OL27356000W"
+  },
+  {
+    "title": "Programando Excel 2016 con VBA",
+    "author": "Alejandro Chavez Castillo",
+    "year": "2017",
+    "discipline": "Microsoft Excel · Productividad, atajos y automatización",
+    "description": "Introduce la automatización de Excel mediante macros y programación con VBA.",
+    "language": "Español",
+    "category": "Productividad y automatización",
+    "link": "https://openlibrary.org/works/OL29708752W"
+  },
+  {
+    "title": "Fundamentos de Power BI",
+    "author": "Microsoft",
+    "discipline": "Fundamentos de Power BI",
+    "description": "Guía en español para comprender el modelado de datos, DAX y la creación de informes analíticos con Power BI.",
+    "language": "Español",
+    "category": "Business intelligence",
+    "link": "https://learn.microsoft.com/es-es/power-bi/fundamentals/"
+  },
+  {
+    "title": "Power Query",
+    "author": "Microsoft",
+    "discipline": "Obtención de datos y Power Query",
+    "description": "Documentación oficial para comenzar con Power BI Desktop, el servicio Power BI y los informes interactivos.",
+    "language": "Español",
+    "category": "Business intelligence",
+    "link": "https://learn.microsoft.com/es-es/power-query/power-query-what-is-power-query"
+  },
+  {
+    "title": "Modelado de datos en Power BI",
+    "author": "Microsoft",
+    "discipline": "Modelado de datos",
+    "description": "Documentación oficial en español sobre relaciones, tablas de dimensiones y hechos, cardinalidad y diseño de modelos analíticos.",
+    "language": "Español",
+    "category": "Modelado de datos",
+    "link": "https://learn.microsoft.com/es-es/power-bi/transform-model/desktop-data-modeling"
+  },
+  {
+    "title": "Cree relaciones de modelo en Power BI Desktop",
+    "author": "Microsoft",
+    "discipline": "Modelado de datos",
+    "description": "Guía oficial en español para crear y administrar relaciones, configurar cardinalidad y ordenar filtros en modelos de Power BI.",
+    "language": "Español",
+    "category": "Modelado de datos",
+    "link": "https://learn.microsoft.com/es-es/power-bi/transform-model/desktop-create-and-manage-relationships"
+  },
+  {
+    "title": "Información general sobre DAX en Power BI Desktop",
+    "author": "Microsoft",
+    "discipline": "DAX",
+    "description": "Introducción oficial en español a expresiones DAX, contextos de evaluación, medidas calculadas y columnas calculadas.",
+    "language": "Español",
+    "category": "DAX",
+    "link": "https://learn.microsoft.com/es-es/dax/dax-overview"
+  },
+  {
+    "title": "Funciones DAX",
+    "author": "Microsoft",
+    "discipline": "DAX",
+    "description": "Referencia oficial en español de funciones DAX para agregación, filtrado, tiempo, tablas y manipulación de texto.",
+    "language": "Español",
+    "category": "DAX",
+    "link": "https://learn.microsoft.com/es-es/dax/dax-function-reference"
+  },
+  {
+    "title": "Visualizaciones en informes de Power BI",
+    "author": "Microsoft",
+    "discipline": "Informes y visualizaciones",
+    "description": "Documentación oficial en español para elegir, configurar y mejorar visualizaciones en informes de Power BI.",
+    "language": "Español",
+    "category": "Visualización de datos",
+    "link": "https://learn.microsoft.com/es-es/power-bi/visuals/power-bi-report-visualizations"
+  },
+  {
+    "title": "Cree informes en Power BI",
+    "author": "Microsoft",
+    "discipline": "Informes y visualizaciones",
+    "description": "Guía oficial en español para diseñar páginas de informe, incorporar objetos visuales y aplicar interacciones.",
+    "language": "Español",
+    "category": "Visualización de datos",
+    "link": "https://learn.microsoft.com/es-es/power-bi/create-reports/"
+  },
+  {
+    "title": "Uso compartido de informes y paneles de Power BI",
+    "author": "Microsoft",
+    "discipline": "Publicación y uso compartido",
+    "description": "Documentación oficial en español sobre publicación, espacios de trabajo, permisos y distribución segura de contenido.",
+    "language": "Español",
+    "category": "Publicación y colaboración",
+    "link": "https://learn.microsoft.com/es-es/power-bi/collaborate-share/"
+  },
+  {
+    "title": "Publicación desde Power BI Desktop",
+    "author": "Microsoft",
+    "discipline": "Publicación y uso compartido",
+    "description": "Guía oficial en español para publicar informes y conjuntos de datos en el servicio Power BI y mantenerlos actualizados.",
+    "language": "Español",
+    "category": "Publicación y colaboración",
+    "link": "https://learn.microsoft.com/es-es/power-bi/create-reports/desktop-upload-desktop-files"
+  },
+  {
+    "title": "ChatGPT para profesionales",
+    "author": "OpenAI",
+    "discipline": "ChatGPT para Power BI",
+    "description": "Búsqueda bibliográfica en español sobre el uso de ChatGPT para redactar instrucciones, explicar fórmulas y apoyar tareas de análisis.",
+    "language": "Español",
+    "category": "Inteligencia artificial aplicada",
+    "link": "https://books.google.com/books?q=ChatGPT+profesionales+español"
+  },
+  {
+    "title": "Ingeniería de prompts en español",
+    "author": "OpenAI",
+    "discipline": "ChatGPT para Power BI",
+    "description": "Búsqueda bibliográfica en español sobre instrucciones para asistentes de IA, prompts reproducibles y generación de soluciones analíticas.",
+    "language": "Español",
+    "category": "Inteligencia artificial aplicada",
+    "link": "https://books.google.com/books?q=ingeniería+de+prompts+español"
   }
 ]
