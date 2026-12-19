@@ -2,7 +2,7 @@ name: Desktop builds
 
 on:
   push:
-    branches: [main, v8.3.2, v8.4.1]
+    branches: [main, v8.3.2, v8.4.1, v8.4.2]
   pull_request:
   workflow_dispatch:
 
@@ -114,7 +114,36 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: npm run test:desktop
-      - run: npx electron-builder --publish never --${{ matrix.electron_platform }} --${{ matrix.architecture }}
+      - name: Build desktop packages
+        if: matrix.platform != 'macos'
+        run: npx electron-builder --publish never --${{ matrix.electron_platform }} --${{ matrix.architecture }}
+      - name: Build macOS packages
+        if: matrix.platform == 'macos'
+        shell: /bin/bash -e {0}
+        run: |
+          cleanup_macos_dmg_volumes() {
+            for volume in /Volumes/Universidade*; do
+              if [ -e "$volume" ]; then
+                hdiutil detach "$volume" -force >/dev/null 2>&1 || true
+              fi
+            done
+          }
+
+          dmg_file="release/Universidade Livre-$(node -p "require('./package.json').version").dmg"
+          rm -f "$dmg_file"
+          cleanup_macos_dmg_volumes
+
+          for attempt in 1 2 3; do
+            if npx electron-builder --publish never --mac --${{ matrix.architecture }}; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              cleanup_macos_dmg_volumes
+              rm -f "$dmg_file"
+              sleep 15
+            fi
+          done
+          exit 1
       - name: Build Flatpak
         if: matrix.platform == 'linux'
         run: |
