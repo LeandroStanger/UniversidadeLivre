@@ -1,0 +1,1700 @@
+{
+  "disciplines": {
+    "How to study the right way": [
+      {
+        "id": "study-active-recall",
+        "afterVideoId": "wHExDuT02Zg",
+        "title": "Active recall",
+        "hint": "After a lesson, how can you check what you truly understand before rereading your notes?",
+        "answer": "Try to retrieve and explain the key ideas from memory first.",
+        "details": "Close the source and answer a question, sketch the idea, or teach it aloud. Then check your notes and correct any gaps; this makes review more active than immediately rereading."
+      },
+      {
+        "id": "study-spaced-review",
+        "afterVideoId": "4Qlu3TJLJX4",
+        "title": "Spaced review",
+        "hint": "Is it more effective to review a topic over several days or to study everything in one long session?",
+        "answer": "Review the topic in shorter sessions spread over time.",
+        "details": "Return to the material after increasing intervals and bring difficult ideas back sooner. A flexible schedule helps strengthen long-term recall without requiring a rigid timetable."
+      },
+      {
+        "id": "study-interleaving",
+        "afterVideoId": "asM02Vu19hw",
+        "title": "Interleaved practice",
+        "hint": "How can you practice choosing the right method when exercises involve different but related problem types?",
+        "answer": "Mix related problem types instead of repeating only one type at a time.",
+        "details": "Interleaving makes you identify which strategy fits each situation. It is especially useful after learning the basic methods and contrasts with a long block of identical exercises."
+      },
+      {
+        "id": "study-learning-from-feedback",
+        "afterVideoId": "gbxxYILwNWY",
+        "title": "Learning from feedback",
+        "hint": "After getting an answer wrong, what turns the mistake into useful information for your next attempt?",
+        "answer": "Find the step that failed, correct it, and try again without looking at the solution.",
+        "details": "Compare your reasoning with a reliable explanation, identify the specific gap, and practice that step. This makes feedback guide the next study session rather than ending the attempt."
+      },
+      {
+        "id": "power-bi-en-card-how-to-study-the-right-way-4-h7ZKsVKchKU",
+        "afterVideoId": "h7ZKsVKchKU",
+        "title": "Review of lesson 4: How to study the right way",
+        "hint": "After lesson 4 in How to study the right way, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-how-to-study-the-right-way-6-cI6PC7IVmTQ",
+        "afterVideoId": "cI6PC7IVmTQ",
+        "title": "Review of lesson 6: How to study the right way",
+        "hint": "After lesson 6 in How to study the right way, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-how-to-study-the-right-way-7-JiTz2i4VHFw",
+        "afterVideoId": "JiTz2i4VHFw",
+        "title": "Review of lesson 7: How to study the right way",
+        "hint": "After lesson 7 in How to study the right way, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-how-to-study-the-right-way-8-mI96Ph-yHcA",
+        "afterVideoId": "mI96Ph-yHcA",
+        "title": "Review of lesson 8: How to study the right way",
+        "hint": "After lesson 8 in How to study the right way, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      }
+    ],
+    "Typing practice": [
+      {
+        "id": "typing-accuracy",
+        "beforeVideoId": "typing",
+        "title": "Accuracy before speed",
+        "hint": "When practicing a new sequence, what should you prioritize before trying to type faster?",
+        "answer": "Keep your accuracy high and increase your pace gradually.",
+        "details": "Slow down when errors increase and notice which keys cause them. A steady rhythm with fewer corrections builds a stronger foundation for speed."
+      },
+      {
+        "id": "typing-home-row",
+        "beforeVideoId": "typing",
+        "title": "Finding the home row",
+        "hint": "How can you locate keys without looking down at the keyboard?",
+        "answer": "Use the home row as a reference and return your fingers to it between movements.",
+        "details": "Start from the reference row for the selected keyboard layout and use tactile markers when available. Consistent finger placement makes other keys easier to find by touch."
+      },
+      {
+        "id": "typing-posture",
+        "beforeVideoId": "typing",
+        "title": "Comfortable practice",
+        "hint": "What helps make a typing session more comfortable and sustainable?",
+        "answer": "Keep your hands relaxed and take regular breaks.",
+        "details": "Avoid pressing keys harder than necessary, choose a comfortable position, and stop if you feel discomfort. Short, consistent sessions are easier to focus on."
+      },
+      {
+        "id": "typing-deliberate-practice",
+        "beforeVideoId": "typing",
+        "title": "Deliberate practice",
+        "hint": "If you keep mistyping the same keys, how can you make your next practice session more useful?",
+        "answer": "Identify the error pattern and practice that sequence slowly and deliberately.",
+        "details": "Use accuracy feedback to choose what to review. Repeat the difficult sequence at a controlled pace, then check whether the improvement carries over to a different text."
+      }
+    ],
+    "Power BI Foundations": [
+      {
+        "id": "foundations-report-vs-dashboard",
+        "afterVideoId": "h9hgkh-iraI",
+        "title": "Reports and dashboards",
+        "hint": "In Power BI, what is the main difference between a report and a dashboard?",
+        "answer": "A report can contain multiple interactive pages; a dashboard is a single-page view in the Power BI service.",
+        "details": "Reports support detailed exploration across pages and visuals. Dashboards are assembled in the service from pinned content to give users a concise overview."
+      },
+      {
+        "id": "foundations-desktop-vs-service",
+        "afterVideoId": "QCRGdYsf8vs",
+        "title": "Desktop and the service",
+        "hint": "Where do you typically build a Power BI report, and where can you publish and share it?",
+        "answer": "Author reports in Power BI Desktop, then publish them to the Power BI service.",
+        "details": "Desktop is primarily used to connect to data, transform it, model it, and create reports. The cloud service supports publishing, collaboration, distribution, and scheduled refresh."
+      },
+      {
+        "id": "foundations-data-types",
+        "afterVideoId": "1tmaCLV284Q",
+        "title": "Choosing data types",
+        "hint": "Why should a date, an identifier, and a sales amount not all be treated as the same data type?",
+        "answer": "Their data types determine how values can be calculated, filtered, sorted, and interpreted.",
+        "details": "Use dates for time operations, numeric types for calculations, and text for values that are labels or identifiers. Correct types reduce unexpected results in visuals and DAX."
+      },
+      {
+        "id": "foundations-template-file",
+        "afterVideoId": "v6EBpEcGEho",
+        "title": "Power BI template files",
+        "hint": "What does a Power BI template (.pbit) provide when someone starts a new report from it?",
+        "answer": "It provides the report and model structure without embedding the imported data.",
+        "details": "A template can include report pages, model definitions, queries, and parameters. Users can supply or refresh data for their own environment instead of receiving the original dataset."
+      },
+      {
+        "id": "power-bi-en-card-power-bi-foundations-2-T_bRcvmOMSM",
+        "afterVideoId": "T_bRcvmOMSM",
+        "title": "Review of lesson 2: Power BI Foundations",
+        "hint": "After lesson 2 in Power BI Foundations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-power-bi-foundations-5-KafIrab1i1o",
+        "afterVideoId": "KafIrab1i1o",
+        "title": "Review of lesson 5: Power BI Foundations",
+        "hint": "After lesson 5 in Power BI Foundations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      }
+    ],
+    "Data Acquisition and Power Query": [
+      {
+        "id": "query-choose-a-connector",
+        "afterVideoId": "8rOiqzmdaOc",
+        "title": "Choosing a data connector",
+        "hint": "What should you check before connecting Power BI to a file, database, or online service?",
+        "answer": "Choose the connector that matches the source and the access method you need.",
+        "details": "Consider authentication, refresh requirements, privacy, and whether the source supports the connection mode you plan to use. Confirm that the preview contains the expected tables and columns."
+      },
+      {
+        "id": "query-etl-steps",
+        "afterVideoId": "lfLAvUARle4",
+        "title": "Repeatable data preparation",
+        "hint": "Where should repeatable cleaning and shaping steps be recorded before data enters the model?",
+        "answer": "In Power Query as a sequence of applied transformation steps.",
+        "details": "Power Query records operations such as removing rows, changing types, splitting columns, and combining tables. The steps can be rerun when the source is refreshed."
+      },
+      {
+        "id": "query-transformation-order",
+        "afterVideoId": "PyFQh8MmDWo",
+        "title": "Transformation order",
+        "hint": "Why should you verify the result after each important Power Query transformation?",
+        "answer": "A later step depends on the shape and values produced by earlier steps.",
+        "details": "Check row counts, column names, data types, and sample values as you build the query. If an early step changes, later steps may need to be reviewed."
+      },
+      {
+        "id": "query-folding",
+        "afterVideoId": "Akz42d8hgCE",
+        "title": "Query folding",
+        "hint": "When query folding is available, where can Power Query perform supported transformations?",
+        "answer": "It can translate supported steps and send them to the source for processing.",
+        "details": "Folding can reduce the amount of data transferred and let the source handle work efficiently. It depends on the connector and transformations, so confirm folding rather than assuming every step folds."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-4-rHgPbkoUE68",
+        "afterVideoId": "rHgPbkoUE68",
+        "title": "Review of lesson 4: Data Acquisition and Power Query",
+        "hint": "After lesson 4 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-5-ZV9vOFmorBA",
+        "afterVideoId": "ZV9vOFmorBA",
+        "title": "Review of lesson 5: Data Acquisition and Power Query",
+        "hint": "After lesson 5 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-6-ta2jIP4cxCI",
+        "afterVideoId": "ta2jIP4cxCI",
+        "title": "Review of lesson 6: Data Acquisition and Power Query",
+        "hint": "After lesson 6 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-7-dEC8g6KLuCg",
+        "afterVideoId": "dEC8g6KLuCg",
+        "title": "Review of lesson 7: Data Acquisition and Power Query",
+        "hint": "After lesson 7 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-8-O79DReR6roI",
+        "afterVideoId": "O79DReR6roI",
+        "title": "Review of lesson 8: Data Acquisition and Power Query",
+        "hint": "After lesson 8 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-9-YNqOXugr6K0",
+        "afterVideoId": "YNqOXugr6K0",
+        "title": "Review of lesson 9: Data Acquisition and Power Query",
+        "hint": "After lesson 9 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-10-nu19dyCzUUU",
+        "afterVideoId": "nu19dyCzUUU",
+        "title": "Review of lesson 10: Data Acquisition and Power Query",
+        "hint": "After lesson 10 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-11-BwTYIpFixx4",
+        "afterVideoId": "BwTYIpFixx4",
+        "title": "Review of lesson 11: Data Acquisition and Power Query",
+        "hint": "After lesson 11 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-12-dEs-ZWDXQWw",
+        "afterVideoId": "dEs-ZWDXQWw",
+        "title": "Review of lesson 12: Data Acquisition and Power Query",
+        "hint": "After lesson 12 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-13-_lDkhgeruwU",
+        "afterVideoId": "_lDkhgeruwU",
+        "title": "Review of lesson 13: Data Acquisition and Power Query",
+        "hint": "After lesson 13 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-14-LXKCBXlcwlM",
+        "afterVideoId": "LXKCBXlcwlM",
+        "title": "Review of lesson 14: Data Acquisition and Power Query",
+        "hint": "After lesson 14 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-15-uO7MEifwCdI",
+        "afterVideoId": "uO7MEifwCdI",
+        "title": "Review of lesson 15: Data Acquisition and Power Query",
+        "hint": "After lesson 15 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-16-puilS0bFg5o",
+        "afterVideoId": "puilS0bFg5o",
+        "title": "Review of lesson 16: Data Acquisition and Power Query",
+        "hint": "After lesson 16 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-17-Gj6YU5ea25c",
+        "afterVideoId": "Gj6YU5ea25c",
+        "title": "Review of lesson 17: Data Acquisition and Power Query",
+        "hint": "After lesson 17 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-18-vSFeXh9CU3E",
+        "afterVideoId": "vSFeXh9CU3E",
+        "title": "Review of lesson 18: Data Acquisition and Power Query",
+        "hint": "After lesson 18 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-19-mqFA9t482oM",
+        "afterVideoId": "mqFA9t482oM",
+        "title": "Review of lesson 19: Data Acquisition and Power Query",
+        "hint": "After lesson 19 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-20-_1DcpFx3k3w",
+        "afterVideoId": "_1DcpFx3k3w",
+        "title": "Review of lesson 20: Data Acquisition and Power Query",
+        "hint": "After lesson 20 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-21-0uDOzEkLtd4",
+        "afterVideoId": "0uDOzEkLtd4",
+        "title": "Review of lesson 21: Data Acquisition and Power Query",
+        "hint": "After lesson 21 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-22-9-zfKmF4lj4",
+        "afterVideoId": "9-zfKmF4lj4",
+        "title": "Review of lesson 22: Data Acquisition and Power Query",
+        "hint": "After lesson 22 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-23-pH6W5dmX8h0",
+        "afterVideoId": "pH6W5dmX8h0",
+        "title": "Review of lesson 23: Data Acquisition and Power Query",
+        "hint": "After lesson 23 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-24-Zr6ful340U8",
+        "afterVideoId": "Zr6ful340U8",
+        "title": "Review of lesson 24: Data Acquisition and Power Query",
+        "hint": "After lesson 24 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-25-l76nCd3_P3M",
+        "afterVideoId": "l76nCd3_P3M",
+        "title": "Review of lesson 25: Data Acquisition and Power Query",
+        "hint": "After lesson 25 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-26--GS3Kxvxm7A",
+        "afterVideoId": "-GS3Kxvxm7A",
+        "title": "Review of lesson 26: Data Acquisition and Power Query",
+        "hint": "After lesson 26 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-27-dp0W8B6FAmc",
+        "afterVideoId": "dp0W8B6FAmc",
+        "title": "Review of lesson 27: Data Acquisition and Power Query",
+        "hint": "After lesson 27 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-28-84yEtx7MT04",
+        "afterVideoId": "84yEtx7MT04",
+        "title": "Review of lesson 28: Data Acquisition and Power Query",
+        "hint": "After lesson 28 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-30-1qzzZrDpHIs",
+        "afterVideoId": "1qzzZrDpHIs",
+        "title": "Review of lesson 30: Data Acquisition and Power Query",
+        "hint": "After lesson 30 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-31-_7bWCPHzZqI",
+        "afterVideoId": "_7bWCPHzZqI",
+        "title": "Review of lesson 31: Data Acquisition and Power Query",
+        "hint": "After lesson 31 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-32-IagcGYQ4CGQ",
+        "afterVideoId": "IagcGYQ4CGQ",
+        "title": "Review of lesson 32: Data Acquisition and Power Query",
+        "hint": "After lesson 32 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-33-O4U0v82OYcI",
+        "afterVideoId": "O4U0v82OYcI",
+        "title": "Review of lesson 33: Data Acquisition and Power Query",
+        "hint": "After lesson 33 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-34-DzRfo6T1N5U",
+        "afterVideoId": "DzRfo6T1N5U",
+        "title": "Review of lesson 34: Data Acquisition and Power Query",
+        "hint": "After lesson 34 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-35-e_zqJRZocMY",
+        "afterVideoId": "e_zqJRZocMY",
+        "title": "Review of lesson 35: Data Acquisition and Power Query",
+        "hint": "After lesson 35 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-36-WKe65G85dqM",
+        "afterVideoId": "WKe65G85dqM",
+        "title": "Review of lesson 36: Data Acquisition and Power Query",
+        "hint": "After lesson 36 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-37-2aoRFUchYyU",
+        "afterVideoId": "2aoRFUchYyU",
+        "title": "Review of lesson 37: Data Acquisition and Power Query",
+        "hint": "After lesson 37 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-38-bslMId5EAWY",
+        "afterVideoId": "bslMId5EAWY",
+        "title": "Review of lesson 38: Data Acquisition and Power Query",
+        "hint": "After lesson 38 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-39-dQITeFDeyoQ",
+        "afterVideoId": "dQITeFDeyoQ",
+        "title": "Review of lesson 39: Data Acquisition and Power Query",
+        "hint": "After lesson 39 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-40-Y2RC0vEdPo4",
+        "afterVideoId": "Y2RC0vEdPo4",
+        "title": "Review of lesson 40: Data Acquisition and Power Query",
+        "hint": "After lesson 40 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-41-X0CX7H5Jy8I",
+        "afterVideoId": "X0CX7H5Jy8I",
+        "title": "Review of lesson 41: Data Acquisition and Power Query",
+        "hint": "After lesson 41 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-acquisition-and-power-query-42-gByQVNLhjr8",
+        "afterVideoId": "gByQVNLhjr8",
+        "title": "Review of lesson 42: Data Acquisition and Power Query",
+        "hint": "After lesson 42 in Data Acquisition and Power Query, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      }
+    ],
+    "Data Modeling": [
+      {
+        "id": "model-star-schema",
+        "afterVideoId": "R_g8oNND4MY",
+        "title": "Star schema",
+        "hint": "How should a sales fact table relate to descriptive tables such as Product, Customer, and Date?",
+        "answer": "Connect the fact table to dimension tables in a clear star-shaped model.",
+        "details": "The fact table stores events and numeric values; dimensions provide descriptive attributes for filtering and grouping. A clear star schema makes analysis easier to understand and maintain."
+      },
+      {
+        "id": "model-fact-and-dimension",
+        "afterVideoId": "rdscvHteaCw",
+        "title": "Facts and dimensions",
+        "hint": "Which table usually stores transactions, and which tables describe the people, products, or dates involved?",
+        "answer": "Fact tables store events; dimension tables describe the entities used to analyze them.",
+        "details": "For example, a Sales fact table can contain quantity and amount, while Product and Date dimensions provide names and categories for slicing those measures."
+      },
+      {
+        "id": "model-date-dimension",
+        "afterVideoId": "BnqtBxGbo0M",
+        "title": "Date dimension",
+        "hint": "Why use a dedicated Date table instead of relying only on dates in a transaction table?",
+        "answer": "A continuous Date dimension provides consistent time attributes and filtering across the model.",
+        "details": "A well-formed calendar table includes the required date range and useful columns such as year, month, and quarter. Relate it to the relevant fact date and use it for time-based analysis."
+      },
+      {
+        "id": "model-disconnected-table",
+        "afterVideoId": "hJLOBvn_f8k",
+        "title": "Disconnected tables",
+        "hint": "What makes a table disconnected from the rest of a Power BI model?",
+        "answer": "It has no model relationship to the other tables.",
+        "details": "Disconnected tables can hold user choices or parameters that measures interpret explicitly. Their values do not filter related tables automatically; the intended behavior must be implemented in the calculation."
+      },
+      {
+        "id": "power-bi-en-card-data-modeling-5-ne_sBln5hIY",
+        "afterVideoId": "ne_sBln5hIY",
+        "title": "Review of lesson 5: Data Modeling",
+        "hint": "After lesson 5 in Data Modeling, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-modeling-6-btql4RqJmMs",
+        "afterVideoId": "btql4RqJmMs",
+        "title": "Review of lesson 6: Data Modeling",
+        "hint": "After lesson 6 in Data Modeling, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-modeling-7-SHc2ByE4V3I",
+        "afterVideoId": "SHc2ByE4V3I",
+        "title": "Review of lesson 7: Data Modeling",
+        "hint": "After lesson 7 in Data Modeling, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-modeling-8-YfpbYVP9kps",
+        "afterVideoId": "YfpbYVP9kps",
+        "title": "Review of lesson 8: Data Modeling",
+        "hint": "After lesson 8 in Data Modeling, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-modeling-9-nbSc_8NIC3c",
+        "afterVideoId": "nbSc_8NIC3c",
+        "title": "Review of lesson 9: Data Modeling",
+        "hint": "After lesson 9 in Data Modeling, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-modeling-10-Rk0yHIucCwM",
+        "afterVideoId": "Rk0yHIucCwM",
+        "title": "Review of lesson 10: Data Modeling",
+        "hint": "After lesson 10 in Data Modeling, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-modeling-11-FMR4ZAWjvBE",
+        "afterVideoId": "FMR4ZAWjvBE",
+        "title": "Review of lesson 11: Data Modeling",
+        "hint": "After lesson 11 in Data Modeling, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-modeling-12-uyLaKa5fdLA",
+        "afterVideoId": "uyLaKa5fdLA",
+        "title": "Review of lesson 12: Data Modeling",
+        "hint": "After lesson 12 in Data Modeling, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-modeling-13-TA7tkqVt-Zc",
+        "afterVideoId": "TA7tkqVt-Zc",
+        "title": "Review of lesson 13: Data Modeling",
+        "hint": "After lesson 13 in Data Modeling, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-modeling-14-9OSFHp2F7iU",
+        "afterVideoId": "9OSFHp2F7iU",
+        "title": "Review of lesson 14: Data Modeling",
+        "hint": "After lesson 14 in Data Modeling, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-modeling-15-LPacPWH8hig",
+        "afterVideoId": "LPacPWH8hig",
+        "title": "Review of lesson 15: Data Modeling",
+        "hint": "After lesson 15 in Data Modeling, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-modeling-16-tKeydiGPCOQ",
+        "afterVideoId": "tKeydiGPCOQ",
+        "title": "Review of lesson 16: Data Modeling",
+        "hint": "After lesson 16 in Data Modeling, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-data-modeling-17-M-StMuPpuu0",
+        "afterVideoId": "M-StMuPpuu0",
+        "title": "Review of lesson 17: Data Modeling",
+        "hint": "After lesson 17 in Data Modeling, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      }
+    ],
+    "DAX": [
+      {
+        "id": "dax-measures-and-columns",
+        "afterVideoId": "T496XOk-lJI",
+        "title": "Measures and calculated columns",
+        "hint": "Which DAX object recalculates in response to report filters: a measure or a calculated column?",
+        "answer": "A measure recalculates in the current filter context.",
+        "details": "A calculated column is evaluated row by row during model processing and stored in the model. A measure is evaluated when used in a visual, so its result can change with filters and selections."
+      },
+      {
+        "id": "dax-row-and-filter-context",
+        "afterVideoId": "rk2NG7UhdkU",
+        "title": "Row and filter context",
+        "hint": "What determines which rows a DAX measure can see in a visual?",
+        "answer": "Its filter context, created by report filters, slicers, and the visual's grouping.",
+        "details": "Row context evaluates an expression for a current row, while filter context restricts the rows included in a calculation. Understanding the difference helps explain why the same measure can return different values across a report."
+      },
+      {
+        "id": "dax-calculate",
+        "afterVideoId": "--1S28Heijo",
+        "title": "The CALCULATE function",
+        "hint": "What is the central role of CALCULATE in a DAX expression?",
+        "answer": "It evaluates an expression in a modified filter context.",
+        "details": "CALCULATE can add, replace, or remove filters for an expression. The resulting context determines which rows contribute to the value returned by the measure."
+      },
+      {
+        "id": "dax-sum-and-sumx",
+        "afterVideoId": "wR3c-tqlxrk",
+        "title": "SUM and SUMX",
+        "hint": "When do you need an iterator such as SUMX instead of a direct sum of one column?",
+        "answer": "Use SUMX when you must evaluate an expression for each row and then add the results.",
+        "details": "SUM adds the values of a column. SUMX iterates over a table, evaluates its expression for each row, and sums those results; choose the simpler function when it meets the requirement."
+      },
+      {
+        "id": "power-bi-en-card-dax-1--ViFYglNkDQ",
+        "afterVideoId": "-ViFYglNkDQ",
+        "title": "Review of lesson 1: DAX",
+        "hint": "After lesson 1 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-2-sCAQtqHINAQ",
+        "afterVideoId": "sCAQtqHINAQ",
+        "title": "Review of lesson 2: DAX",
+        "hint": "After lesson 2 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-7-HPQGa1I6BfE",
+        "afterVideoId": "HPQGa1I6BfE",
+        "title": "Review of lesson 7: DAX",
+        "hint": "After lesson 7 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-8-N4GPIgp5lGE",
+        "afterVideoId": "N4GPIgp5lGE",
+        "title": "Review of lesson 8: DAX",
+        "hint": "After lesson 8 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-9-5CD2bYuRvp0",
+        "afterVideoId": "5CD2bYuRvp0",
+        "title": "Review of lesson 9: DAX",
+        "hint": "After lesson 9 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-10-mFWuoLmAzWM",
+        "afterVideoId": "mFWuoLmAzWM",
+        "title": "Review of lesson 10: DAX",
+        "hint": "After lesson 10 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-11-tZ4-IuV0MFk",
+        "afterVideoId": "tZ4-IuV0MFk",
+        "title": "Review of lesson 11: DAX",
+        "hint": "After lesson 11 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-12-dHnTkHKRsso",
+        "afterVideoId": "dHnTkHKRsso",
+        "title": "Review of lesson 12: DAX",
+        "hint": "After lesson 12 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-13-PNzIE04dQCE",
+        "afterVideoId": "PNzIE04dQCE",
+        "title": "Review of lesson 13: DAX",
+        "hint": "After lesson 13 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-14-VE5Ephqk7A0",
+        "afterVideoId": "VE5Ephqk7A0",
+        "title": "Review of lesson 14: DAX",
+        "hint": "After lesson 14 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-15-TyDCNZdrTJc",
+        "afterVideoId": "TyDCNZdrTJc",
+        "title": "Review of lesson 15: DAX",
+        "hint": "After lesson 15 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-16-InQ2_LTV8Ck",
+        "afterVideoId": "InQ2_LTV8Ck",
+        "title": "Review of lesson 16: DAX",
+        "hint": "After lesson 16 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-17-k4sJb1mYq5k",
+        "afterVideoId": "k4sJb1mYq5k",
+        "title": "Review of lesson 17: DAX",
+        "hint": "After lesson 17 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-18-Anfexbjr4zM",
+        "afterVideoId": "Anfexbjr4zM",
+        "title": "Review of lesson 18: DAX",
+        "hint": "After lesson 18 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-19-7YBeZmmLtbs",
+        "afterVideoId": "7YBeZmmLtbs",
+        "title": "Review of lesson 19: DAX",
+        "hint": "After lesson 19 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-20-yGZs9WRFg08",
+        "afterVideoId": "yGZs9WRFg08",
+        "title": "Review of lesson 20: DAX",
+        "hint": "After lesson 20 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-21--yQLMVFBNDg",
+        "afterVideoId": "-yQLMVFBNDg",
+        "title": "Review of lesson 21: DAX",
+        "hint": "After lesson 21 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-22-lUCv31dpp7Q",
+        "afterVideoId": "lUCv31dpp7Q",
+        "title": "Review of lesson 22: DAX",
+        "hint": "After lesson 22 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-23-AFyaYX4Mnwg",
+        "afterVideoId": "AFyaYX4Mnwg",
+        "title": "Review of lesson 23: DAX",
+        "hint": "After lesson 23 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-24-YVMNM88yx4o",
+        "afterVideoId": "YVMNM88yx4o",
+        "title": "Review of lesson 24: DAX",
+        "hint": "After lesson 24 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-25-vijoPB7Jyek",
+        "afterVideoId": "vijoPB7Jyek",
+        "title": "Review of lesson 25: DAX",
+        "hint": "After lesson 25 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-26-o8VUmJ_NhfU",
+        "afterVideoId": "o8VUmJ_NhfU",
+        "title": "Review of lesson 26: DAX",
+        "hint": "After lesson 26 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-27-UccMggvX2Dw",
+        "afterVideoId": "UccMggvX2Dw",
+        "title": "Review of lesson 27: DAX",
+        "hint": "After lesson 27 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-28-iD_fnn2VrIM",
+        "afterVideoId": "iD_fnn2VrIM",
+        "title": "Review of lesson 28: DAX",
+        "hint": "After lesson 28 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-29-tXdze9PxYIg",
+        "afterVideoId": "tXdze9PxYIg",
+        "title": "Review of lesson 29: DAX",
+        "hint": "After lesson 29 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-30-Lw1iuEac8P0",
+        "afterVideoId": "Lw1iuEac8P0",
+        "title": "Review of lesson 30: DAX",
+        "hint": "After lesson 30 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-31-3WIL9gyN7Fw",
+        "afterVideoId": "3WIL9gyN7Fw",
+        "title": "Review of lesson 31: DAX",
+        "hint": "After lesson 31 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-32-YYdybh6psWQ",
+        "afterVideoId": "YYdybh6psWQ",
+        "title": "Review of lesson 32: DAX",
+        "hint": "After lesson 32 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-33-qsYvCYMNthc",
+        "afterVideoId": "qsYvCYMNthc",
+        "title": "Review of lesson 33: DAX",
+        "hint": "After lesson 33 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-34-fjZgUXv-uDo",
+        "afterVideoId": "fjZgUXv-uDo",
+        "title": "Review of lesson 34: DAX",
+        "hint": "After lesson 34 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-35-MscnTcc7sWg",
+        "afterVideoId": "MscnTcc7sWg",
+        "title": "Review of lesson 35: DAX",
+        "hint": "After lesson 35 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-36-s3ObxiKIDgg",
+        "afterVideoId": "s3ObxiKIDgg",
+        "title": "Review of lesson 36: DAX",
+        "hint": "After lesson 36 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-37-TXAfpATfgOA",
+        "afterVideoId": "TXAfpATfgOA",
+        "title": "Review of lesson 37: DAX",
+        "hint": "After lesson 37 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-38-bdUdJVd2mdw",
+        "afterVideoId": "bdUdJVd2mdw",
+        "title": "Review of lesson 38: DAX",
+        "hint": "After lesson 38 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-39-PP23ws8H0XE",
+        "afterVideoId": "PP23ws8H0XE",
+        "title": "Review of lesson 39: DAX",
+        "hint": "After lesson 39 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-40-y0FDP4yMOS4",
+        "afterVideoId": "y0FDP4yMOS4",
+        "title": "Review of lesson 40: DAX",
+        "hint": "After lesson 40 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-41-8OYqICi4zMQ",
+        "afterVideoId": "8OYqICi4zMQ",
+        "title": "Review of lesson 41: DAX",
+        "hint": "After lesson 41 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-42-ejXPkLJxf-A",
+        "afterVideoId": "ejXPkLJxf-A",
+        "title": "Review of lesson 42: DAX",
+        "hint": "After lesson 42 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-43-bo9tUA1Zi3A",
+        "afterVideoId": "bo9tUA1Zi3A",
+        "title": "Review of lesson 43: DAX",
+        "hint": "After lesson 43 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-44-jtsweTmFDQ0",
+        "afterVideoId": "jtsweTmFDQ0",
+        "title": "Review of lesson 44: DAX",
+        "hint": "After lesson 44 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-45-q7-IYTg6B0w",
+        "afterVideoId": "q7-IYTg6B0w",
+        "title": "Review of lesson 45: DAX",
+        "hint": "After lesson 45 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-46-Nrye_OzMZH0",
+        "afterVideoId": "Nrye_OzMZH0",
+        "title": "Review of lesson 46: DAX",
+        "hint": "After lesson 46 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-47-YRi3w_6VQi4",
+        "afterVideoId": "YRi3w_6VQi4",
+        "title": "Review of lesson 47: DAX",
+        "hint": "After lesson 47 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-48-olUg8hi0l94",
+        "afterVideoId": "olUg8hi0l94",
+        "title": "Review of lesson 48: DAX",
+        "hint": "After lesson 48 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-49-n3BDMnV9Om4",
+        "afterVideoId": "n3BDMnV9Om4",
+        "title": "Review of lesson 49: DAX",
+        "hint": "After lesson 49 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-50-kGsh_2kS1i8",
+        "afterVideoId": "kGsh_2kS1i8",
+        "title": "Review of lesson 50: DAX",
+        "hint": "After lesson 50 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-51-pXN0c4-txqA",
+        "afterVideoId": "pXN0c4-txqA",
+        "title": "Review of lesson 51: DAX",
+        "hint": "After lesson 51 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-dax-52-fK93S1WA9wI",
+        "afterVideoId": "fK93S1WA9wI",
+        "title": "Review of lesson 52: DAX",
+        "hint": "After lesson 52 in DAX, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      }
+    ],
+    "Reports and Visualizations": [
+      {
+        "id": "visual-dashboard-purpose",
+        "afterVideoId": "9JV6eHe3OIQ",
+        "title": "Start with the question",
+        "hint": "Before choosing visuals for a dashboard, what should you clarify first?",
+        "answer": "The decision or question the report is meant to support.",
+        "details": "A clear purpose helps determine which measures, comparisons, and level of detail matter. Remove visuals that do not help the audience answer that question."
+      },
+      {
+        "id": "visual-chart-choice",
+        "afterVideoId": "t05tlCaJEOw",
+        "title": "Choosing a chart",
+        "hint": "Which chart is usually a good starting point for comparing values across a small number of categories?",
+        "answer": "A bar or column chart.",
+        "details": "Bars support direct comparisons, while line charts are often more suitable for trends over an ordered time axis. Match the visual to the analytical task and keep labels readable."
+      },
+      {
+        "id": "visual-interactions",
+        "afterVideoId": "un2i7yvaoaA",
+        "title": "Visual interactions",
+        "hint": "When a user selects a category in one visual, what should you verify about the other visuals on the page?",
+        "answer": "That each visual responds in the intended way, by filtering, highlighting, or not changing.",
+        "details": "Interactions should support the report's exploration flow. Test selections in both directions and disable interactions that could mislead or distract users."
+      },
+      {
+        "id": "visual-slicers-and-filters",
+        "afterVideoId": "2Tew4I4cbtg",
+        "title": "Slicers and filters",
+        "hint": "What is the practical purpose of a slicer on a report page?",
+        "answer": "It gives report readers a visible control for filtering the data they explore.",
+        "details": "Use clear labels and sensible defaults, and check how the slicer interacts with each visual. For complex reports, avoid adding controls that do not help answer a user question."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-2-giWb_rpTGT0",
+        "afterVideoId": "giWb_rpTGT0",
+        "title": "Review of lesson 2: Reports and Visualizations",
+        "hint": "After lesson 2 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-5-FwAu_4ZqZDs",
+        "afterVideoId": "FwAu_4ZqZDs",
+        "title": "Review of lesson 5: Reports and Visualizations",
+        "hint": "After lesson 5 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-6-k1t7LoLg4-4",
+        "afterVideoId": "k1t7LoLg4-4",
+        "title": "Review of lesson 6: Reports and Visualizations",
+        "hint": "After lesson 6 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-7-dEf77pl1-2E",
+        "afterVideoId": "dEf77pl1-2E",
+        "title": "Review of lesson 7: Reports and Visualizations",
+        "hint": "After lesson 7 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-8-zue_bygNx7k",
+        "afterVideoId": "zue_bygNx7k",
+        "title": "Review of lesson 8: Reports and Visualizations",
+        "hint": "After lesson 8 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-9-TMQMd___qng",
+        "afterVideoId": "TMQMd___qng",
+        "title": "Review of lesson 9: Reports and Visualizations",
+        "hint": "After lesson 9 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-10-_t1aWHLaF-c",
+        "afterVideoId": "_t1aWHLaF-c",
+        "title": "Review of lesson 10: Reports and Visualizations",
+        "hint": "After lesson 10 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-11-J_qYWrdqONw",
+        "afterVideoId": "J_qYWrdqONw",
+        "title": "Review of lesson 11: Reports and Visualizations",
+        "hint": "After lesson 11 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-12-RvhTi1r5n6w",
+        "afterVideoId": "RvhTi1r5n6w",
+        "title": "Review of lesson 12: Reports and Visualizations",
+        "hint": "After lesson 12 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-14-huEspQGPtOw",
+        "afterVideoId": "huEspQGPtOw",
+        "title": "Review of lesson 14: Reports and Visualizations",
+        "hint": "After lesson 14 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-15-aakSVaElqII",
+        "afterVideoId": "aakSVaElqII",
+        "title": "Review of lesson 15: Reports and Visualizations",
+        "hint": "After lesson 15 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-16-TqvbUV5sLn8",
+        "afterVideoId": "TqvbUV5sLn8",
+        "title": "Review of lesson 16: Reports and Visualizations",
+        "hint": "After lesson 16 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-17-1GdrArBva_Q",
+        "afterVideoId": "1GdrArBva_Q",
+        "title": "Review of lesson 17: Reports and Visualizations",
+        "hint": "After lesson 17 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-18-uDQWbb0ULzA",
+        "afterVideoId": "uDQWbb0ULzA",
+        "title": "Review of lesson 18: Reports and Visualizations",
+        "hint": "After lesson 18 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-19-uDQshJTP56s",
+        "afterVideoId": "uDQshJTP56s",
+        "title": "Review of lesson 19: Reports and Visualizations",
+        "hint": "After lesson 19 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-20-sfDeEleUhQM",
+        "afterVideoId": "sfDeEleUhQM",
+        "title": "Review of lesson 20: Reports and Visualizations",
+        "hint": "After lesson 20 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-21-iYyWW-Kx6ac",
+        "afterVideoId": "iYyWW-Kx6ac",
+        "title": "Review of lesson 21: Reports and Visualizations",
+        "hint": "After lesson 21 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-22-Qe--zUeetwM",
+        "afterVideoId": "Qe--zUeetwM",
+        "title": "Review of lesson 22: Reports and Visualizations",
+        "hint": "After lesson 22 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-23-rXVF7YOOX5A",
+        "afterVideoId": "rXVF7YOOX5A",
+        "title": "Review of lesson 23: Reports and Visualizations",
+        "hint": "After lesson 23 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-24-gtC7i739L5I",
+        "afterVideoId": "gtC7i739L5I",
+        "title": "Review of lesson 24: Reports and Visualizations",
+        "hint": "After lesson 24 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-25-iJPJ7bqGoS8",
+        "afterVideoId": "iJPJ7bqGoS8",
+        "title": "Review of lesson 25: Reports and Visualizations",
+        "hint": "After lesson 25 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-26-d2Z0qIky-Cw",
+        "afterVideoId": "d2Z0qIky-Cw",
+        "title": "Review of lesson 26: Reports and Visualizations",
+        "hint": "After lesson 26 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-27-gcVhOc2ZWFs",
+        "afterVideoId": "gcVhOc2ZWFs",
+        "title": "Review of lesson 27: Reports and Visualizations",
+        "hint": "After lesson 27 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-28-zwapO9e025U",
+        "afterVideoId": "zwapO9e025U",
+        "title": "Review of lesson 28: Reports and Visualizations",
+        "hint": "After lesson 28 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-29-d3nfVodDgWw",
+        "afterVideoId": "d3nfVodDgWw",
+        "title": "Review of lesson 29: Reports and Visualizations",
+        "hint": "After lesson 29 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-30-O9cWCMBk3rI",
+        "afterVideoId": "O9cWCMBk3rI",
+        "title": "Review of lesson 30: Reports and Visualizations",
+        "hint": "After lesson 30 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-31-RvD4gHhM8UM",
+        "afterVideoId": "RvD4gHhM8UM",
+        "title": "Review of lesson 31: Reports and Visualizations",
+        "hint": "After lesson 31 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-32-6cy2sSfSsqE",
+        "afterVideoId": "6cy2sSfSsqE",
+        "title": "Review of lesson 32: Reports and Visualizations",
+        "hint": "After lesson 32 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-33-YtBr9-ufSM8",
+        "afterVideoId": "YtBr9-ufSM8",
+        "title": "Review of lesson 33: Reports and Visualizations",
+        "hint": "After lesson 33 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-34-yxOZXfy_g6E",
+        "afterVideoId": "yxOZXfy_g6E",
+        "title": "Review of lesson 34: Reports and Visualizations",
+        "hint": "After lesson 34 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-35-_Sk3Tx8YZSs",
+        "afterVideoId": "_Sk3Tx8YZSs",
+        "title": "Review of lesson 35: Reports and Visualizations",
+        "hint": "After lesson 35 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-36-ktwuQ1uGZO4",
+        "afterVideoId": "ktwuQ1uGZO4",
+        "title": "Review of lesson 36: Reports and Visualizations",
+        "hint": "After lesson 36 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-37-phH6xCnr1zg",
+        "afterVideoId": "phH6xCnr1zg",
+        "title": "Review of lesson 37: Reports and Visualizations",
+        "hint": "After lesson 37 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-38-xtNHjmlAYYE",
+        "afterVideoId": "xtNHjmlAYYE",
+        "title": "Review of lesson 38: Reports and Visualizations",
+        "hint": "After lesson 38 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-39-22Dl5qTvauU",
+        "afterVideoId": "22Dl5qTvauU",
+        "title": "Review of lesson 39: Reports and Visualizations",
+        "hint": "After lesson 39 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-40-ltXmc4-4HhE",
+        "afterVideoId": "ltXmc4-4HhE",
+        "title": "Review of lesson 40: Reports and Visualizations",
+        "hint": "After lesson 40 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-41-bwi44hDbr7A",
+        "afterVideoId": "bwi44hDbr7A",
+        "title": "Review of lesson 41: Reports and Visualizations",
+        "hint": "After lesson 41 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-42-5QUslNev8W8",
+        "afterVideoId": "5QUslNev8W8",
+        "title": "Review of lesson 42: Reports and Visualizations",
+        "hint": "After lesson 42 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-43-4TtLVc2-EkI",
+        "afterVideoId": "4TtLVc2-EkI",
+        "title": "Review of lesson 43: Reports and Visualizations",
+        "hint": "After lesson 43 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-44-zwj7CtOGcuY",
+        "afterVideoId": "zwj7CtOGcuY",
+        "title": "Review of lesson 44: Reports and Visualizations",
+        "hint": "After lesson 44 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-45-hTWjPVshSOE",
+        "afterVideoId": "hTWjPVshSOE",
+        "title": "Review of lesson 45: Reports and Visualizations",
+        "hint": "After lesson 45 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-46-0eB_wGNuvxM",
+        "afterVideoId": "0eB_wGNuvxM",
+        "title": "Review of lesson 46: Reports and Visualizations",
+        "hint": "After lesson 46 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-47-ZmKfdWkjGNM",
+        "afterVideoId": "ZmKfdWkjGNM",
+        "title": "Review of lesson 47: Reports and Visualizations",
+        "hint": "After lesson 47 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-48-I433oFZpfXs",
+        "afterVideoId": "I433oFZpfXs",
+        "title": "Review of lesson 48: Reports and Visualizations",
+        "hint": "After lesson 48 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-49-HFYfopnXCdI",
+        "afterVideoId": "HFYfopnXCdI",
+        "title": "Review of lesson 49: Reports and Visualizations",
+        "hint": "After lesson 49 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-50-rfVdowU414Y",
+        "afterVideoId": "rfVdowU414Y",
+        "title": "Review of lesson 50: Reports and Visualizations",
+        "hint": "After lesson 50 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-reports-and-visualizations-51-vJQq5Z77c0Y",
+        "afterVideoId": "vJQq5Z77c0Y",
+        "title": "Review of lesson 51: Reports and Visualizations",
+        "hint": "After lesson 51 in Reports and Visualizations, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      }
+    ],
+    "Publishing and Sharing": [
+      {
+        "id": "sharing-desktop-and-service",
+        "afterVideoId": "F1BtmioYzGw",
+        "title": "Publishing workflow",
+        "hint": "What is the usual next step after building and checking a report in Power BI Desktop?",
+        "answer": "Publish it to a workspace in the Power BI service.",
+        "details": "Publishing transfers report and model content to the selected workspace. Before sharing it, verify the workspace, data-source credentials, refresh settings, and intended audience."
+      },
+      {
+        "id": "sharing-workspaces",
+        "afterVideoId": "UTEossCyPyg",
+        "title": "Workspace purpose",
+        "hint": "What does a Power BI workspace help a team do?",
+        "answer": "Organize and manage shared reports, semantic models, and related content.",
+        "details": "Workspaces provide a collaboration and content-management boundary in the service. Assign roles according to the tasks people need to perform, rather than granting everyone the same level of access."
+      },
+      {
+        "id": "sharing-report-access",
+        "afterVideoId": "CfDxm0gNEl8",
+        "title": "Sharing and access",
+        "hint": "Does sending someone a report link automatically grant them access to its data?",
+        "answer": "No. The recipient also needs the required permissions and licensing.",
+        "details": "Confirm workspace or report permissions, data access, and applicable licensing before distributing a link. A link alone should not be treated as an authorization control."
+      },
+      {
+        "id": "sharing-row-level-security",
+        "afterVideoId": "gT5-S3raIDo",
+        "title": "Row-level security",
+        "hint": "How can a published semantic model restrict which rows different users can see?",
+        "answer": "Define row-level security roles, assign users or groups, and test the role experience.",
+        "details": "RLS filters model rows for users assigned to a role. Validate the rules with representative accounts after publishing; sharing a report by itself does not configure row-level security."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-2-Nmi8uqx7Mi0",
+        "afterVideoId": "Nmi8uqx7Mi0",
+        "title": "Review of lesson 2: Publishing and Sharing",
+        "hint": "After lesson 2 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-4-Oi_u3cjwnN0",
+        "afterVideoId": "Oi_u3cjwnN0",
+        "title": "Review of lesson 4: Publishing and Sharing",
+        "hint": "After lesson 4 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-6-_q_VsIqWoeU",
+        "afterVideoId": "_q_VsIqWoeU",
+        "title": "Review of lesson 6: Publishing and Sharing",
+        "hint": "After lesson 6 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-7-UchtwXH1xQk",
+        "afterVideoId": "UchtwXH1xQk",
+        "title": "Review of lesson 7: Publishing and Sharing",
+        "hint": "After lesson 7 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-8-DKb1W-VknAg",
+        "afterVideoId": "DKb1W-VknAg",
+        "title": "Review of lesson 8: Publishing and Sharing",
+        "hint": "After lesson 8 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-10-TGJRhTTkGo4",
+        "afterVideoId": "TGJRhTTkGo4",
+        "title": "Review of lesson 10: Publishing and Sharing",
+        "hint": "After lesson 10 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-11-Q16VPgilIxM",
+        "afterVideoId": "Q16VPgilIxM",
+        "title": "Review of lesson 11: Publishing and Sharing",
+        "hint": "After lesson 11 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-12-D8X7aWcvkVQ",
+        "afterVideoId": "D8X7aWcvkVQ",
+        "title": "Review of lesson 12: Publishing and Sharing",
+        "hint": "After lesson 12 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-13-xrApuYeL8ak",
+        "afterVideoId": "xrApuYeL8ak",
+        "title": "Review of lesson 13: Publishing and Sharing",
+        "hint": "After lesson 13 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-14-rTKlmV_cyV0",
+        "afterVideoId": "rTKlmV_cyV0",
+        "title": "Review of lesson 14: Publishing and Sharing",
+        "hint": "After lesson 14 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-15-sI4ckLTfNqo",
+        "afterVideoId": "sI4ckLTfNqo",
+        "title": "Review of lesson 15: Publishing and Sharing",
+        "hint": "After lesson 15 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-16-Xnom_AnXYxk",
+        "afterVideoId": "Xnom_AnXYxk",
+        "title": "Review of lesson 16: Publishing and Sharing",
+        "hint": "After lesson 16 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-17-5KA0myIfuQ4",
+        "afterVideoId": "5KA0myIfuQ4",
+        "title": "Review of lesson 17: Publishing and Sharing",
+        "hint": "After lesson 17 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-18-HbD-q1BmnEA",
+        "afterVideoId": "HbD-q1BmnEA",
+        "title": "Review of lesson 18: Publishing and Sharing",
+        "hint": "After lesson 18 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-19-XU7JP8rcin8",
+        "afterVideoId": "XU7JP8rcin8",
+        "title": "Review of lesson 19: Publishing and Sharing",
+        "hint": "After lesson 19 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-20-RVzhGq6XBww",
+        "afterVideoId": "RVzhGq6XBww",
+        "title": "Review of lesson 20: Publishing and Sharing",
+        "hint": "After lesson 20 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-21-QQegWCeRako",
+        "afterVideoId": "QQegWCeRako",
+        "title": "Review of lesson 21: Publishing and Sharing",
+        "hint": "After lesson 21 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-22-B8Sn-dLGqjo",
+        "afterVideoId": "B8Sn-dLGqjo",
+        "title": "Review of lesson 22: Publishing and Sharing",
+        "hint": "After lesson 22 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-23-ie9d5882RUQ",
+        "afterVideoId": "ie9d5882RUQ",
+        "title": "Review of lesson 23: Publishing and Sharing",
+        "hint": "After lesson 23 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-24-e5cdNGuizOo",
+        "afterVideoId": "e5cdNGuizOo",
+        "title": "Review of lesson 24: Publishing and Sharing",
+        "hint": "After lesson 24 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-25-DvnTd3C9_mQ",
+        "afterVideoId": "DvnTd3C9_mQ",
+        "title": "Review of lesson 25: Publishing and Sharing",
+        "hint": "After lesson 25 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-26-cRugaLGzPck",
+        "afterVideoId": "cRugaLGzPck",
+        "title": "Review of lesson 26: Publishing and Sharing",
+        "hint": "After lesson 26 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-27-XB7D4b2AXt4",
+        "afterVideoId": "XB7D4b2AXt4",
+        "title": "Review of lesson 27: Publishing and Sharing",
+        "hint": "After lesson 27 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-28-pA_57BS4YGk",
+        "afterVideoId": "pA_57BS4YGk",
+        "title": "Review of lesson 28: Publishing and Sharing",
+        "hint": "After lesson 28 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-29-QnaLK6u_j14",
+        "afterVideoId": "QnaLK6u_j14",
+        "title": "Review of lesson 29: Publishing and Sharing",
+        "hint": "After lesson 29 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      },
+      {
+        "id": "power-bi-en-card-publishing-and-sharing-30-ZX0X_8zR1ns",
+        "afterVideoId": "ZX0X_8zR1ns",
+        "title": "Review of lesson 30: Publishing and Sharing",
+        "hint": "After lesson 30 in Publishing and Sharing, what is the main objective and which details should you verify?",
+        "answer": "Identify the objective, check the data and settings, and validate the expected result.",
+        "details": "Relate the procedure in this lesson to the analysis problem. Check data origin and quality, field types, filters, calculation context, and settings. Finally, compare the result with the expected output and document any necessary adjustment."
+      }
+    ]
+  }
+}

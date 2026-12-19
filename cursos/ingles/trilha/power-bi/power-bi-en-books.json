@@ -1,0 +1,94 @@
+[
+  {
+    "title": "Make It Stick: The Science of Successful Learning",
+    "author": "Peter C. Brown; Henry L. Roediger III; Mark A. McDaniel",
+    "discipline": "How to study the right way",
+    "edition": "1st edition",
+    "description": "Research-based learning strategies for retrieval practice, spaced review, deliberate practice, and long-term retention.",
+    "year": "2014",
+    "publisher": "The Belknap Press of Harvard University Press",
+    "language": "en",
+    "category": "Learning strategies",
+    "link": "https://www.hup.harvard.edu/books/9780674729018"
+  },
+  {
+    "title": "Touch Typing in Ten Lessons",
+    "author": "Ruth Brandon",
+    "discipline": "Typing practice",
+    "description": "A self-study typing course that uses progressive lessons to develop accuracy, rhythm, and touch typing.",
+    "language": "en",
+    "category": "Typing",
+    "link": "https://openlibrary.org/isbn/9780399506297"
+  },
+  {
+    "title": "Microsoft Power BI For Dummies",
+    "author": "Jack A. Hyman",
+    "discipline": "Power BI Foundations",
+    "edition": "3rd edition",
+    "description": "An introductory guide to Power BI Desktop and the Power BI service, covering data connection, reports, dashboards, and sharing.",
+    "year": "2024",
+    "publisher": "Wiley",
+    "language": "en",
+    "category": "Business intelligence",
+    "link": "https://www.wiley.com/en-us/Microsoft+Power+BI+For+Dummies%2C+3rd+Edition-p-9781394294239"
+  },
+  {
+    "title": "Master Your Data with Power Query in Excel and Power BI",
+    "author": "Ken Puls; Miguel Escobar",
+    "discipline": "Data Acquisition and Power Query",
+    "edition": "2nd edition",
+    "description": "A practical reference for connecting to sources, cleaning data, automating transformations, and building reliable Power Query workflows.",
+    "year": "2021",
+    "publisher": "Holy Macro! Books",
+    "language": "en",
+    "category": "Data preparation",
+    "link": "https://myexcelonline.com/master-your-data-power-query/"
+  },
+  {
+    "title": "Star Schema: The Complete Reference",
+    "author": "Christopher Adamson",
+    "discipline": "Data Modeling",
+    "description": "A comprehensive guide to dimensional modeling, star schemas, facts, dimensions, and analytical database design.",
+    "year": "2010",
+    "publisher": "McGraw Hill",
+    "language": "en",
+    "category": "Data modeling",
+    "link": "https://www.mheducation.com/highered/product/star-schema-complete-reference-adamson-M0071744320.html"
+  },
+  {
+    "title": "The Definitive Guide to DAX",
+    "author": "Marco Russo; Alberto Ferrari",
+    "discipline": "DAX",
+    "edition": "3rd edition",
+    "description": "A detailed guide to the DAX language, filter and evaluation contexts, data models, and analytical calculations used in Power BI.",
+    "year": "2025",
+    "publisher": "Microsoft Press",
+    "language": "en",
+    "category": "Business intelligence",
+    "link": "https://www.sqlbi.com/books/the-definitive-guide-to-dax-third-edition/"
+  },
+  {
+    "title": "Storytelling with Data",
+    "author": "Cole Nussbaumer Knaflic",
+    "discipline": "Reports and Visualizations",
+    "edition": "2nd edition",
+    "description": "A practical guide to choosing effective charts and communicating analytical findings clearly through reports and dashboards.",
+    "year": "2025",
+    "publisher": "Wiley",
+    "language": "en",
+    "category": "Data visualization",
+    "link": "https://www.wiley.com/en-us/Storytelling+with+Data%3A+Let%E2%80%99s+Practice%21%2C+2nd+Edition-p-9781394280348"
+  },
+  {
+    "title": "Learn Microsoft Power BI",
+    "author": "Greg Deckler",
+    "discipline": "Publishing and Sharing",
+    "edition": "2nd edition",
+    "description": "A hands-on guide to building, publishing, securing, refreshing, and sharing Power BI reports and dashboards.",
+    "year": "2022",
+    "publisher": "Packt",
+    "language": "en",
+    "category": "Business intelligence",
+    "link": "https://www.packtpub.com/en-us/product/learn-microsoft-power-bi-9781801811958"
+  }
+]

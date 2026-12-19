@@ -12,6 +12,15 @@
     "link": "https://www.hup.harvard.edu/books/9780674729018"
   },
   {
+    "title": "Touch Typing in Ten Lessons",
+    "author": "Ruth Brandon",
+    "discipline": "Typing practice",
+    "description": "A progressive typing course for developing accuracy, rhythm, and touch-typing skills.",
+    "language": "English",
+    "category": "Typing",
+    "link": "https://openlibrary.org/isbn/9780399506297"
+  },
+  {
     "title": "Python for Data Analysis",
     "author": "Wes McKinney",
     "discipline": "Python for Data",
@@ -27,7 +36,7 @@
   {
     "title": "Microsoft Excel Data Analysis and Business Modeling",
     "author": "Wayne L. Winston",
-    "discipline": "Excel",
+    "discipline": "Microsoft Excel Intermediate · Data Management and Analysis",
     "edition": "7th edition",
     "description": "Excel techniques for analyzing business data, building models, and communicating results.",
     "year": "2022",
@@ -50,7 +59,7 @@
   {
     "title": "The Definitive Guide to DAX",
     "author": "Marco Russo; Alberto Ferrari",
-    "discipline": "Power BI",
+    "discipline": "DAX",
     "edition": "3rd edition",
     "description": "A detailed guide to the DAX language, data models, and analytical calculations used in Power BI.",
     "publisher": "SQLBI",
@@ -131,5 +140,135 @@
     "language": "en",
     "category": "Version control",
     "link": "https://git-scm.com/book/en/v2"
+  },
+  {
+    "title": "Excel 365 Bible",
+    "author": "Michael Alexander; Dick Kusleika; John Walkenbach",
+    "year": "2022",
+    "discipline": "Microsoft Excel Basics · Foundations and Navigation",
+    "description": "A comprehensive reference for Excel workbooks, worksheets, interface features, and everyday spreadsheet work.",
+    "language": "English",
+    "category": "Excel foundations",
+    "link": "https://openlibrary.org/works/OL25803961W"
+  },
+  {
+    "title": "Excel 365 Bible",
+    "author": "Michael Alexander; Dick Kusleika; John Walkenbach",
+    "year": "2022",
+    "discipline": "Microsoft Excel Basics · Formatting and Page Layout",
+    "description": "Covers worksheet presentation, formatting options, and page setup for clear, useful spreadsheets.",
+    "language": "English",
+    "category": "Formatting and page layout",
+    "link": "https://openlibrary.org/works/OL25803961W"
+  },
+  {
+    "title": "Excel Formulas & Functions For Dummies",
+    "author": "Ken Bluttman",
+    "discipline": "Microsoft Excel Basics · Formulas and Functions",
+    "description": "A practical guide to building Excel formulas and using functions for common spreadsheet tasks.",
+    "language": "English",
+    "category": "Formulas and functions",
+    "link": "https://openlibrary.org/works/OL20015555W"
+  },
+  {
+    "title": "Excel 2013 Pivot Table Data Crunching",
+    "author": "Bill Jelen; Michael Alexander",
+    "year": "2013",
+    "discipline": "Microsoft Excel Intermediate · Data Management and Analysis",
+    "description": "Explains how to organize, summarize, and analyze spreadsheet data using PivotTables and related tools.",
+    "language": "English",
+    "category": "Data management and analysis",
+    "link": "https://openlibrary.org/works/OL17577385W"
+  },
+  {
+    "title": "Data Visualization with Excel Dashboards and Reports",
+    "author": "Dick Kusleika",
+    "year": "2021",
+    "discipline": "Microsoft Excel Intermediate · Charts and Dashboards",
+    "description": "Shows how to turn spreadsheet data into clear visualizations, dashboards, and reports.",
+    "language": "English",
+    "category": "Charts and dashboards",
+    "link": "https://openlibrary.org/works/OL21676275W"
+  },
+  {
+    "title": "Microsoft Excel 2019 VBA and Macros",
+    "author": "Bill Jelen; Tracy Syrstad",
+    "year": "2018",
+    "discipline": "Microsoft Excel Productivity · Shortcuts and Automation",
+    "description": "A hands-on reference for automating repetitive Excel work with macros and VBA.",
+    "language": "English",
+    "category": "Productivity and automation",
+    "link": "https://openlibrary.org/works/OL20822911W"
+  },
+  {
+    "title": "Microsoft Excel Data Analysis and Business Modeling",
+    "author": "Wayne L. Winston",
+    "edition": "7th edition",
+    "year": "2022",
+    "publisher": "Microsoft Press",
+    "discipline": "Microsoft Excel Projects · Practical Applications",
+    "description": "Uses practical examples to apply Excel formulas, data analysis, and business modeling to real-world problems.",
+    "language": "English",
+    "category": "Practical Excel projects",
+    "link": "https://www.microsoftpressstore.com/store/microsoft-excel-data-analysis-and-business-modeling-9780137613663"
+  },
+  {
+    "title": "Microsoft Power BI For Dummies",
+    "author": "Jack A. Hyman",
+    "discipline": "Power BI Foundations",
+    "edition": "3rd edition",
+    "description": "An introductory guide to Power BI Desktop and the Power BI service, covering data connection, reports, dashboards, and sharing.",
+    "year": "2024",
+    "publisher": "Wiley",
+    "language": "en",
+    "category": "Business intelligence",
+    "link": "https://www.wiley.com/en-us/Microsoft+Power+BI+For+Dummies%2C+3rd+Edition-p-9781394294239"
+  },
+  {
+    "title": "Master Your Data with Power Query in Excel and Power BI",
+    "author": "Ken Puls; Miguel Escobar",
+    "discipline": "Data Acquisition and Power Query",
+    "edition": "2nd edition",
+    "description": "A practical reference for connecting to sources, cleaning data, automating transformations, and building reliable Power Query workflows.",
+    "year": "2021",
+    "publisher": "Holy Macro! Books",
+    "language": "en",
+    "category": "Data preparation",
+    "link": "https://myexcelonline.com/master-your-data-power-query/"
+  },
+  {
+    "title": "Star Schema: The Complete Reference",
+    "author": "Christopher Adamson",
+    "discipline": "Data Modeling",
+    "description": "A comprehensive guide to dimensional modeling, star schemas, facts, dimensions, and analytical database design.",
+    "year": "2010",
+    "publisher": "McGraw Hill",
+    "language": "en",
+    "category": "Data modeling",
+    "link": "https://www.mheducation.com/highered/product/star-schema-complete-reference-adamson-M0071744320.html"
+  },
+  {
+    "title": "Storytelling with Data",
+    "author": "Cole Nussbaumer Knaflic",
+    "discipline": "Reports and Visualizations",
+    "edition": "2nd edition",
+    "description": "A practical guide to choosing effective charts and communicating analytical findings clearly through reports and dashboards.",
+    "year": "2025",
+    "publisher": "Wiley",
+    "language": "en",
+    "category": "Data visualization",
+    "link": "https://www.wiley.com/en-us/Storytelling+with+Data%3A+Let%E2%80%99s+Practice%21%2C+2nd+Edition-p-9781394280348"
+  },
+  {
+    "title": "Learn Microsoft Power BI",
+    "author": "Greg Deckler",
+    "discipline": "Publishing and Sharing",
+    "edition": "2nd edition",
+    "description": "A hands-on guide to building, publishing, securing, refreshing, and sharing Power BI reports and dashboards.",
+    "year": "2022",
+    "publisher": "Packt",
+    "language": "en",
+    "category": "Business intelligence",
+    "link": "https://www.packtpub.com/en-us/product/learn-microsoft-power-bi-9781801811958"
   }
 ]

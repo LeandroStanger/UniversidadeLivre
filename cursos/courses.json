@@ -19,6 +19,16 @@
     "bio": "Data Analyst is a free, English-language learning track designed to develop practical skills for collecting, organizing, analyzing, visualizing, and communicating data. It brings together Excel, SQL Server, Power BI, Tableau, basic statistics, Python, Git, and study techniques in a progressive curriculum."
   },
   {
+    "id": "power-bi-en",
+    "name": "Power BI",
+    "courseLevel": "trilha",
+    "courseType": null,
+    "language": "en",
+    "icon": "fa-chart-column",
+    "description": "English-language Power BI track covering its foundations, data acquisition and Power Query, data modeling, DAX, reports and visualizations, and publishing and sharing.",
+    "bio": "Power BI is Microsoft's business intelligence platform for connecting to data sources, transforming information, building analytical models, creating DAX measures, and publishing interactive reports. This English-language track includes effective study strategies, typing practice, and video lessons about Power BI."
+  },
+  {
     "id": "microsoft-excel-en",
     "name": "Microsoft Excel",
     "courseLevel": "trilha",
@@ -49,6 +59,16 @@
     "bio": "Microsoft Excel es una aplicación de hojas de cálculo para organizar, calcular, analizar y visualizar datos. Su entorno basado en celdas permite crear fórmulas y funciones, trabajar con referencias, filtros, tablas y gráficos, transformar información y automatizar tareas. Esta ruta en español combina técnicas de estudio, práctica de mecanografía, fundamentos de hojas de cálculo, fórmulas, funciones, formato, gráficos y análisis avanzado."
   },
   {
+    "id": "power-bi-es",
+    "name": "Power BI",
+    "courseLevel": "trilha",
+    "courseType": null,
+    "language": "es",
+    "icon": "fa-chart-column",
+    "description": "Ruta en español para aprender Power BI, preparación de datos, modelado, DAX, visualizaciones y publicación de informes.",
+    "bio": "Power BI es la plataforma de Microsoft para conectar fuentes de datos, transformar información, crear modelos analíticos, elaborar medidas con DAX y publicar informes interactivos. Esta ruta en español reúne técnicas de estudio, práctica de mecanografía y videoaulas sobre fundamentos, preparación de datos, modelado, DAX, visualizaciones y distribución de informes."
+  },
+  {
     "id": "microsoft-excel",
     "name": "Microsoft Excel",
     "courseLevel": "trilha",
@@ -57,6 +77,16 @@
     "icon": "fa-file-excel",
     "description": "Trilha em português para aprender Microsoft Excel do nível básico ao avançado, com uma etapa introdutória e treino de digitação.",
     "bio": "O Microsoft Excel é o aplicativo de planilhas da Microsoft para organizar, calcular, analisar e visualizar dados. Em uma grade de células, o usuário pode criar fórmulas e funções, trabalhar com referências, filtros, tabelas e gráficos, além de automatizar processos e integrar informações. A ferramenta é usada em finanças, administração, engenharia, educação, ciência de dados e outras áreas que dependem de decisões baseadas em dados. Esta trilha em português apresenta o Excel do nível básico ao avançado, com técnicas de estudo, treino de digitação, funções, análises intermediárias e recursos avançados como tabelas dinâmicas, Power Query, Power Pivot e DAX."
+  },
+  {
+    "id": "power-bi",
+    "name": "Power BI",
+    "courseLevel": "trilha",
+    "courseType": null,
+    "language": "pt",
+    "icon": "fa-chart-column",
+    "description": "Trilha em português para aprender Power BI, modelagem, DAX, visualização e publicação de relatórios.",
+    "bio": "Power BI é uma plataforma da Microsoft para conectar fontes de dados, transformar informações, criar modelos analíticos, elaborar medidas com DAX e publicar painéis interativos. Esta trilha em português reúne técnicas de estudo, treino de digitação e videoaulas sobre fundamentos, preparação de dados, modelagem, DAX, visualizações e distribuição de relatórios."
   },
   {
     "id": "administracao",

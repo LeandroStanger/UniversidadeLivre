@@ -909,5 +909,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "tecnologia-informacao-cards.json",
+  "articlesFile": "tecnologia-informacao-articles.json",
   "bio": "Tecnologia da Informação é uma formação em bacharelado estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Curso de Bacharelado em Tecnologia da Informação com formação abrangente em programação, sistemas, redes, segurança, gestão e inovação. Prepara para atuar no desenvolvimento e gerenciamento de soluções tecnológicas em organizações de diversos setores."
 }

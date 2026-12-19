@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Fundamentos de Power BI",
+    "author": "Microsoft",
+    "discipline": "Fundamentos de Power BI",
+    "description": "Guía en español para comprender el modelado de datos, DAX y la creación de informes analíticos con Power BI.",
+    "language": "Español",
+    "category": "Business intelligence",
+    "link": "https://learn.microsoft.com/es-es/power-bi/fundamentals/"
+  },
+  {
+    "title": "Power Query",
+    "author": "Microsoft",
+    "discipline": "Obtención de datos y Power Query",
+    "description": "Documentación oficial para comenzar con Power BI Desktop, el servicio Power BI y los informes interactivos.",
+    "language": "Español",
+    "category": "Business intelligence",
+    "link": "https://learn.microsoft.com/es-es/power-query/power-query-what-is-power-query"
+  },
+  {
+    "title": "¿Cómo aprendemos?",
+    "author": "Stanislas Dehaene",
+    "discipline": "Cómo estudiar de la manera correcta",
+    "description": "Principios cognitivos sobre atención, aprendizaje, práctica y consolidación de conocimientos.",
+    "language": "Español",
+    "category": "Estrategias de aprendizaje",
+    "link": "https://books.google.com/books?q=Stanislas+Dehaene+Como+aprendemos"
+  },
+  {
+    "title": "Teclado desarrollado",
+    "author": "Marisa Ceca",
+    "discipline": "Práctica de mecanografía",
+    "description": "Plantilla española de teclado para practicar la posición de las manos y la mecanografía.",
+    "language": "Español",
+    "category": "Mecanografía",
+    "link": "https://archive.org/details/TECLADODESARROLLADO"
+  }
+]

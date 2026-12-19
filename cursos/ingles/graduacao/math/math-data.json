@@ -640,5 +640,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "math-cards.json",
+  "articlesFile": "math-articles.json",
   "bio": "Math é uma formação em bachelor's degree estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Math is the study of patterns, structures, quantities, and logical reasoning. This program covers calculus, algebra, probability, statistics, topology, geometry, and advanced mathematical theory."
 }

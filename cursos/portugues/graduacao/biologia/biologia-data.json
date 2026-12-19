@@ -1347,5 +1347,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "biologia-cards.json",
+  "articlesFile": "biologia-articles.json",
   "bio": "Biologia é uma formação em licenciatura estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Curso de Licenciatura em Biologia com formação sólida em fundamentos biológicos, pedagógicos e práticos, preparando para o ensino de Ciências e Biologia na Educação Básica."
 }

@@ -488,5 +488,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "gestao-publica-cards.json",
+  "articlesFile": "gestao-publica-articles.json",
   "bio": "Gestão Pública é uma formação em tecnólogo estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Curso de Gestão Pública com formação em administração pública, políticas públicas, gestão financeira e orçamentária, licitações, contratos, ética no serviço público, logística, gestão de pessoas e tecnologia da informação aplicada ao setor público."
 }

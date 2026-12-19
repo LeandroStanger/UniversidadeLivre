@@ -1,0 +1,609 @@
+{
+  "disciplines": {
+    "Como estudar do jeito certo": [
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-1-j6hcALm0mLM",
+        "afterVideoId": "j6hcALm0mLM",
+        "title": "Revisão da aula 1: Como estudar do jeito certo",
+        "hint": "Depois da aula 1 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-2-bMLbf10uC0Y",
+        "afterVideoId": "bMLbf10uC0Y",
+        "title": "Revisão da aula 2: Como estudar do jeito certo",
+        "hint": "Depois da aula 2 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-3-jdykN0Pvmsg",
+        "afterVideoId": "jdykN0Pvmsg",
+        "title": "Revisão da aula 3: Como estudar do jeito certo",
+        "hint": "Depois da aula 3 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-4-GKPhdBbwycA",
+        "afterVideoId": "GKPhdBbwycA",
+        "title": "Revisão da aula 4: Como estudar do jeito certo",
+        "hint": "Depois da aula 4 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-5-0pR36PKRS3U",
+        "afterVideoId": "0pR36PKRS3U",
+        "title": "Revisão da aula 5: Como estudar do jeito certo",
+        "hint": "Depois da aula 5 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-6-Pt9ahS5IhYY",
+        "afterVideoId": "Pt9ahS5IhYY",
+        "title": "Revisão da aula 6: Como estudar do jeito certo",
+        "hint": "Depois da aula 6 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-7-o8NpsLSkKUo",
+        "afterVideoId": "o8NpsLSkKUo",
+        "title": "Revisão da aula 7: Como estudar do jeito certo",
+        "hint": "Depois da aula 7 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-8-RBULO6Rd2TY",
+        "afterVideoId": "RBULO6Rd2TY",
+        "title": "Revisão da aula 8: Como estudar do jeito certo",
+        "hint": "Depois da aula 8 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-9-X-23dxiSsxw",
+        "afterVideoId": "X-23dxiSsxw",
+        "title": "Revisão da aula 9: Como estudar do jeito certo",
+        "hint": "Depois da aula 9 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-10-SyAkPPLUcnI",
+        "afterVideoId": "SyAkPPLUcnI",
+        "title": "Revisão da aula 10: Como estudar do jeito certo",
+        "hint": "Depois da aula 10 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-11-TQ9A2hAOaJo",
+        "afterVideoId": "TQ9A2hAOaJo",
+        "title": "Revisão da aula 11: Como estudar do jeito certo",
+        "hint": "Depois da aula 11 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-12-l7lIPXij85I",
+        "afterVideoId": "l7lIPXij85I",
+        "title": "Revisão da aula 12: Como estudar do jeito certo",
+        "hint": "Depois da aula 12 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-13-BqJCqjpLIUk",
+        "afterVideoId": "BqJCqjpLIUk",
+        "title": "Revisão da aula 13: Como estudar do jeito certo",
+        "hint": "Depois da aula 13 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-14-VoHBn-guR1A",
+        "afterVideoId": "VoHBn-guR1A",
+        "title": "Revisão da aula 14: Como estudar do jeito certo",
+        "hint": "Depois da aula 14 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-15-iuri3vpmpx4",
+        "afterVideoId": "iuri3vpmpx4",
+        "title": "Revisão da aula 15: Como estudar do jeito certo",
+        "hint": "Depois da aula 15 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-16-7n5ZQMWkdQ8",
+        "afterVideoId": "7n5ZQMWkdQ8",
+        "title": "Revisão da aula 16: Como estudar do jeito certo",
+        "hint": "Depois da aula 16 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-17-kgH7N4PiCUU",
+        "afterVideoId": "kgH7N4PiCUU",
+        "title": "Revisão da aula 17: Como estudar do jeito certo",
+        "hint": "Depois da aula 17 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-18-QO582jpSAsM",
+        "afterVideoId": "QO582jpSAsM",
+        "title": "Revisão da aula 18: Como estudar do jeito certo",
+        "hint": "Depois da aula 18 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-19-2j33N2u3NAA",
+        "afterVideoId": "2j33N2u3NAA",
+        "title": "Revisão da aula 19: Como estudar do jeito certo",
+        "hint": "Depois da aula 19 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-20-SqBgnMgFQTU",
+        "afterVideoId": "SqBgnMgFQTU",
+        "title": "Revisão da aula 20: Como estudar do jeito certo",
+        "hint": "Depois da aula 20 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-21-rEtwjlXbs6M",
+        "afterVideoId": "rEtwjlXbs6M",
+        "title": "Revisão da aula 21: Como estudar do jeito certo",
+        "hint": "Depois da aula 21 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-22-Y3mtLliMrkg",
+        "afterVideoId": "Y3mtLliMrkg",
+        "title": "Revisão da aula 22: Como estudar do jeito certo",
+        "hint": "Depois da aula 22 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-23-nIN5_nHGk4w",
+        "afterVideoId": "nIN5_nHGk4w",
+        "title": "Revisão da aula 23: Como estudar do jeito certo",
+        "hint": "Depois da aula 23 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-como-estudar-do-jeito-certo-24-xHqhw7A5Wk0",
+        "afterVideoId": "xHqhw7A5Wk0",
+        "title": "Revisão da aula 24: Como estudar do jeito certo",
+        "hint": "Depois da aula 24 de Como estudar do jeito certo, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      }
+    ],
+    "The Data Scientist’s Toolbox": [],
+    "Análise de Dados em Linguagem R": [],
+    "Estatística Descritiva Básica": [
+      {
+        "id": "dspos-pt-card-estatistica-descritiva-basica-1-hHkYlMIEBFU",
+        "afterVideoId": "hHkYlMIEBFU",
+        "title": "Revisão da aula 1: Estatística Descritiva Básica",
+        "hint": "Depois da aula 1 de Estatística Descritiva Básica, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-descritiva-basica-2-NafuRFU7fwM",
+        "afterVideoId": "NafuRFU7fwM",
+        "title": "Revisão da aula 2: Estatística Descritiva Básica",
+        "hint": "Depois da aula 2 de Estatística Descritiva Básica, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-descritiva-basica-3-4ABBnMUOSb4",
+        "afterVideoId": "4ABBnMUOSb4",
+        "title": "Revisão da aula 3: Estatística Descritiva Básica",
+        "hint": "Depois da aula 3 de Estatística Descritiva Básica, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-descritiva-basica-4-dR549rr3RH4",
+        "afterVideoId": "dR549rr3RH4",
+        "title": "Revisão da aula 4: Estatística Descritiva Básica",
+        "hint": "Depois da aula 4 de Estatística Descritiva Básica, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-descritiva-basica-5-7zzQAPuATK8",
+        "afterVideoId": "7zzQAPuATK8",
+        "title": "Revisão da aula 5: Estatística Descritiva Básica",
+        "hint": "Depois da aula 5 de Estatística Descritiva Básica, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-descritiva-basica-6-qMVALuutgU0",
+        "afterVideoId": "qMVALuutgU0",
+        "title": "Revisão da aula 6: Estatística Descritiva Básica",
+        "hint": "Depois da aula 6 de Estatística Descritiva Básica, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-descritiva-basica-7-nW4yMYf8YDg",
+        "afterVideoId": "nW4yMYf8YDg",
+        "title": "Revisão da aula 7: Estatística Descritiva Básica",
+        "hint": "Depois da aula 7 de Estatística Descritiva Básica, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      }
+    ],
+    "Essence of Linear Algebra": [
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-1-fNk_zzaMoSs",
+        "afterVideoId": "fNk_zzaMoSs",
+        "title": "Revisão da aula 1: Essence of Linear Algebra",
+        "hint": "Depois da aula 1 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-2-k7RM-ot2NWY",
+        "afterVideoId": "k7RM-ot2NWY",
+        "title": "Revisão da aula 2: Essence of Linear Algebra",
+        "hint": "Depois da aula 2 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-3-kYB8IZa5AuE",
+        "afterVideoId": "kYB8IZa5AuE",
+        "title": "Revisão da aula 3: Essence of Linear Algebra",
+        "hint": "Depois da aula 3 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-4-XkY2DOUCWMU",
+        "afterVideoId": "XkY2DOUCWMU",
+        "title": "Revisão da aula 4: Essence of Linear Algebra",
+        "hint": "Depois da aula 4 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-5-rHLEWRxRGiM",
+        "afterVideoId": "rHLEWRxRGiM",
+        "title": "Revisão da aula 5: Essence of Linear Algebra",
+        "hint": "Depois da aula 5 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-6-Ip3X9LOh2dk",
+        "afterVideoId": "Ip3X9LOh2dk",
+        "title": "Revisão da aula 6: Essence of Linear Algebra",
+        "hint": "Depois da aula 6 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-7-uQhTuRlWMxw",
+        "afterVideoId": "uQhTuRlWMxw",
+        "title": "Revisão da aula 7: Essence of Linear Algebra",
+        "hint": "Depois da aula 7 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-8-v8VSDg_WQlA",
+        "afterVideoId": "v8VSDg_WQlA",
+        "title": "Revisão da aula 8: Essence of Linear Algebra",
+        "hint": "Depois da aula 8 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-9-LyGKycYT2v0",
+        "afterVideoId": "LyGKycYT2v0",
+        "title": "Revisão da aula 9: Essence of Linear Algebra",
+        "hint": "Depois da aula 9 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-10-eu6i7WJeinw",
+        "afterVideoId": "eu6i7WJeinw",
+        "title": "Revisão da aula 10: Essence of Linear Algebra",
+        "hint": "Depois da aula 10 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-11-BaM7OCEm3G0",
+        "afterVideoId": "BaM7OCEm3G0",
+        "title": "Revisão da aula 11: Essence of Linear Algebra",
+        "hint": "Depois da aula 11 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-12-jBsC34PxzoM",
+        "afterVideoId": "jBsC34PxzoM",
+        "title": "Revisão da aula 12: Essence of Linear Algebra",
+        "hint": "Depois da aula 12 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-13-P2LTAUO1TdA",
+        "afterVideoId": "P2LTAUO1TdA",
+        "title": "Revisão da aula 13: Essence of Linear Algebra",
+        "hint": "Depois da aula 13 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-14-PFDu9oVAE-g",
+        "afterVideoId": "PFDu9oVAE-g",
+        "title": "Revisão da aula 14: Essence of Linear Algebra",
+        "hint": "Depois da aula 14 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-15-e50Bj7jn9IQ",
+        "afterVideoId": "e50Bj7jn9IQ",
+        "title": "Revisão da aula 15: Essence of Linear Algebra",
+        "hint": "Depois da aula 15 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-essence-of-linear-algebra-16-TgKwz5Ikpc8",
+        "afterVideoId": "TgKwz5Ikpc8",
+        "title": "Revisão da aula 16: Essence of Linear Algebra",
+        "hint": "Depois da aula 16 de Essence of Linear Algebra, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      }
+    ],
+    "Getting and Cleaning Data": [],
+    "Exploratory Data Analysis": [],
+    "Reproducible Research": [],
+    "Estatística computacional": [
+      {
+        "id": "dspos-pt-card-estatistica-computacional-1-LfsxuRkuWL8",
+        "afterVideoId": "LfsxuRkuWL8",
+        "title": "Revisão da aula 1: Estatística computacional",
+        "hint": "Depois da aula 1 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-2-nL0hNX1SCSE",
+        "afterVideoId": "nL0hNX1SCSE",
+        "title": "Revisão da aula 2: Estatística computacional",
+        "hint": "Depois da aula 2 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-3-dpNuchHSVL0",
+        "afterVideoId": "dpNuchHSVL0",
+        "title": "Revisão da aula 3: Estatística computacional",
+        "hint": "Depois da aula 3 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-4-VO90I-7tdyQ",
+        "afterVideoId": "VO90I-7tdyQ",
+        "title": "Revisão da aula 4: Estatística computacional",
+        "hint": "Depois da aula 4 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-5-eTymFZEQjGY",
+        "afterVideoId": "eTymFZEQjGY",
+        "title": "Revisão da aula 5: Estatística computacional",
+        "hint": "Depois da aula 5 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-6-GmRfigcjm3E",
+        "afterVideoId": "GmRfigcjm3E",
+        "title": "Revisão da aula 6: Estatística computacional",
+        "hint": "Depois da aula 6 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-7-j2pZ-grYzAo",
+        "afterVideoId": "j2pZ-grYzAo",
+        "title": "Revisão da aula 7: Estatística computacional",
+        "hint": "Depois da aula 7 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-8-XmbWAQj9-2o",
+        "afterVideoId": "XmbWAQj9-2o",
+        "title": "Revisão da aula 8: Estatística computacional",
+        "hint": "Depois da aula 8 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-9-XYIHj2hwwG4",
+        "afterVideoId": "XYIHj2hwwG4",
+        "title": "Revisão da aula 9: Estatística computacional",
+        "hint": "Depois da aula 9 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-10-34Sx7qMUW54",
+        "afterVideoId": "34Sx7qMUW54",
+        "title": "Revisão da aula 10: Estatística computacional",
+        "hint": "Depois da aula 10 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-11-ZHMrkkKZ52U",
+        "afterVideoId": "ZHMrkkKZ52U",
+        "title": "Revisão da aula 11: Estatística computacional",
+        "hint": "Depois da aula 11 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-12-He1hrCuDDNA",
+        "afterVideoId": "He1hrCuDDNA",
+        "title": "Revisão da aula 12: Estatística computacional",
+        "hint": "Depois da aula 12 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-13-jJ5QJ7UUCrU",
+        "afterVideoId": "jJ5QJ7UUCrU",
+        "title": "Revisão da aula 13: Estatística computacional",
+        "hint": "Depois da aula 13 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-14-V8vARWehxY8",
+        "afterVideoId": "V8vARWehxY8",
+        "title": "Revisão da aula 14: Estatística computacional",
+        "hint": "Depois da aula 14 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-15-rIGBpx-D2HE",
+        "afterVideoId": "rIGBpx-D2HE",
+        "title": "Revisão da aula 15: Estatística computacional",
+        "hint": "Depois da aula 15 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-16-E3eus5jp0do",
+        "afterVideoId": "E3eus5jp0do",
+        "title": "Revisão da aula 16: Estatística computacional",
+        "hint": "Depois da aula 16 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-17-q8-Zo64NVsg",
+        "afterVideoId": "q8-Zo64NVsg",
+        "title": "Revisão da aula 17: Estatística computacional",
+        "hint": "Depois da aula 17 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-18-scQTG4g9OSw",
+        "afterVideoId": "scQTG4g9OSw",
+        "title": "Revisão da aula 18: Estatística computacional",
+        "hint": "Depois da aula 18 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-19-xa7J1DNsKp8",
+        "afterVideoId": "xa7J1DNsKp8",
+        "title": "Revisão da aula 19: Estatística computacional",
+        "hint": "Depois da aula 19 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-20-XK3VmgxQWKE",
+        "afterVideoId": "XK3VmgxQWKE",
+        "title": "Revisão da aula 20: Estatística computacional",
+        "hint": "Depois da aula 20 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-21-4rVgvGDjnks",
+        "afterVideoId": "4rVgvGDjnks",
+        "title": "Revisão da aula 21: Estatística computacional",
+        "hint": "Depois da aula 21 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-22-mXvdd2kbhfk",
+        "afterVideoId": "mXvdd2kbhfk",
+        "title": "Revisão da aula 22: Estatística computacional",
+        "hint": "Depois da aula 22 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-23-ZhzPOAxW9SQ",
+        "afterVideoId": "ZhzPOAxW9SQ",
+        "title": "Revisão da aula 23: Estatística computacional",
+        "hint": "Depois da aula 23 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-24-qoJaqTPlAk0",
+        "afterVideoId": "qoJaqTPlAk0",
+        "title": "Revisão da aula 24: Estatística computacional",
+        "hint": "Depois da aula 24 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-25-RT4i2gZyrjE",
+        "afterVideoId": "RT4i2gZyrjE",
+        "title": "Revisão da aula 25: Estatística computacional",
+        "hint": "Depois da aula 25 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-26-t4G2y__eVyI",
+        "afterVideoId": "t4G2y__eVyI",
+        "title": "Revisão da aula 26: Estatística computacional",
+        "hint": "Depois da aula 26 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      },
+      {
+        "id": "dspos-pt-card-estatistica-computacional-27-N7dOfZvGy68",
+        "afterVideoId": "N7dOfZvGy68",
+        "title": "Revisão da aula 27: Estatística computacional",
+        "hint": "Depois da aula 27 de Estatística computacional, qual problema de dados está em foco e quais premissas, dados ou parâmetros devem ser confirmados?",
+        "answer": "Identifique o objetivo e os dados envolvidos, aplique o método adequado e valide o resultado com testes, casos-limite e documentação.",
+        "details": "Revise o conceito central desta aula e sua posição no fluxo de ciência de dados. Confirme dados de entrada, qualidade, parâmetros, limitações e saída esperada. Depois, teste o método em um exemplo curto e explique quais incertezas ou vieses poderiam alterar a conclusão."
+      }
+    ]
+  }
+}

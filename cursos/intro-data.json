@@ -1,4 +1,40 @@
 {
+  "power-bi": {
+    "imageUrl": "cursos/portugues/trilha/power-bi/imagen-card.png",
+    "desktopImageUrl": "cursos/portugues/trilha/power-bi/Sobre o curso.png",
+    "readmeContent": "<h1>Power BI</h1><h3>Universidade Livre</h3><p>Trilha em português para aprender a conectar e transformar dados, criar modelos analíticos e desenvolver relatórios interativos no Power BI.</p><p>O percurso aborda fundamentos, Power Query, modelagem de dados, DAX, visualizações e publicação de relatórios.</p>",
+    "slides": [
+      {
+        "image": "cursos/portugues/trilha/power-bi/slides.png",
+        "link": "#",
+        "alt": "Power BI - Universidade Livre"
+      }
+    ]
+  },
+  "power-bi-en": {
+    "imageUrl": "cursos/ingles/trilha/power-bi/imagen-card.png",
+    "desktopImageUrl": "cursos/ingles/trilha/power-bi/Sobre o curso.png",
+    "readmeContent": "<h1>Power BI</h1><h3>Universidade Livre</h3><p>English-language track for learning how to connect to data sources, transform information, build analytical models, and create interactive reports in Power BI.</p><p>The curriculum includes effective study strategies, typing practice, data preparation, data modeling, DAX, visualizations, and report publishing.</p>",
+    "slides": [
+      {
+        "image": "cursos/ingles/trilha/power-bi/slides.png",
+        "link": "#",
+        "alt": "Power BI English track - Universidade Livre"
+      }
+    ]
+  },
+  "power-bi-es": {
+    "imageUrl": "cursos/espanhol/trilha/power-bi/imagen-card.png",
+    "desktopImageUrl": "cursos/espanhol/trilha/power-bi/Sobre o curso.png",
+    "readmeContent": "<h1>Power BI</h1><h3>Universidade Livre</h3><p>Ruta en español para aprender a conectar y transformar datos, crear modelos analíticos y desarrollar informes interactivos con Power BI.</p><p>El recorrido aborda fundamentos, Power Query, modelado de datos, DAX, visualizaciones y publicación de informes.</p>",
+    "slides": [
+      {
+        "image": "cursos/espanhol/trilha/power-bi/slides.png",
+        "link": "#",
+        "alt": "Power BI en español - Universidade Livre"
+      }
+    ]
+  },
   "analista-dados": {
     "imageUrl": "cursos/portugues/trilha/analista-dados/imagen-card.png",
     "desktopImageUrl": "cursos/portugues/trilha/analista-dados/Sobre o curso.png",

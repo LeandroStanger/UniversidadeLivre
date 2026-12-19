@@ -1,0 +1,66 @@
+[
+  {
+    "title": "Aprendendo a Aprender: Como Ter Sucesso em Matemática, Ciências e Qualquer Outra Matéria",
+    "author": "Barbara Oakley",
+    "discipline": "Como estudar do jeito certo",
+    "description": "Estratégias de aprendizagem ativa, repetição espaçada e metacognição para estudar com consistência.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL34721635W"
+  },
+  {
+    "title": "Mecanografia",
+    "author": "Manuel de Jesus Alves Vilão",
+    "discipline": "Treino de digitação",
+    "description": "Exercícios de mecanografia para desenvolver ritmo, precisão e posicionamento das mãos.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL46076103W"
+  },
+  {
+    "title": "Microsoft Power BI Para Leigos",
+    "author": "Jack Hyman",
+    "discipline": "Fundamentos do Power BI",
+    "description": "Introdução ao Power BI para importar dados, criar modelos, construir visualizações e compartilhar painéis.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Microsoft+Power+BI+Para+Leigos"
+  },
+  {
+    "title": "Power BI em 100 Páginas",
+    "author": "Roger F. Silva",
+    "discipline": "Obtenção e Power Query",
+    "description": "Referência introdutória em português para compreender o fluxo de dados no Power BI, incluindo obtenção e preparação de informações para análise.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL30495031W"
+  },
+  {
+    "title": "Projeto de Banco de Dados",
+    "author": "Carlos A. Heuser",
+    "discipline": "Modelagem de Dados",
+    "description": "Apresenta conceitos de modelagem e projeto de bancos de dados, úteis para estruturar tabelas, chaves e relacionamentos analíticos.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL19823390W"
+  },
+  {
+    "title": "Microsoft Power BI Para Leigos",
+    "author": "Jack Hyman",
+    "discipline": "DAX",
+    "description": "Leitura introdutória em português para contextualizar cálculos e análises no Power BI dentro da criação de relatórios.",
+    "language": "Português",
+    "link": "https://openlibrary.org/search?q=Microsoft+Power+BI+Para+Leigos"
+  },
+  {
+    "title": "Storytelling com Dados: Um Guia sobre Visualização de Dados para Profissionais de Negócios",
+    "author": "Cole Nussbaumer Knaflic",
+    "discipline": "Relatórios e Visualizações",
+    "description": "Ensina a escolher gráficos e comunicar conclusões com clareza, complementando a criação de relatórios e visuais no Power BI.",
+    "language": "Português",
+    "link": "https://altabooks.com.br/produto/storytelling-com-dados-2/"
+  },
+  {
+    "title": "Power BI em 100 Páginas",
+    "author": "Roger F. Silva",
+    "discipline": "Publicação e Compartilhamento",
+    "description": "Visão geral em português dos recursos do Power BI, útil como apoio para compreender o ciclo de criação, distribuição e uso de relatórios.",
+    "language": "Português",
+    "link": "https://openlibrary.org/works/OL30495031W"
+  }
+]

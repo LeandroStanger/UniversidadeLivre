@@ -1,0 +1,1142 @@
+{
+  "disciplines": {
+    "Cómo estudiar de la manera correcta": [
+      {
+        "id": "study-active-recall",
+        "afterVideoId": "iAalMWJmGNI",
+        "title": "Recuperación activa",
+        "hint": "¿Cómo puedes comprobar lo que comprendiste antes de releer tus apuntes?",
+        "answer": "Intenta recuperar y explicar las ideas principales desde la memoria.",
+        "details": "Cierra el material y responde una pregunta, dibuja el concepto o explícalo en voz alta. Después compara tu respuesta con las notas y corrige las lagunas."
+      },
+      {
+        "id": "study-spaced-review",
+        "afterVideoId": "FkCAmSggHBI",
+        "title": "Repaso espaciado",
+        "hint": "¿Qué forma de repaso favorece la memoria a largo plazo?",
+        "answer": "Revisa el tema en sesiones breves distribuidas durante varios días.",
+        "details": "Vuelve al material después de intervalos crecientes y adelanta el repaso de los temas difíciles. Una agenda flexible evita estudiar todo de una sola vez."
+      },
+      {
+        "id": "study-interleaving",
+        "afterVideoId": "6yv430-n5sY",
+        "title": "Práctica intercalada",
+        "hint": "¿Cómo puedes practicar la elección del método adecuado entre distintos tipos de problemas?",
+        "answer": "Mezcla problemas relacionados en lugar de repetir siempre el mismo tipo.",
+        "details": "La práctica intercalada te obliga a identificar qué estrategia corresponde a cada situación. Es útil después de aprender los métodos básicos."
+      },
+      {
+        "id": "study-feedback",
+        "afterVideoId": "C0xdmbsfKys",
+        "title": "Aprender del error",
+        "hint": "¿Qué convierte un error en información útil para el siguiente intento?",
+        "answer": "Encuentra el paso que falló, corrígelo y vuelve a intentarlo.",
+        "details": "Compara tu razonamiento con una explicación fiable, identifica la laguna y practica ese paso. El error debe orientar el próximo repaso."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-5-Q2I96FgZUHA",
+        "afterVideoId": "Q2I96FgZUHA",
+        "title": "Repaso de la lección 5: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 5 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-6-iTquug-8urc",
+        "afterVideoId": "iTquug-8urc",
+        "title": "Repaso de la lección 6: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 6 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-7-mJzOLghzUwA",
+        "afterVideoId": "mJzOLghzUwA",
+        "title": "Repaso de la lección 7: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 7 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-8-GU_lSE_dlK4",
+        "afterVideoId": "GU_lSE_dlK4",
+        "title": "Repaso de la lección 8: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 8 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-9-2iGNEak6PE4",
+        "afterVideoId": "2iGNEak6PE4",
+        "title": "Repaso de la lección 9: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 9 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-10-STAtmg5N_tE",
+        "afterVideoId": "STAtmg5N_tE",
+        "title": "Repaso de la lección 10: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 10 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-11-PVj3DjuFGs4",
+        "afterVideoId": "PVj3DjuFGs4",
+        "title": "Repaso de la lección 11: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 11 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-12-y0dsv4SjWds",
+        "afterVideoId": "y0dsv4SjWds",
+        "title": "Repaso de la lección 12: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 12 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-13-FP04a7za8Ts",
+        "afterVideoId": "FP04a7za8Ts",
+        "title": "Repaso de la lección 13: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 13 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-14-Q9EJr9PTIoY",
+        "afterVideoId": "Q9EJr9PTIoY",
+        "title": "Repaso de la lección 14: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 14 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-15-UALqjHGgajQ",
+        "afterVideoId": "UALqjHGgajQ",
+        "title": "Repaso de la lección 15: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 15 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-16-1A1sLzNNa-4",
+        "afterVideoId": "1A1sLzNNa-4",
+        "title": "Repaso de la lección 16: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 16 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-17-6UNAdZ6AaGY",
+        "afterVideoId": "6UNAdZ6AaGY",
+        "title": "Repaso de la lección 17: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 17 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-18-SnWGwITaW-k",
+        "afterVideoId": "SnWGwITaW-k",
+        "title": "Repaso de la lección 18: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 18 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-19-TOcxLWkd9Po",
+        "afterVideoId": "TOcxLWkd9Po",
+        "title": "Repaso de la lección 19: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 19 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-20-WZNig2VCaZs",
+        "afterVideoId": "WZNig2VCaZs",
+        "title": "Repaso de la lección 20: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 20 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-21-Z7C2zo7YZGE",
+        "afterVideoId": "Z7C2zo7YZGE",
+        "title": "Repaso de la lección 21: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 21 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-22-ozCu1-Gqozk",
+        "afterVideoId": "ozCu1-Gqozk",
+        "title": "Repaso de la lección 22: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 22 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-23-WGy3Fan4dUs",
+        "afterVideoId": "WGy3Fan4dUs",
+        "title": "Repaso de la lección 23: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 23 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-24-Vk_ky6MVxso",
+        "afterVideoId": "Vk_ky6MVxso",
+        "title": "Repaso de la lección 24: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 24 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-25-YYtv1qC-eTM",
+        "afterVideoId": "YYtv1qC-eTM",
+        "title": "Repaso de la lección 25: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 25 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-26-Mnod1JPXfY4",
+        "afterVideoId": "Mnod1JPXfY4",
+        "title": "Repaso de la lección 26: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 26 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-27-yXOsocNyIsg",
+        "afterVideoId": "yXOsocNyIsg",
+        "title": "Repaso de la lección 27: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 27 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-28-uXHQteqT7Gg",
+        "afterVideoId": "uXHQteqT7Gg",
+        "title": "Repaso de la lección 28: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 28 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-29-NSg975Dq9p8",
+        "afterVideoId": "NSg975Dq9p8",
+        "title": "Repaso de la lección 29: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 29 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-30-5casJtm4-pI",
+        "afterVideoId": "5casJtm4-pI",
+        "title": "Repaso de la lección 30: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 30 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-31-lH7sr-IC3H0",
+        "afterVideoId": "lH7sr-IC3H0",
+        "title": "Repaso de la lección 31: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 31 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-32-FjQ65ob9xPQ",
+        "afterVideoId": "FjQ65ob9xPQ",
+        "title": "Repaso de la lección 32: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 32 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-33-SrM4rABMSSQ",
+        "afterVideoId": "SrM4rABMSSQ",
+        "title": "Repaso de la lección 33: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 33 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-34-AH1Rxe7BbIc",
+        "afterVideoId": "AH1Rxe7BbIc",
+        "title": "Repaso de la lección 34: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 34 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-35-Jj09VNL9BVw",
+        "afterVideoId": "Jj09VNL9BVw",
+        "title": "Repaso de la lección 35: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 35 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-36-mfhWiazDo28",
+        "afterVideoId": "mfhWiazDo28",
+        "title": "Repaso de la lección 36: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 36 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-37-hwnZEhRnee0",
+        "afterVideoId": "hwnZEhRnee0",
+        "title": "Repaso de la lección 37: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 37 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-38-VZZSQk5IKj4",
+        "afterVideoId": "VZZSQk5IKj4",
+        "title": "Repaso de la lección 38: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 38 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-39-VZwyc4vqegw",
+        "afterVideoId": "VZwyc4vqegw",
+        "title": "Repaso de la lección 39: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 39 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-40-zETZx0X_HwQ",
+        "afterVideoId": "zETZx0X_HwQ",
+        "title": "Repaso de la lección 40: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 40 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-41-wy265Se-mzg",
+        "afterVideoId": "wy265Se-mzg",
+        "title": "Repaso de la lección 41: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 41 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-42-1SGQOUMXQFw",
+        "afterVideoId": "1SGQOUMXQFw",
+        "title": "Repaso de la lección 42: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 42 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-43-zVkjTyuIUFY",
+        "afterVideoId": "zVkjTyuIUFY",
+        "title": "Repaso de la lección 43: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 43 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-44-FlCGNESTc5E",
+        "afterVideoId": "FlCGNESTc5E",
+        "title": "Repaso de la lección 44: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 44 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-45-BwAtqPAnHu4",
+        "afterVideoId": "BwAtqPAnHu4",
+        "title": "Repaso de la lección 45: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 45 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-46-nGi3ZQ_rHu4",
+        "afterVideoId": "nGi3ZQ_rHu4",
+        "title": "Repaso de la lección 46: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 46 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-47--vBrzC_eS4I",
+        "afterVideoId": "-vBrzC_eS4I",
+        "title": "Repaso de la lección 47: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 47 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-c-mo-estudiar-de-la-manera-correcta-48-KrGOqmUlf0Y",
+        "afterVideoId": "KrGOqmUlf0Y",
+        "title": "Repaso de la lección 48: Cómo estudiar de la manera correcta",
+        "hint": "Después de la lección 48 de Cómo estudiar de la manera correcta, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      }
+    ],
+    "Práctica de mecanografía": [
+      {
+        "id": "typing-accuracy",
+        "beforeVideoId": "typing",
+        "title": "Precisión antes que velocidad",
+        "hint": "¿Qué debes priorizar al aprender una nueva secuencia de teclas?",
+        "answer": "Mantén una buena precisión y aumenta la velocidad poco a poco.",
+        "details": "Reduce el ritmo cuando aparecen errores y observa qué teclas causan dificultades. Una cadencia estable y con pocas correcciones crea una base sólida."
+      },
+      {
+        "id": "typing-home-row",
+        "beforeVideoId": "typing",
+        "title": "Fila inicial",
+        "hint": "¿Cómo puedes localizar las teclas sin mirar el teclado?",
+        "answer": "Usa la fila inicial como referencia y vuelve a ella después de cada movimiento.",
+        "details": "Coloca los dedos en la posición de referencia del teclado seleccionado. El tacto y la repetición ayudan a encontrar las demás teclas."
+      },
+      {
+        "id": "typing-posture",
+        "beforeVideoId": "typing",
+        "title": "Postura cómoda",
+        "hint": "¿Qué ayuda a mantener una práctica de mecanografía cómoda?",
+        "answer": "Mantén las manos relajadas y toma descansos frecuentes.",
+        "details": "Evita presionar las teclas con fuerza y busca una posición que no genere tensión. Las sesiones cortas y constantes suelen ser más sostenibles."
+      },
+      {
+        "id": "typing-deliberate-practice",
+        "beforeVideoId": "typing",
+        "title": "Práctica deliberada",
+        "hint": "Si repites el mismo error, ¿cómo puedes mejorar la siguiente sesión?",
+        "answer": "Identifica el patrón de error y practica esa secuencia con calma.",
+        "details": "Usa la información de precisión para elegir qué repetir. Practica lentamente la combinación difícil y comprueba si la mejora se mantiene en otro texto."
+      }
+    ],
+    "Fundamentos de Power BI": [
+      {
+        "id": "foundations-desktop-service",
+        "afterVideoId": "xlEDiKxTNzY",
+        "title": "Desktop y servicio",
+        "hint": "¿Dónde se construye un informe y dónde se publica?",
+        "answer": "Se crea en Power BI Desktop y se publica en el servicio Power BI.",
+        "details": "Desktop sirve para conectar, transformar, modelar y diseñar. El servicio permite publicar, compartir, colaborar y actualizar contenido."
+      },
+      {
+        "id": "foundations-power-bi-excel",
+        "afterVideoId": "Gk9FD-mj7jg",
+        "title": "Power BI y Excel",
+        "hint": "¿Qué distingue principalmente a Power BI de una hoja de cálculo?",
+        "answer": "Power BI está diseñado para modelos analíticos y informes interactivos.",
+        "details": "Excel es excelente para cálculos y análisis flexibles. Power BI conecta datos, crea modelos, medidas DAX y informes preparados para explorar y compartir."
+      },
+      {
+        "id": "foundations-project",
+        "afterVideoId": "evtfeCJ-Fh4",
+        "title": "Fases de un proyecto",
+        "hint": "¿Qué debe hacerse antes de diseñar las visualizaciones?",
+        "answer": "Definir la pregunta, preparar los datos y construir el modelo.",
+        "details": "Un proyecto de Power BI comienza con el objetivo y la fuente. Después se transforma, modela, calcula y visualiza antes de publicar."
+      },
+      {
+        "id": "foundations-interface",
+        "afterVideoId": "ksAixZ7iY28",
+        "title": "Interfaz de Power BI",
+        "hint": "¿Qué vistas principales permite recorrer Power BI Desktop?",
+        "answer": "Informe, datos y modelo.",
+        "details": "La vista de informe diseña visualizaciones, la vista de datos revisa tablas y columnas, y la vista de modelo organiza relaciones."
+      },
+      {
+        "id": "power-bi-es-caja-fundamentos-de-power-bi-1-IM2iduG5Klk",
+        "afterVideoId": "IM2iduG5Klk",
+        "title": "Repaso de la lección 1: Fundamentos de Power BI",
+        "hint": "Después de la lección 1 de Fundamentos de Power BI, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-fundamentos-de-power-bi-2-6VKJXQoGvxc",
+        "afterVideoId": "6VKJXQoGvxc",
+        "title": "Repaso de la lección 2: Fundamentos de Power BI",
+        "hint": "Después de la lección 2 de Fundamentos de Power BI, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-fundamentos-de-power-bi-3-SEqRPD7kyww",
+        "afterVideoId": "SEqRPD7kyww",
+        "title": "Repaso de la lección 3: Fundamentos de Power BI",
+        "hint": "Después de la lección 3 de Fundamentos de Power BI, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-fundamentos-de-power-bi-8-ZIieZqev6lQ",
+        "afterVideoId": "ZIieZqev6lQ",
+        "title": "Repaso de la lección 8: Fundamentos de Power BI",
+        "hint": "Después de la lección 8 de Fundamentos de Power BI, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      }
+    ],
+    "Obtención de datos y Power Query": [
+      {
+        "id": "query-import",
+        "afterVideoId": "p2ewyOKQS7w",
+        "title": "Importar datos",
+        "hint": "¿Qué debes comprobar después de importar un archivo?",
+        "answer": "Las tablas, columnas, tipos de datos y valores esperados.",
+        "details": "Una vista previa permite detectar nombres incorrectos, datos faltantes o tipos equivocados antes de construir el modelo."
+      },
+      {
+        "id": "query-power-query",
+        "afterVideoId": "C47X8Vr74lo",
+        "title": "Power Query",
+        "hint": "¿Dónde se registran las operaciones de limpieza y transformación?",
+        "answer": "En los pasos aplicados de Power Query.",
+        "details": "Power Query guarda una secuencia reproducible de operaciones. Al actualizar, esas transformaciones pueden aplicarse a datos nuevos."
+      },
+      {
+        "id": "query-data-vs-query",
+        "afterVideoId": "iIkq4Em9XNg",
+        "title": "Filtrar datos y consultas",
+        "hint": "¿Qué diferencia hay entre filtrar en la vista de datos y filtrar en Power Query?",
+        "answer": "Power Query transforma la fuente antes de cargar; la vista de datos muestra el resultado cargado.",
+        "details": "Las operaciones de Power Query pueden reducir y preparar los datos antes del modelo. Los filtros posteriores deben evaluarse según el objetivo del informe."
+      },
+      {
+        "id": "query-conditional-column",
+        "afterVideoId": "gfIzwWBLQOs",
+        "title": "Columna condicional",
+        "hint": "¿Para qué sirve crear una columna condicional?",
+        "answer": "Para clasificar valores según reglas y producir una nueva categoría.",
+        "details": "Una columna condicional aplica condiciones sobre los datos existentes. Es útil para agrupar rangos, asignar etiquetas o crear categorías reutilizables."
+      },
+      {
+        "id": "power-bi-es-caja-obtenci-n-de-datos-y-power-query-5-bfvXPHwTVnc",
+        "afterVideoId": "bfvXPHwTVnc",
+        "title": "Repaso de la lección 5: Obtención de datos y Power Query",
+        "hint": "Después de la lección 5 de Obtención de datos y Power Query, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-obtenci-n-de-datos-y-power-query-6-NcA8o79kZUI",
+        "afterVideoId": "NcA8o79kZUI",
+        "title": "Repaso de la lección 6: Obtención de datos y Power Query",
+        "hint": "Después de la lección 6 de Obtención de datos y Power Query, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-obtenci-n-de-datos-y-power-query-7-4vTTt11RPRs",
+        "afterVideoId": "4vTTt11RPRs",
+        "title": "Repaso de la lección 7: Obtención de datos y Power Query",
+        "hint": "Después de la lección 7 de Obtención de datos y Power Query, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-obtenci-n-de-datos-y-power-query-8-RvNrrStLyNE",
+        "afterVideoId": "RvNrrStLyNE",
+        "title": "Repaso de la lección 8: Obtención de datos y Power Query",
+        "hint": "Después de la lección 8 de Obtención de datos y Power Query, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-obtenci-n-de-datos-y-power-query-9-Yj296tRLnQI",
+        "afterVideoId": "Yj296tRLnQI",
+        "title": "Repaso de la lección 9: Obtención de datos y Power Query",
+        "hint": "Después de la lección 9 de Obtención de datos y Power Query, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-obtenci-n-de-datos-y-power-query-10-xTuN_V4eYPU",
+        "afterVideoId": "xTuN_V4eYPU",
+        "title": "Repaso de la lección 10: Obtención de datos y Power Query",
+        "hint": "Después de la lección 10 de Obtención de datos y Power Query, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-obtenci-n-de-datos-y-power-query-11-GmKAfMnu1p4",
+        "afterVideoId": "GmKAfMnu1p4",
+        "title": "Repaso de la lección 11: Obtención de datos y Power Query",
+        "hint": "Después de la lección 11 de Obtención de datos y Power Query, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-obtenci-n-de-datos-y-power-query-12-6O5hoslq-xI",
+        "afterVideoId": "6O5hoslq-xI",
+        "title": "Repaso de la lección 12: Obtención de datos y Power Query",
+        "hint": "Después de la lección 12 de Obtención de datos y Power Query, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-obtenci-n-de-datos-y-power-query-13-5XDf3lB9bjE",
+        "afterVideoId": "5XDf3lB9bjE",
+        "title": "Repaso de la lección 13: Obtención de datos y Power Query",
+        "hint": "Después de la lección 13 de Obtención de datos y Power Query, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-obtenci-n-de-datos-y-power-query-14-c-MUF5UgcQQ",
+        "afterVideoId": "c-MUF5UgcQQ",
+        "title": "Repaso de la lección 14: Obtención de datos y Power Query",
+        "hint": "Después de la lección 14 de Obtención de datos y Power Query, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-obtenci-n-de-datos-y-power-query-15-6PcU4Rxmf7A",
+        "afterVideoId": "6PcU4Rxmf7A",
+        "title": "Repaso de la lección 15: Obtención de datos y Power Query",
+        "hint": "Después de la lección 15 de Obtención de datos y Power Query, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-obtenci-n-de-datos-y-power-query-16-oUOsYfQei68",
+        "afterVideoId": "oUOsYfQei68",
+        "title": "Repaso de la lección 16: Obtención de datos y Power Query",
+        "hint": "Después de la lección 16 de Obtención de datos y Power Query, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      }
+    ],
+    "Modelado de datos": [
+      {
+        "id": "model-data-model",
+        "afterVideoId": "Vox4UcyBscg",
+        "title": "Modelo de datos",
+        "hint": "¿Qué representa el modelo de datos de Power BI?",
+        "answer": "La estructura de tablas, columnas y relaciones usadas para analizar.",
+        "details": "Un modelo organizado permite filtrar y agregar datos de forma coherente. Las relaciones conectan tablas que comparten claves."
+      },
+      {
+        "id": "model-relationship",
+        "afterVideoId": "HSYy6iCsSNo",
+        "title": "Relacionar tablas",
+        "hint": "¿Qué debe tener una relación entre tablas?",
+        "answer": "Una columna común con una cardinalidad y dirección coherentes.",
+        "details": "Las relaciones permiten que los filtros de una tabla afecten a otra. Debes comprobar la clave, la cardinalidad y el comportamiento de filtro."
+      },
+      {
+        "id": "model-import-tables",
+        "afterVideoId": "GjVUVIcbE2s",
+        "title": "Importar tablas al modelo",
+        "hint": "¿Qué debes comprobar antes de usar una tabla nueva en el modelo?",
+        "answer": "Su contenido, clave, tipo de datos y relación con las tablas existentes.",
+        "details": "Una tabla importada debe aportar datos útiles y una clave válida. Evita duplicar información que ya existe en otra tabla."
+      },
+      {
+        "id": "model-star-schema",
+        "afterVideoId": "raEYVjnmqTw",
+        "title": "Modelo en estrella",
+        "hint": "¿Cómo se organiza un modelo en estrella?",
+        "answer": "Una tabla de hechos central relacionada con tablas de dimensiones.",
+        "details": "La tabla de hechos contiene eventos y valores numéricos. Las dimensiones describen producto, cliente, fecha y otras categorías."
+      }
+    ],
+    "DAX": [
+      {
+        "id": "dax-functions",
+        "afterVideoId": "2ztgPMxFeBQ",
+        "title": "Funciones DAX",
+        "hint": "¿Qué permite hacer una función DAX?",
+        "answer": "Crear cálculos que responden al contexto de filtro del informe.",
+        "details": "DAX trabaja sobre el modelo y puede calcular totales, conteos, promedios y otros indicadores según filtros, segmentos y relaciones."
+      },
+      {
+        "id": "dax-sum-sumx",
+        "afterVideoId": "KL3BoCW4r04",
+        "title": "SUM y SUMX",
+        "hint": "¿Cuándo necesitas SUMX en lugar de SUM?",
+        "answer": "Cuando debes evaluar una expresión fila por fila y sumar el resultado.",
+        "details": "SUM agrega una columna. SUMX recorre una tabla, calcula una expresión en cada fila y después suma esos resultados."
+      },
+      {
+        "id": "dax-calculate",
+        "afterVideoId": "zz69txcrK-c",
+        "title": "CALCULATE",
+        "hint": "¿Cuál es la función principal de CALCULATE?",
+        "answer": "Modificar el contexto de filtro antes de evaluar una expresión.",
+        "details": "CALCULATE puede agregar, reemplazar o eliminar filtros. El contexto resultante determina qué filas participan en el cálculo."
+      },
+      {
+        "id": "dax-if",
+        "afterVideoId": "IFhs6jSY5tg",
+        "title": "Función IF",
+        "hint": "¿Qué devuelve una función IF?",
+        "answer": "Un resultado según si una condición es verdadera o falsa.",
+        "details": "IF permite crear ramas lógicas en una medida o columna. Debes comprobar que las condiciones cubran todos los casos relevantes."
+      },
+      {
+        "id": "power-bi-es-caja-dax-5-lZuXqvV50Hg",
+        "afterVideoId": "lZuXqvV50Hg",
+        "title": "Repaso de la lección 5: DAX",
+        "hint": "Después de la lección 5 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-6-LYzaNay_CyA",
+        "afterVideoId": "LYzaNay_CyA",
+        "title": "Repaso de la lección 6: DAX",
+        "hint": "Después de la lección 6 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-7-f2brq4iV_jA",
+        "afterVideoId": "f2brq4iV_jA",
+        "title": "Repaso de la lección 7: DAX",
+        "hint": "Después de la lección 7 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-8-3cQ6elJvdOE",
+        "afterVideoId": "3cQ6elJvdOE",
+        "title": "Repaso de la lección 8: DAX",
+        "hint": "Después de la lección 8 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-9-4Y1oUR5wHKk",
+        "afterVideoId": "4Y1oUR5wHKk",
+        "title": "Repaso de la lección 9: DAX",
+        "hint": "Después de la lección 9 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-10-iXcAzyCmjvo",
+        "afterVideoId": "iXcAzyCmjvo",
+        "title": "Repaso de la lección 10: DAX",
+        "hint": "Después de la lección 10 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-11-2F0O6wNf3tA",
+        "afterVideoId": "2F0O6wNf3tA",
+        "title": "Repaso de la lección 11: DAX",
+        "hint": "Después de la lección 11 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-12-oOXoWOi9NNg",
+        "afterVideoId": "oOXoWOi9NNg",
+        "title": "Repaso de la lección 12: DAX",
+        "hint": "Después de la lección 12 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-13-wmHxol4zW74",
+        "afterVideoId": "wmHxol4zW74",
+        "title": "Repaso de la lección 13: DAX",
+        "hint": "Después de la lección 13 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-14-JiMbswHtbd8",
+        "afterVideoId": "JiMbswHtbd8",
+        "title": "Repaso de la lección 14: DAX",
+        "hint": "Después de la lección 14 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-15-_ZQzqIXtSAk",
+        "afterVideoId": "_ZQzqIXtSAk",
+        "title": "Repaso de la lección 15: DAX",
+        "hint": "Después de la lección 15 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-16-w4d729bosms",
+        "afterVideoId": "w4d729bosms",
+        "title": "Repaso de la lección 16: DAX",
+        "hint": "Después de la lección 16 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-17-cTE-CPiIhVc",
+        "afterVideoId": "cTE-CPiIhVc",
+        "title": "Repaso de la lección 17: DAX",
+        "hint": "Después de la lección 17 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-18-00I2ern-PQE",
+        "afterVideoId": "00I2ern-PQE",
+        "title": "Repaso de la lección 18: DAX",
+        "hint": "Después de la lección 18 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-19-2PEN9q_GlO4",
+        "afterVideoId": "2PEN9q_GlO4",
+        "title": "Repaso de la lección 19: DAX",
+        "hint": "Después de la lección 19 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-20-JLNJYCTpYdc",
+        "afterVideoId": "JLNJYCTpYdc",
+        "title": "Repaso de la lección 20: DAX",
+        "hint": "Después de la lección 20 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-21-Hdlo43GyTvs",
+        "afterVideoId": "Hdlo43GyTvs",
+        "title": "Repaso de la lección 21: DAX",
+        "hint": "Después de la lección 21 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-22-rKsQ_qPCr3s",
+        "afterVideoId": "rKsQ_qPCr3s",
+        "title": "Repaso de la lección 22: DAX",
+        "hint": "Después de la lección 22 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-23-nfKZNFzSi_s",
+        "afterVideoId": "nfKZNFzSi_s",
+        "title": "Repaso de la lección 23: DAX",
+        "hint": "Después de la lección 23 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-24-X3HyBVfeAmk",
+        "afterVideoId": "X3HyBVfeAmk",
+        "title": "Repaso de la lección 24: DAX",
+        "hint": "Después de la lección 24 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-25-tEmVlRpEiHM",
+        "afterVideoId": "tEmVlRpEiHM",
+        "title": "Repaso de la lección 25: DAX",
+        "hint": "Después de la lección 25 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-dax-26-mXlDFdCe86E",
+        "afterVideoId": "mXlDFdCe86E",
+        "title": "Repaso de la lección 26: DAX",
+        "hint": "Después de la lección 26 de DAX, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      }
+    ],
+    "Informes y visualizaciones": [
+      {
+        "id": "visual-cards-slicers",
+        "afterVideoId": "N8a1xZnAYWc",
+        "title": "Tarjetas y segmentaciones",
+        "hint": "¿Qué propósito cumplen las tarjetas y las segmentaciones?",
+        "answer": "Las tarjetas muestran indicadores clave y las segmentaciones filtran la exploración.",
+        "details": "Las tarjetas condensan un valor importante. Las segmentaciones ofrecen controles visibles para seleccionar categorías y actualizar los visuales."
+      },
+      {
+        "id": "visual-format",
+        "afterVideoId": "9QDs3RliyjU",
+        "title": "Formato de visualizaciones",
+        "hint": "¿Qué debe mejorar el formato de un informe?",
+        "answer": "La legibilidad, jerarquía y comprensión de los datos.",
+        "details": "Usa títulos claros, colores con propósito y escalas consistentes. Evita decoraciones que dificulten comparar valores."
+      },
+      {
+        "id": "visual-table-matrix",
+        "afterVideoId": "Oe5c1E5kKhE",
+        "title": "Tabla y matriz",
+        "hint": "¿Cuándo conviene usar una matriz?",
+        "answer": "Cuando necesitas comparar valores por filas y columnas con niveles de detalle.",
+        "details": "Una tabla muestra registros o valores en filas. Una matriz permite organizar dimensiones en filas y columnas, además de jerarquías."
+      },
+      {
+        "id": "visual-treemap",
+        "afterVideoId": "ouCKI9PqoVw",
+        "title": "Mapa de árbol",
+        "hint": "¿Qué representa el tamaño de cada rectángulo en un mapa de árbol?",
+        "answer": "El valor de una medida para cada categoría.",
+        "details": "Los mapas de árbol muestran proporciones dentro de un conjunto. Son útiles para comparar partes, pero requieren etiquetas y colores claros."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-1-zYqYF-9VyCQ",
+        "afterVideoId": "zYqYF-9VyCQ",
+        "title": "Repaso de la lección 1: Informes y visualizaciones",
+        "hint": "Después de la lección 1 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-4-Er9Ucuu8kFs",
+        "afterVideoId": "Er9Ucuu8kFs",
+        "title": "Repaso de la lección 4: Informes y visualizaciones",
+        "hint": "Después de la lección 4 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-7-Zev9RTtNilU",
+        "afterVideoId": "Zev9RTtNilU",
+        "title": "Repaso de la lección 7: Informes y visualizaciones",
+        "hint": "Después de la lección 7 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-8-BdzX_yrXPyE",
+        "afterVideoId": "BdzX_yrXPyE",
+        "title": "Repaso de la lección 8: Informes y visualizaciones",
+        "hint": "Después de la lección 8 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-9-E4mSBFHStOQ",
+        "afterVideoId": "E4mSBFHStOQ",
+        "title": "Repaso de la lección 9: Informes y visualizaciones",
+        "hint": "Después de la lección 9 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-10-HUZk7b6Rmwc",
+        "afterVideoId": "HUZk7b6Rmwc",
+        "title": "Repaso de la lección 10: Informes y visualizaciones",
+        "hint": "Después de la lección 10 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-11--CDYIO77BcQ",
+        "afterVideoId": "-CDYIO77BcQ",
+        "title": "Repaso de la lección 11: Informes y visualizaciones",
+        "hint": "Después de la lección 11 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-12-r1F4f8xcIKI",
+        "afterVideoId": "r1F4f8xcIKI",
+        "title": "Repaso de la lección 12: Informes y visualizaciones",
+        "hint": "Después de la lección 12 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-13-VFjDfW4n-6M",
+        "afterVideoId": "VFjDfW4n-6M",
+        "title": "Repaso de la lección 13: Informes y visualizaciones",
+        "hint": "Después de la lección 13 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-14-eO23f4ahda8",
+        "afterVideoId": "eO23f4ahda8",
+        "title": "Repaso de la lección 14: Informes y visualizaciones",
+        "hint": "Después de la lección 14 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-15-H05tUYiBJsA",
+        "afterVideoId": "H05tUYiBJsA",
+        "title": "Repaso de la lección 15: Informes y visualizaciones",
+        "hint": "Después de la lección 15 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-16-hB1TG5imZgs",
+        "afterVideoId": "hB1TG5imZgs",
+        "title": "Repaso de la lección 16: Informes y visualizaciones",
+        "hint": "Después de la lección 16 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-17-cSH0ajkGF7s",
+        "afterVideoId": "cSH0ajkGF7s",
+        "title": "Repaso de la lección 17: Informes y visualizaciones",
+        "hint": "Después de la lección 17 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-18-YggtoK8WcsM",
+        "afterVideoId": "YggtoK8WcsM",
+        "title": "Repaso de la lección 18: Informes y visualizaciones",
+        "hint": "Después de la lección 18 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-19-Jky6TQ6qda4",
+        "afterVideoId": "Jky6TQ6qda4",
+        "title": "Repaso de la lección 19: Informes y visualizaciones",
+        "hint": "Después de la lección 19 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-20-0USL6Va7TfE",
+        "afterVideoId": "0USL6Va7TfE",
+        "title": "Repaso de la lección 20: Informes y visualizaciones",
+        "hint": "Después de la lección 20 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-21-546Z_vD_zII",
+        "afterVideoId": "546Z_vD_zII",
+        "title": "Repaso de la lección 21: Informes y visualizaciones",
+        "hint": "Después de la lección 21 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-22-aevKqt6x4_8",
+        "afterVideoId": "aevKqt6x4_8",
+        "title": "Repaso de la lección 22: Informes y visualizaciones",
+        "hint": "Después de la lección 22 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-23-koXWjiRZAQk",
+        "afterVideoId": "koXWjiRZAQk",
+        "title": "Repaso de la lección 23: Informes y visualizaciones",
+        "hint": "Después de la lección 23 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-24-JjxXKIH7J7U",
+        "afterVideoId": "JjxXKIH7J7U",
+        "title": "Repaso de la lección 24: Informes y visualizaciones",
+        "hint": "Después de la lección 24 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-25-yGOGaBP4I0M",
+        "afterVideoId": "yGOGaBP4I0M",
+        "title": "Repaso de la lección 25: Informes y visualizaciones",
+        "hint": "Después de la lección 25 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      },
+      {
+        "id": "power-bi-es-caja-informes-y-visualizaciones-26-qySv5-xbO54",
+        "afterVideoId": "qySv5-xbO54",
+        "title": "Repaso de la lección 26: Informes y visualizaciones",
+        "hint": "Después de la lección 26 de Informes y visualizaciones, ¿cuál es el objetivo principal y qué detalles debes comprobar?",
+        "answer": "Identifica el objetivo, verifica los datos y las configuraciones y valida el resultado esperado.",
+        "details": "Relaciona el procedimiento de esta lección con el problema de análisis. Comprueba el origen y la calidad de los datos, los tipos de campos, los filtros, el contexto de cálculo y las configuraciones. Finalmente, compara el resultado obtenido con el resultado esperado y documenta los ajustes necesarios."
+      }
+    ],
+    "Publicación y uso compartido": [
+      {
+        "id": "sharing-service",
+        "afterVideoId": "fmOYi7hB08E",
+        "title": "Servicio Power BI",
+        "hint": "¿Qué permite hacer el servicio Power BI?",
+        "answer": "Publicar, compartir, colaborar y administrar informes en la nube.",
+        "details": "El servicio organiza contenido en áreas de trabajo y ofrece acceso desde el navegador. Antes de publicar, comprueba los permisos y la actualización."
+      },
+      {
+        "id": "sharing-publish",
+        "afterVideoId": "0q3UhU0A3Ew",
+        "title": "Publicar y compartir",
+        "hint": "¿Qué ocurre al publicar un informe?",
+        "answer": "El informe y el modelo se envían al área de trabajo seleccionada.",
+        "details": "Después de publicar debes comprobar credenciales, actualización y acceso. Compartir un enlace no sustituye los permisos necesarios."
+      },
+      {
+        "id": "sharing-comments",
+        "afterVideoId": "G_E2ZXDvowo",
+        "title": "Comentarios y respuestas",
+        "hint": "¿Para qué sirven los comentarios en el servicio?",
+        "answer": "Para discutir resultados y responder preguntas sobre el contenido.",
+        "details": "Los comentarios ayudan a registrar observaciones sobre un informe. Deben vincularse a datos y decisiones verificables."
+      },
+      {
+        "id": "sharing-links",
+        "afterVideoId": "L5J3gy_cVAU",
+        "title": "Vínculos en informes",
+        "hint": "¿Qué puedes hacer con vínculos en un informe?",
+        "answer": "Navegar a páginas, sitios o contenido relacionado.",
+        "details": "Los vínculos deben ser claros y relevantes. Comprueba que el destino sea válido y que el usuario tenga acceso al contenido."
+      }
+    ],
+    "ChatGPT para Power BI": [
+      {
+        "id": "chatgpt-account",
+        "afterVideoId": "TK6EsyThj9c",
+        "title": "Cuenta de ChatGPT",
+        "hint": "¿Qué necesitas antes de utilizar ChatGPT?",
+        "answer": "Una cuenta y acceso a la interfaz de servicio.",
+        "details": "Crea la cuenta siguiendo los requisitos del proveedor y protege tus credenciales. No compartas datos sensibles en una conversación."
+      },
+      {
+        "id": "chatgpt-prompts",
+        "afterVideoId": "UXTzGhblbbI",
+        "title": "Preguntas eficaces",
+        "hint": "¿Qué hace más útil una pregunta a ChatGPT?",
+        "answer": "Incluir contexto, objetivo, restricciones y formato esperado.",
+        "details": "Una petición clara indica qué información tienes, qué resultado buscas y qué límites debe respetar la respuesta."
+      },
+      {
+        "id": "chatgpt-dax",
+        "afterVideoId": "4v_gGOoPqWk",
+        "title": "Generar DAX",
+        "hint": "¿Qué debes hacer con una función DAX generada por ChatGPT?",
+        "answer": "Revisarla, probarla y comprobarla con datos reales.",
+        "details": "La respuesta puede contener errores o asumir un modelo distinto. Valida sintaxis, contexto de filtro y resultado antes de usarla."
+      },
+      {
+        "id": "chatgpt-review",
+        "afterVideoId": "4v_gGOoPqWk",
+        "title": "Revisión crítica",
+        "hint": "¿Por qué no debes aceptar una solución de IA sin comprobarla?",
+        "answer": "Porque puede inventar detalles o no ajustarse al modelo.",
+        "details": "Contrasta la solución con la documentación, prueba casos conocidos y revisa su efecto sobre filtros y relaciones."
+      }
+    ]
+  }
+}

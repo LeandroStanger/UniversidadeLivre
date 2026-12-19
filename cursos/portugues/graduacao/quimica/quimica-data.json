@@ -1477,5 +1477,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "quimica-cards.json",
+  "articlesFile": "quimica-articles.json",
   "bio": "Química é uma formação em licenciatura estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Curso de Licenciatura em Química com formação sólida em fundamentos químicos, pedagógicos e práticos, preparando para o ensino de Química na Educação Básica."
 }

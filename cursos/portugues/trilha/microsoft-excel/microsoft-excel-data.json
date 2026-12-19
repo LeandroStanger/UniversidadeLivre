@@ -2,6 +2,8 @@
   "name": "Microsoft Excel",
   "type": "Trilha",
   "icon": "fa-file-excel",
+  "memoryCardsFile": "microsoft-excel-cards.json",
+  "articlesFile": "microsoft-excel-articles.json",
   "description": "Trilha em português para aprender Microsoft Excel do nível básico ao avançado.",
   "stages": [
     {
@@ -62,7 +64,7 @@
       "name": "1ª Etapa · Microsoft Excel: Nível Básico",
       "disciplines": [
         {
-          "name": "Microsoft Excel: Nível Básico",
+          "name": "Microsoft Excel Básico · Interfaces e células",
           "videoIds": [
             "P5jSYfu9uyg",
             "9e4nPtgoYoI",
@@ -107,7 +109,13 @@
             "uHS_wJ33L8g",
             "FgWaTU6WPkM",
             "keJLN8P-F_A",
-            "Ew8n9PNu7rQ",
+            "Ew8n9PNu7rQ"
+          ],
+          "bio": "Nesta disciplina, você aprende a reconhecer a interface do Microsoft Excel, localizar guias e comandos, navegar em planilhas, selecionar células e intervalos e trabalhar com linhas, colunas e abas. A prática inclui digitar dados, usar a Caixa de Nome, congelar painéis, preencher séries e salvar versões organizadas da pasta. O objetivo é dominar os elementos fundamentais para inserir, localizar e revisar informações sem alterar o conteúdo por engano."
+        },
+        {
+          "name": "Microsoft Excel Básico · Formatação",
+          "videoIds": [
             "zWYwg4hvLFE",
             "ghfGVVVXrG4",
             "Eb699OUg4Kk",
@@ -151,7 +159,13 @@
             "HujvzrwNMHQ",
             "sDOqlt-mvis",
             "oNXTu8y3MAk",
-            "9Vs9bysUi_4",
+            "9Vs9bysUi_4"
+          ],
+          "bio": "Nesta disciplina, você desenvolve uma apresentação clara e consistente de dados no Microsoft Excel. Os temas incluem formatos numérico, monetário e percentual, datas, alinhamento, fontes, cores, bordas, largura de linhas e colunas, estilos e formatação condicional. A prática usa tabelas e relatórios para destacar valores importantes, preservar legibilidade e comunicar conclusões sem alterar os dados armazenados."
+        },
+        {
+          "name": "Microsoft Excel Básico · Fórmulas básicas",
+          "videoIds": [
             "iOwWIeoOqzc",
             "8LBU7XNfd8U",
             "10wtkBp6stY",
@@ -196,7 +210,7 @@
             "RaePQyYDtcI",
             "-35eCp8_1mY"
           ],
-          "bio": "Aprenda os fundamentos do Microsoft Excel em português com a seleção de videoaulas desta etapa."
+          "bio": "Nesta disciplina, você aprende a construir fórmulas básicas com operadores, referências relativas e absolutas, parênteses e precedência matemática. A prática aborda soma, média, contagem, máximo, mínimo, condições simples, concatenação e identificação de erros comuns. O objetivo é criar cálculos confiáveis, copiáveis e fáceis de revisar em planilhas do dia a dia."
         }
       ]
     },
@@ -204,7 +218,7 @@
       "name": "2ª Etapa · Microsoft Excel: Nível Intermediário",
       "disciplines": [
         {
-          "name": "Microsoft Excel: Nível Intermediário",
+          "name": "Microsoft Excel Intermediário · Funções",
           "videoIds": [
             "IFTJbEVYnO8",
             "Nn68Ga6MhX8",
@@ -304,7 +318,13 @@
             "dKSiHRGVvYg",
             "_tTsu3FB-Gg",
             "Fwkzjm-9YHU",
-            "0vv-O9DBDns",
+            "0vv-O9DBDns"
+          ],
+          "bio": "Nesta disciplina, você aplica funções intermediárias para localizar, filtrar, resumir e transformar informações no Microsoft Excel. Os conteúdos incluem PROCV e PROCX, ÍNDICE, CORRESP, SEERRO, SOMASE e SOMASES, CONT.SE e CONT.SES, funções de texto, data e lógica. A prática desenvolve a capacidade de combinar funções em soluções legíveis e verificar os resultados em cenários reais."
+        },
+        {
+          "name": "Microsoft Excel Intermediário · Tabelas e filtros",
+          "videoIds": [
             "p1fsUtIi5e4",
             "xchBU5wPxOk",
             "IfTDHu58Vr0",
@@ -402,7 +422,13 @@
             "xgSGRtOS-X0",
             "0nuw2jaSVvo",
             "5kvEAH2VD1I",
-            "DS93EQFGWCs",
+            "DS93EQFGWCs"
+          ],
+          "bio": "Nesta disciplina, você organiza conjuntos de dados como tabelas estruturadas e aprende a ordenar, filtrar, validar, separar, agrupar e remover duplicidades. Os estudos também incluem tabelas dinâmicas, segmentações de dados, linhas do tempo e atualização de relatórios. Ao concluir a disciplina, você deverá ser capaz de preparar dados consistentes e explorar rapidamente diferentes visões de uma mesma base."
+        },
+        {
+          "name": "Microsoft Excel Intermediário · Gráficos",
+          "videoIds": [
             "TJ1pjq4vSAg",
             "gxagHHA4U4g",
             "X3kJKbCNeXc",
@@ -502,7 +528,7 @@
             "yiWowJboqPk",
             "HRwWG7UBDXA"
           ],
-          "bio": "Avance no uso do Microsoft Excel com as aulas intermediárias selecionadas para esta etapa."
+          "bio": "Nesta disciplina, você transforma dados em gráficos adequados para comparar categorias, acompanhar tendências e comunicar proporções. Os temas incluem gráficos de colunas, barras, linhas, áreas, pizza e dispersão, além de eixos, títulos, legendas, rótulos, gráficos dinâmicos e minigráficos. A prática enfatiza escolhas visuais honestas, leitura rápida e atualização dos gráficos conforme os dados mudam."
         }
       ]
     },
@@ -510,7 +536,7 @@
       "name": "3ª Etapa · Microsoft Excel: Nível Avançado",
       "disciplines": [
         {
-          "name": "Microsoft Excel: Nível Avançado",
+          "name": "Microsoft Excel Avançado · Tabelas dinâmicas",
           "videoIds": [
             "DgDWchaS34w",
             "ssFwTCbKMVc",
@@ -570,7 +596,13 @@
             "D0HOS9OYlJA",
             "iHJd4-NqM74",
             "3dw6b9DC2yc",
-            "7YPl1CRCQDY",
+            "7YPl1CRCQDY"
+          ],
+          "bio": "Nesta disciplina, você cria e configura tabelas dinâmicas para resumir grandes volumes de dados por categorias, períodos e indicadores. Os estudos abrangem campos de linha, coluna e valor, filtros, percentuais, agrupamentos, campos calculados, atualização e formatação. O foco é interpretar resultados corretamente e construir relatórios dinâmicos que possam ser usados por diferentes públicos."
+        },
+        {
+          "name": "Microsoft Excel Avançado · Power Query",
+          "videoIds": [
             "ILnCoofw-7s",
             "IJLKkr4M9ko",
             "Mfsznm1xdk8",
@@ -629,7 +661,13 @@
             "16LavpGaiLg",
             "5RU2Vl_d5fY",
             "gUHTgAHPdBo",
-            "UNcyWXPzV_w",
+            "UNcyWXPzV_w"
+          ],
+          "bio": "Nesta disciplina, você aprende a importar e preparar dados com o Power Query. A prática inclui conexão a fontes, alteração de tipos, promoção de cabeçalhos, remoção de colunas, filtros, preenchimento, divisão e mesclagem de dados, anexação de consultas, agrupamentos e atualização. O objetivo é automatizar uma sequência de limpeza que possa ser executada novamente quando a origem receber novos dados."
+        },
+        {
+          "name": "Microsoft Excel Avançado · Power Pivot e DAX",
+          "videoIds": [
             "9Kz_lJ4PRTI",
             "diCm8W1XssM",
             "mXidYwc01Go",
@@ -690,7 +728,7 @@
             "ApqCJhauGYQ",
             "ub_J7-5_168"
           ],
-          "bio": "Aprofunde seus conhecimentos em recursos avançados do Microsoft Excel com as aulas desta etapa."
+          "bio": "Nesta disciplina, você utiliza o Power Pivot e DAX para construir modelos relacionais e medidas analíticas avançadas no Microsoft Excel. Os temas incluem tabelas relacionadas, cardinalidade, contexto de linha e filtro, CALCULATE, ALL, FILTER, SUMX, DIVIDE e inteligência de tempo. A disciplina também apresenta VBA como opção de automação e prepara o estudante para criar soluções escaláveis, analisar indicadores e escrever processos personalizados."
         }
       ]
     }

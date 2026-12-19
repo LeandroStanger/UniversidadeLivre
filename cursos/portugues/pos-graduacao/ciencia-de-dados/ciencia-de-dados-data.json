@@ -163,5 +163,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "ciencia-de-dados-cards.json",
+  "articlesFile": "ciencia-de-dados-articles.json",
   "bio": "Ciência de Dados é uma formação em pós-graduação estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Pós-graduação focada em análise de dados, estatística aplicada, limpeza de dados, exploração e reprodução de pesquisas com foco em ciência de dados."
 }

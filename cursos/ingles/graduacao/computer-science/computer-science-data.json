@@ -1421,5 +1421,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "computer-science-cards.json",
+  "articlesFile": "computer-science-articles.json",
   "bio": "Computer Science é uma formação em bacharelado estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Computer Science is the study of computation, algorithms, software systems, and the theoretical foundations of information. This program covers programming, mathematics, operating systems, networking, cybersecurity, data science, and modern computing technologies."
 }

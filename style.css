@@ -468,7 +468,7 @@ a:hover {
 .stats > #profileBtn::before,
 .app-actions > #profileBtn::before,
 .profile-header-dropdown > #profileBtn::before {
-    content: "v.8.3.3-Vega";
+    content: "v.8.4.0-Vega";
     position: absolute;
     left: 50%;
     bottom: calc(100% + 0.35rem);
@@ -1861,6 +1861,88 @@ a:hover {
     background: var(--bg-secondary);
 }
 
+.external-lesson-container.article-lesson-container {
+    align-items: stretch;
+    justify-content: stretch;
+    overflow: hidden;
+    padding: 0;
+    text-align: left;
+}
+
+.article-reader {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: clamp(1rem, 3vw, 2rem);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.article-reader-header {
+    margin-bottom: 1rem;
+}
+
+.article-reader-label,
+.article-reader-time {
+    color: var(--accent-teal);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.article-reader-header h2 {
+    margin: 0.4rem 0;
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+}
+
+.article-reader-time {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.article-reader-related {
+    margin: 0.5rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.article-reader-summary {
+    padding: 0.9rem 1rem;
+    border-left: 3px solid var(--accent-teal);
+    background: var(--bg-tertiary);
+    line-height: 1.55;
+}
+
+.article-reader-section h3 {
+    margin: 1rem 0 0.35rem;
+    font-size: 1rem;
+}
+
+.article-reader-section p,
+.article-reader-footer p {
+    margin: 0.35rem 0;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+.article-reader-footer {
+    margin-top: 1rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border);
+}
+
+.article-reader-footer a {
+    color: var(--accent-blue);
+    overflow-wrap: anywhere;
+}
+
+.article-reader-footer .external-btn {
+    display: block;
+    width: fit-content;
+    margin: 0.7rem 0 0 auto;
+}
+
 .external-lesson-card {
     background: var(--bg-tertiary);
     border-radius: var(--card-radius);
@@ -2691,6 +2773,161 @@ a:hover {
 .practice-category-select:focus-visible {
     outline: 2px solid var(--accent-blue);
     outline-offset: 2px;
+}
+
+.lesson-memory-card-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: grid;
+    overflow: auto;
+    padding: clamp(0.65rem, 3vw, 1.5rem);
+    background: var(--bg-secondary);
+}
+
+.lesson-memory-card-overlay[hidden] {
+    display: none;
+}
+
+.lesson-memory-card {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 0.65rem;
+    min-width: 0;
+    min-height: 100%;
+    color: var(--text-primary);
+}
+
+.lesson-memory-card-heading > span {
+    color: var(--accent-teal);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.lesson-memory-card-heading h2 {
+    margin: 0.2rem 0;
+    color: var(--text-primary);
+    font-size: clamp(0.95rem, 2.8vw, 1.2rem);
+}
+
+.lesson-memory-card-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+}
+
+.lesson-memory-card-flip {
+    width: 100%;
+    min-height: 5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.85rem;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.lesson-memory-card-flip:focus-visible,
+.lesson-memory-card-next:focus-visible {
+    outline: 3px solid var(--accent-blue);
+    outline-offset: 4px;
+}
+
+.lesson-memory-card-inner {
+    position: relative;
+    display: grid;
+    min-height: 5rem;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 450ms ease;
+}
+
+.lesson-memory-card-flip.is-flipped .lesson-memory-card-inner {
+    transform: rotateY(180deg);
+}
+
+.lesson-memory-card-face {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 5rem;
+    padding: clamp(0.65rem, 2vw, 1rem);
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    background: var(--bg-tertiary);
+    backface-visibility: hidden;
+}
+
+.lesson-memory-card-front {
+    background: linear-gradient(135deg, var(--bg-tertiary), color-mix(in srgb, var(--accent-blue) 14%, var(--bg-tertiary)));
+}
+
+.lesson-memory-card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, var(--bg-tertiary), color-mix(in srgb, var(--accent-teal) 14%, var(--bg-tertiary)));
+}
+
+.lesson-memory-card-label {
+    color: var(--accent-teal);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.lesson-memory-card-face strong {
+    font-size: clamp(0.76rem, 2.4vw, 0.95rem);
+    line-height: 1.4;
+}
+
+.lesson-memory-card-details {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: clamp(0.68rem, 2vw, 0.82rem);
+    line-height: 1.35;
+}
+
+.lesson-memory-card-action {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.68rem;
+}
+
+.lesson-memory-card-next {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.8rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: var(--accent-teal);
+    color: var(--bg-primary);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 150ms ease, transform 150ms ease;
+}
+
+.lesson-memory-card-next:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lesson-memory-card-inner,
+    .lesson-memory-card-next {
+        transition: none;
+    }
 }
 
 .practice-intro {
@@ -5602,6 +5839,10 @@ a:hover {
     .external-btn {
         width: 100%;
         justify-content: center;
+    }
+
+    .article-reader-footer .external-btn {
+        width: fit-content;
     }
 
     .final-modal-content {

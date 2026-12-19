@@ -1195,5 +1195,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "engenharia-producao-cards.json",
+  "articlesFile": "engenharia-producao-articles.json",
   "bio": "Engenharia de Produção é uma formação em bacharelado estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Curso de Engenharia de Produção com formação abrangente em gestão de operações, otimização de processos, logística, qualidade, planejamento estratégico, economia, finanças e sustentabilidade. Desenvolve competências para liderar e otimizar sistemas produtivos em organizações de diversos setores."
 }

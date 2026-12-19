@@ -353,5 +353,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "computacao-grafica-cards.json",
+  "articlesFile": "computacao-grafica-articles.json",
   "bio": "Computação Gráfica é uma formação em pós-graduação estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Pós-graduação em Computação Gráfica: fundamentos e técnicas avançadas de renderização, modelagem, visualização, pipeline gráfico, GPU, OpenGL, shaders e ray tracing. Curso prático com integração a plataformas externas."
 }

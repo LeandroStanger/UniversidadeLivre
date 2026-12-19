@@ -1409,5 +1409,7 @@
         }
       ]
     }
-  ]
+  ],
+  "memoryCardsFile": "ciencias-de-la-computacion-cards.json",
+  "articlesFile": "ciencias-de-la-computacion-articles.json"
 }

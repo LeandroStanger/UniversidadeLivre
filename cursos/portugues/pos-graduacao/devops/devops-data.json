@@ -463,5 +463,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "devops-cards.json",
+  "articlesFile": "devops-articles.json",
   "bio": "DevOps é uma formação em pós-graduação estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Pós-graduação focada em práticas modernas de DevOps, automação, integração contínua, entrega contínua, infraestrutura como código e computação em nuvem."
 }

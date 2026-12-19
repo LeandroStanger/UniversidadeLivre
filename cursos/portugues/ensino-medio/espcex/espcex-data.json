@@ -2442,5 +2442,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "espcex-cards.json",
+  "articlesFile": "espcex-articles.json",
   "bio": "EsPCEx é uma formação em ensino médio estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Preparação completa para o concurso da Escola Preparatória de Cadetes do Exército (EsPCEx). Videoaulas organizadas por disciplinas cobradas no exame: Matemática, Português, Física, Química, História, Geografia, Inglês e Redação."
 }

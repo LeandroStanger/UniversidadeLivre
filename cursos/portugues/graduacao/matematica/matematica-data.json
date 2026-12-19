@@ -946,5 +946,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "matematica-cards.json",
+  "articlesFile": "matematica-articles.json",
   "bio": "Matemática é uma formação em bacharelado estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Este curso de Graduação em Matemática tem como objetivo desenvolver o raciocínio lógico, analítico e matemático, preparando o estudante para aplicações científicas, tecnológicas e acadêmicas."
 }

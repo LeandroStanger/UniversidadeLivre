@@ -1754,5 +1754,7 @@
       ]
     }
   ],
+  "memoryCardsFile": "enem-cards.json",
+  "articlesFile": "enem-articles.json",
   "bio": "ENEM é uma formação em ensino médio estruturada para desenvolver competência teórica, prática e profissional ao longo do percurso acadêmico. Preparação completa para o Exame Nacional do Ensino Médio, com videoaulas organizadas por áreas de conhecimento: Linguagens, Ciências Humanas, Redação, Ciências da Natureza e Matemática."
 }
