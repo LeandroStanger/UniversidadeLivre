@@ -6,8 +6,6 @@ emoji: 📚
 colorFrom: green
 colorTo: blue
 ---
-
-Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
 [![Header](https://github.com/LeandroStanger/UniversidadeLivre/blob/main/base/logo-da-universidade-livre.png)](https://universidadelivre.freedev.app)
 
 <div align="center">   
