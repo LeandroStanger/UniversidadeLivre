@@ -159,6 +159,9 @@ app.whenReady().then(async () => {
         const typingProgressEndpoint = app.isPackaged
             ? path.join(process.resourcesPath, 'api', 'typing-progress.php')
             : path.join(app.getAppPath(), 'api', 'typing-progress.php');
+        const checkUpdateEndpoint = app.isPackaged
+            ? path.join(process.resourcesPath, 'api', 'check-update.php')
+            : path.join(app.getAppPath(), 'api', 'check-update.php');
         const offlineDirectory = path.join(app.getPath('documents'), 'Universidade Livre');
         const legacyOfflineDirectory = path.join(app.getPath('userData'), 'offline-videos');
         await fs.mkdir(offlineDirectory, { recursive: true });
@@ -168,7 +171,8 @@ app.whenReady().then(async () => {
             phpExecutable,
             phpEndpoint,
             typingProgressEndpoint,
-            legacyOfflineDirectory
+            legacyOfflineDirectory,
+            checkUpdateEndpoint
         );
         staticServer = result.server;
         applicationOrigin = result.url;

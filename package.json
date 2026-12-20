@@ -1,6 +1,6 @@
 {
   "name": "universidade-livre-desktop",
-  "version": "1.7.3",
+  "version": "1.8.0",
   "private": true,
   "description": "Aplicativo desktop multiplataforma da Universidade Livre",
   "author": "Leandro Stanger",
@@ -40,6 +40,9 @@
       "comunidade/**/*",
       "cursos/**/*",
       "notas/**/*",
+      "LICENSE",
+      "LICENSE.pt-br.txt",
+      "LICENSE.es.txt",
       "desktop/main.cjs",
       "desktop/preload.cjs",
       "desktop/offline-downloads.cjs",
@@ -56,6 +59,10 @@
       {
         "from": "api/typing-progress.php",
         "to": "api/typing-progress.php"
+      },
+      {
+        "from": "api/check-update.php",
+        "to": "api/check-update.php"
       },
       {
         "from": "desktop/bin/php/${os}-${arch}",

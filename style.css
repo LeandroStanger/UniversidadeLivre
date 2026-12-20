@@ -465,29 +465,6 @@ a:hover {
     color: #fff;
 }
 
-.stats > #profileBtn::before,
-.app-actions > #profileBtn::before,
-.profile-header-dropdown > #profileBtn::before {
-    content: "v.8.4.5-Vega";
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% + 0.35rem);
-    z-index: 2;
-    transform: translateX(-50%);
-    width: max-content;
-    padding: 0.12rem 0.42rem;
-    border: 1px solid color-mix(in srgb, var(--accent-purple) 58%, var(--border));
-    border-radius: 999px;
-    background: var(--bg-card);
-    color: var(--text-primary);
-    box-shadow: 0 3px 10px rgb(15 23 42 / 18%);
-    font-size: 0.58rem;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: 0.01em;
-    pointer-events: none;
-}
-
 /* Os controles de navegação formam uma grade contínua, sem espaços entre os botões. */
 .stats > .library-dropdown,
 .stats > .header-dropdown,

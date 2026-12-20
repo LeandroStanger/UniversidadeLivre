@@ -26,6 +26,9 @@ modules:
       - install -Dm644 source/index.html /app/main/app/index.html
       - install -Dm644 source/style.css /app/main/app/style.css
       - install -Dm644 source/script.js /app/main/app/script.js
+      - install -Dm644 source/LICENSE /app/main/app/LICENSE
+      - install -Dm644 source/LICENSE.pt-br.txt /app/main/app/LICENSE.pt-br.txt
+      - install -Dm644 source/LICENSE.es.txt /app/main/app/LICENSE.es.txt
       - install -Dm644 source/package.json /app/main/app/package.json
       - install -Dm644 desktop-main.cjs /app/main/app/desktop/main.cjs
       - install -Dm644 desktop-static-server.cjs /app/main/app/desktop/static-server.cjs
@@ -36,6 +39,7 @@ modules:
       - install -Dm644 auditorio.js /app/main/app/auditorio/auditorio.js
       - install -Dm644 youtube-description.php /app/main/resources/api/youtube-description.php
       - install -Dm644 typing-progress.php /app/main/resources/api/typing-progress.php
+      - install -Dm644 check-update.php /app/main/resources/api/check-update.php
       - install -Dm755 php/php /app/main/resources/php/php
       - cp -a php/licenses /app/main/resources/php/
       - install -Dm755 run.sh /app/bin/universidade-livre
@@ -74,6 +78,9 @@ modules:
       - type: file
         path: ../../api/typing-progress.php
         dest-filename: typing-progress.php
+      - type: file
+        path: ../../api/check-update.php
+        dest-filename: check-update.php
       - type: file
         path: ../../auditorio/auditorio.js
         dest-filename: auditorio.js

@@ -1,0 +1,53 @@
+{
+  "version": "8.5.0-Vega",
+  "desktopVersion": "1.8.0",
+  "desktopReleaseDate": "2026-12-20",
+  "about": [
+    "A Universidade Livre é um projeto educacional aberto e gratuito, criado para levar cursos de graduação, pós-graduação e outros conteúdos de estudo a qualquer pessoa com acesso à internet.",
+    "O projeto reúne disciplinas organizadas em trilhas de aprendizagem, aulas, bibliografia, práticas, biblioteca, comunidade e ferramentas de acompanhamento de progresso. Todo o conteúdo busca incentivar uma educação acessível, colaborativa e independente.",
+    "A Universidade Livre é mantida como um projeto comunitário e aberto a contribuições. Alunos e voluntários podem participar, sugerir melhorias e ajudar a ampliar os cursos e recursos disponíveis."
+  ],
+  "aboutByLanguage": {
+    "pt-br": [
+      "A Universidade Livre é um projeto educacional aberto e gratuito, criado para levar cursos de graduação, pós-graduação e outros conteúdos de estudo a qualquer pessoa com acesso à internet.",
+      "O projeto reúne disciplinas organizadas em trilhas de aprendizagem, aulas, bibliografia, práticas, biblioteca, comunidade e ferramentas de acompanhamento de progresso. Todo o conteúdo busca incentivar uma educação acessível, colaborativa e independente.",
+      "A Universidade Livre é mantida como um projeto comunitário e aberto a contribuições. Alunos e voluntários podem participar, sugerir melhorias e ajudar a ampliar os cursos e recursos disponíveis."
+    ],
+    "en": [
+      "Open University is an open and free educational project created to bring undergraduate, graduate, and other learning materials to anyone with internet access.",
+      "The project brings together learning tracks, lessons, bibliographies, practice activities, a library, a community, and progress tracking tools. All content encourages accessible, collaborative, and independent education.",
+      "Open University is maintained as a community-driven, open project. Students and volunteers may participate, suggest improvements, and help expand the available courses and resources."
+    ],
+    "es": [
+      "La Universidad Libre es un proyecto educativo abierto y gratuito creado para llevar cursos de grado, posgrado y otros contenidos de estudio a cualquier persona con acceso a Internet.",
+      "El proyecto reúne disciplinas organizadas en rutas de aprendizaje, clases, bibliografía, prácticas, biblioteca, comunidad y herramientas de seguimiento del progreso. Todo el contenido busca fomentar una educación accesible, colaborativa e independiente.",
+      "La Universidad Libre se mantiene como un proyecto comunitario y abierto a contribuciones. Los estudiantes y voluntarios pueden participar, proponer mejoras y ayudar a ampliar los cursos y recursos disponibles."
+    ]
+  },
+  "license": {
+    "name": "GNU General Public License v3.0",
+    "shortName": "GPL-3.0",
+    "description": "Este projeto é distribuído sob a GNU General Public License versão 3.0. O programa é fornecido sem garantias; os usuários podem usar, estudar, compartilhar e modificar o software, desde que os trabalhos derivados sejam distribuídos sob os mesmos termos.",
+    "url": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "licenseByLanguage": {
+    "pt-br": {
+      "name": "Licença Pública Geral GNU v3.0",
+      "description": "Este projeto é distribuído sob a Licença Pública Geral GNU versão 3.0. O programa é fornecido sem garantias; os usuários podem executar, estudar, compartilhar e modificar o software, desde que os trabalhos derivados sejam distribuídos sob os mesmos termos.",
+      "file": "LICENSE.pt-br.txt",
+      "url": "http://licencas.gitlab.io/gpl-3.0.pt-br.html"
+    },
+    "en": {
+      "name": "GNU General Public License v3.0",
+      "description": "This project is distributed under the GNU General Public License version 3.0. The program is provided without warranty; users may run, study, share, and modify the software, provided that derivative works are distributed under the same terms.",
+      "file": "LICENSE",
+      "url": "https://www.gnu.org/licenses/gpl-3.0.html"
+    },
+    "es": {
+      "name": "Licencia Pública General GNU v3.0",
+      "description": "Este proyecto se distribuye bajo la Licencia Pública General GNU versión 3.0. El programa se proporciona sin garantías; los usuarios pueden ejecutar, estudiar, compartir y modificar el software, siempre que las obras derivadas se distribuyan bajo los mismos términos.",
+      "file": "LICENSE.es.txt",
+      "url": "https://www.gnu.org/licenses/gpl-3.0.html"
+    }
+  }
+}

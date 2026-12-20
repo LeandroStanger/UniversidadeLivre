@@ -17,6 +17,9 @@ test('serves organized offline media and existing flat downloads', async t => {
     await fs.mkdir(legacyDirectory, { recursive: true });
     await fs.writeFile(path.join(organizedDirectory, `${hash}.mp4`), 'organized video');
     await fs.writeFile(path.join(legacyDirectory, `${hash}.webm`), 'legacy video');
+    await fs.writeFile(path.join(root, 'LICENSE'), 'GNU GPL 3.0 license');
+    await fs.writeFile(path.join(root, 'LICENSE.pt-br.txt'), 'Licenca GPL 3.0');
+    await fs.writeFile(path.join(root, 'LICENSE.es.txt'), 'Licencia GPL 3.0');
 
     const { server, url } = await startStaticServer(root, offlineDirectory, null, null, null, legacyDirectory);
     t.after(async () => {
@@ -37,6 +40,19 @@ test('serves organized offline media and existing flat downloads', async t => {
 
     const traversalResponse = await fetch(`${url}/offline-media/..%2F${hash}.mp4`);
     assert.equal(traversalResponse.status, 404);
+
+    const licenseResponse = await fetch(`${url}/LICENSE`);
+    assert.equal(licenseResponse.status, 200);
+    assert.equal(licenseResponse.headers.get('content-type'), 'text/plain; charset=utf-8');
+    assert.equal(await licenseResponse.text(), 'GNU GPL 3.0 license');
+
+    const portugueseLicenseResponse = await fetch(`${url}/LICENSE.pt-br.txt`);
+    assert.equal(portugueseLicenseResponse.status, 200);
+    assert.equal(await portugueseLicenseResponse.text(), 'Licenca GPL 3.0');
+
+    const spanishLicenseResponse = await fetch(`${url}/LICENSE.es.txt`);
+    assert.equal(spanishLicenseResponse.status, 200);
+    assert.equal(await spanishLicenseResponse.text(), 'Licencia GPL 3.0');
 });
 
 test('executes bundled PHP endpoints and keeps other PHP files private', async t => {

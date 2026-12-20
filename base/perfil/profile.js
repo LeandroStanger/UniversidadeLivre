@@ -4390,12 +4390,184 @@
         });
     }
 
+    function formatReleaseDate(value) {
+        if (!value) return '';
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return value;
+        return new Intl.DateTimeFormat(document.documentElement.lang === 'pt-br'
+            ? 'pt-BR'
+            : document.documentElement.lang || undefined, {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+        }).format(date);
+    }
+
+    function initAboutModal() {
+        const button = document.getElementById('aboutBtn');
+        const modal = document.getElementById('aboutModal');
+        const closeButton = document.getElementById('closeAboutModal');
+        const versionElement = document.getElementById('aboutVersion');
+        const headerVersionElement = document.getElementById('headerVersion');
+        const updateSection = document.getElementById('aboutUpdateSection');
+        const updateStatus = document.getElementById('aboutUpdateStatus');
+        const updateButton = document.getElementById('aboutUpdateButton');
+        if (!button || !modal || !closeButton || button.dataset.aboutBound === 'true') return;
+
+        button.dataset.aboutBound = 'true';
+        let previousFocus = null;
+        const translate = (key, fallback) => typeof window.t === 'function'
+            ? window.t(key)
+            : fallback;
+
+        const loadLocalizedAbout = async () => {
+            try {
+                const response = await fetch('base/project-info.json');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const projectInfo = await response.json();
+                const language = window.getCurrentLanguage?.() || 'pt-br';
+                const localizedAbout = projectInfo.aboutByLanguage?.[language] || projectInfo.about || [];
+                const localizedLicense = projectInfo.licenseByLanguage?.[language] || projectInfo.license;
+                const versionPrefix = translate('about_version_prefix', language === 'en'
+                    ? 'Version'
+                    : language === 'es'
+                        ? 'Versión'
+                        : 'Versão');
+
+                if (typeof projectInfo.version === 'string') {
+                    if (versionElement) versionElement.textContent = `${versionPrefix} ${projectInfo.version}`;
+                    if (headerVersionElement) headerVersionElement.textContent = `${versionPrefix} ${projectInfo.version}`;
+                }
+
+                const aboutText = document.getElementById('aboutText');
+                if (aboutText && Array.isArray(localizedAbout)) {
+                    aboutText.replaceChildren(...localizedAbout.map(text => {
+                        const paragraph = document.createElement('p');
+                        paragraph.textContent = text;
+                        return paragraph;
+                    }));
+                }
+
+                const licenseName = document.getElementById('aboutLicenseName');
+                const licenseDescription = document.getElementById('aboutLicenseDescription');
+                const licenseLink = document.getElementById('aboutLicenseLink');
+                if (licenseName) licenseName.textContent = localizedLicense?.name || localizedLicense?.shortName || '';
+                if (licenseDescription) licenseDescription.textContent = localizedLicense?.description || '';
+                if (licenseLink) {
+                    if (localizedLicense?.url) licenseLink.href = localizedLicense.url;
+                    licenseLink.textContent = translate('about_license_full_link', 'Read the complete license text');
+                }
+
+                const licenseText = document.getElementById('aboutLicenseText');
+                if (licenseText) {
+                    licenseText.textContent = translate('about_license_loading', 'Loading the complete license text...');
+                    const licenseResponse = await fetch(localizedLicense?.file || 'LICENSE');
+                    if (!licenseResponse.ok) throw new Error(`HTTP ${licenseResponse.status}`);
+                    licenseText.textContent = await licenseResponse.text();
+                }
+            } catch (error) {
+                const licenseText = document.getElementById('aboutLicenseText');
+                if (licenseText) licenseText.textContent = translate('about_license_error', 'The complete license file could not be loaded.');
+                console.warn('[About] Falha ao carregar conteúdo localizado', error);
+            }
+        };
+
+        loadLocalizedAbout();
+        window.addEventListener('languageChanged', loadLocalizedAbout);
+
+        if (window.universidadeLivreDesktop && updateSection) {
+            updateSection.hidden = false;
+            if (updateStatus) updateStatus.textContent = translate('about_update_checking', 'Checking for updates...');
+            if (updateButton) updateButton.innerHTML = `<i class="fas fa-download" aria-hidden="true"></i> ${translate('about_update_download', 'Download and install new version')}`;
+            fetch('base/project-info.json')
+                .then(response => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
+                .then(projectInfo => {
+                    const params = new URLSearchParams({
+                        current: projectInfo.desktopVersion || projectInfo.version || '',
+                        date: projectInfo.desktopReleaseDate || ''
+                    });
+                    return fetch(`/api/check-update.php?${params.toString()}`);
+                })
+                .then(response => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
+                .then(update => {
+                    if (updateStatus) {
+                        updateStatus.textContent = update.hasUpdate
+                            ? `${translate('about_update_available', 'New version available:')} ${update.latestVersion}`
+                            : update.latestPublishedAt
+                                ? `${translate('about_update_latest', 'You are using the latest version')} (${formatReleaseDate(update.latestPublishedAt)}).`
+                                : `${translate('about_update_latest', 'You are using the latest version')}.`;
+                    }
+                    if (!update.hasUpdate || !updateButton) return;
+
+                    const userAgent = navigator.userAgent.toLowerCase();
+                    const platformPattern = userAgent.includes('windows')
+                        ? /\.(exe|msi)$/i
+                        : userAgent.includes('mac')
+                            ? /\.(dmg|pkg)$/i
+                            : /\.(appimage|deb|rpm|pacman)$/i;
+                    const platformAsset = (update.assets || []).find(asset =>
+                        platformPattern.test(asset.name || '') && asset.downloadUrl
+                    );
+                    const downloadUrl = platformAsset?.downloadUrl || update.releaseUrl;
+                    updateButton.hidden = false;
+                    updateButton.onclick = () => window.open(downloadUrl, '_blank', 'noopener,noreferrer');
+                })
+                .catch(error => {
+                    if (updateStatus) updateStatus.textContent = translate('about_update_error', 'Updates could not be checked right now.');
+                    console.warn('[About] Falha ao verificar atualização', error);
+                });
+        }
+
+        modal.querySelectorAll('.about-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const panelId = tab.dataset.aboutTab;
+                modal.querySelectorAll('.about-tab').forEach(candidate => {
+                    const active = candidate === tab;
+                    candidate.classList.toggle('active', active);
+                    candidate.setAttribute('aria-selected', String(active));
+                });
+                modal.querySelectorAll('.about-tab-panel').forEach(panel => {
+                    const active = panel.id === panelId;
+                    panel.hidden = !active;
+                    panel.classList.toggle('active', active);
+                });
+            });
+        });
+
+        const openModal = () => {
+            previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : button;
+            modal.hidden = false;
+            modal.classList.add('show');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            closeButton.focus();
+        };
+
+        const closeModal = () => {
+            modal.classList.remove('show');
+            modal.setAttribute('aria-hidden', 'true');
+            modal.hidden = true;
+            document.body.style.overflow = '';
+            (previousFocus || button).focus();
+        };
+
+        button.addEventListener('click', openModal);
+        closeButton.addEventListener('click', closeModal);
+        modal.addEventListener('click', event => {
+            if (event.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && modal.classList.contains('show')) closeModal();
+        });
+    }
+
     async function initProfileSystem() {
         if (_initialized) {
             console.log('[Profile] Sistema já inicializado.');
             return;
         }
         _initialized = true;
+        initAboutModal();
 
         console.log('[Profile] initProfileSystem iniciado');
         const profileBtn = document.getElementById('profileBtn');

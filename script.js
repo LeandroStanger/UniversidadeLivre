@@ -11,10 +11,16 @@
 document.addEventListener('DOMContentLoaded', async () => {
     'use strict';
 
-    if (window.universidadeLivreDesktop?.phpDescriptionService !== true) {
-        document.querySelector('.lesson-tabs .tab-btn[data-tab="video-description"]')?.remove();
-        document.getElementById('video-description-tab')?.remove();
-    }
+    const descriptionEndpoint = new URL('api/youtube-description.php', window.location.href);
+    fetch(descriptionEndpoint, { headers: { Accept: 'application/json' }, cache: 'no-store' })
+        .then(response => response.headers.get('content-type') || '')
+        .then(contentType => {
+            if (!contentType.toLowerCase().includes('application/json')) throw new Error('PHP description endpoint unavailable');
+        })
+        .catch(() => {
+            document.querySelector('.lesson-tabs .tab-btn[data-tab="video-description"]')?.remove();
+            document.getElementById('video-description-tab')?.remove();
+        });
 
 attachDisciplineQuizModalHandlers();
 console.log('[Main] Inicializando script.js v28.0...');
@@ -3240,7 +3246,6 @@ console.log('[Main] Inicializando script.js v28.0...');
         const requestSequence = ++videoDescriptionRequestSequence;
         if (!content) return;
         content.textContent = '';
-        if (window.universidadeLivreDesktop?.phpDescriptionService !== true) return;
 
         const videoId = getYouTubeVideoId(videoObj?.url);
         if (!videoId || !/^[A-Za-z0-9_-]{11}$/.test(videoId)) return;
