@@ -2,9 +2,8 @@
 
 <div align="center">   
 
-[![Servidor PHP](https://img.shields.io/badge/Universidade_Livre_PHP-777BB4?style=for-the-badge&logo=php&logoColor=ffffff&labelColor=000000)](https://universidadelivre.freedev.app/)
-[![GitHub](https://img.shields.io/badge/Repositório_GitHub-181717?style=for-the-badge&logo=github&labelColor=000000)](https://github.com/LeandroStanger/UniversidadeLivre)
-[![Universidade Livre Desktop](https://img.shields.io/badge/Universidade_Livre_Desktop-04dda0?style=for-the-badge&logo=codementor&logoColor=04dda0&labelColor=000000)](https://github.com/LeandroStanger/UniversidadeLivre/releases/tag/universidade-livre-desktop)
+[![GitHub Pages](https://img.shields.io/badge/Universidade_Livre-30a539?style=for-the-badge&Color=30a539&logo=googlescholar&logoColor=30a539&labelColor=000000)](https://universidadelivre.freedev.app/)
+[![Universidade Livre Desktop](https://img.shields.io/badge/Universidade_Livre_Desktop-04dda0?style=for-the-badge&logo=codementor&logoColor=04dda0&labelColor=000000)](https://github.com/LeandroStanger/UniversidadeLivre/releases)
 
 </div>
 
