@@ -18,6 +18,7 @@
     let suspendedForMedia = false;
     let externalMediaActive = false;
     let lastVolume = 70;
+    let mutedForAutoplay = false;
 
     const $ = id => document.getElementById(id);
     const formatTime = seconds => {
@@ -82,7 +83,8 @@
             return;
         }
         player.loadVideoById({ videoId, startSeconds: currentIndex === savedState.index ? Number(savedState.time) || 0 : 0 });
-        if (!autoplay) player.pauseVideo();
+        if (autoplay) player.playVideo();
+        else player.pauseVideo();
         saveState();
     }
 
@@ -94,7 +96,16 @@
     }
 
     function createPlayer() {
-        const playerVars = { autoplay: 0, controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 };
+        const isDesktop = Boolean(window.universidadeLivreDesktop?.phpDescriptionService);
+        const playerVars = {
+            autoplay: 1,
+            mute: isDesktop ? 0 : 1,
+            controls: 0,
+            disablekb: 1,
+            playsinline: 1,
+            rel: 0,
+            modestbranding: 1
+        };
         if (['http:', 'https:'].includes(window.location.protocol)) playerVars.origin = window.location.origin;
         player = new YT.Player('youtubeAudioPlayer', {
             height: '200', width: '200', videoId: tracks[currentIndex][0],
@@ -108,6 +119,8 @@
                     const volume = Number($('audioPlayerVolume').value);
                     event.target.setVolume(volume);
                     updateVolumeDisplay(volume);
+                    mutedForAutoplay = !window.universidadeLivreDesktop?.phpDescriptionService;
+                    if (mutedForAutoplay) event.target.mute();
                     if (wantsToPlay && !externalMediaActive) loadTrack(currentIndex, true);
                     updateProgress();
                 },
@@ -259,6 +272,21 @@
         });
         $('audioPlayerSeek').addEventListener('input', event => { if (isReady) player.seekTo((Number(event.target.value) / 100) * player.getDuration(), true); });
         window.addEventListener('beforeunload', saveState);
+
+        wantsToPlay = true;
+        loadYouTubeApi();
+
+        const enableAutoplaySound = () => {
+            if (!isReady || !mutedForAutoplay || externalMediaActive || !wantsToPlay) return;
+            mutedForAutoplay = false;
+            player.unMute();
+            player.setVolume(Number($('audioPlayerVolume').value) || 70);
+            player.playVideo();
+            document.removeEventListener('pointerdown', enableAutoplaySound);
+            document.removeEventListener('keydown', enableAutoplaySound);
+        };
+        document.addEventListener('pointerdown', enableAutoplaySound);
+        document.addEventListener('keydown', enableAutoplaySound);
     }
 
     if (document.readyState === 'loading') {
