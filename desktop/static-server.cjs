@@ -12,6 +12,9 @@ const ALLOWED_ROOTS = new Set([
     'cursos',
     'notas',
     'index.html',
+    'LICENSE',
+    'LICENSE.pt-br.txt',
+    'LICENSE.es.txt',
     'script.js',
     'style.css'
 ]);
@@ -42,6 +45,7 @@ const OFFLINE_MEDIA_FILE_PATTERN = /^[a-f0-9]{64}\.(?:mp4|webm)$/;
 const OFFLINE_SUBTITLE_FILE_PATTERN = /^[a-f0-9]{64}\.(?:pt|en|es)\.vtt$/;
 const PHP_DESCRIPTION_ENDPOINT = '/api/youtube-description.php';
 const PHP_TYPING_PROGRESS_ENDPOINT = '/api/typing-progress.php';
+const PHP_CHECK_UPDATE_ENDPOINT = '/api/check-update.php';
 const PHP_RESPONSE_MARKER = '__ULIVRE_HTTP_STATUS__:';
 const MAX_REQUEST_BODY_BYTES = 65_536;
 
@@ -381,7 +385,7 @@ async function readRequestBody(request) {
     return Buffer.concat(chunks).toString('utf8');
 }
 
-function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath, typingProgressEndpointPath, legacyOfflineDirectory) {
+function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath, typingProgressEndpointPath, legacyOfflineDirectory, checkUpdateEndpointPath) {
     const root = path.resolve(rootDirectory);
 
     return http.createServer(async (request, response) => {
@@ -439,6 +443,17 @@ function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpE
             );
             return;
         }
+        if (pathname === PHP_CHECK_UPDATE_ENDPOINT) {
+            servePhpEndpoint(
+                request,
+                response,
+                root,
+                phpExecutable,
+                checkUpdateEndpointPath || path.join(root, 'api', 'check-update.php'),
+                { cacheControl: 'no-store' }
+            );
+            return;
+        }
         if (path.extname(pathname).toLowerCase() === '.php') {
             sendError(response, 404, 'Not found');
             return;
@@ -480,7 +495,10 @@ function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpE
         }
 
         response.writeHead(200, {
-            'Content-Type': MIME_TYPES[path.extname(filePath).toLowerCase()] || 'application/octet-stream',
+            'Content-Type': path.basename(filePath) === 'LICENSE'
+                || path.basename(filePath).endsWith('.txt')
+                ? 'text/plain; charset=utf-8'
+                : (MIME_TYPES[path.extname(filePath).toLowerCase()] || 'application/octet-stream'),
             'Content-Length': fileStats.size,
             'Cache-Control': 'no-cache'
         });
@@ -499,14 +517,15 @@ function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpE
     });
 }
 
-function startStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath, typingProgressEndpointPath, legacyOfflineDirectory) {
+function startStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath, typingProgressEndpointPath, legacyOfflineDirectory, checkUpdateEndpointPath) {
     const server = createStaticServer(
         rootDirectory,
         offlineDirectory,
         phpExecutable,
         phpEndpointPath,
         typingProgressEndpointPath,
-        legacyOfflineDirectory
+        legacyOfflineDirectory,
+        checkUpdateEndpointPath
     );
 
     return new Promise((resolve, reject) => {

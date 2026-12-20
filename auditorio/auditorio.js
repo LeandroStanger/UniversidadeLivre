@@ -1251,9 +1251,7 @@ function closePlayer() {
     }
 }
 function getNoDescriptionText() {
-    return window.universidadeLivreDesktop?.phpDescriptionService === true
-        ? t('no_description', 'Sem descrição disponível.')
-        : '';
+    return t('no_description', 'Sem descrição disponível.');
 }
 function setPlayerDescription(description) {
     const element = document.getElementById('playerDescription');
@@ -1307,7 +1305,7 @@ function setPlayerDescription(description) {
 }
 
 function fetchFullVideoDescription(videoId, requestId, fallbackDescription) {
-    if (!videoId || window.universidadeLivreDesktop?.phpDescriptionService !== true) return;
+    if (!videoId) return;
     const endpoint = new URL('../api/youtube-description.php', window.location.href);
     endpoint.searchParams.set('id', videoId);
 

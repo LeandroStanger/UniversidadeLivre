@@ -1,0 +1,751 @@
+This is an unofficial translation of the GNU General Public License
+into Spanish. It was not published by the Free Software Foundation, and
+it does not legally establish the distribution terms for software that
+uses the GNU GPL; only the original English text of the GNU GPL
+establishes those terms.
+
+Esta es una traducción no oficial de la Licencia Pública General GNU al
+español. No ha sido publicada por la Free Software Foundation y no
+establece jurídicamente los términos de distribución del software que
+utiliza la GNU GPL; solamente el texto original en inglés de la GNU GPL
+establece dichos términos legales.
+
+                       LICENCIA PÚBLICA GENERAL GNU
+                         Versión 3, 29 de junio de 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+ Se permite a cualquiera copiar y distribuir copias literales de este
+ documento de licencia, pero no se permite modificarlo.
+
+                            Preámbulo
+
+  La Licencia Pública General GNU es una licencia libre y con copyleft
+para software y otros tipos de obras.
+
+  Las licencias de la mayor parte del software y demás obras prácticas
+están diseñadas para arrebatarle la libertad de compartir y modificar
+las obras. Por el contrario, la Licencia Pública General GNU pretende
+garantizar su libertad de compartir y modificar todas las versiones de
+un programa, a fin de asegurar que siga siendo software libre para todos
+sus usuarios. Nosotros, la Free Software Foundation, usamos la Licencia
+Pública General GNU para la mayor parte de nuestro software; también se
+aplica a cualquier otra obra publicada de este modo por sus autores.
+Usted puede aplicarla a sus propios programas.
+
+  Cuando hablamos de software libre, nos referimos a la libertad, no al
+precio. Nuestras licencias públicas generales están diseñadas para
+asegurarse de que usted tenga la libertad de distribuir copias de
+software libre (y cobrar por ellas si así lo desea), que reciba el
+código fuente o pueda obtenerlo si quiere, que pueda modificar el
+software o utilizar fragmentos de él en nuevos programas libres y que
+sepa que puede hacer todas estas cosas.
+
+  Para proteger sus derechos, necesitamos evitar que otros se los nieguen
+o le exijan que los renuncie. Por tanto, usted tiene ciertas
+responsabilidades si distribuye copias del software o si lo modifica:
+responsabilidades de respetar la libertad de los demás.
+
+  Por ejemplo, si distribuye copias de dicho programa, ya sea
+gratuitamente o mediante una contraprestación, debe transmitir a los
+destinatarios las mismas libertades que usted recibió. Debe asegurarse
+de que ellos también reciban el código fuente o puedan obtenerlo. Y debe
+mostrarles estos términos para que conozcan sus derechos.
+
+  Los desarrolladores que utilizan la GNU GPL protegen sus derechos
+mediante dos pasos: (1) hacen valer los derechos de autor sobre el
+software y (2) le ofrecen esta Licencia, que le concede permiso legal
+para copiar, distribuir y/o modificar el software.
+
+  Para proteger a los desarrolladores y autores, la GPL explica
+claramente que no existe garantía para este software libre. Tanto por
+el bien de los usuarios como de los autores, la GPL exige que las
+versiones modificadas estén identificadas como modificadas, de modo que
+sus problemas no sean atribuidos por error a autores de versiones
+anteriores.
+
+  Algunos dispositivos están diseñados para impedir que sus usuarios
+puedan instalar o ejecutar versiones modificadas del software que
+contienen, aunque el fabricante sí puede hacerlo. Esto es
+fundamentalmente incompatible con el objetivo de proteger la libertad
+de los usuarios de modificar el software. La pauta sistemática de este
+abuso se produce en el ámbito de los productos destinados al uso
+personal, precisamente el ámbito en que resulta más inaceptable. Por
+tanto, hemos diseñado esta versión de la GPL para prohibir esa práctica
+en esos productos. Si estos problemas aparecen sustancialmente en otros
+ámbitos, estaremos preparados para extender esta disposición a esos
+ámbitos en futuras versiones de la GPL, según sea necesario para
+proteger la libertad de los usuarios.
+
+  Por último, todos los programas están constantemente amenazados por
+las patentes de software. Los Estados no deberían permitir que las
+patentes restrinjan el desarrollo y el uso de software en ordenadores de
+propósito general, pero, en los Estados que sí lo hacen, deseamos evitar
+el peligro especial de que las patentes aplicadas a un programa libre
+puedan convertirlo en software propietario efectivo. Para evitarlo, la
+GPL garantiza que las patentes no pueden utilizarse para hacer que un
+programa deje de ser libre.
+
+  A continuación se establecen los términos y condiciones precisos para
+la copia, distribución y modificación.
+
+                       TÉRMINOS Y CONDICIONES
+
+  0. Definiciones.
+
+  “Esta Licencia” se refiere a la versión 3 de la Licencia Pública
+General GNU.
+
+  “Derechos de autor” incluye también las legislaciones similares a los
+derechos de autor que se aplican a otros tipos de obras, como las
+máscaras de semiconductores.
+
+  “El Programa” se refiere a cualquier obra susceptible de protección
+por derechos de autor que esté licenciada bajo esta Licencia. Cada
+licenciatario se identifica como “usted”. “Licenciatarios” y
+“destinatarios” pueden ser personas físicas u organizaciones.
+
+  “Modificar” una obra significa copiar o adaptar la totalidad o una
+parte de la obra de una forma que requiera permiso de los titulares de
+los derechos de autor, distinta de la realización de una copia exacta.
+La obra resultante se denomina “versión modificada” de la obra anterior
+o una obra “basada en” la obra anterior.
+
+  Una “obra cubierta” significa el Programa sin modificar o una obra
+basada en el Programa.
+
+  “Propagar” una obra significa hacer con ella cualquier cosa que, sin
+permiso, pueda generar responsabilidad directa o indirecta por
+infracción conforme al derecho de autor aplicable, excepto ejecutarla
+en un ordenador o modificar una copia privada. Propagar incluye copiar,
+distribuir (con o sin modificaciones), poner a disposición del público
+y, en algunos países, realizar otras actividades.
+
+  “Transmitir” una obra significa realizar cualquier tipo de propagación
+que permita a terceros fabricar o recibir copias. La mera interacción
+con un usuario a través de una red informática, sin la transferencia de
+una copia, no constituye transmisión.
+
+  Una interfaz de usuario interactiva muestra “Avisos Legales
+Apropiados” en la medida en que incluye una función conveniente y
+claramente visible que (1) muestra un aviso de derechos de autor
+apropiado y (2) informa al usuario de que no existe garantía para la
+obra (excepto en la medida en que se proporcionen garantías), de que
+los licenciatarios pueden transmitir la obra bajo esta Licencia y de
+cómo consultar una copia de esta Licencia. Si la interfaz presenta una
+lista de comandos o opciones del usuario, como un menú, un elemento
+destacado de la lista satisface este criterio.
+
+  1. Código fuente.
+
+  El “código fuente” de una obra significa la forma preferida de la
+obra para realizar modificaciones en ella. “Código objeto” significa
+cualquier forma de la obra que no sea código fuente.
+
+  Una “Interfaz Estándar” significa una interfaz que sea un estándar
+oficial definido por un organismo reconocido de normalización o, en el
+caso de interfaces especificadas para un lenguaje de programación
+determinado, una interfaz ampliamente utilizada entre los desarrolladores
+que trabajan en ese lenguaje.
+
+  Las “Bibliotecas del Sistema” de una obra ejecutable incluyen todo,
+además de la obra en su conjunto, que (a) esté incluido en la forma
+normal de empaquetado de un Componente Principal, pero que no forme
+parte de ese Componente Principal, y (b) sirva únicamente para permitir
+el uso de la obra con ese Componente Principal o para implementar una
+Interfaz Estándar cuya implementación esté disponible al público en
+forma de código fuente. Un “Componente Principal”, en este contexto,
+significa un componente esencial principal (el núcleo, el sistema de
+ventanas, etcétera) del sistema operativo específico (si existe) sobre
+el que se ejecuta la obra ejecutable, un compilador utilizado para
+generar la obra o un intérprete de código objeto utilizado para
+ejecutarla.
+
+  El “Código Fuente Correspondiente” de una obra en forma de código
+objeto significa todo el código fuente necesario para generar,
+instalar y (para una obra ejecutable) ejecutar el código objeto y
+modificar la obra, incluidos los scripts para controlar dichas
+actividades. Sin embargo, no incluye las Bibliotecas del Sistema de la
+obra ni las herramientas de propósito general o los programas libres
+generalmente disponibles que se utilicen sin modificar para realizar
+dichas actividades, pero que no formen parte de la obra. Por ejemplo,
+el Código Fuente Correspondiente incluye los archivos de definición de
+interfaces asociados a los archivos fuente de la obra y el código fuente
+de las bibliotecas compartidas y subprogramas enlazados dinámicamente
+que la obra requiere específicamente, como ocurre con la comunicación
+íntima de datos o el flujo de control entre esos subprogramas y otras
+partes de la obra.
+
+  El Código Fuente Correspondiente no necesita incluir nada que los
+usuarios puedan regenerar automáticamente a partir de otras partes del
+Código Fuente Correspondiente.
+
+  El Código Fuente Correspondiente de una obra en forma de código fuente
+es esa misma obra.
+
+  2. Permisos básicos.
+
+  Todos los derechos concedidos bajo esta Licencia se otorgan por el
+plazo de protección de los derechos de autor sobre el Programa y son
+irrevocables siempre que se cumplan las condiciones establecidas. Esta
+Licencia afirma expresamente su permiso ilimitado para ejecutar el
+Programa sin modificar. La salida de la ejecución de una obra cubierta
+solo estará cubierta por esta Licencia si, por su contenido, constituye
+una obra cubierta. Esta Licencia reconoce sus derechos de uso legítimo
+u otros equivalentes, según dispone la legislación de derechos de autor.
+
+  Puede crear, ejecutar y propagar obras cubiertas que no transmita,
+sin condiciones, siempre que su licencia siga estando vigente. Puede
+transmitir obras cubiertas a terceros con el único propósito de hacer
+que realicen modificaciones exclusivamente para usted o de proporcionar
+instalaciones para ejecutar dichas obras, siempre que cumpla los
+términos de esta Licencia al transmitir todo el material sobre el que
+no controle los derechos de autor. Las personas que creen o ejecuten
+las obras cubiertas para usted deben hacerlo exclusivamente en su
+nombre, bajo su dirección y control, con términos que les prohíban
+hacer copias de su material protegido por derechos de autor fuera de la
+relación con usted.
+
+  La transmisión en cualquier otra circunstancia solo está permitida
+conforme a las condiciones indicadas a continuación. No se permite la
+sublicencia; la sección 10 la hace innecesaria.
+
+  3. Protección de los derechos legales de los usuarios frente a la
+legislación contra la elusión.
+
+  Ninguna obra cubierta se considerará parte de una medida tecnológica
+efectiva según ninguna legislación aplicable que cumpla las obligaciones
+del artículo 11 del tratado de derechos de autor de la OMPI adoptado
+el 20 de diciembre de 1996 o leyes similares que prohíban o restrinjan
+la elusión de dichas medidas.
+
+  Cuando transmita una obra cubierta, renunciará a cualquier facultad
+legal para prohibir la elusión de medidas tecnológicas en la medida en
+que dicha elusión se realice mediante el ejercicio de derechos bajo esta
+Licencia con respecto a la obra cubierta, y declinará cualquier
+intención de limitar el funcionamiento o la modificación de la obra
+como medio para imponer, frente a los usuarios de la obra, derechos
+legales propios o de terceros dirigidos a prohibir la elusión de
+medidas tecnológicas.
+
+  4. Transmisión de copias literales.
+
+  Puede transmitir copias literales del código fuente del Programa tal
+como lo recibió, por cualquier medio, siempre que publique de forma
+visible y apropiada, en cada copia, un aviso adecuado de derechos de
+autor; mantenga intactos todos los avisos que indiquen que esta Licencia
+y cualesquiera términos no permisivos añadidos conforme a la sección 7
+se aplican al código; mantenga intactos todos los avisos de ausencia de
+garantía; y entregue a todos los destinatarios una copia de esta
+Licencia junto con el Programa.
+
+  Puede cobrar cualquier precio o ninguno por cada copia que transmita,
+y puede ofrecer soporte o protección de garantía mediante el pago de
+una tarifa.
+
+  5. Transmisión de versiones modificadas del código fuente.
+
+  Puede transmitir una obra basada en el Programa o las modificaciones
+necesarias para producirla a partir del Programa, en forma de código
+fuente, conforme a los términos de la sección 4, siempre que cumpla
+todas las condiciones siguientes:
+
+    a) La obra debe llevar avisos destacados que indiquen que usted la
+    modificó y que proporcionen una fecha pertinente.
+
+    b) La obra debe llevar avisos destacados indicando que se publica
+    bajo esta Licencia y bajo cualesquiera condiciones añadidas conforme
+    a la sección 7. Este requisito modifica el requisito de la sección
+    4 de “mantener intactos todos los avisos”.
+
+    c) Debe licenciar la obra completa, como totalidad, bajo esta
+    Licencia a cualquier persona que llegue a estar en posesión de una
+    copia. Por tanto, esta Licencia se aplicará, junto con cualesquiera
+    términos adicionales aplicables de la sección 7, a la totalidad de
+    la obra y a todas sus partes, independientemente de cómo estén
+    empaquetadas. Esta Licencia no concede permiso para licenciar la
+    obra de ninguna otra forma, pero no invalida dicho permiso si
+    usted lo recibió por separado.
+
+    d) Si la obra tiene interfaces de usuario interactivas, cada una
+    debe mostrar Avisos Legales Apropiados; sin embargo, si el Programa
+    tiene interfaces interactivas que no muestran Avisos Legales
+    Apropiados, su obra no tiene que hacer que lo hagan.
+
+  Una recopilación de una obra cubierta con otras obras independientes
+separadas, que por su naturaleza no sean extensiones de la obra cubierta
+y que no estén combinadas con ella de modo que formen un programa mayor,
+en o sobre un volumen de almacenamiento o medio de distribución, se
+denomina “agregado” si los derechos de autor de la compilación y de su
+resultado no se utilizan para limitar el acceso o los derechos legales
+de los usuarios de la compilación más allá de lo permitido por las
+obras individuales. La inclusión de una obra cubierta en un agregado no
+hace que esta Licencia se aplique a las demás partes del agregado.
+
+  6. Transmisión de formas no fuente.
+
+  Puede transmitir una obra cubierta en forma de código objeto conforme
+a los términos de las secciones 4 y 5, siempre que también transmita el
+Código Fuente Correspondiente legible por máquina conforme a los
+términos de esta Licencia, de una de las siguientes maneras:
+
+    a) Transmitir el código objeto en, o incorporado en, un producto
+    físico (incluido un medio de distribución física), acompañado del
+    Código Fuente Correspondiente fijado en un medio físico duradero
+    utilizado habitualmente para el intercambio de software.
+
+    b) Transmitir el código objeto en, o incorporado en, un producto
+    físico (incluido un medio de distribución física), acompañado de
+    una oferta por escrito, válida durante al menos tres años y mientras
+    usted siga ofreciendo piezas de repuesto o asistencia técnica para
+    ese modelo de producto, para proporcionar a cualquier persona que
+    tenga el código objeto: (1) una copia del Código Fuente
+    Correspondiente de todo el software del producto cubierto por esta
+    Licencia, en un medio físico duradero utilizado habitualmente para
+    el intercambio de software, por un precio que no supere el coste
+    razonable de realizar físicamente esa transmisión del código fuente,
+    o (2) acceso para copiar el Código Fuente Correspondiente desde un
+    servidor de red sin cargo.
+
+    c) Transmitir copias individuales del código objeto junto con una
+    copia de la oferta escrita de proporcionar el Código Fuente
+    Correspondiente. Esta alternativa solo se permite ocasionalmente y
+    con fines no comerciales, y únicamente si recibió el código objeto
+    con dicha oferta, conforme a la subsección 6b.
+
+    d) Transmitir el código objeto ofreciendo acceso desde un lugar
+    designado (gratuito o mediante una contraprestación), y ofrecer
+    acceso equivalente al Código Fuente Correspondiente de la misma
+    manera y desde el mismo lugar, sin cobrar una contraprestación
+    adicional. No es necesario exigir a los destinatarios que copien el
+    Código Fuente Correspondiente junto con el código objeto. Si el
+    lugar desde el que se copia el código objeto es un servidor de red,
+    el Código Fuente Correspondiente puede encontrarse en otro servidor
+    (gestionado por usted o por terceros) que permita realizar copias
+    equivalentes, siempre que mantenga instrucciones claras junto al
+    código objeto que indiquen dónde encontrar el Código Fuente
+    Correspondiente. Independientemente del servidor que aloje el Código
+    Fuente Correspondiente, seguirá obligado a mantenerlo disponible
+    durante el tiempo necesario para satisfacer estos requisitos.
+
+    e) Transmitir el código objeto mediante transmisión entre pares,
+    siempre que informe a otros pares de dónde se ofrece al público en
+    general el código objeto y el Código Fuente Correspondiente de la
+    obra, de forma gratuita, conforme a la subsección 6d.
+
+  Una porción separable del código objeto cuyo código fuente quede
+excluido del Código Fuente Correspondiente por ser una Biblioteca del
+Sistema no necesita incluirse al transmitir la obra en forma de código
+objeto.
+
+  Un “Producto de Usuario” es (1) un “producto de consumo”, es decir,
+cualquier bien mueble tangible utilizado normalmente con fines
+personales, familiares o domésticos, o (2) cualquier cosa diseñada o
+vendida para incorporarse a una vivienda. Para determinar si un producto
+es un producto de consumo, los casos dudosos se resolverán a favor de
+que quede cubierto. Para un producto concreto recibido por un usuario
+determinado, “normalmente utilizado” se refiere a un uso típico o
+común de esa clase de producto, con independencia de la condición del
+usuario concreto o de la manera en que el usuario realmente utilice,
+espera utilizar o se espera que utilice el producto. Un producto es un
+producto de consumo con independencia de que tenga usos comerciales,
+industriales o no de consumo sustanciales, a menos que tales usos
+constituyan el único modo significativo de uso del producto.
+
+  La “Información de Instalación” de un Producto de Usuario significa
+cualesquiera métodos, procedimientos, claves de autorización u otra
+información necesaria para instalar y ejecutar versiones modificadas de
+una obra cubierta en ese Producto de Usuario a partir de una versión
+modificada de su Código Fuente Correspondiente. La información debe ser
+suficiente para garantizar que el funcionamiento continuado del código
+objeto modificado no sea impedido ni interferido en ningún caso
+únicamente a causa de la modificación realizada.
+
+  Si transmite una obra en forma de código objeto conforme a esta
+sección, en o con un Producto de Usuario, o específicamente para uso en
+un Producto de Usuario, y la transmisión se produce como parte de una
+transacción en la que el derecho de posesión y uso del Producto de
+Usuario se transfiere al destinatario a perpetuidad o por un plazo
+determinado (independientemente de cómo se califique la transacción), el
+Código Fuente Correspondiente transmitido conforme a esta sección debe
+acompañarse de la Información de Instalación. Sin embargo, este requisito
+no se aplica si ni usted ni ningún tercero conserva la capacidad de
+instalar código objeto modificado en el Producto de Usuario (por
+ejemplo, si la obra se ha instalado en una ROM).
+
+  El requisito de proporcionar Información de Instalación no incluye
+la obligación de continuar proporcionando servicios de soporte,
+garantía o actualizaciones para una obra que haya sido modificada o
+instalada por el destinatario, ni para el Producto de Usuario en el que
+se haya modificado o instalado. Puede denegarse el acceso a una red
+cuando la modificación afecte de forma sustancial y negativa al
+funcionamiento de la red o vulnere las reglas y los protocolos de
+comunicaciones a través de la red.
+
+  El Código Fuente Correspondiente transmitido y la Información de
+Instalación proporcionada conforme a esta sección deben estar en un
+formato documentado públicamente (y con una implementación disponible
+al público en forma de código fuente), y no pueden requerir ninguna
+contraseña o clave especial para descomprimirlos, leerlos o copiarlos.
+
+  7. Términos adicionales.
+
+  Las “permisiones adicionales” son términos que complementan los
+términos de esta Licencia al establecer excepciones a una o varias de
+sus condiciones. Las permisiones adicionales aplicables a la totalidad
+del Programa se considerarán incluidas en esta Licencia en la medida en
+que sean válidas conforme a la legislación aplicable. Si las
+permisiones adicionales se aplican únicamente a una parte del Programa,
+dicha parte podrá utilizarse por separado bajo esas permisiones, pero
+el Programa completo seguirá estando regulado por esta Licencia
+independientemente de las permisiones adicionales.
+
+  Al transmitir una copia de una obra cubierta, puede optar por eliminar
+cualesquiera permisos adicionales de esa copia o de cualquier parte de
+ella. (Los permisos adicionales pueden exigir por escrito su propia
+eliminación en determinados casos en los que usted modifique la obra.)
+Puede incorporar permisos adicionales al material añadido por usted a
+una obra cubierta para el que usted tenga o pueda conceder permiso
+adecuado de derechos de autor.
+
+  No obstante cualquier otra disposición de esta Licencia, respecto del
+material que usted añada a una obra cubierta, puede (si cuenta con la
+autorización de los titulares de derechos de autor de dicho material)
+complementar los términos de esta Licencia con términos que:
+
+    a) Renuncien a la garantía o limiten la responsabilidad de una
+    manera distinta de los términos de las secciones 15 y 16 de esta
+    Licencia; o
+
+    b) Exijan la conservación de avisos legales razonables especificados
+    o atribuciones al autor en dicho material o en los Avisos Legales
+    Apropiados mostrados por las obras que lo contengan; o
+
+    c) Prohíban tergiversar el origen de dicho material o exijan que las
+    versiones modificadas del material sean identificadas razonablemente
+    como diferentes de la versión original; o
+
+    d) Limiten el uso con fines publicitarios de nombres de licenciantes
+    o autores del material; o
+
+    e) Rechacen conceder derechos bajo la legislación de marcas para el
+    uso de determinados nombres comerciales, marcas registradas o
+    marcas de servicio; o
+
+    f) Exijan que los licenciantes y autores de dicho material sean
+    indemnizados por cualquier persona que transmita el material (o
+    versiones modificadas del mismo) con presupuestos contractuales de
+    responsabilidad frente al destinatario, por cualquier responsabilidad
+    que dichos presupuestos contractuales impongan directamente a esos
+    licenciantes y autores.
+
+  Todos los demás términos adicionales no permisivos se consideran
+“restricciones adicionales” en el sentido de la sección 10. Si el
+Programa, tal como lo recibió, o cualquier parte de él, contiene un
+aviso indicando que está regulado por esta Licencia junto con un término
+que constituye una restricción adicional, puede eliminar dicho término.
+Si un documento de licencia contiene una restricción adicional pero
+permite volver a licenciar o transmitir conforme a esta Licencia, puede
+añadir a una obra cubierta material regulado por los términos de ese
+documento de licencia, siempre que la restricción adicional no sobreviva
+a dicho nuevo licenciamiento o transmisión.
+
+  Si añade términos a una obra cubierta conforme a esta sección, debe
+incluir, en los archivos fuente correspondientes, una declaración de
+los términos adicionales aplicables a dichos archivos o un aviso que
+indique dónde se pueden encontrar los términos aplicables.
+
+  Los términos adicionales, permisivos o no permisivos, podrán
+establecerse mediante una licencia escrita por separado o mediante
+excepciones; los requisitos anteriores se aplican en ambos casos.
+
+  8. Terminación.
+
+  No puede propagar ni modificar una obra cubierta excepto conforme a
+lo expresamente previsto en esta Licencia. Cualquier intento de
+propagarla o modificarla de otra manera es nulo y terminará
+automáticamente sus derechos bajo esta Licencia (incluidas cualesquiera
+licencias de patentes concedidas en el tercer párrafo de la sección 11).
+
+  Sin embargo, si pone fin a toda infracción de esta Licencia, la
+licencia concedida por un titular de derechos de autor determinado será
+reinstalada (a) provisionalmente, salvo que el titular termine
+explícita y definitivamente su licencia, y (b) permanentemente, si el
+titular no le informa de la infracción por un medio razonable antes de
+que transcurran 60 días desde el cese de la infracción.
+
+  Además, su licencia concedida por un titular de derechos de autor
+determinado quedará reinstalada permanentemente si dicho titular le
+notifica la infracción por un medio razonable, si es la primera vez que
+recibe una notificación de infracción de esta Licencia (para cualquier
+obra) de ese titular y si subsana la infracción antes de transcurridos
+30 días desde que recibió la notificación.
+
+  La terminación de sus derechos conforme a esta sección no termina las
+licencias de las partes que hayan recibido copias o derechos de usted
+bajo esta Licencia. Si sus derechos han sido terminados y no han sido
+reinstalados permanentemente, no podrá recibir nuevas licencias sobre
+el mismo material conforme a la sección 10.
+
+  9. No se requiere aceptación para tener copias.
+
+  No está obligado a aceptar esta Licencia para recibir o ejecutar una
+copia del Programa. La propagación accesoria de una obra cubierta que
+se produzca exclusivamente como consecuencia del uso de la transmisión
+entre pares para recibir una copia tampoco requiere aceptación. Sin
+embargo, nada distinto de esta Licencia le concede permiso para propagar
+o modificar una obra cubierta. Estas acciones infringen los derechos de
+autor si no acepta esta Licencia. Por tanto, al modificar o propagar una
+obra cubierta, manifiesta su aceptación de esta Licencia para hacerlo.
+
+  10. Licencias automáticas a los destinatarios posteriores.
+
+  Cada vez que transmite una obra cubierta, el destinatario recibe
+automáticamente una licencia de los licenciantes originales para
+ejecutar, modificar y propagar dicha obra, sujeta a esta Licencia. Usted
+no es responsable de exigir el cumplimiento de esta Licencia por parte
+de terceros.
+
+  Una “transacción empresarial” es una operación que transfiera el
+control de una organización, sustancialmente todos los activos de una
+organización, que subdivida una organización o que fusione
+organizaciones. Si la propagación de una obra cubierta resulta de una
+transacción empresarial, cada parte de dicha operación que reciba una
+copia de la obra también recibirá cualesquiera licencias sobre la obra
+que el predecesor en interés de esa parte tuviera o pudiera conceder
+conforme al párrafo anterior, además de un derecho a poseer el Código
+Fuente Correspondiente de la obra que tuviera el predecesor en interés
+o que pudiera obtener con esfuerzos razonables.
+
+  No puede imponer restricciones adicionales al ejercicio de los
+derechos concedidos o afirmados bajo esta Licencia. Por ejemplo, no
+puede imponer una tasa de licencia, regalías ni otra contraprestación
+por el ejercicio de los derechos concedidos bajo esta Licencia, ni
+puede iniciar litigios (incluyendo una reconvención o contrademanda en
+un procedimiento judicial) alegando que se infringe una reivindicación
+de patente por fabricar, usar, vender, ofrecer en venta o importar el
+Programa o cualquier parte de él.
+
+  11. Patentes.
+
+  Un “contribuyente” es el titular de derechos de autor que autoriza el
+uso, bajo esta Licencia, del Programa o de una obra en la que se base el
+Programa. La obra así licenciada se denomina “versión del contribuyente”.
+
+  Las “reivindicaciones esenciales de patentes” de un contribuyente son
+todas las reivindicaciones de patente propiedad del contribuyente o
+controladas por él, ya hayan sido adquiridas o sean adquiridas
+posteriormente, que pudieran resultar infringidas de algún modo,
+permitido por esta Licencia, al fabricar, usar o vender su versión del
+contribuyente, pero no incluyen las reivindicaciones que pudieran
+resultar infringidas únicamente como consecuencia de una modificación
+posterior de la versión del contribuyente. A efectos de esta definición,
+“control” incluye el derecho a conceder sublicencias de patentes de
+forma compatible con los requisitos de esta Licencia.
+
+  Cada contribuyente le concede una licencia de patente no exclusiva,
+mundial y libre de regalías bajo las reivindicaciones esenciales de
+patentes del contribuyente, para fabricar, usar, vender, ofrecer en
+venta, importar y, en general, ejecutar, modificar y propagar el
+contenido de su versión del contribuyente.
+
+  En los tres párrafos siguientes, una “licencia de patente” es cualquier
+acuerdo o compromiso expreso, independientemente de cómo se denomine,
+por el que se acuerda no hacer valer una patente (como un permiso
+expreso para explotar una patente o un compromiso de no demandar por
+infracción de patente). “Conceder” dicha licencia de patente a una parte
+significa celebrar ese acuerdo o compromiso de no hacer valer una patente
+contra dicha parte.
+
+  Si transmite una obra cubierta basándose deliberadamente en una
+licencia de patente y el Código Fuente Correspondiente de la obra no
+está disponible para que nadie pueda copiarlo, sin cargo y conforme a
+los términos de esta Licencia, a través de un servidor de red disponible
+al público o por cualquier otro medio fácilmente accesible, debe (1)
+hacer que el Código Fuente Correspondiente esté disponible, (2)
+adoptar las medidas necesarias para privarse del beneficio de la
+licencia de patente para esa obra concreta o (3) adoptar las medidas
+necesarias, compatibles con los requisitos de esta Licencia, para
+extender la licencia de patente a los destinatarios posteriores.
+“Basarse deliberadamente” significa que tiene conocimiento efectivo de
+que, de no existir la licencia de patente, su transmisión de la obra
+cubierta en un país, o el uso de la obra cubierta por su destinatario
+en un país, infringiría una o varias patentes identificables en ese
+país que usted tenga motivos para considerar válidas.
+
+  Si, en virtud de una única transacción o acuerdo, o en relación con
+ella, transmite, o propaga mediante la obtención de una transmisión, una
+obra cubierta y concede una licencia de patente a algunas de las partes
+que reciben la obra cubierta, autorizándolas a usar, propagar, modificar
+o transmitir una copia concreta de la obra cubierta, la licencia de
+patente concedida se extenderá automáticamente a todos los
+destinatarios de la obra cubierta y a las obras basadas en ella.
+
+  Una licencia de patente es “discriminatoria” si no incluye dentro del
+  alcance de su cobertura, prohíbe el ejercicio o condiciona el no
+ejercicio de uno o varios de los derechos específicamente concedidos
+bajo esta Licencia. No puede transmitir una obra cubierta si es parte
+de un acuerdo con un tercero dedicado a la distribución de software,
+conforme al cual usted realiza pagos al tercero en función del alcance
+de su actividad de transmisión de la obra y el tercero concede a
+cualquiera de las partes que reciban la obra cubierta de usted una
+licencia de patente discriminatoria (a) en relación con las copias de
+la obra cubierta transmitidas por usted (o las copias realizadas a
+partir de esas copias), o (b) principalmente para y en relación con
+productos o recopilaciones específicos que contengan la obra cubierta,
+a menos que haya celebrado ese acuerdo o se haya concedido esa licencia
+de patente antes del 28 de marzo de 2007.
+
+  Nada de esta Licencia debe interpretarse como exclusión o limitación
+de cualquier licencia implícita o de otras defensas frente a una
+infracción que puedan estar disponibles para usted conforme a la
+legislación de patentes aplicable.
+
+  12. No se renuncia a la libertad de terceros.
+
+  Si se le imponen condiciones (ya sea por una orden judicial, acuerdo
+o de cualquier otro modo) que contradigan las condiciones de esta
+Licencia, dichas condiciones no le eximen del cumplimiento de las
+condiciones de esta Licencia. Si no puede transmitir una obra cubierta
+de modo que satisfaga simultáneamente sus obligaciones bajo esta
+Licencia y cualesquiera otras obligaciones aplicables, en consecuencia
+no podrá transmitirla en absoluto. Por ejemplo, si acepta términos que
+le obliguen a cobrar una regalía por toda transmisión posterior a las
+personas a quienes transmite el Programa, la única manera de satisfacer
+simultáneamente dichos términos y esta Licencia sería abstenerse por
+completo de transmitir el Programa.
+
+  13. Uso junto con la Licencia Pública General Affero GNU.
+
+  No obstante cualquier otra disposición de esta Licencia, tiene permiso
+para enlazar o combinar cualquier obra cubierta con una obra licenciada
+bajo la versión 3 de la Licencia Pública General Affero GNU para formar
+una única obra combinada y transmitir la obra resultante. Los términos
+de esta Licencia seguirán aplicándose a la parte que constituya la obra
+cubierta, pero los requisitos especiales de la Licencia Pública General
+Affero GNU, sección 13, relativos a la interacción a través de una red,
+se aplicarán a la combinación en su conjunto.
+
+  14. Versiones revisadas de esta Licencia.
+
+  La Free Software Foundation podrá publicar, ocasionalmente, versiones
+revisadas y/o nuevas de la Licencia Pública General GNU. Dichas nuevas
+versiones tendrán un espíritu similar al de la versión actual, pero
+podrán diferir en algunos detalles para abordar problemas o
+preocupaciones nuevos.
+
+  Cada versión recibe un número de versión distintivo. Si el Programa
+especifica que se aplica una versión numerada determinada de la Licencia
+Pública General GNU “o cualquier versión posterior”, usted puede optar
+por seguir los términos y condiciones de esa versión numerada o de
+cualquier versión posterior publicada por la Free Software Foundation.
+Si el Programa no especifica un número de versión de la Licencia Pública
+General GNU, puede elegir cualquier versión publicada por la Free
+Software Foundation.
+
+  Si el Programa especifica que un representante puede decidir qué
+futuras versiones de la Licencia Pública General GNU pueden utilizarse,
+la declaración pública de aceptación de una versión hecha por ese
+representante le autoriza permanentemente a elegir esa versión para el
+Programa.
+
+  Las versiones posteriores de la licencia pueden concederle permisos
+adicionales o diferentes. Sin embargo, no se impondrá ninguna obligación
+adicional a ningún autor o titular de derechos de autor como resultado
+de su elección de seguir una versión posterior.
+
+  15. Exclusión de garantía.
+
+  NO EXISTE GARANTÍA PARA EL PROGRAMA, EN LA MEDIDA PERMITIDA POR LA
+LEGISLACIÓN APLICABLE. SALVO INDICACIÓN CONTRARIA POR ESCRITO, LOS
+TITULARES DE LOS DERECHOS DE AUTOR Y/O OTRAS PARTES PROPORCIONAN EL
+PROGRAMA “TAL CUAL”, SIN GARANTÍA DE NINGÚN TIPO, YA SEA EXPRESA O
+IMPLÍCITA, INCLUYENDO, ENTRE OTRAS, LAS GARANTÍAS IMPLÍCITAS DE
+COMERCIALIZACIÓN Y ADECUACIÓN A UN PROPÓSITO DETERMINADO. USTED ASUME
+TODO EL RIESGO EN CUANTO A LA CALIDAD Y EL RENDIMIENTO DEL PROGRAMA.
+SI EL PROGRAMA RESULTARA DEFECTUOSO, USTED ASUMIRÁ EL COSTE DE TODOS LOS
+SERVICIOS, REPARACIONES O CORRECCIONES NECESARIOS.
+
+  16. Limitación de responsabilidad.
+
+  EN NINGÚN CASO, A MENOS QUE LO EXIJA LA LEGISLACIÓN APLICABLE O QUE
+SE ACUERDE POR ESCRITO, SERÁ RESPONSABLE ANTE USTED CUALQUIER TITULAR
+DE DERECHOS DE AUTOR, NI CUALQUIER OTRA PARTE QUE MODIFIQUE Y/O
+TRANSMITA EL PROGRAMA CONFORME A LO PERMITIDO ANTERIORMENTE, POR DAÑOS,
+INCLUYENDO CUALESQUIERA DAÑOS GENERALES, ESPECIALES, INCIDENTALES O
+CONSECUENCIALES QUE SURJAN DEL USO O DE LA IMPOSIBILIDAD DE USO DEL
+PROGRAMA (INCLUYENDO, ENTRE OTROS, LA PÉRDIDA DE DATOS, LOS DATOS QUE
+RESULTEN IMPRECISOS, LAS PÉRDIDAS SUFRIDAS POR USTED O POR
+TERCEROS O LA INCAPACIDAD DEL PROGRAMA PARA FUNCIONAR CON OTROS
+PROGRAMAS), INCLUSO SI DICHO TITULAR U OTRA PARTE HUBIERAN SIDO
+ADVERTIDOS DE LA POSIBILIDAD DE TALES DAÑOS.
+
+  17. Interpretación de las secciones 15 y 16.
+
+  Si la exclusión de garantía y la limitación de responsabilidad
+previstas anteriormente no pueden producir efectos legales locales
+conforme a sus términos, los tribunales aplicarán la legislación local
+que se aproxime más a una renuncia absoluta de toda responsabilidad
+civil relacionada con el Programa, salvo que una garantía o aceptación
+de responsabilidad acompañe a una copia del Programa a cambio de una
+contraprestación.
+
+                     FIN DE LOS TÉRMINOS Y CONDICIONES
+
+            Cómo aplicar estos términos a sus nuevos programas
+
+  Si desarrolla un nuevo programa y desea que sea de la máxima utilidad
+posible para el público, la mejor manera de lograrlo es convertirlo en
+software libre que cualquier persona pueda redistribuir y modificar bajo
+estos términos.
+
+  Para ello, adjunte los siguientes avisos al programa. Lo más seguro es
+adjuntarlos al principio de cada archivo fuente para declarar con mayor
+eficacia la exclusión de garantía; además, cada archivo deberá incluir
+como mínimo la línea de derechos de autor y una referencia al lugar
+donde se encuentra el aviso completo.
+
+    <una línea con el nombre del programa y una breve descripción de lo que hace>
+    Copyright (C) <año>  <nombre del autor>
+
+    Este programa es software libre: puede redistribuirlo y/o modificarlo
+    conforme a los términos de la Licencia Pública General GNU publicada
+    por la Free Software Foundation, bien la versión 3 de la Licencia,
+    o (a su elección) cualquier versión posterior.
+
+    Este programa se distribuye con la esperanza de que sea útil,
+    pero SIN NINGUNA GARANTÍA; ni siquiera la garantía implícita de
+    COMERCIALIZACIÓN o ADECUACIÓN A UN PROPÓSITO DETERMINADO. Consulte
+    la Licencia Pública General GNU para obtener más detalles.
+
+    Debería haber recibido una copia de la Licencia Pública General GNU
+    junto con este programa. Si no, consulte <https://www.gnu.org/licenses/>.
+
+Añada también información sobre cómo ponerse en contacto con usted por
+correo electrónico y por correo postal.
+
+  Si el programa realiza interacción en un terminal, haga que muestre,
+al iniciarse en modo interactivo, un aviso breve como el siguiente:
+
+    <programa> Copyright (C) <año>  <nombre del autor>
+    Este programa se ofrece SIN ABSOLUTAMENTE NINGUNA GARANTÍA; para
+    obtener más información escriba `show w'.
+    Este es software libre y puede redistribuirse bajo ciertas
+    condiciones; para obtener más detalles escriba `show c'.
+
+Los hipotéticos comandos `show w' y `show c' deberán mostrar las partes
+correspondientes de la Licencia Pública General GNU. Por supuesto, los
+comandos reales del programa pueden ser distintos; para una interfaz
+gráfica podría utilizarse un cuadro “Acerca de”.
+
+  También debe hacer que su empleador (si trabaja como programador) o
+su centro educativo, en su caso, firme una “renuncia de derechos de
+autor” para el programa, si fuera necesario. Para obtener más
+información sobre cómo aplicar y seguir la GNU GPL, consulte
+<https://www.gnu.org/licenses/>.
+
+  La Licencia Pública General GNU no permite incorporar el programa en
+programas propietarios. Si su programa es una biblioteca de subrutinas,
+puede considerarlo más útil permitir el enlace de aplicaciones
+propietarias con la biblioteca. Si eso es lo que desea, utilice la
+Licencia Pública General Menor GNU en lugar de esta Licencia. Pero antes
+lea <https://www.gnu.org/licenses/why-not-lgpl.html>.

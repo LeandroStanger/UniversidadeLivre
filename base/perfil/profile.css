@@ -1,4 +1,185 @@
 /* Estilos do modal e dos dados do perfil */
+.about-button {
+    background: var(--accent-orange) !important;
+    color: #1f2937 !important;
+}
+
+.about-button i {
+    color: #1f2937;
+}
+
+.about-button:hover {
+    background: color-mix(in srgb, var(--accent-orange) 82%, #fff) !important;
+}
+
+.about-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10100;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.about-modal.show {
+    display: flex !important;
+}
+
+.about-modal-content {
+    width: min(680px, 100%);
+    max-height: 85vh;
+    overflow: hidden;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--modal-shadow);
+}
+
+.about-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-tertiary);
+}
+
+.about-modal-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+}
+
+.close-about-modal {
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.close-about-modal:hover {
+    color: var(--text-primary);
+}
+
+.about-modal-body {
+    max-height: calc(85vh - 65px);
+    overflow-y: auto;
+    padding: 1.5rem;
+    color: var(--text-primary);
+}
+
+.about-modal-body p {
+    line-height: 1.65;
+}
+
+.about-modal-logo {
+    display: block;
+    width: min(320px, 85%);
+    height: auto;
+    margin: 0 auto 0.45rem;
+}
+
+.about-version {
+    margin: 0 0 1.25rem;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+.about-update-section {
+    margin: -0.45rem 0 1.25rem;
+    text-align: center;
+}
+
+.about-update-status {
+    margin: 0 0 0.65rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.about-update-button {
+    padding: 0.55rem 0.85rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent-green);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.about-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0 0 1.25rem;
+}
+
+.about-tab {
+    min-width: 96px;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.about-tab.active {
+    border-color: var(--accent-green);
+    background: var(--accent-green);
+    color: #fff;
+}
+
+.about-tab-panel {
+    line-height: 1.65;
+}
+
+.about-tab-panel h3 {
+    margin-top: 0;
+    text-align: center;
+}
+
+.about-tab-panel a {
+    color: var(--accent-green);
+}
+
+.about-license-text {
+    max-height: 22rem;
+    margin: 1rem 0;
+    padding: 1rem;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: normal;
+}
+
+.header-version {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--text-secondary);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
 .profile-modal {
     position: fixed;
     inset: 0;
