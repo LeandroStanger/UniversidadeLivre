@@ -12,7 +12,7 @@ colorTo: blue
 
 [![GitHub Pages](https://img.shields.io/badge/Universidade_Livre-30a539?style=for-the-badge&Color=30a539&logo=googlescholar&logoColor=30a539&labelColor=000000)](https://universidadelivre.freedev.app/)
 [![Universidade Livre Desktop](https://img.shields.io/badge/Universidade_Livre_Desktop-04dda0?style=for-the-badge&logo=codementor&logoColor=04dda0&labelColor=000000)](https://github.com/LeandroStanger/UniversidadeLivre/releases)
-[![GitHub Pages](https://img.shields.io/badge/Universidade_Livre-30a539?style=for-the-badge&Color=30a539&logo=googlescholar&logoColor=30a539&labelColor=000000)](https://huggingface.co/spaces/LeandroStanger/UniversidadeLivre)
+[![GitHub Pages](https://img.shields.io/badge/Universidade_Livre-FFD21E?style=for-the-badge&Color=30a539&logo=huggingface&logoColor=FFD21E&labelColor=000000)](https://huggingface.co/spaces/LeandroStanger/UniversidadeLivre)
 </div>
 
 Plataforma institucional da Universidade Livre, oferecendo informações sobre cursos de graduação (com ênfase em Matemática), programas de pós-graduação, corpo docente, pesquisa e extensão. Desenvolvido com design responsivo para desktop e dispositivos móveis.
