@@ -3,7 +3,6 @@
 <div align="center">   
 
 [![Servidor PHP](https://img.shields.io/badge/Universidade_Livre_PHP-777BB4?style=for-the-badge&logo=php&logoColor=ffffff&labelColor=000000)](https://universidadelivre.freedev.app/)
-[![GitHub Pages](https://img.shields.io/badge/Universidade_Livre-30a539?style=for-the-badge&Color=30a539&logo=googlescholar&logoColor=30a539&labelColor=000000)](https://leandrostanger.github.io/UniversidadeLivre/)
 [![GitHub](https://img.shields.io/badge/Repositório_GitHub-181717?style=for-the-badge&logo=github&labelColor=000000)](https://github.com/LeandroStanger/UniversidadeLivre)
 [![Universidade Livre Desktop](https://img.shields.io/badge/Universidade_Livre_Desktop-04dda0?style=for-the-badge&logo=codementor&logoColor=04dda0&labelColor=000000)](https://github.com/LeandroStanger/UniversidadeLivre/releases/tag/universidade-livre-desktop)
 
@@ -17,11 +16,7 @@ O acesso principal é o servidor PHP hospedado em:
 
 [https://universidadelivre.freedev.app/](https://universidadelivre.freedev.app/)
 
-Nesse endereço estão disponíveis os recursos PHP da versão web. Também existe uma cópia estática no GitHub Pages:
-
-[https://leandrostanger.github.io/UniversidadeLivre/](https://leandrostanger.github.io/UniversidadeLivre/)
-
-Não é necessário instalação para visualização. Os recursos PHP só funcionam no servidor compatível.
+Nesse endereço estão disponíveis os recursos PHP da versão web. Não é necessário instalação para visualização.
 
 ## Descrição
 
@@ -40,7 +35,6 @@ A trilha Microsoft Excel inclui um treino de digitação integrado ao fluxo de e
 - JavaScript (ES6+)
 - PHP 8+ (recursos opcionais da versão web em um servidor compatível)
 - JSON (para dados de cursos e docentes, quando aplicável)
-- GitHub Pages (hospedagem)
 
 ## Funcionalidades
 
@@ -214,5 +208,4 @@ As opções `noSession` e `referrer` são aceitas por compatibilidade, mas não 
 **Leandro Stanger**  
 - GitHub: [LeandroStanger](https://github.com/LeandroStanger)  
 - Projeto: Universidade Livre  
-- Demonstração principal com PHP: [https://universidadelivre.freedev.app/](https://universidadelivre.freedev.app/)
-- Cópia estática no GitHub Pages: [https://leandrostanger.github.io/UniversidadeLivre/](https://leandrostanger.github.io/UniversidadeLivre/)
+- Demonstração online: [https://universidadelivre.freedev.app/](https://universidadelivre.freedev.app/)
