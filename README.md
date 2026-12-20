@@ -1,7 +1,8 @@
-[![Header](https://github.com/LeandroStanger/UniversidadeLivre/blob/main/base/logo-da-universidade-livre.png)]([https://github.com/KAYOKG](https://universidadelivre.freedev.app))
+[![Header](https://github.com/LeandroStanger/UniversidadeLivre/blob/main/base/logo-da-universidade-livre.png)](https://universidadelivre.freedev.app)
 
 <div align="center">   
-   
+
+[![Servidor PHP](https://img.shields.io/badge/Universidade_Livre_PHP-777BB4?style=for-the-badge&logo=php&logoColor=ffffff&labelColor=000000)](https://universidadelivre.freedev.app/)
 [![GitHub Pages](https://img.shields.io/badge/Universidade_Livre-30a539?style=for-the-badge&Color=30a539&logo=googlescholar&logoColor=30a539&labelColor=000000)](https://leandrostanger.github.io/UniversidadeLivre/)
 [![GitHub](https://img.shields.io/badge/Repositório_GitHub-181717?style=for-the-badge&logo=github&labelColor=000000)](https://github.com/LeandroStanger/UniversidadeLivre)
 [![Universidade Livre Desktop](https://img.shields.io/badge/Universidade_Livre_Desktop-04dda0?style=for-the-badge&logo=codementor&logoColor=04dda0&labelColor=000000)](https://github.com/LeandroStanger/UniversidadeLivre/releases/tag/universidade-livre-desktop)
@@ -12,11 +13,15 @@ Plataforma institucional da Universidade Livre, oferecendo informações sobre c
 
 ## Acesso Online
 
-O projeto está disponível publicamente e pode ser acessado diretamente pelo navegador:
+O acesso principal é o servidor PHP hospedado em:
+
+[https://universidadelivre.freedev.app/](https://universidadelivre.freedev.app/)
+
+Nesse endereço estão disponíveis os recursos PHP da versão web. Também existe uma cópia estática no GitHub Pages:
 
 [https://leandrostanger.github.io/UniversidadeLivre/](https://leandrostanger.github.io/UniversidadeLivre/)
 
-Não é necessário instalação para visualização.
+Não é necessário instalação para visualização. Os recursos PHP só funcionam no servidor compatível.
 
 ## Descrição
 
@@ -33,6 +38,7 @@ A trilha Microsoft Excel inclui um treino de digitação integrado ao fluxo de e
 - HTML5
 - CSS3 (layout responsivo com Flexbox e Grid)
 - JavaScript (ES6+)
+- PHP 8+ (recursos opcionais da versão web em um servidor compatível)
 - JSON (para dados de cursos e docentes, quando aplicável)
 - GitHub Pages (hospedagem)
 
@@ -53,7 +59,7 @@ Com base na proposta do projeto, as funcionalidades implementadas são:
 
 A Universidade Livre também pode ser executada como aplicativo desktop em Windows, Linux e macOS. O aplicativo inclui o conteúdo do site e o serve localmente em uma origem persistente para preservar o login, o progresso e outros dados entre aberturas do aplicativo. O perfil e a autenticação ficam armazenados localmente neste dispositivo; eles não são sincronizados com o navegador ou com a versão online. O aplicativo desktop compila localmente o player Video.js 10.8.0, incluindo os adaptadores YouTube e Google Cast; isso evita buscar os módulos do player no CDN. O botão de transmissão permite enviar fontes compatíveis para dispositivos Chromecast. O bundle desktop é criado pelo script `npm run build:desktop-player`. O player fornece os controles para aulas do YouTube e arquivos de vídeo. As legendas disponíveis podem ser selecionadas nos controles do player, e as legendas WebVTT são centralizadas. A reprodução do YouTube, o Google Cast, as fontes e outros serviços de terceiros continuam dependendo de conexão com a internet.
 
-Os instaladores desktop também incluem o runtime PHP 8.5.13 portátil com cURL, sem instalar ou modificar o PHP do sistema. Ele ativa no Auditório a busca das descrições completas dos vídeos do YouTube pelo endpoint local `api/youtube-description.php`. A preparação do runtime ocorre ao iniciar pelo código-fonte ou gerar os instaladores e requer conexão com a internet. No macOS Intel, o PHP é compilado durante essa preparação e requer as ferramentas nativas de compilação do macOS.
+A versão desktop também oferece suporte local aos recursos PHP necessários, sem exigir configuração do PHP no sistema.
 
 Na versão web, o player e o adaptador do YouTube são carregados com estes módulos:
 
@@ -108,7 +114,7 @@ flatpak build-bundle flatpak-repo \
   io.github.leandrostanger.universidadelivre stable
 ```
 
-O manifest usa uma revisão pública do código-fonte e arquivos do checkout para ativar o endpoint PHP; o runtime PHP portátil precisa ser preparado antes do build. O runtime Freedesktop e a integração do Electron são fornecidos pelo Flathub; o build não instala dependências npm nem usa `electron-builder`. O runtime Electron é obtido da distribuição oficial, com checksum fixado para cada arquitetura suportada. Instale o bundle com `flatpak install --user release/io.github.leandrostanger.universidadelivre.flatpak`. Para atualizar a versão empacotada, atualize a revisão e o checksum da fonte no manifest; ao atualizar o Electron, atualize também as URLs e os checksums para x86_64 e aarch64. Para gerar apenas o RPM, execute `npm run dist -- --linux rpm` em Linux.
+O manifest usa uma revisão pública do código-fonte e arquivos do checkout. O runtime Freedesktop e a integração do Electron são fornecidos pelo Flathub; o build não instala dependências npm nem usa `electron-builder`. O runtime Electron é obtido da distribuição oficial, com checksum fixado para cada arquitetura suportada. Instale o bundle com `flatpak install --user release/io.github.leandrostanger.universidadelivre.flatpak`. Para atualizar a versão empacotada, atualize a revisão e o checksum da fonte no manifest; ao atualizar o Electron, atualize também as URLs e os checksums para x86_64 e aarch64. Para gerar apenas o RPM, execute `npm run dist -- --linux rpm` em Linux.
 
 ## Como Executar o Site Localmente
 
@@ -154,6 +160,15 @@ Caso deseje baixar o código-fonte e executar em seu próprio ambiente, siga os 
 
 4. **Navegue normalmente** pelo site utilizando o menu de navegação.
 
+### Recursos PHP da versão web
+
+No servidor publicado em [https://universidadelivre.freedev.app/](https://universidadelivre.freedev.app/) estão disponíveis:
+
+- `api/youtube-description.php`: consulta a descrição pública completa de um vídeo do YouTube no Auditório, sem exigir chave da API do YouTube.
+- `api/typing-progress.php`: sincroniza o progresso do treino de digitação no servidor. Quando o endpoint não está disponível, o navegador continua usando `localStorage`.
+
+Requer PHP 8+ com a extensão cURL. Em hospedagens compartilhadas ou provedores de PHP, envie os arquivos do projeto para o servidor e mantenha a pasta `api/` acessível. Servidores estáticos, incluindo GitHub Pages, não executam PHP; nesses ambientes, os recursos PHP ficam indisponíveis e o restante do site continua funcionando.
+
 ### Personalização
 
 - Para alterar textos institucionais, edite os arquivos `.html` diretamente.
@@ -163,7 +178,7 @@ Caso deseje baixar o código-fonte e executar em seu próprio ambiente, siga os 
 
 ## Configurações Importantes
 
-- O site não requer banco de dados. O endpoint opcional `api/youtube-description.php` usa PHP com cURL para ler a descrição completa da página pública do YouTube, sem chave de API. Como essa integração depende da estrutura da página do YouTube, ela pode precisar de ajustes se a plataforma mudar. Esse recurso não funciona no GitHub Pages; no aplicativo desktop, o runtime PHP portátil é incluído no instalador.
+- O site não requer banco de dados. Os recursos PHP opcionais da versão web usam PHP com cURL: `api/youtube-description.php` lê a descrição completa da página pública do YouTube sem chave de API, e `api/typing-progress.php` permite sincronizar o progresso do treino de digitação. Como a integração do YouTube depende da estrutura da página pública, ela pode precisar de ajustes se a plataforma mudar. Esses recursos não estão disponíveis em hospedagem estática, como o GitHub Pages.
 - O formulário de contato, como implementado apenas com HTML/CSS/JS, **não envia e-mails reais** em ambiente local. Para funcionar em produção, é necessário integrar com um serviço como Formspree, EmailJS ou criar um back-end simples.
 - Recomenda-se testar a responsividade usando as ferramentas de desenvolvedor do navegador (F12) com diferentes tamanhos de tela.
 
@@ -199,4 +214,5 @@ As opções `noSession` e `referrer` são aceitas por compatibilidade, mas não 
 **Leandro Stanger**  
 - GitHub: [LeandroStanger](https://github.com/LeandroStanger)  
 - Projeto: Universidade Livre  
-- Demonstração online: [https://leandrostanger.github.io/UniversidadeLivre/](https://leandrostanger.github.io/UniversidadeLivre/)
+- Demonstração principal com PHP: [https://universidadelivre.freedev.app/](https://universidadelivre.freedev.app/)
+- Cópia estática no GitHub Pages: [https://leandrostanger.github.io/UniversidadeLivre/](https://leandrostanger.github.io/UniversidadeLivre/)
