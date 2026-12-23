@@ -34,7 +34,10 @@ function validState(mixed $state): bool
 
 function progressPath(string $clientId): string
 {
-    $directory = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'universidade-livre' . DIRECTORY_SEPARATOR . 'typing-progress';
+    $root = getenv('ULIVRE_PROGRESS_ROOT');
+    $directory = is_string($root) && $root !== ''
+        ? rtrim($root, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'typing-progress'
+        : sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'universidade-livre' . DIRECTORY_SEPARATOR . 'typing-progress';
     if (!is_dir($directory) && !mkdir($directory, 0700, true) && !is_dir($directory)) {
         respond(500, ['error' => 'Unable to prepare progress storage.']);
     }

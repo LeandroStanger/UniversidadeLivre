@@ -2052,6 +2052,100 @@ console.log('[Main] Inicializando script.js v28.0...');
         return getDisciplineExamState(courseId, disciplineName).passed;
     }
 
+    const COURSE_PROGRESS_ENDPOINT = '/api/course-progress.php';
+    const COURSE_PROGRESS_CLIENT_KEY = 'ulivre_course_progress_client_id';
+    let courseProgressPostTimer = null;
+
+    function getCourseProgressClientId() {
+        let clientId = localStorage.getItem(COURSE_PROGRESS_CLIENT_KEY);
+        if (!/^[a-f0-9]{32}$/.test(clientId || '')) {
+            const bytes = new Uint8Array(16);
+            if (window.crypto?.getRandomValues) window.crypto.getRandomValues(bytes);
+            else for (let index = 0; index < bytes.length; index += 1) bytes[index] = Math.floor(Math.random() * 256);
+            clientId = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+            localStorage.setItem(COURSE_PROGRESS_CLIENT_KEY, clientId);
+        }
+        return clientId;
+    }
+
+    function applyCourseProgressData(courseId, data) {
+        if (!data || typeof data !== 'object') return false;
+
+        if (Array.isArray(data.watchedVideoKeys)) {
+            const watchedKeys = new Set(data.watchedVideoKeys.filter(id => typeof id === 'string'));
+            getVideoProgressKeys(allVideosFlat).forEach((id, idx) => {
+                allVideosFlat[idx].watched = watchedKeys.has(id);
+            });
+        } else if (Array.isArray(data.watchedMap)) {
+            data.watchedMap.forEach((watched, idx) => {
+                if (allVideosFlat[idx]) allVideosFlat[idx].watched = watched === true;
+            });
+        }
+
+        if (Array.isArray(data.videoPositions)) {
+            data.videoPositions.forEach((position, idx) => {
+                if (allVideosFlat[idx] && Number.isFinite(position)) {
+                    allVideosFlat[idx].time = Math.max(0, position);
+                }
+            });
+        }
+
+        if (Number.isInteger(data.currentLessonId) && lessons[data.currentLessonId]) {
+            currentLessonId = data.currentLessonId;
+        }
+        if (Number.isInteger(data.currentVideoInLesson)
+            && lessons[currentLessonId]?.videos[data.currentVideoInLesson]) {
+            currentVideoInLesson = data.currentVideoInLesson;
+        }
+        if (Array.isArray(data.completedLessons)) {
+            lessons.forEach((lesson, idx) => {
+                lesson.completed = data.completedLessons[idx] === true;
+            });
+        }
+        syncVideosWatched();
+        refreshLessonUnlocks();
+        return true;
+    }
+
+    async function getServerCourseProgress(courseId) {
+        const clientId = getCourseProgressClientId();
+        const response = await fetch(
+            `${COURSE_PROGRESS_ENDPOINT}?client_id=${encodeURIComponent(clientId)}&course_id=${encodeURIComponent(courseId)}`,
+            { headers: { Accept: 'application/json' }, cache: 'no-store' }
+        );
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const payload = await response.json();
+        return payload.progress || null;
+    }
+
+    function postServerCourseProgress(progress, keepalive = false) {
+        const payload = JSON.stringify({
+            client_id: getCourseProgressClientId(),
+            course_id: currentCourse,
+            progress
+        });
+        return fetch(COURSE_PROGRESS_ENDPOINT, {
+            method: 'POST',
+            headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+            body: payload,
+            cache: 'no-store',
+            keepalive
+        }).then(async response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json();
+        });
+    }
+
+    function queueServerCourseProgress(progress) {
+        if (courseProgressPostTimer) clearTimeout(courseProgressPostTimer);
+        courseProgressPostTimer = window.setTimeout(() => {
+            courseProgressPostTimer = null;
+            postServerCourseProgress(progress).catch(error => {
+                console.warn('[Progresso] Sincronização PHP indisponível; mantendo progresso local.', error);
+            });
+        }, 400);
+    }
+
     function loadProgressForCourse(courseId) {
         const key = `ulivre_course_${courseId}`;
         const saved = localStorage.getItem(key);
@@ -2083,6 +2177,13 @@ console.log('[Main] Inicializando script.js v28.0...');
                             if (allVideosFlat[idx]) allVideosFlat[idx].watched = watched;
                         });
                     }
+                    if (Array.isArray(data.videoPositions)) {
+                        data.videoPositions.forEach((position, idx) => {
+                            if (allVideosFlat[idx] && Number.isFinite(position)) {
+                                allVideosFlat[idx].time = Math.max(0, position);
+                            }
+                        });
+                    }
                 }
                 if (migratedLegacyProgress) {
                     currentLessonId = lessons.findIndex(lesson => lesson.videos.some(video => !video.watched));
@@ -2105,7 +2206,31 @@ console.log('[Main] Inicializando script.js v28.0...');
                 }
             } catch (e) { console.error(`[Progresso] Erro ao parsear dados para ${courseId}:`, e); resetProgressForNewCourse(); }
         } else { resetProgressForNewCourse(); }
-        saveAllProgress();
+
+        getServerCourseProgress(courseId)
+            .then(serverProgress => {
+                if (!serverProgress) {
+                    queueServerCourseProgress(JSON.parse(localStorage.getItem(key) || '{}'));
+                    return;
+                }
+                let localProgress = {};
+                try {
+                    localProgress = JSON.parse(saved || '{}');
+                } catch (_) {}
+                const localUpdatedAt = Date.parse(localProgress.time_updated || '') || 0;
+                const serverUpdatedAt = Date.parse(serverProgress.time_updated || '') || 0;
+                if (serverUpdatedAt >= localUpdatedAt) {
+                    localStorage.setItem(key, JSON.stringify(serverProgress));
+                    applyCourseProgressData(courseId, serverProgress);
+                    renderUnifiedCourseContent();
+                    renderCurrentLessonPanel();
+                } else {
+                    queueServerCourseProgress(localProgress);
+                }
+            })
+            .catch(error => {
+                console.warn('[Progresso] Não foi possível consultar o progresso PHP; usando dados locais.', error);
+            });
     }
 
     function getVideoProgressKeys(videos) {
@@ -2155,6 +2280,7 @@ console.log('[Main] Inicializando script.js v28.0...');
         const newData = {
             watchedMap,
             watchedVideoKeys: getVideoProgressKeys(allVideosFlat).filter((_, idx) => watchedMap[idx]),
+            videoPositions: allVideosFlat.map(video => Number.isFinite(video.time) ? Math.max(0, video.time) : 0),
             completedLessons: lessons.map(lesson => lesson.completed === true),
             currentLessonId,
             currentVideoInLesson,
@@ -2162,6 +2288,7 @@ console.log('[Main] Inicializando script.js v28.0...');
             time_updated: timeUpdated
         };
         localStorage.setItem(progressKey, JSON.stringify(newData));
+        queueServerCourseProgress(newData);
         window.dispatchEvent(new CustomEvent('studyProgressUpdated', { detail: { courseId: currentCourse } }));
         syncCoursePointsToGameWallet();
         updateGlobalStats();
@@ -2172,6 +2299,57 @@ console.log('[Main] Inicializando script.js v28.0...');
         }
         checkCourseCompletion();
     }
+
+    function saveProgressBeforeLeaving() {
+        if (!currentCourse) return;
+
+        let currentTime = null;
+        if (videojsPlayer) {
+            try {
+                const time = videojsPlayer.currentTime();
+                if (Number.isFinite(time)) currentTime = time;
+            } catch (error) {
+                console.warn('[Progresso] Não foi possível ler o tempo do Video.js.', error);
+            }
+        }
+        if (currentTime === null && player && isPlayerReady) {
+            try {
+                const time = player.currentTime;
+                if (Number.isFinite(time)) currentTime = time;
+            } catch (error) {
+                console.warn('[Progresso] Não foi possível ler o tempo do player.', error);
+            }
+        }
+        if (currentTime === null) {
+            const videoElement = document.querySelector('#videojs-player, #plyr-player video');
+            const time = videoElement?.currentTime;
+            if (Number.isFinite(time)) currentTime = time;
+        }
+
+        if (currentTime !== null) updateVideoProgress(currentTime);
+        saveAllProgress();
+        try {
+            const progressKey = `ulivre_course_${currentCourse}`;
+            const progress = JSON.parse(localStorage.getItem(progressKey) || '{}');
+            const payload = JSON.stringify({
+                client_id: getCourseProgressClientId(),
+                course_id: currentCourse,
+                progress
+            });
+            navigator.sendBeacon(
+                COURSE_PROGRESS_ENDPOINT,
+                new Blob([payload], { type: 'application/json' })
+            );
+        } catch (error) {
+            console.warn('[Progresso] Não foi possível enviar o progresso ao encerrar.', error);
+        }
+    }
+
+    window.addEventListener('beforeunload', saveProgressBeforeLeaving);
+    window.addEventListener('pagehide', saveProgressBeforeLeaving);
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') saveProgressBeforeLeaving();
+    });
 
     function syncCoursePointsToGameWallet() {
         if (typeof window.syncAllCoursePointsToWallet === 'function') {

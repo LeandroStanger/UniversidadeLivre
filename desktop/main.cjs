@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, session, shell } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, session, shell } = require('electron');
 const fsSync = require('node:fs');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -9,10 +9,136 @@ const { getPhpTarget } = require('./prepare-php.cjs');
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
+const DESKTOP_CONTENT_PORT = 48723;
 let staticServer;
 let applicationOrigin;
 let offlineDownloads;
 const reservedDownloadPaths = new Set();
+let desktopLanguage = 'pt-br';
+
+const hasSingleInstanceLock = app.requestSingleInstanceLock();
+if (!hasSingleInstanceLock) {
+    app.quit();
+} else {
+    app.on('second-instance', () => {
+        const window = BrowserWindow.getAllWindows()[0];
+        if (!window) return;
+        if (window.isMinimized()) window.restore();
+        window.show();
+        window.focus();
+    });
+}
+
+const desktopMenuTranslations = {
+    'pt-br': {
+        file: 'Arquivo', close: 'Fechar janela', quit: 'Sair',
+        edit: 'Editar', undo: 'Desfazer', redo: 'Refazer', cut: 'Recortar',
+        copy: 'Copiar', paste: 'Colar', selectAll: 'Selecionar tudo',
+        view: 'Ver', reload: 'Recarregar página', forceReload: 'Forçar recarregamento',
+        toggleDevTools: 'Alternar ferramentas do desenvolvedor', resetZoom: 'Tamanho real',
+        zoomIn: 'Aumentar zoom', zoomOut: 'Diminuir zoom', toggleFullscreen: 'Alternar tela cheia',
+        window: 'Janela', minimize: 'Minimizar', zoom: 'Zoom',
+        help: 'Ajuda', reloadAccelerator: 'Recarregar'
+    },
+    en: {
+        file: 'File', close: 'Close Window', quit: 'Quit',
+        edit: 'Edit', undo: 'Undo', redo: 'Redo', cut: 'Cut',
+        copy: 'Copy', paste: 'Paste', selectAll: 'Select All',
+        view: 'View', reload: 'Reload Page', forceReload: 'Force Reload',
+        toggleDevTools: 'Toggle Developer Tools', resetZoom: 'Actual Size',
+        zoomIn: 'Zoom In', zoomOut: 'Zoom Out', toggleFullscreen: 'Toggle Fullscreen',
+        window: 'Window', minimize: 'Minimize', zoom: 'Zoom',
+        help: 'Help', reloadAccelerator: 'Reload'
+    },
+    es: {
+        file: 'Archivo', close: 'Cerrar ventana', quit: 'Salir',
+        edit: 'Editar', undo: 'Deshacer', redo: 'Rehacer', cut: 'Cortar',
+        copy: 'Copiar', paste: 'Pegar', selectAll: 'Seleccionar todo',
+        view: 'Ver', reload: 'Recargar página', forceReload: 'Recarga forzada',
+        toggleDevTools: 'Alternar herramientas de desarrollo', resetZoom: 'Tamaño real',
+        zoomIn: 'Ampliar', zoomOut: 'Reducir', toggleFullscreen: 'Alternar pantalla completa',
+        window: 'Ventana', minimize: 'Minimizar', zoom: 'Zoom',
+        help: 'Ayuda', reloadAccelerator: 'Recargar'
+    }
+};
+
+function normalizeDesktopLanguage(language) {
+    const value = String(language || '').toLowerCase();
+    if (value.startsWith('en')) return 'en';
+    if (value.startsWith('es')) return 'es';
+    return 'pt-br';
+}
+
+function buildApplicationMenu(language) {
+    const locale = normalizeDesktopLanguage(language);
+    const text = desktopMenuTranslations[locale];
+    const focusedWindow = BrowserWindow.getFocusedWindow();
+    const reload = () => {
+        const target = BrowserWindow.getFocusedWindow() || focusedWindow;
+        target?.webContents.reload();
+    };
+    const forceReload = () => {
+        const target = BrowserWindow.getFocusedWindow() || focusedWindow;
+        target?.webContents.reloadIgnoringCache();
+    };
+
+    const template = [
+        {
+            label: text.file,
+            submenu: [
+                { label: text.close, role: 'close' },
+                { type: 'separator' },
+                { label: text.quit, role: 'quit' }
+            ]
+        },
+        {
+            label: text.edit,
+            submenu: [
+                { label: text.undo, role: 'undo' },
+                { label: text.redo, role: 'redo' },
+                { type: 'separator' },
+                { label: text.cut, role: 'cut' },
+                { label: text.copy, role: 'copy' },
+                { label: text.paste, role: 'paste' },
+                { label: text.selectAll, role: 'selectAll' }
+            ]
+        },
+        {
+            label: text.view,
+            submenu: [
+                { label: text.reload, accelerator: 'CmdOrCtrl+R', click: reload },
+                { label: text.forceReload, accelerator: 'CmdOrCtrl+Shift+R', click: forceReload },
+                { label: text.toggleDevTools, role: 'toggleDevTools' },
+                { type: 'separator' },
+                { label: text.resetZoom, role: 'resetZoom' },
+                { label: text.zoomIn, role: 'zoomIn' },
+                { label: text.zoomOut, role: 'zoomOut' },
+                { type: 'separator' },
+                { label: text.toggleFullscreen, role: 'togglefullscreen' }
+            ]
+        },
+        {
+            label: text.window,
+            submenu: [
+                { label: text.minimize, role: 'minimize' },
+                { label: text.zoom, role: 'zoom' },
+                { type: 'separator' },
+                { label: text.close, role: 'close' }
+            ]
+        }
+    ];
+
+    if (process.platform === 'darwin') {
+        template.unshift({
+            label: app.name,
+            submenu: [
+                { label: text.quit, role: 'quit' }
+            ]
+        });
+    }
+
+    Menu.setApplicationMenu(Menu.buildFromTemplate(template));
+}
 
 function isApplicationUrl(value) {
     try {
@@ -148,7 +274,9 @@ function createWindow(url) {
 }
 
 app.whenReady().then(async () => {
+    if (!hasSingleInstanceLock) return;
     try {
+        buildApplicationMenu(desktopLanguage);
         const phpTarget = getPhpTarget();
         const phpExecutable = app.isPackaged
             ? path.join(process.resourcesPath, 'php', phpTarget.executableName)
@@ -162,8 +290,12 @@ app.whenReady().then(async () => {
         const checkUpdateEndpoint = app.isPackaged
             ? path.join(process.resourcesPath, 'api', 'check-update.php')
             : path.join(app.getAppPath(), 'api', 'check-update.php');
+        const courseProgressEndpoint = app.isPackaged
+            ? path.join(process.resourcesPath, 'api', 'course-progress.php')
+            : path.join(app.getAppPath(), 'api', 'course-progress.php');
         const offlineDirectory = path.join(app.getPath('documents'), 'Universidade Livre');
         const legacyOfflineDirectory = path.join(app.getPath('userData'), 'offline-videos');
+        const progressDirectory = path.join(app.getPath('userData'), 'progress');
         await fs.mkdir(offlineDirectory, { recursive: true });
         const result = await startStaticServer(
             app.getAppPath(),
@@ -172,11 +304,19 @@ app.whenReady().then(async () => {
             phpEndpoint,
             typingProgressEndpoint,
             legacyOfflineDirectory,
-            checkUpdateEndpoint
+            checkUpdateEndpoint,
+            DESKTOP_CONTENT_PORT,
+            courseProgressEndpoint,
+            progressDirectory
         );
         staticServer = result.server;
         applicationOrigin = result.url;
         organizeBrowserDownloads(offlineDirectory);
+        ipcMain.on('desktop:set-language', (event, language) => {
+            if (!isApplicationUrl(event.senderFrame?.url || '')) return;
+            desktopLanguage = normalizeDesktopLanguage(language);
+            buildApplicationMenu(desktopLanguage);
+        });
         const platformNames = { darwin: 'mac', win32: 'win', linux: 'linux' };
         const toolDirectory = app.isPackaged
             ? path.join(process.resourcesPath, 'yt-dlp')

@@ -2916,5 +2916,21 @@
     "language": "pt",
     "repositoryName": "Engenharia de Software Moderna",
     "repositoryLink": "https://engsoftmoderna.info/"
+  },
+  {
+    "id": "estrove",
+    "title": "Estrove - Um sistema pensado inteiro",
+    "author": "Projeto Estrove",
+    "publisher": "Estrove",
+    "year": "Unknown",
+    "description": "Estrove: uma linguagem de sistemas orientada a dados, o sistema operacional construído com ela e suas ferramentas.",
+    "cover": "https://estrove.com/static/img/logo-black-hole-64.png",
+    "download": "https://estrove.com/pt/book",
+    "download_label": "Acessar Online",
+    "shelf": "Sistemas Operacionais",
+    "status": "green",
+    "language": "pt",
+    "repositoryName": "Estrove",
+    "repositoryLink": "https://estrove.com/"
   }
 ]

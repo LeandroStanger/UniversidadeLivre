@@ -2470,20 +2470,34 @@
     }
 
     // ========== MODAL DE SENHA ==========
-    function createPasswordModal(title, message, callback) {
+    function createPasswordModal(title, message, callback, options = {}) {
+        const {
+            verifyStoredPassword = true,
+            allowCreatePassword = false
+        } = options;
         const existing = document.getElementById('customPasswordModal');
         if (existing) existing.remove();
+        const profileModal = document.getElementById('profileModal');
+        const previousBodyOverflow = document.body.style.overflow;
+        if (profileModal) profileModal.inert = true;
+        document.body.style.overflow = 'hidden';
         const overlay = document.createElement('div');
         overlay.id = 'customPasswordModal';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', title);
+        overlay.tabIndex = -1;
         overlay.style.cssText =
-            'position:fixed;top:0;left:0;width:100%;height:100%;' +
+            'position:fixed;inset:0;width:100vw;height:100vh;' +
             'background:rgba(0,0,0,0.75);display:flex;align-items:center;justify-content:center;' +
-            'z-index:9999;backdrop-filter:blur(8px);';
+            'z-index:2147483647;backdrop-filter:blur(8px);' +
+            'pointer-events:auto;isolation:isolate;';
         const modal = document.createElement('div');
         modal.style.cssText =
             'background:var(--bg-secondary);border-radius:24px;padding:2rem;' +
             'max-width:420px;width:90%;border:1px solid var(--border);' +
-            'box-shadow:var(--modal-shadow);';
+            'box-shadow:var(--modal-shadow);position:relative;z-index:2147483647;' +
+            'pointer-events:auto;transform:translateZ(0);';
         modal.innerHTML = `
             <h3 style="color:var(--text-primary);margin-bottom:0.5rem;font-size:1.3rem;display:flex;align-items:center;gap:0.6rem;">
                 <i class="fas fa-lock" style="color:var(--accent-teal);"></i> ${title}
@@ -2521,7 +2535,11 @@
         const confirmBtn = document.getElementById('passwordModalConfirm');
         const cancelBtn = document.getElementById('passwordModalCancel');
         const toggleBtn = document.getElementById('togglePasswordVisibility');
-        const closeModal = () => overlay.remove();
+        const closeModal = () => {
+            overlay.remove();
+            if (profileModal) profileModal.inert = false;
+            document.body.style.overflow = previousBodyOverflow;
+        };
 
         toggleBtn.addEventListener('click', () => {
             const type = input.type === 'password' ? 'text' : 'password';
@@ -2545,8 +2563,22 @@
                 return;
             }
             try {
-                const storedHash = localStorage.getItem(STORAGE_KEYS.PASSWORD);
-                if (storedHash) {
+                if (allowCreatePassword) {
+                    const saved = await saveProfilePassword(password);
+                    if (!saved) {
+                        errorDiv.textContent = t('profile_password_weak');
+                        errorDiv.style.display = 'block';
+                        input.value = '';
+                        input.focus();
+                        return;
+                    }
+                } else if (verifyStoredPassword) {
+                    const storedHash = localStorage.getItem(STORAGE_KEYS.PASSWORD);
+                    if (!storedHash) {
+                        errorDiv.textContent = t('profile_password_required');
+                        errorDiv.style.display = 'block';
+                        return;
+                    }
                     const isValid = await verifyPassword(password, storedHash);
                     if (!isValid) {
                         errorDiv.textContent = t('profile_password_incorrect');
@@ -2644,14 +2676,20 @@
             }
         };
 
-        if (hasPassword || includeApiSettingsChecked) {
-            const message = includeApiSettingsChecked ? t('profile_api_export_password_notice') : t('profile_password');
-            createPasswordModal(t('profile_export_import'), message, async password => {
+        const message = includeApiSettingsChecked
+            ? t('profile_api_export_password_notice')
+            : t('profile_password');
+        createPasswordModal(
+            t('profile_export_import'),
+            hasPassword ? message : t('profile_password_required'),
+            async password => {
                 await exportAction(password);
-            });
-        } else {
-            if (confirm(t('profile_no_password_confirm'))) await exportAction('');
-        }
+            },
+            {
+                verifyStoredPassword: hasPassword,
+                allowCreatePassword: !hasPassword
+            }
+        );
     }
 
     // ========== IMPORTAÇÃO ==========
@@ -2686,7 +2724,7 @@
                             console.error('[Import] Erro na descriptografia:', err);
                             showToast(t('profile_password_incorrect') || 'Senha incorreta ou arquivo corrompido.', 'error');
                         }
-                    });
+                    }, { verifyStoredPassword: false });
                     return;
                 }
 
@@ -2710,7 +2748,7 @@
                             console.error('[Import] Erro na verificação de senha:', err);
                             showToast(t('profile_password_incorrect'), 'error');
                         }
-                    });
+                    }, { verifyStoredPassword: false });
                 } else {
                     console.log('[Import] Arquivo sem senha. Aplicando diretamente.');
                     validateImportedData(importedData);

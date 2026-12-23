@@ -21,7 +21,16 @@ test('serves organized offline media and existing flat downloads', async t => {
     await fs.writeFile(path.join(root, 'LICENSE.pt-br.txt'), 'Licenca GPL 3.0');
     await fs.writeFile(path.join(root, 'LICENSE.es.txt'), 'Licencia GPL 3.0');
 
-    const { server, url } = await startStaticServer(root, offlineDirectory, null, null, null, legacyDirectory);
+    const { server, url } = await startStaticServer(
+        root,
+        offlineDirectory,
+        null,
+        null,
+        null,
+        legacyDirectory,
+        null,
+        0
+    );
     t.after(async () => {
         await new Promise((resolve, reject) => {
             server.close(error => error ? reject(error) : resolve());
