@@ -11,6 +11,7 @@ const { pipeline } = require('node:stream/promises');
 const MAX_VIDEO_BYTES = 5 * 1024 * 1024 * 1024;
 const MAX_DOWNLOADABLE_STAGE_VIDEOS = 1500;
 const MAX_CONCURRENT_DOWNLOAD_STATUS_CHECKS = 16;
+const MAX_CONCURRENT_STAGE_DOWNLOADS = 3;
 const MAX_DOWNLOAD_ATTEMPTS = 3;
 const SUBTITLE_RATE_LIMIT_COOLDOWN_MS = 15 * 60 * 1000;
 const YOUTUBE_PLAYBACK_FORMAT_VERSION = 2;
@@ -958,7 +959,9 @@ function createOfflineDownloads(directory, origin, tools = {}, legacyDirectory =
             estimatedRemainingSeconds: null
         });
 
-        for (const [index, video] of videos.entries()) {
+        for (let groupStart = 0; groupStart < videos.length; groupStart += MAX_CONCURRENT_STAGE_DOWNLOADS) {
+            await Promise.all(videos.slice(groupStart, groupStart + MAX_CONCURRENT_STAGE_DOWNLOADS).map(async (video, offset) => {
+            const index = groupStart + offset;
             const videoStartedAt = Date.now();
             let currentEtaSeconds = null;
             let currentPercent = 0;
@@ -1096,6 +1099,7 @@ function createOfflineDownloads(directory, origin, tools = {}, legacyDirectory =
                     elapsedSeconds: (Date.now() - stageStartedAt) / 1000
                 });
             }
+            }));
         }
         onProgress({
             status: 'complete',

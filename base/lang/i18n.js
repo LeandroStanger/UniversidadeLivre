@@ -123,6 +123,7 @@
             applyTranslationsToDOM();
             updateLanguageSelector(lang);
             document.documentElement.lang = getDocumentLanguage(lang);
+            window.universidadeLivreDesktop?.setLanguage(lang);
             return;
         }
 
@@ -383,6 +384,7 @@
     }
     window.addEventListener('languageChanged', event => {
         updateLanguageSelector(event.detail?.lang || currentLang);
+        window.universidadeLivreDesktop?.setLanguage(event.detail?.lang || currentLang);
     });
 
     // Expor traduções brutas (read-only)

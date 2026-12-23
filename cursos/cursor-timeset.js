@@ -366,6 +366,12 @@
         window.addEventListener('beforeunload', () => {
             if (currentContext) updateElapsedTime();
         });
+        window.addEventListener('pagehide', () => {
+            if (currentContext) updateElapsedTime();
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden' && currentContext) updateElapsedTime();
+        });
         // Adicionar atributo indicador de sessão ativa no body
         document.body.setAttribute('data-cursor-active', 'true');
         // Iniciar o monitoramento mesmo sem curso ativo (apenas para detectar atividade)

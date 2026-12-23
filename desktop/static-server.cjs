@@ -45,6 +45,7 @@ const OFFLINE_MEDIA_FILE_PATTERN = /^[a-f0-9]{64}\.(?:mp4|webm)$/;
 const OFFLINE_SUBTITLE_FILE_PATTERN = /^[a-f0-9]{64}\.(?:pt|en|es)\.vtt$/;
 const PHP_DESCRIPTION_ENDPOINT = '/api/youtube-description.php';
 const PHP_TYPING_PROGRESS_ENDPOINT = '/api/typing-progress.php';
+const PHP_COURSE_PROGRESS_ENDPOINT = '/api/course-progress.php';
 const PHP_CHECK_UPDATE_ENDPOINT = '/api/check-update.php';
 const PHP_RESPONSE_MARKER = '__ULIVRE_HTTP_STATUS__:';
 const MAX_REQUEST_BODY_BYTES = 65_536;
@@ -305,6 +306,7 @@ function servePhpEndpoint(request, response, root, phpExecutable, phpEndpointPat
             QUERY_STRING: queryString,
             ULIVRE_PHP_ENDPOINT: phpEndpoint,
             ULIVRE_REQUEST_BODY: options.requestBody || '',
+            ULIVRE_PROGRESS_ROOT: options.progressRoot || '',
             CONTENT_TYPE: request.headers['content-type'] || ''
         },
         stdio: ['ignore', 'pipe', 'pipe']
@@ -385,7 +387,17 @@ async function readRequestBody(request) {
     return Buffer.concat(chunks).toString('utf8');
 }
 
-function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath, typingProgressEndpointPath, legacyOfflineDirectory, checkUpdateEndpointPath) {
+function createStaticServer(
+    rootDirectory,
+    offlineDirectory,
+    phpExecutable,
+    phpEndpointPath,
+    typingProgressEndpointPath,
+    legacyOfflineDirectory,
+    checkUpdateEndpointPath,
+    courseProgressEndpointPath,
+    progressRoot
+) {
     const root = path.resolve(rootDirectory);
 
     return http.createServer(async (request, response) => {
@@ -400,13 +412,16 @@ function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpE
             return;
         }
 
-        const isTypingProgressRequest = pathname === PHP_TYPING_PROGRESS_ENDPOINT;
+        const isPostProgressRequest = [
+            PHP_TYPING_PROGRESS_ENDPOINT,
+            PHP_COURSE_PROGRESS_ENDPOINT
+        ].includes(pathname);
         if (
             request.method !== 'GET'
             && request.method !== 'HEAD'
-            && !(request.method === 'POST' && isTypingProgressRequest)
+            && !(request.method === 'POST' && isPostProgressRequest)
         ) {
-            response.setHeader('Allow', isTypingProgressRequest ? 'GET, HEAD, POST' : 'GET, HEAD');
+            response.setHeader('Allow', isPostProgressRequest ? 'GET, HEAD, POST' : 'GET, HEAD');
             sendError(response, 405, 'Method not allowed');
             return;
         }
@@ -439,7 +454,27 @@ function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpE
                 root,
                 phpExecutable,
                 typingProgressEndpointPath || path.join(root, 'api', 'typing-progress.php'),
-                { requestBody, cacheControl: 'no-store' }
+                { requestBody, cacheControl: 'no-store', progressRoot }
+            );
+            return;
+        }
+        if (pathname === PHP_COURSE_PROGRESS_ENDPOINT) {
+            let requestBody = '';
+            if (request.method === 'POST') {
+                try {
+                    requestBody = await readRequestBody(request);
+                } catch (error) {
+                    sendError(response, error.statusCode || 400, error.statusCode === 413 ? 'Request body too large' : 'Invalid request body');
+                    return;
+                }
+            }
+            servePhpEndpoint(
+                request,
+                response,
+                root,
+                phpExecutable,
+                courseProgressEndpointPath || path.join(root, 'api', 'course-progress.php'),
+                { requestBody, cacheControl: 'no-store', progressRoot }
             );
             return;
         }
@@ -517,7 +552,18 @@ function createStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpE
     });
 }
 
-function startStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEndpointPath, typingProgressEndpointPath, legacyOfflineDirectory, checkUpdateEndpointPath) {
+function startStaticServer(
+    rootDirectory,
+    offlineDirectory,
+    phpExecutable,
+    phpEndpointPath,
+    typingProgressEndpointPath,
+    legacyOfflineDirectory,
+    checkUpdateEndpointPath,
+    port = 0,
+    courseProgressEndpointPath,
+    progressRoot
+) {
     const server = createStaticServer(
         rootDirectory,
         offlineDirectory,
@@ -525,12 +571,14 @@ function startStaticServer(rootDirectory, offlineDirectory, phpExecutable, phpEn
         phpEndpointPath,
         typingProgressEndpointPath,
         legacyOfflineDirectory,
-        checkUpdateEndpointPath
+        checkUpdateEndpointPath,
+        courseProgressEndpointPath,
+        progressRoot
     );
 
     return new Promise((resolve, reject) => {
         server.once('error', reject);
-        server.listen(0, '127.0.0.1', () => {
+        server.listen(port, '127.0.0.1', () => {
             server.removeListener('error', reject);
             const address = server.address();
             if (!address || typeof address === 'string') {

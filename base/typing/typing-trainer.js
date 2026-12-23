@@ -422,6 +422,22 @@
                 });
         }
 
+        function saveBeforeLeaving() {
+            saveLocalState(state, activeLanguage);
+            const payload = JSON.stringify({ client_id: state.clientId, state });
+            try {
+                navigator.sendBeacon(SERVER_ENDPOINT, new Blob([payload], { type: 'application/json' }));
+            } catch (error) {
+                console.warn('[Typing] Não foi possível enviar o progresso ao encerrar.', error);
+            }
+        }
+
+        window.addEventListener('beforeunload', saveBeforeLeaving);
+        window.addEventListener('pagehide', saveBeforeLeaving);
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') saveBeforeLeaving();
+        });
+
         function advanceStep() {
             const lesson = currentLesson();
             state.completedSteps[`${state.currentLesson}:${state.currentStep}`] = true;
