@@ -1,7 +1,8 @@
-const { app, BrowserWindow, Menu, ipcMain, session, shell } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, net, session, shell } = require('electron');
 const fsSync = require('node:fs');
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const { spawn } = require('node:child_process');
 const { startStaticServer } = require('./static-server.cjs');
 const { getDownloadDestination } = require('./download-destinations.cjs');
 const { createOfflineDownloads, getDownloadableStageVideos } = require('./offline-downloads.cjs');
@@ -26,7 +27,125 @@ function sendDesktopUpdateStatus(status) {
     }
 }
 
+let downloadedPackagePath = null;
+
+function isTrustedUpdateAssetUrl(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === 'https:'
+            && (url.hostname === 'github.com' || url.hostname === 'objects.githubusercontent.com');
+    } catch {
+        return false;
+    }
+}
+
+function sanitizeUpdateFilename(value) {
+    const filename = path.basename(String(value || ''));
+    return /^[A-Za-z0-9][A-Za-z0-9._ -]{0,199}\.(flatpak|deb|rpm|pacman)$/i.test(filename)
+        ? filename
+        : null;
+}
+
+async function downloadUpdatePackage(url, filename) {
+    if (!isTrustedUpdateAssetUrl(url)) throw new Error('URL de atualização inválida.');
+    const safeFilename = sanitizeUpdateFilename(filename);
+    if (!safeFilename) throw new Error('Arquivo de atualização inválido.');
+
+    const directory = path.join(app.getPath('temp'), 'UniversidadeLivre', 'updates');
+    await fs.mkdir(directory, { recursive: true });
+    const destination = path.join(directory, safeFilename);
+    await fs.rm(destination, { force: true });
+
+    sendDesktopUpdateStatus({ state: 'package-downloading', percent: 0 });
+    await new Promise((resolve, reject) => {
+        const request = net.request({ url, method: 'GET' });
+        request.on('response', response => {
+            if (response.statusCode < 200 || response.statusCode >= 300) {
+                reject(new Error(`Download falhou com status ${response.statusCode}.`));
+                response.resume();
+                return;
+            }
+
+            const contentLength = response.headers['content-length'];
+            const total = Number(Array.isArray(contentLength) ? contentLength[0] : contentLength || 0);
+            let received = 0;
+            let lastPercent = -1;
+            const output = fsSync.createWriteStream(destination);
+            response.on('data', chunk => {
+                received += chunk.length;
+                if (total > 0) {
+                    const percent = Math.min(100, (received / total) * 100);
+                    const rounded = Math.round(percent);
+                    if (rounded !== lastPercent) {
+                        lastPercent = rounded;
+                        sendDesktopUpdateStatus({ state: 'package-downloading', percent });
+                    }
+                }
+                output.write(chunk);
+            });
+            response.on('end', () => {
+                output.end(resolve);
+            });
+            response.on('error', error => {
+                output.destroy();
+                reject(error);
+            });
+        });
+        request.on('error', reject);
+        request.end();
+    });
+
+    downloadedPackagePath = destination;
+    sendDesktopUpdateStatus({
+        state: 'package-downloaded',
+        percent: 100,
+        filename: safeFilename,
+        path: destination
+    });
+    return destination;
+}
+
+function installDownloadedPackage() {
+    if (!downloadedPackagePath) throw new Error('Nenhum pacote foi baixado.');
+    const extension = path.extname(downloadedPackagePath).toLower();
+
+    let command;
+    let args;
+    if (extension === '.flatpak') {
+        command = 'flatpak';
+        args = ['install', '--user', '--noninteractive', '--assumeyes', downloadedPackagePath];
+    } else if (extension === '.pacman') {
+        command = 'pkexec';
+        args = ['pacman', '-U', '--noconfirm', downloadedPackagePath];
+    } else if (extension === '.deb' || extension === '.rpm') {
+        command = 'xdg-open';
+        args = [downloadedPackagePath];
+    } else {
+        throw new Error('Formato de pacote não suportado.');
+    }
+
+    const processHandle = spawn(command, args, {
+        detached: true,
+        stdio: 'ignore'
+    });
+    processHandle.unref();
+    processHandle.on('error', error => {
+        sendDesktopUpdateStatus({
+            state: 'package-error',
+            message: error?.message || 'Não foi possível iniciar a instalação.'
+        });
+    });
+    return true;
+}
+
 function configureDesktopUpdater() {
+    ipcMain.handle('desktop:download-package', async (_event, payload) => {
+        return downloadUpdatePackage(payload?.url, payload?.filename);
+    });
+    ipcMain.handle('desktop:install-package', async () => {
+        return installDownloadedPackage();
+    });
+
     if (!app.isPackaged) {
         sendDesktopUpdateStatus({ state: 'development' });
         return;
@@ -43,7 +162,11 @@ function configureDesktopUpdater() {
     autoUpdater.allowPrerelease = false;
 
     if (!supportsAutomaticUpdates) {
-        sendDesktopUpdateStatus({ state: 'manual-package' });
+        sendDesktopUpdateStatus({
+            state: 'manual-package',
+            platform: process.platform,
+            arch: process.arch
+        });
         return;
     }
 

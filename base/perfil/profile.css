@@ -117,6 +117,18 @@
     font-weight: 700;
 }
 
+.about-update-packages {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.about-update-packages .about-update-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
 .about-tabs {
     display: flex;
     justify-content: center;

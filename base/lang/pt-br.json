@@ -703,6 +703,7 @@
   "about_update_latest": "Você está usando a versão mais recente",
   "about_update_downloading": "Baixando atualização...",
   "about_update_downloaded": "Atualização baixada. A instalação será concluída ao fechar o aplicativo.",
+  "about_update_install_package": "Instalar pacote baixado",
   "about_update_error": "Não foi possível verificar atualizações agora.",
   "about_license_loading": "Carregando texto completo da licença...",
   "about_license_error": "Não foi possível carregar o arquivo completo da licença.",
