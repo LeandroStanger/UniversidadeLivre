@@ -4450,6 +4450,7 @@
         const updateSection = document.getElementById('aboutUpdateSection');
         const updateStatus = document.getElementById('aboutUpdateStatus');
         const updateButton = document.getElementById('aboutUpdateButton');
+        const updatePackages = document.getElementById('aboutUpdatePackages');
         if (!button || !modal || !closeButton || button.dataset.aboutBound === 'true') return;
 
         button.dataset.aboutBound = 'true';
@@ -4517,6 +4518,62 @@
             updateSection.hidden = false;
             if (updateStatus) updateStatus.textContent = translate('about_update_checking', 'Checking for updates...');
             if (updateButton) updateButton.innerHTML = `<i class="fas fa-download" aria-hidden="true"></i> ${translate('about_update_download', 'Download and install new version')}`;
+            let nativeUpdaterActive = false;
+            let manualPlatform = 'linux';
+            let manualArch = '';
+            if (typeof window.universidadeLivreDesktop.onUpdateStatus === 'function') {
+                window.universidadeLivreDesktop.onUpdateStatus(status => {
+                    if (status.state === 'development') return;
+                    if (status.state === 'manual-package') {
+                        manualPlatform = status.platform || 'linux';
+                        manualArch = status.arch || '';
+                        return;
+                    }
+                    if (status.state === 'package-downloading') {
+                        const percent = Number.isFinite(status.percent) ? ` ${Math.round(status.percent)}%` : '';
+                        if (updateStatus) updateStatus.textContent = `${translate('about_update_downloading', 'Downloading update...')}${percent}`;
+                        return;
+                    }
+                    if (status.state === 'package-downloaded') {
+                        if (updateStatus) updateStatus.textContent = translate('about_update_downloaded', 'Update downloaded and ready to install.');
+                        if (updatePackages) updatePackages.hidden = true;
+                        if (updateButton) {
+                            updateButton.hidden = false;
+                            updateButton.innerHTML = `<i class="fas fa-check" aria-hidden="true"></i> ${translate('about_update_install_package', 'Install downloaded package')}`;
+                            updateButton.onclick = () => window.universidadeLivreDesktop.installPackage();
+                        }
+                        return;
+                    }
+                    if (status.state === 'package-error') {
+                        if (updateStatus) updateStatus.textContent = status.message || translate('about_update_error', 'Updates could not be checked right now.');
+                        return;
+                    }
+                    nativeUpdaterActive = true;
+                    if (status.state === 'checking') {
+                        if (updateStatus) updateStatus.textContent = translate('about_update_checking', 'Checking for updates...');
+                    } else if (status.state === 'available') {
+                        if (updateStatus) updateStatus.textContent = `${translate('about_update_available', 'New version available:')} ${status.version}`;
+                    } else if (status.state === 'downloading') {
+                        const percent = Number.isFinite(status.percent) ? ` ${Math.round(status.percent)}%` : '';
+                        if (updateStatus) updateStatus.textContent = `${translate('about_update_downloading', 'Downloading update...')}${percent}`;
+                    } else if (status.state === 'downloaded') {
+                        if (updateStatus) updateStatus.textContent = `${translate('about_update_downloaded', 'Update downloaded. Closing to install...')}`;
+                        if (updateButton) {
+                            updateButton.hidden = false;
+                            updateButton.onclick = () => window.universidadeLivreDesktop.installUpdate();
+                        }
+                    } else if (status.state === 'latest') {
+                        if (updateStatus) updateStatus.textContent = `${translate('about_update_latest', 'You are using the latest version')}.`;
+                    } else if (status.state === 'error') {
+                        if (updateStatus) updateStatus.textContent = translate('about_update_error', 'Updates could not be checked right now.');
+                    }
+                });
+            }
+            if (typeof window.universidadeLivreDesktop.checkForUpdates === 'function') {
+                window.universidadeLivreDesktop.checkForUpdates().catch(error => {
+                    console.warn('[About] Falha no atualizador nativo', error);
+                });
+            }
             fetch('base/project-info.json')
                 .then(response => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
                 .then(projectInfo => {
@@ -4528,6 +4585,7 @@
                 })
                 .then(response => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
                 .then(update => {
+                    if (nativeUpdaterActive) return;
                     if (updateStatus) {
                         updateStatus.textContent = update.hasUpdate
                             ? `${translate('about_update_available', 'New version available:')} ${update.latestVersion}`
@@ -4537,18 +4595,60 @@
                     }
                     if (!update.hasUpdate || !updateButton) return;
 
-                    const userAgent = navigator.userAgent.toLowerCase();
-                    const platformPattern = userAgent.includes('windows')
-                        ? /\.(exe|msi)$/i
-                        : userAgent.includes('mac')
-                            ? /\.(dmg|pkg)$/i
-                            : /\.(appimage|deb|rpm|pacman)$/i;
-                    const platformAsset = (update.assets || []).find(asset =>
-                        platformPattern.test(asset.name || '') && asset.downloadUrl
-                    );
-                    const downloadUrl = platformAsset?.downloadUrl || update.releaseUrl;
-                    updateButton.hidden = false;
-                    updateButton.onclick = () => window.open(downloadUrl, '_blank', 'noopener,noreferrer');
+                    if (manualPlatform === 'linux') {
+                        const arm64 = /arm64|aarch64/i.test(manualArch);
+                        const packageTypes = [
+                            { extension: '.flatpak', label: 'Flatpak', matches: arm64 ? /arm64|aarch64/i : /x86_64|x64|amd64/i },
+                            { extension: '.deb', label: 'DEB', matches: arm64 ? /arm64/i : /amd64/i },
+                            { extension: '.rpm', label: 'RPM', matches: arm64 ? /aarch64/i : /x86_64/i },
+                            { extension: '.pacman', label: 'Pacman', matches: arm64 ? /aarch64/i : /x86_64/i }
+                        ];
+                        if (updatePackages) {
+                            updatePackages.replaceChildren();
+                            updatePackages.hidden = false;
+                        }
+                        for (const packageType of packageTypes) {
+                            const asset = (update.assets || []).find(candidate => {
+                                const name = String(candidate.name || '').toLowerCase();
+                                return name.endsWith(packageType.extension)
+                                    && packageType.matches.test(candidate.name || '')
+                                    && candidate.downloadUrl;
+                            });
+                            if (!asset || !updatePackages) continue;
+                            const button = document.createElement('button');
+                            button.type = 'button';
+                            button.className = 'about-update-button';
+                            button.innerHTML = `<i class="fas fa-download" aria-hidden="true"></i> ${packageType.label}: ${asset.name}`;
+                            button.onclick = async () => {
+                                if (typeof window.universidadeLivreDesktop.downloadPackage !== 'function') {
+                                    window.open(asset.downloadUrl, '_blank', 'noopener,noreferrer');
+                                    return;
+                                }
+                                button.disabled = true;
+                                try {
+                                    await window.universidadeLivreDesktop.downloadPackage(asset.downloadUrl, asset.name);
+                                } catch (error) {
+                                    if (updateStatus) updateStatus.textContent = error?.message || translate('about_update_error', 'Updates could not be checked right now.');
+                                    button.disabled = false;
+                                }
+                            };
+                            updatePackages.appendChild(button);
+                        }
+                        if (updateButton) updateButton.hidden = true;
+                    } else {
+                        const userAgent = navigator.userAgent.toLowerCase();
+                        const platformPattern = userAgent.includes('windows')
+                            ? /\.(exe|msi)$/i
+                            : /\.(dmg|pkg)$/i;
+                        const platformAsset = (update.assets || []).find(asset =>
+                            platformPattern.test(asset.name || '') && asset.downloadUrl
+                        );
+                        const downloadUrl = platformAsset?.downloadUrl || update.releaseUrl;
+                        if (updateButton) {
+                            updateButton.hidden = false;
+                            updateButton.onclick = () => window.open(downloadUrl, '_blank', 'noopener,noreferrer');
+                        }
+                    }
                 })
                 .catch(error => {
                     if (updateStatus) updateStatus.textContent = translate('about_update_error', 'Updates could not be checked right now.');

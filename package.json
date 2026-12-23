@@ -1,6 +1,6 @@
 {
   "name": "universidade-livre-desktop",
-  "version": "1.9.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Aplicativo desktop multiplataforma da Universidade Livre",
   "author": "Leandro Stanger",
@@ -30,6 +30,14 @@
     "appId": "com.leandrostanger.universidadelivre",
     "productName": "Universidade Livre",
     "asar": true,
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "LeandroStanger",
+        "repo": "UniversidadeLivre",
+        "releaseType": "release"
+      }
+    ],
     "files": [
       "index.html",
       "style.css",
@@ -148,6 +156,7 @@
     }
   },
   "dependencies": {
+    "electron-updater": "^6.6.2",
     "@videojs/google-cast": "^10.10.0",
     "@videojs/html": "^10.10.0",
     "@videojs/youtube-video": "^10.10.0"

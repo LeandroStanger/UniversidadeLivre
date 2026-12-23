@@ -1,11 +1,13 @@
-const { app, BrowserWindow, Menu, ipcMain, session, shell } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, net, session, shell } = require('electron');
 const fsSync = require('node:fs');
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const { spawn } = require('node:child_process');
 const { startStaticServer } = require('./static-server.cjs');
 const { getDownloadDestination } = require('./download-destinations.cjs');
 const { createOfflineDownloads, getDownloadableStageVideos } = require('./offline-downloads.cjs');
 const { getPhpTarget } = require('./prepare-php.cjs');
+const { autoUpdater } = require('electron-updater');
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
@@ -15,6 +17,212 @@ let applicationOrigin;
 let offlineDownloads;
 const reservedDownloadPaths = new Set();
 let desktopLanguage = 'pt-br';
+let updateCheckTimer;
+
+function sendDesktopUpdateStatus(status) {
+    for (const window of BrowserWindow.getAllWindows()) {
+        if (!window.isDestroyed()) {
+            window.webContents.send('desktop:update-status', status);
+        }
+    }
+}
+
+let downloadedPackagePath = null;
+
+function isTrustedUpdateAssetUrl(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === 'https:'
+            && (url.hostname === 'github.com' || url.hostname === 'objects.githubusercontent.com');
+    } catch {
+        return false;
+    }
+}
+
+function sanitizeUpdateFilename(value) {
+    const filename = path.basename(String(value || ''));
+    return /^[A-Za-z0-9][A-Za-z0-9._ -]{0,199}\.(flatpak|deb|rpm|pacman)$/i.test(filename)
+        ? filename
+        : null;
+}
+
+async function downloadUpdatePackage(url, filename) {
+    if (!isTrustedUpdateAssetUrl(url)) throw new Error('URL de atualização inválida.');
+    const safeFilename = sanitizeUpdateFilename(filename);
+    if (!safeFilename) throw new Error('Arquivo de atualização inválido.');
+
+    const directory = path.join(app.getPath('temp'), 'UniversidadeLivre', 'updates');
+    await fs.mkdir(directory, { recursive: true });
+    const destination = path.join(directory, safeFilename);
+    await fs.rm(destination, { force: true });
+
+    sendDesktopUpdateStatus({ state: 'package-downloading', percent: 0 });
+    await new Promise((resolve, reject) => {
+        const request = net.request({ url, method: 'GET' });
+        request.on('response', response => {
+            if (response.statusCode < 200 || response.statusCode >= 300) {
+                reject(new Error(`Download falhou com status ${response.statusCode}.`));
+                response.resume();
+                return;
+            }
+
+            const contentLength = response.headers['content-length'];
+            const total = Number(Array.isArray(contentLength) ? contentLength[0] : contentLength || 0);
+            let received = 0;
+            let lastPercent = -1;
+            const output = fsSync.createWriteStream(destination);
+            response.on('data', chunk => {
+                received += chunk.length;
+                if (total > 0) {
+                    const percent = Math.min(100, (received / total) * 100);
+                    const rounded = Math.round(percent);
+                    if (rounded !== lastPercent) {
+                        lastPercent = rounded;
+                        sendDesktopUpdateStatus({ state: 'package-downloading', percent });
+                    }
+                }
+                output.write(chunk);
+            });
+            response.on('end', () => {
+                output.end(resolve);
+            });
+            response.on('error', error => {
+                output.destroy();
+                reject(error);
+            });
+        });
+        request.on('error', reject);
+        request.end();
+    });
+
+    downloadedPackagePath = destination;
+    sendDesktopUpdateStatus({
+        state: 'package-downloaded',
+        percent: 100,
+        filename: safeFilename,
+        path: destination
+    });
+    return destination;
+}
+
+function installDownloadedPackage() {
+    if (!downloadedPackagePath) throw new Error('Nenhum pacote foi baixado.');
+    const extension = path.extname(downloadedPackagePath).toLower();
+
+    let command;
+    let args;
+    if (extension === '.flatpak') {
+        command = 'flatpak';
+        args = ['install', '--user', '--noninteractive', '--assumeyes', downloadedPackagePath];
+    } else if (extension === '.pacman') {
+        command = 'pkexec';
+        args = ['pacman', '-U', '--noconfirm', downloadedPackagePath];
+    } else if (extension === '.deb' || extension === '.rpm') {
+        command = 'xdg-open';
+        args = [downloadedPackagePath];
+    } else {
+        throw new Error('Formato de pacote não suportado.');
+    }
+
+    const processHandle = spawn(command, args, {
+        detached: true,
+        stdio: 'ignore'
+    });
+    processHandle.unref();
+    processHandle.on('error', error => {
+        sendDesktopUpdateStatus({
+            state: 'package-error',
+            message: error?.message || 'Não foi possível iniciar a instalação.'
+        });
+    });
+    return true;
+}
+
+function configureDesktopUpdater() {
+    ipcMain.handle('desktop:download-package', async (_event, payload) => {
+        return downloadUpdatePackage(payload?.url, payload?.filename);
+    });
+    ipcMain.handle('desktop:install-package', async () => {
+        return installDownloadedPackage();
+    });
+
+    if (!app.isPackaged) {
+        sendDesktopUpdateStatus({ state: 'development' });
+        return;
+    }
+
+    const supportsAutomaticUpdates =
+        process.platform === 'darwin'
+        || process.platform === 'win32'
+        || (process.platform === 'linux' && Boolean(process.env.APPIMAGE));
+
+    autoUpdater.autoDownload = supportsAutomaticUpdates;
+    autoUpdater.autoInstallOnAppQuit = true;
+    autoUpdater.allowDowngrade = false;
+    autoUpdater.allowPrerelease = false;
+
+    if (!supportsAutomaticUpdates) {
+        sendDesktopUpdateStatus({
+            state: 'manual-package',
+            platform: process.platform,
+            arch: process.arch
+        });
+        return;
+    }
+
+    autoUpdater.on('checking-for-update', () => {
+        sendDesktopUpdateStatus({ state: 'checking' });
+    });
+    autoUpdater.on('update-available', info => {
+        sendDesktopUpdateStatus({
+            state: 'available',
+            version: info.version
+        });
+    });
+    autoUpdater.on('update-not-available', info => {
+        sendDesktopUpdateStatus({
+            state: 'latest',
+            version: info.version
+        });
+    });
+    autoUpdater.on('download-progress', progress => {
+        sendDesktopUpdateStatus({
+            state: 'downloading',
+            percent: progress.percent
+        });
+    });
+    autoUpdater.on('update-downloaded', info => {
+        sendDesktopUpdateStatus({
+            state: 'downloaded',
+            version: info.version
+        });
+    });
+    autoUpdater.on('error', error => {
+        sendDesktopUpdateStatus({
+            state: 'error',
+            message: error?.message || 'Update check failed'
+        });
+    });
+
+    ipcMain.handle('desktop:check-for-update', async () => {
+        return autoUpdater.checkForUpdates();
+    });
+    ipcMain.handle('desktop:download-update', async () => {
+        return autoUpdater.downloadUpdate();
+    });
+    ipcMain.handle('desktop:install-update', async () => {
+        autoUpdater.quitAndInstall(false, true);
+    });
+
+    const checkForUpdates = () => {
+        autoUpdater.checkForUpdates().catch(error => {
+            console.error('Unable to check for desktop updates:', error);
+        });
+    };
+
+    checkForUpdates();
+    updateCheckTimer = setInterval(checkForUpdates, 6 * 60 * 60 * 1000);
+}
 
 const hasSingleInstanceLock = app.requestSingleInstanceLock();
 if (!hasSingleInstanceLock) {
@@ -276,6 +484,7 @@ function createWindow(url) {
 app.whenReady().then(async () => {
     if (!hasSingleInstanceLock) return;
     try {
+        configureDesktopUpdater();
         buildApplicationMenu(desktopLanguage);
         const phpTarget = getPhpTarget();
         const phpExecutable = app.isPackaged
@@ -386,6 +595,7 @@ app.on('window-all-closed', () => {
 });
 
 app.on('before-quit', () => {
+    if (updateCheckTimer) clearInterval(updateCheckTimer);
     staticServer?.close(error => {
         if (error) console.error('Unable to stop the desktop content server:', error);
     });
