@@ -2,7 +2,7 @@ name: Desktop builds
 
 on:
   push:
-    branches: [main]
+    branches: [main, v8.6.0]
   pull_request:
   workflow_dispatch:
 
