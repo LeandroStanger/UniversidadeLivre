@@ -701,6 +701,8 @@
   "about_update_download": "Download and install new version",
   "about_update_available": "New version available:",
   "about_update_latest": "You are using the latest version",
+  "about_update_downloading": "Downloading update...",
+  "about_update_downloaded": "Update downloaded. Installation will finish when the app closes.",
   "about_update_error": "Updates could not be checked right now.",
   "about_license_loading": "Loading the complete license text...",
   "about_license_error": "The complete license file could not be loaded.",

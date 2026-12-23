@@ -4517,6 +4517,36 @@
             updateSection.hidden = false;
             if (updateStatus) updateStatus.textContent = translate('about_update_checking', 'Checking for updates...');
             if (updateButton) updateButton.innerHTML = `<i class="fas fa-download" aria-hidden="true"></i> ${translate('about_update_download', 'Download and install new version')}`;
+            let nativeUpdaterActive = false;
+            if (typeof window.universidadeLivreDesktop.onUpdateStatus === 'function') {
+                window.universidadeLivreDesktop.onUpdateStatus(status => {
+                    if (status.state === 'development' || status.state === 'manual-package') return;
+                    nativeUpdaterActive = true;
+                    if (status.state === 'checking') {
+                        if (updateStatus) updateStatus.textContent = translate('about_update_checking', 'Checking for updates...');
+                    } else if (status.state === 'available') {
+                        if (updateStatus) updateStatus.textContent = `${translate('about_update_available', 'New version available:')} ${status.version}`;
+                    } else if (status.state === 'downloading') {
+                        const percent = Number.isFinite(status.percent) ? ` ${Math.round(status.percent)}%` : '';
+                        if (updateStatus) updateStatus.textContent = `${translate('about_update_downloading', 'Downloading update...')}${percent}`;
+                    } else if (status.state === 'downloaded') {
+                        if (updateStatus) updateStatus.textContent = `${translate('about_update_downloaded', 'Update downloaded. Closing to install...')}`;
+                        if (updateButton) {
+                            updateButton.hidden = false;
+                            updateButton.onclick = () => window.universidadeLivreDesktop.installUpdate();
+                        }
+                    } else if (status.state === 'latest') {
+                        if (updateStatus) updateStatus.textContent = `${translate('about_update_latest', 'You are using the latest version')}.`;
+                    } else if (status.state === 'error') {
+                        if (updateStatus) updateStatus.textContent = translate('about_update_error', 'Updates could not be checked right now.');
+                    }
+                });
+            }
+            if (typeof window.universidadeLivreDesktop.checkForUpdates === 'function') {
+                window.universidadeLivreDesktop.checkForUpdates().catch(error => {
+                    console.warn('[About] Falha no atualizador nativo', error);
+                });
+            }
             fetch('base/project-info.json')
                 .then(response => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
                 .then(projectInfo => {
@@ -4528,6 +4558,7 @@
                 })
                 .then(response => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
                 .then(update => {
+                    if (nativeUpdaterActive) return;
                     if (updateStatus) {
                         updateStatus.textContent = update.hasUpdate
                             ? `${translate('about_update_available', 'New version available:')} ${update.latestVersion}`

@@ -686,6 +686,8 @@
   "about_update_download": "Descargar e instalar la nueva versión",
   "about_update_available": "Nueva versión disponible:",
   "about_update_latest": "Estás usando la versión más reciente",
+  "about_update_downloading": "Descargando actualización...",
+  "about_update_downloaded": "Actualización descargada. La instalación se completará al cerrar la aplicación.",
   "about_update_error": "No fue posible buscar actualizaciones en este momento.",
   "about_license_loading": "Cargando el texto completo de la licencia...",
   "about_license_error": "No fue posible cargar el archivo completo de la licencia.",

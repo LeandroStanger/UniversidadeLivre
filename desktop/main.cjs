@@ -6,6 +6,7 @@ const { startStaticServer } = require('./static-server.cjs');
 const { getDownloadDestination } = require('./download-destinations.cjs');
 const { createOfflineDownloads, getDownloadableStageVideos } = require('./offline-downloads.cjs');
 const { getPhpTarget } = require('./prepare-php.cjs');
+const { autoUpdater } = require('electron-updater');
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
@@ -15,6 +16,90 @@ let applicationOrigin;
 let offlineDownloads;
 const reservedDownloadPaths = new Set();
 let desktopLanguage = 'pt-br';
+let updateCheckTimer;
+
+function sendDesktopUpdateStatus(status) {
+    for (const window of BrowserWindow.getAllWindows()) {
+        if (!window.isDestroyed()) {
+            window.webContents.send('desktop:update-status', status);
+        }
+    }
+}
+
+function configureDesktopUpdater() {
+    if (!app.isPackaged) {
+        sendDesktopUpdateStatus({ state: 'development' });
+        return;
+    }
+
+    const supportsAutomaticUpdates =
+        process.platform === 'darwin'
+        || process.platform === 'win32'
+        || (process.platform === 'linux' && Boolean(process.env.APPIMAGE));
+
+    autoUpdater.autoDownload = supportsAutomaticUpdates;
+    autoUpdater.autoInstallOnAppQuit = true;
+    autoUpdater.allowDowngrade = false;
+    autoUpdater.allowPrerelease = false;
+
+    if (!supportsAutomaticUpdates) {
+        sendDesktopUpdateStatus({ state: 'manual-package' });
+        return;
+    }
+
+    autoUpdater.on('checking-for-update', () => {
+        sendDesktopUpdateStatus({ state: 'checking' });
+    });
+    autoUpdater.on('update-available', info => {
+        sendDesktopUpdateStatus({
+            state: 'available',
+            version: info.version
+        });
+    });
+    autoUpdater.on('update-not-available', info => {
+        sendDesktopUpdateStatus({
+            state: 'latest',
+            version: info.version
+        });
+    });
+    autoUpdater.on('download-progress', progress => {
+        sendDesktopUpdateStatus({
+            state: 'downloading',
+            percent: progress.percent
+        });
+    });
+    autoUpdater.on('update-downloaded', info => {
+        sendDesktopUpdateStatus({
+            state: 'downloaded',
+            version: info.version
+        });
+    });
+    autoUpdater.on('error', error => {
+        sendDesktopUpdateStatus({
+            state: 'error',
+            message: error?.message || 'Update check failed'
+        });
+    });
+
+    ipcMain.handle('desktop:check-for-update', async () => {
+        return autoUpdater.checkForUpdates();
+    });
+    ipcMain.handle('desktop:download-update', async () => {
+        return autoUpdater.downloadUpdate();
+    });
+    ipcMain.handle('desktop:install-update', async () => {
+        autoUpdater.quitAndInstall(false, true);
+    });
+
+    const checkForUpdates = () => {
+        autoUpdater.checkForUpdates().catch(error => {
+            console.error('Unable to check for desktop updates:', error);
+        });
+    };
+
+    checkForUpdates();
+    updateCheckTimer = setInterval(checkForUpdates, 6 * 60 * 60 * 1000);
+}
 
 const hasSingleInstanceLock = app.requestSingleInstanceLock();
 if (!hasSingleInstanceLock) {
@@ -276,6 +361,7 @@ function createWindow(url) {
 app.whenReady().then(async () => {
     if (!hasSingleInstanceLock) return;
     try {
+        configureDesktopUpdater();
         buildApplicationMenu(desktopLanguage);
         const phpTarget = getPhpTarget();
         const phpExecutable = app.isPackaged
@@ -386,6 +472,7 @@ app.on('window-all-closed', () => {
 });
 
 app.on('before-quit', () => {
+    if (updateCheckTimer) clearInterval(updateCheckTimer);
     staticServer?.close(error => {
         if (error) console.error('Unable to stop the desktop content server:', error);
     });

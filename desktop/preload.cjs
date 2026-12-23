@@ -12,6 +12,14 @@ contextBridge.exposeInMainWorld('universidadeLivreDesktop', {
         const handler = (_event, progress) => listener(progress);
         ipcRenderer.on('offline:download-progress', handler);
         return () => ipcRenderer.removeListener('offline:download-progress', handler);
+    },
+    checkForUpdates: () => ipcRenderer.invoke('desktop:check-for-update'),
+    downloadUpdate: () => ipcRenderer.invoke('desktop:download-update'),
+    installUpdate: () => ipcRenderer.invoke('desktop:install-update'),
+    onUpdateStatus: listener => {
+        const handler = (_event, status) => listener(status);
+        ipcRenderer.on('desktop:update-status', handler);
+        return () => ipcRenderer.removeListener('desktop:update-status', handler);
     }
 });
 
