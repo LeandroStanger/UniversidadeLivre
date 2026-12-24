@@ -8,23 +8,24 @@
     <link rel="canonical" href="https://leandrostanger.github.io/UniversidadeLivre/notas/notas.html">
     <meta name="theme-color" content="#0B0D10">
     <link rel="icon" type="image/png" href="../base/logo-da-universidade-livre3.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap">
     <script src="../base/theme/theme.js"></script>
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../base/perfil/profile.css?v=profile-password-eye-icon">
-    <link rel="stylesheet" href="notas.css">
+    <link rel="stylesheet" href="notas.css?v=notes-petroleum-gold-2">
     <link rel="stylesheet" href="../base/onboarding/onboarding.css?v=onboarding-avatar-icon-size">
     <link rel="stylesheet" href="../base/audio-player/audio-player.css">
     <link rel="stylesheet" href="../base/loading/loading-screen.css?v=site-loading-logo-5x">
     <link rel="stylesheet" href="../base/theme/theme.css">
     <link rel="stylesheet" href="../base/doar/donation-modal.css">
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&family=IBM+Plex+Serif:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../base/iconify-compat.css">
-    <script src="../base/iconify-element.js?v=fluent-eye-48-regular" defer></script>
-    <script src="../base/iconify-compat.js?v=fluent-arrow-enter" defer></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../base/iconify-element.js?v=notes-ribbon-icons-3" defer></script>
+    <script src="../base/iconify-compat.js?v=notes-ribbon-icons-3" defer></script>
 </head>
-<body class="site-loading">
+<body class="site-loading notes-page">
 <div id="siteLoadingScreen" class="site-loading-screen" role="status" aria-live="polite">
     <div class="site-loading-content">
         <img class="site-loading-logo" src="../base/logo-da-universidade-livre.png" alt="Universidade Livre">
@@ -39,6 +40,7 @@
             <a href="../index.html" class="logo-link" style="text-decoration: none; display: block;">
                 <img src="../base/logo-da-universidade-livre.png" alt="Universidade Livre" class="logo-universidade" style="height: 60px; width: auto; object-fit: contain;">
             </a>
+            <span id="headerVersion" class="header-version" aria-label="Versão da Universidade Livre"></span>
             <p class="logo-subtitle" data-i18n="notas_subtitle">Caderno de Estudos</p>
         </div>
         <div class="app-actions">
@@ -58,25 +60,31 @@
                 <i class="fas fa-heart" aria-hidden="true"></i><span data-i18n="donate_text">Doar</span>
             </a>
             <div class="library-dropdown" data-library-base="../biblioteca/biblioteca.html">
-                <button type="button" class="btn-back notes-navigation-button library-dropdown-toggle" style="background: var(--accent-green); margin-right: 0.5rem;" aria-expanded="false" aria-controls="libraryTypeMenu">
+                <button type="button" class="btn-back notes-navigation-button library-dropdown-toggle" style="background: var(--menu-brand-green); margin-right: 0.5rem;" aria-expanded="false" aria-controls="libraryTypeMenu">
                     <i class="fas fa-book"></i> <span data-i18n="library_button">Biblioteca</span> <i class="fas fa-chevron-down header-dropdown-chevron" aria-hidden="true"></i>
                 </button>
                 <div id="libraryTypeMenu" class="header-dropdown-menu library-dropdown-menu" role="menu" hidden></div>
             </div>
             <div class="header-dropdown" data-auditorio-base="../auditorio/auditorio.html">
-                <button type="button" class="btn-back notes-navigation-button header-dropdown-toggle" style="background: var(--accent-blue); margin-right: 0.5rem;" aria-expanded="false" aria-controls="auditorioSubjectMenu">
+                <button type="button" class="btn-back notes-navigation-button header-dropdown-toggle" style="background: var(--menu-accent-blue); margin-right: 0.5rem;" aria-expanded="false" aria-controls="auditorioSubjectMenu">
                     <i class="fas fa-video"></i> <span data-i18n="auditorio_title">Auditório</span> <i class="fas fa-chevron-down header-dropdown-chevron" aria-hidden="true"></i>
                 </button>
                 <div id="auditorioSubjectMenu" class="header-dropdown-menu" role="menu" hidden></div>
             </div>
-            <a href="../comunidade/comunidade.html" class="btn-back notes-navigation-button community-resource-button" target="_blank" rel="noopener noreferrer" data-i18n="comunidade_title">
+            <a href="../notas/notas.html" class="btn-back notes-navigation-button" target="_blank" rel="noopener noreferrer" style="background: var(--menu-accent-green);" aria-current="page">
+                <i class="fas fa-pencil-alt" aria-hidden="true"></i><span data-i18n="notas_heading">Notas</span>
+            </a>
+            <a href="../comunidade/comunidade.html" class="btn-back notes-navigation-button community-resource-button" target="_blank" rel="noopener noreferrer" style="background: var(--menu-accent-teal);">
                 <i class="fas fa-users" aria-hidden="true"></i><span data-i18n="comunidade_title">Comunidade</span>
             </a>
-            <a href="../index.html" class="btn-back notes-navigation-button back-to-courses-button" data-i18n="back_to_courses" data-i18n-aria="back_to_courses">
+            <a href="../index.html" class="btn-back notes-navigation-button back-to-courses-button" style="background: var(--menu-brand-green);" data-i18n="back_to_courses" data-i18n-aria="back_to_courses">
                 <i class="fas fa-arrow-left" aria-hidden="true"></i><span data-i18n="back_to_courses">Voltar para cursos</span>
             </a>
-            <button id="profileBtn" class="btn-back" style="background: var(--accent-purple); color: white;" data-profile-custom="false">
-                <i class="fas fa-user"></i> <span data-i18n="profile">Perfil</span>
+            <button id="profileBtn" class="btn-back" style="background: var(--menu-accent-purple); color: white;" data-profile-custom="false">
+                <i class="fas fa-user" aria-hidden="true"></i> <span data-i18n="profile">Perfil</span> <i class="fas fa-chevron-down header-dropdown-chevron" aria-hidden="true"></i>
+            </button>
+            <button id="aboutBtn" class="btn-back about-button" type="button" aria-haspopup="dialog" aria-controls="aboutModal" style="--accent-orange: var(--menu-accent-orange);">
+                <i class="fas fa-circle-info" aria-hidden="true"></i> <span>Sobre</span>
             </button>
         </div>
     </header>
@@ -92,8 +100,30 @@
         </p>
     </div>
 
+    <div class="notes-workspace showing-editor">
+        <aside class="notes-sidebar" aria-label="Estrutura das notas">
+            <div class="notes-notebook-header">
+                <span class="notebook-icon"><i class="fas fa-note-sticky" aria-hidden="true"></i></span>
+                <div>
+                    <strong data-i18n="notas_notebook_name">Universidade Livre</strong>
+                    <small data-i18n="notas_notebook_label">Meu caderno</small>
+                </div>
+            </div>
+            <button id="newNotePageBtn" class="new-note-page-btn notes-view-button" type="button" aria-controls="noteEditorCard" aria-pressed="true">
+                <i class="fas fa-plus" aria-hidden="true"></i>
+                <span data-i18n="notas_new_page">Nova nota</span>
+            </button>
+            <button id="showSavedNotesBtn" class="new-note-page-btn notes-view-button saved-notes-toggle" type="button" data-i18n-aria="notas_saved" aria-label="Notas salvas" aria-controls="savedNotesCard" aria-pressed="false">
+                <i class="fas fa-book-open" aria-hidden="true"></i>
+                <span data-i18n="notas_saved">Notas Salvas</span>
+            </button>
+            <nav id="notesSectionTree" class="notes-section-tree" aria-label="Seções das notas"></nav>
+        </aside>
+        <div class="notes-main">
+        <div id="notesEmbedActions" class="notes-embed-actions" hidden></div>
+
     <!-- ========== EDITOR ========== -->
-    <section class="note-editor-section">
+    <section id="noteEditorCard" class="note-editor-section">
         <div class="editor-header">
             <h2 class="editor-title" data-i18n="notas_editor_title">Nova Nota</h2>
             <button id="clearEditorBtn" class="icon-btn" data-i18n-title="notas_clear_editor" title="Limpar editor" aria-label="Limpar editor">
@@ -139,7 +169,169 @@
             <button id="addTagToNoteBtn" class="icon-btn" title="Adicionar tag" data-i18n-title="notas_add_tag_to_note"><i class="fas fa-plus-circle"></i></button>
         </div>
 
+        <div class="notecraft-ribbon" role="toolbar" aria-label="Faixa de opções">
+            <div class="ribbon-titlebar">
+                <button type="button" class="ribbon-file-tab" data-ribbon-tab="file"><i class="fas fa-file" aria-hidden="true"></i><span>Arquivo</span></button>
+                <div class="ribbon-tabs" role="tablist" aria-label="Abas da faixa">
+                    <button type="button" class="ribbon-tab active" role="tab" aria-selected="true" data-ribbon-tab="home">Página Inicial</button>
+                    <button type="button" class="ribbon-tab" role="tab" aria-selected="false" data-ribbon-tab="insert">Inserir</button>
+                    <button type="button" class="ribbon-tab" role="tab" aria-selected="false" data-ribbon-tab="draw">Desenhar</button>
+                    <button type="button" class="ribbon-tab" role="tab" aria-selected="false" data-ribbon-tab="history">Histórico</button>
+                    <button type="button" class="ribbon-tab" role="tab" aria-selected="false" data-ribbon-tab="review">Revisar</button>
+                    <button type="button" class="ribbon-tab" role="tab" aria-selected="false" data-ribbon-tab="view">Exibir</button>
+                    <button type="button" class="ribbon-tab ribbon-context-tab" role="tab" aria-selected="false" data-ribbon-tab="table" hidden>Tabela</button>
+                    <button type="button" class="ribbon-tab ribbon-context-tab" role="tab" aria-selected="false" data-ribbon-tab="source" hidden>Origem</button>
+                </div>
+                <div class="ribbon-quick-actions">
+                    <button type="button" data-ribbon-action="save" title="Salvar" aria-label="Salvar"><i class="fas fa-save"></i></button>
+                    <button type="button" data-ribbon-action="undo" title="Desfazer" aria-label="Desfazer"><i class="fas fa-undo"></i></button>
+                    <button type="button" data-ribbon-action="redo" title="Refazer" aria-label="Refazer"><i class="fas fa-redo"></i></button>
+                    <button type="button" data-ribbon-action="collapse" title="Recolher faixa" aria-label="Recolher faixa"><i class="fas fa-chevron-up"></i></button>
+                </div>
+            </div>
+            <div class="ribbon-panels">
+                <div class="ribbon-panel active" data-ribbon-panel="home">
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" data-quill-format="clean" class="ribbon-button ribbon-button-large" title="Limpar"><i class="fas fa-eraser"></i><span>Limpar</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="cut" title="Recortar"><i class="fas fa-cut"></i><span>Recortar</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="copy" title="Copiar"><i class="fas fa-copy"></i><span>Copiar</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="paste" title="Colar"><i class="fas fa-paste"></i><span>Colar</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="format-painter" title="Pincel de formatação"><i class="fas fa-paint-brush"></i><span>Formatar</span></button>
+                    </div><div class="ribbon-group-name">Área de transferência</div></section>
+                    <section class="ribbon-group ribbon-text-group"><div class="ribbon-group-actions ribbon-text-actions">
+                        <div class="ribbon-text-selects">
+                            <select id="noteStyleSelect" class="ribbon-style-select" aria-label="Estilo do texto">
+                                <option value="">Normal</option><option value="h1">Título 1</option><option value="h2">Título 2</option><option value="h3">Título 3</option><option value="blockquote">Citação</option><option value="code-block">Código</option>
+                            </select>
+                            <select id="noteFontSizeSelect" class="ribbon-font-size-select" aria-label="Tamanho da fonte" title="Tamanho da fonte">
+                                <option value="8px">8</option><option value="9px">9</option><option value="10px">10</option><option value="11px">11</option><option value="12px">12</option><option value="14px">14</option><option value="16px" selected>16</option><option value="18px">18</option><option value="20px">20</option><option value="24px">24</option><option value="28px">28</option><option value="32px">32</option><option value="36px">36</option><option value="48px">48</option><option value="72px">72</option>
+                            </select>
+                            <select id="noteFontFamilySelect" class="ribbon-font-select" aria-label="Família da fonte">
+                                <option value="inter" selected>Inter</option><option value="dm-sans">DM Sans</option><option value="manrope">Manrope</option><option value="plus-jakarta">Plus Jakarta</option><option value="source-sans">Source Sans</option><option value="ibm-plex-serif">IBM Plex Serif</option><option value="merriweather">Merriweather</option><option value="fira-code">Fira Code</option>
+                            </select>
+                        </div>
+                        <button type="button" data-quill-format="bold" title="Negrito"><i class="fas fa-bold" aria-hidden="true"></i><span>Negrito</span></button>
+                        <button type="button" data-quill-format="italic" title="Itálico"><i class="fas fa-italic" aria-hidden="true"></i><span>Itálico</span></button>
+                        <button type="button" data-quill-format="underline" title="Sublinhado"><i class="fas fa-underline" aria-hidden="true"></i><span>Sublinhado</span></button>
+                        <button type="button" data-quill-format="strike" title="Riscado"><i class="fas fa-strikethrough" aria-hidden="true"></i><span>Riscado</span></button>
+                        <button type="button" data-quill-format="script" data-quill-value="sub" title="Subscrito"><i class="fas fa-subscript" aria-hidden="true"></i><span>Subscrito</span></button>
+                        <button type="button" data-quill-format="script" data-quill-value="super" title="Sobrescrito"><i class="fas fa-superscript" aria-hidden="true"></i><span>Sobrescrito</span></button>
+                        <button type="button" data-quill-format="background" data-quill-value="#fff176" title="Realçar texto"><i class="fas fa-highlighter" aria-hidden="true"></i><span>Realçar</span></button>
+                        <button type="button" data-quill-format="align" data-quill-value="" title="Alinhar à esquerda"><i class="fas fa-align-left" aria-hidden="true"></i><span>Esquerda</span></button>
+                        <button type="button" data-quill-format="align" data-quill-value="center" title="Centralizar"><i class="fas fa-align-center" aria-hidden="true"></i><span>Centro</span></button>
+                        <button type="button" data-quill-format="align" data-quill-value="right" title="Alinhar à direita"><i class="fas fa-align-right" aria-hidden="true"></i><span>Direita</span></button>
+                        <button type="button" data-quill-format="align" data-quill-value="justify" title="Justificar"><i class="fas fa-align-justify" aria-hidden="true"></i><span>Justificar</span></button>
+                        <button type="button" data-quill-format="indent" data-quill-value="outdent" title="Diminuir recuo" aria-label="Diminuir recuo"><i class="fas fa-outdent" aria-hidden="true"></i><span>Diminuir recuo</span></button>
+                        <button type="button" data-quill-format="indent" data-quill-value="indent" title="Aumentar recuo" aria-label="Aumentar recuo"><i class="fas fa-indent" aria-hidden="true"></i><span>Aumentar recuo</span></button>
+                        <button type="button" data-ribbon-action="text-color" title="Cor do texto"><i class="fas fa-font" aria-hidden="true"></i><span>Cor</span></button>
+                        <button type="button" data-ribbon-action="text-direction" title="Direção do texto"><i class="fas fa-paragraph" aria-hidden="true"></i><span>Direção</span></button>
+                    </div><div class="ribbon-group-name">Texto básico</div></section>
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="page-setup"><i class="fas fa-file-alt"></i><span>Configuração da página</span></button>
+                    </div><div class="ribbon-group-name">Configuração</div></section>
+                    <section class="ribbon-group"><div class="ribbon-group-actions ribbon-style-actions">
+                        <button type="button" class="ribbon-style-card" data-ribbon-style="h1"><b>Título 1</b></button>
+                        <button type="button" class="ribbon-style-card" data-ribbon-style="h2"><b>Título 2</b></button>
+                        <button type="button" class="ribbon-style-card" data-ribbon-style="h3"><b>Título 3</b></button>
+                    </div><div class="ribbon-group-name">Estilos</div></section>
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="tags"><i class="fas fa-tags"></i><span>Etiquetas</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="tag-todo"><i class="fas fa-check-square"></i><span>Para fazer</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="tag-important"><i class="fas fa-star"></i><span>Importante</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="tag-question"><i class="fas fa-question-circle"></i><span>Pergunta</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="todo-tag"><i class="fas fa-tasks"></i><span>Tag de tarefa</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="find-tags"><i class="fas fa-search"></i><span>Localizar tags</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="follow-up"><i class="fas fa-bell"></i><span>Acompanhamento</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-quill-format="list" data-quill-value="ordered" title="Lista numerada"><i class="fas fa-list-ol"></i><span>Numerada</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-quill-format="list" data-quill-value="bullet" title="Lista"><i class="fas fa-list-ul"></i><span>Marcadores</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-quill-format="list" data-quill-value="unchecked" title="Lista de tarefas"><i class="fas fa-list-check"></i><span>Tarefas</span></button>
+                    </div><div class="ribbon-group-name">Etiquetas e listas</div></section>
+                </div>
+
+                <div class="ribbon-panel" data-ribbon-panel="insert">
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="space"><i class="fas fa-arrows-alt-v"></i><span>Inserir espaço</span></button>
+                    </div><div class="ribbon-group-name">Espaço</div></section>
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="table"><i class="fas fa-table"></i><span>Tabela</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="spreadsheet"><i class="fas fa-file-excel"></i><span>Planilha</span></button>
+                    </div><div class="ribbon-group-name">Tabelas</div></section>
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="printout"><i class="fas fa-file-pdf"></i><span>Impressão de arquivo</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="attachment"><i class="fas fa-paperclip"></i><span>Anexo</span></button>
+                    </div><div class="ribbon-group-name">Arquivos</div></section>
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="screen-clipping"><i class="fas fa-screenshot" aria-hidden="true"></i><span>Captura de tela</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="image"><i class="fas fa-image"></i><span>Imagem</span></button>
+                    </div><div class="ribbon-group-name">Imagens</div></section>
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="online-video"><i class="fas fa-film"></i><span>Vídeo online</span></button>
+                    </div><div class="ribbon-group-name">Mídia</div></section>
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="link"><i class="fas fa-link"></i><span>Link</span></button>
+                    </div><div class="ribbon-group-name">Links</div></section>
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="record-audio"><i class="fas fa-microphone"></i><span>Gravar áudio</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="record-video"><i class="fas fa-video"></i><span>Gravar vídeo</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="transcribe"><i class="fas fa-closed-captioning"></i><span>Transcrever</span></button>
+                    </div><div class="ribbon-group-name">Gravação</div></section>
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="date"><i class="fas fa-calendar-day"></i><span>Data</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="time"><i class="fas fa-clock"></i><span>Hora</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="datetime"><i class="fas fa-calendar-alt"></i><span>Data e hora</span></button>
+                    </div><div class="ribbon-group-name">Data e hora</div></section>
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="template"><i class="fas fa-file-alt"></i><span>Modelos</span></button>
+                    </div><div class="ribbon-group-name">Páginas</div></section>
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="equation"><i class="fas fa-square-root-alt"></i><span>Equação</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="symbol"><i class="fas fa-omega"></i><span>Símbolo</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="diagram"><i class="fas fa-project-diagram"></i><span>Diagrama</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-quill-format="script" data-quill-value="sub"><i class="fas fa-subscript"></i><span>Subscrito</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-quill-format="script" data-quill-value="super"><i class="fas fa-superscript"></i><span>Sobrescrito</span></button>
+                    </div><div class="ribbon-group-name">Símbolos</div></section>
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="source"><i class="fas fa-code"></i><span>Fonte</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-format="markdown"><i class="fab fa-markdown"></i><span>Markdown</span></button>
+                    </div><div class="ribbon-group-name">Origem</div></section>
+                </div>
+
+                <div class="ribbon-panel" data-ribbon-panel="draw">
+                    <section class="ribbon-group"><div class="ribbon-group-actions"><button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="draw"><i class="fas fa-pencil-alt"></i><span>Desenhar</span></button></div><div class="ribbon-group-name">Ferramentas</div></section>
+                </div>
+                <div class="ribbon-panel" data-ribbon-panel="history">
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="save-version"><i class="fas fa-history"></i><span>Salvar versão</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="undo" title="Desfazer"><i class="fas fa-rotate-left"></i><span>Desfazer</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="redo" title="Refazer"><i class="fas fa-rotate-right"></i><span>Refazer</span></button>
+                    </div><div class="ribbon-group-name">Versões</div></section>
+                    <section class="ribbon-group ribbon-history-group"><div id="noteVersionHistory" class="note-version-history"></div><div class="ribbon-group-name">Histórico local</div></section>
+                </div>
+                <div class="ribbon-panel" data-ribbon-panel="review"><section class="ribbon-group"><div class="ribbon-group-actions"><button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="search"><i class="fas fa-search"></i><span>Pesquisar</span></button></div><div class="ribbon-group-name">Revisar</div></section></div>
+                <div class="ribbon-panel" data-ribbon-panel="view"><section class="ribbon-group"><div class="ribbon-group-actions"><button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="fullscreen"><i class="fas fa-expand"></i><span>Tela inteira</span></button><button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="print"><i class="fas fa-print"></i><span>Imprimir</span></button></div><div class="ribbon-group-name">Exibição</div></section></div>
+                <div class="ribbon-panel" data-ribbon-panel="file"><section class="ribbon-group"><div class="ribbon-group-actions"><button type="button" class="ribbon-button ribbon-button-large" data-ribbon-action="save"><i class="fas fa-save"></i><span>Salvar</span></button><button type="button" class="ribbon-button ribbon-button-large" data-note-action="import"><i class="fas fa-file-import"></i><span>Importar</span></button><button type="button" class="ribbon-button ribbon-button-large" data-note-action="export"><i class="fas fa-file-export"></i><span>Exportar</span></button></div><div class="ribbon-group-name">Informações e opções</div></section></div>
+                <div class="ribbon-panel" data-ribbon-panel="table">
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="table"><i class="fas fa-plus-square"></i><span>Inserir</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-quill-format="bold"><i class="fas fa-bold"></i><span>Negrito</span></button>
+                    </div><div class="ribbon-group-name">Tabela</div></section>
+                </div>
+                <div class="ribbon-panel" data-ribbon-panel="source">
+                    <section class="ribbon-group"><div class="ribbon-group-actions">
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-insert="source"><i class="fas fa-code"></i><span>Editar fonte</span></button>
+                        <button type="button" class="ribbon-button ribbon-button-large" data-note-format="markdown"><i class="fab fa-markdown"></i><span>Markdown</span></button>
+                    </div><div class="ribbon-group-name">Origem</div></section>
+                </div>
+            </div>
+        </div>
+        <input id="noteImageInput" type="file" accept="image/*" hidden>
+        <input id="noteAttachmentInput" type="file" hidden>
+        <input id="notePrintoutInput" type="file" accept=".pdf,application/pdf,image/*" hidden>
+        <input id="noteSpreadsheetInput" type="file" accept=".xlsx,.xls,.csv,.ods,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
+        <input id="noteImportInput" type="file" accept=".html,.htm,.md,.json,.zip" hidden>
         <div id="quillEditor" class="quill-editor-container" data-i18n-aria="notas_rich_text_editor"></div>
+        <textarea id="noteSourceEditor" class="note-source-editor" hidden spellcheck="false" aria-label="Código-fonte HTML da página"></textarea>
+        <div id="noteAttachmentsList" class="note-attachments-list"></div>
         <p class="latex-help" data-i18n="notas_latex_help"><i class="fas fa-square-root-alt" aria-hidden="true"></i> Fórmulas LaTeX: use \(x^2\) para fórmula na linha ou \[...] para fórmula destacada. O texto original será preservado na nota.</p>
         <div class="editor-actions">
             <button id="saveNotaBtn" class="btn-primary" data-i18n-aria="notas_save_note">
@@ -152,7 +344,7 @@
     </section>
 
     <!-- ========== LISTA DE NOTAS ========== -->
-    <section class="notes-list-section">
+    <section id="savedNotesCard" class="notes-list-section" hidden>
         <div class="list-header">
             <h2 class="list-title">
                 <i class="fas fa-list-ul" aria-hidden="true"></i>
@@ -160,7 +352,11 @@
                 <span id="notasCount" class="count-badge" aria-live="polite">0</span>
             </h2>
             <div class="list-actions">
-                <input type="text" id="searchNotasInput" class="search-input" data-i18n-placeholder="notas_search_placeholder" data-i18n-aria="notas_search_placeholder">
+                <div class="notes-search-wrap">
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="text" id="searchNotasInput" class="search-input" data-i18n-placeholder="notas_search_placeholder" data-i18n-aria="notas_search_placeholder">
+                    <button type="button" id="clearNotesSearchBtn" class="notes-search-clear" title="Limpar pesquisa" aria-label="Limpar pesquisa" hidden><i class="fas fa-xmark"></i></button>
+                </div>
                 <button id="manageTagsBtn" class="icon-btn" data-i18n-title="notas_manage_tags" data-i18n-aria="notas_manage_tags">
                     <i class="fas fa-tags" aria-hidden="true"></i>
                 </button>
@@ -180,6 +376,56 @@
             </div>
         </div>
     </section>
+        </div>
+    </div>
+</div>
+
+<div id="aboutModal" class="about-modal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" aria-hidden="true" hidden>
+    <div class="about-modal-content">
+        <div class="about-modal-header">
+            <h2 id="aboutModalTitle"><i class="fas fa-university" aria-hidden="true"></i> <span data-i18n="about_modal_title">Sobre a Universidade Livre</span></h2>
+            <button type="button" id="closeAboutModal" class="close-about-modal" data-i18n-aria="close" aria-label="Fechar">&times;</button>
+        </div>
+        <div class="about-modal-body">
+            <img class="about-modal-logo" src="../base/logo-da-universidade-livre.png" alt="Universidade Livre">
+            <div id="aboutVersion" class="about-version" aria-label="Versão da Universidade Livre"></div>
+            <div id="aboutUpdateSection" class="about-update-section" hidden>
+                <p id="aboutUpdateStatus" class="about-update-status" data-i18n="about_update_checking">Verificando atualizações...</p>
+                <button type="button" id="aboutUpdateButton" class="about-update-button" hidden>
+                    <i class="fas fa-download" aria-hidden="true"></i> <span data-i18n="about_update_download">Baixar e instalar nova versão</span>
+                </button>
+                <div id="aboutUpdatePackages" class="about-update-packages" hidden></div>
+            </div>
+            <nav class="about-tabs" role="tablist" aria-label="Informações da Universidade Livre" data-i18n-aria="about_sections_label">
+                <button type="button" class="about-tab active" role="tab" aria-selected="true" aria-controls="aboutTabAbout" data-about-tab="aboutTabAbout" data-i18n="about_tab_about">Sobre</button>
+                <button type="button" class="about-tab" role="tab" aria-selected="false" aria-controls="aboutTabLicense" data-about-tab="aboutTabLicense" data-i18n="about_tab_license">Licença</button>
+            </nav>
+            <section id="aboutTabAbout" class="about-tab-panel active" role="tabpanel">
+                <div id="aboutText"></div>
+            </section>
+            <section id="aboutTabLicense" class="about-tab-panel" role="tabpanel" hidden>
+                <h3 id="aboutLicenseName"></h3>
+                <p id="aboutLicenseDescription"></p>
+                <pre id="aboutLicenseText" class="about-license-text" tabindex="0" aria-label="Texto completo da licença GPL 3.0" data-i18n="about_license_loading" data-i18n-aria="about_license_full_link">Carregando texto completo da licença...</pre>
+                <a id="aboutLicenseLink" href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer" data-i18n="about_license_full_link">Ler texto completo da licença GNU GPL 3.0</a>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- ========== JANELA INTEGRADA DA NOTA ========== -->
+<div id="noteDialog" class="modal note-dialog" style="display: none;" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-content note-dialog-content">
+        <div class="modal-header">
+            <h3 id="noteDialogTitle">Inserir conteúdo</h3>
+            <button type="button" class="close-modal" id="closeNoteDialog" aria-label="Fechar">&times;</button>
+        </div>
+        <div class="modal-body" id="noteDialogBody"></div>
+        <div class="note-dialog-actions">
+            <button type="button" class="btn-secondary" id="cancelNoteDialog">Cancelar</button>
+            <button type="button" class="btn-primary" id="confirmNoteDialog">Inserir</button>
+        </div>
+    </div>
 </div>
 
 <!-- ========== MODAL DE GERENCIAMENTO DE TAGS ========== -->
@@ -438,7 +684,8 @@
 <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
 <script src="../base/lang/i18n.js"></script>
 <script src="../cursos/latex-renderer.js"></script>
-<script src="notas.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="notas.js?v=notes-ribbon-reset-1"></script>
 <script src="../base/perfil/profile.js?v=profile-password-eye-icon"></script>
 <script src="../base/reCaptcha/xsukax-captcha.js"></script>
 <script src="../base/onboarding/onboarding.js?v=onboarding-login-switch-icon"></script>

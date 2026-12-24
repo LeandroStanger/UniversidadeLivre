@@ -160,13 +160,13 @@
     }
 
     function getApi() {
-        return window.universidadeLivreDesktop || null;
+        return window.universidadeLivreDesktop || window.universidadeLivreMobile || null;
     }
 
-    async function resolve(url) {
+    async function resolve(url, locationType = null) {
         const api = getApi();
         if (!api || !isSupported(url)) return null;
-        return api.resolveOfflineVideo(url);
+        return api.resolveOfflineVideo(url, locationType);
     }
 
     function bindButton(button, url, title, onDownloaded, locationType = null) {
@@ -229,7 +229,7 @@
                     downloadId
                 });
                 if (disposed) return;
-                const offlineUrl = await resolve(url);
+                const offlineUrl = await resolve(url, locationType);
                 if (!offlineUrl) throw new Error('O download terminou sem gerar um arquivo offline reproduzível.');
                 downloaded = true;
                 setLabel(getMessage('available'), 'fa-circle-check');

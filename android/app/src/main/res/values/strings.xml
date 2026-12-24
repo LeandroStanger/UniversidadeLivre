@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Universidade Livre</string>
+    <string name="title_activity_main">Universidade Livre</string>
+    <string name="package_name">com.leandrostanger.universidadelivre</string>
+    <string name="custom_url_scheme">com.leandrostanger.universidadelivre</string>
+    <string name="shortcut_library">Biblioteca</string>
+    <string name="shortcut_library_long">Abrir Biblioteca</string>
+    <string name="shortcut_auditorium">Auditório</string>
+    <string name="shortcut_auditorium_long">Abrir Auditório</string>
+    <string name="shortcut_notes">Notas</string>
+    <string name="shortcut_notes_long">Abrir Notas</string>
+    <string name="shortcut_community">Comunidade</string>
+    <string name="shortcut_community_long">Abrir Comunidade</string>
+    <string name="shortcut_profile">Entrar</string>
+    <string name="shortcut_profile_long">Entrar ou abrir seu Perfil</string>
+</resources>

@@ -8,6 +8,21 @@
 // CORREÇÃO: Slider com loop infinito e preview lateral
 // CORREÇÃO: Todos os cursos com imagem de fallback via placehold.co
 
+function releasePlatformLoadingScreen() {
+    document.getElementById('siteLoadingScreen')?.remove();
+    document.body?.classList.remove('site-loading');
+}
+
+window.addEventListener('error', releasePlatformLoadingScreen);
+window.addEventListener('unhandledrejection', releasePlatformLoadingScreen);
+
+window.setTimeout(() => {
+    if (!window.__applicationReady) {
+        window.__applicationReady = true;
+        window.dispatchEvent(new Event('applicationReady'));
+    }
+}, 5000);
+
 document.addEventListener('DOMContentLoaded', async () => {
     'use strict';
 
@@ -266,6 +281,7 @@ console.log('[Main] Inicializando script.js v28.0...');
     let disciplineLessonsMap = new Map();
     let disciplineToLessonsMap = new Map();
     let player = null, videojsPlayer = null, isPlayerReady = false, activePlayerType = 'videojs', updateInterval = null;
+    let playerInitializationPromise = null;
     let playbackLoadSequence = 0;
     let videoDescriptionRequestSequence = 0;
     let pendingVideoObj = null;
@@ -299,13 +315,6 @@ console.log('[Main] Inicializando script.js v28.0...');
     let currentPracticeData = null;
     let practiceSearchInput = null;
     let practiceCategoryFilter = 'all';
-    let courseNoteQuill = null;
-    const courseNotePalette = [
-        '#F1F1F1', '#AAAAAA', '#717171', '#3EA6FF',
-        '#30A539', '#2AA7A1', '#F2B35F', '#F25F5C',
-        '#A78BFA', '#0F0F0F', '#181818', '#212121'
-    ];
-
     // ========== CONTROLE DE VOLUME ==========
     let playerVolume = 80;
     const VOLUME_STORAGE_KEY = 'youtube_player_volume';
@@ -775,9 +784,7 @@ console.log('[Main] Inicializando script.js v28.0...');
         card.dataset.course = course.id;
 
         const imageUrl = getCourseImagePath(course.id);
-
-        const totalMinutes = await computeCourseTotalMinutes(course.id);
-        const durationText = `<div class="course-duration"${totalMinutes > 0 ? '' : ' aria-hidden="true"'}>${totalMinutes > 0 ? `<i class="fas fa-clock"></i> ${t('course_hours_estimated')}: ${formatDuration(totalMinutes)}` : ''}</div>`;
+        const durationText = '<div class="course-duration" aria-hidden="true"></div>';
 
         let progressPercent = 0;
         const key = `ulivre_course_${course.id}`;
@@ -842,6 +849,15 @@ console.log('[Main] Inicializando script.js v28.0...');
                 openCourse(course.id);
             });
         }
+        computeCourseTotalMinutes(course.id).then(totalMinutes => {
+            if (totalMinutes <= 0) return;
+            const durationElement = card.querySelector('.course-duration');
+            if (!durationElement) return;
+            durationElement.removeAttribute('aria-hidden');
+            durationElement.innerHTML = `<i class="fas fa-clock"></i> ${t('course_hours_estimated')}: ${formatDuration(totalMinutes)}`;
+        }).catch(error => {
+            console.warn('[Cursos] Não foi possível calcular a duração:', course.id, error);
+        });
         card.classList.add('visible');
         return card;
     }
@@ -1531,6 +1547,9 @@ console.log('[Main] Inicializando script.js v28.0...');
         }
         console.log('[openCourse] Tentando abrir curso:', courseId);
         try {
+            if (!playerInitializationPromise) {
+                playerInitializationPromise = initializePlayers();
+            }
             const courseData = await loadCourseData(courseId);
             if (!courseData) {
                 console.error('[openCourse] Dados do curso não carregados para:', courseId);
@@ -3403,8 +3422,9 @@ console.log('[Main] Inicializando script.js v28.0...');
                 videojsElement.load();
             }
         };
-        if (window.universidadeLivreDesktop && isOfflineDownloadableVideo(videoObj.url)) {
-            window.universidadeLivreDesktop.resolveOfflineVideo(videoObj.url)
+        const offlineApi = window.universidadeLivreDesktop || window.universidadeLivreMobile;
+        if (offlineApi && isOfflineDownloadableVideo(videoObj.url)) {
+            offlineApi.resolveOfflineVideo(videoObj.url)
                 .then(offlineUrl => setVideoSource(offlineUrl || videoObj.url, Boolean(offlineUrl)))
                 .catch(error => {
                     console.error('[Offline] Não foi possível localizar o vídeo baixado:', error);
@@ -3687,7 +3707,11 @@ console.log('[Main] Inicializando script.js v28.0...');
             percent: Math.floor(completedBefore / Math.max(1, stageTotal) * 100)
         });
         eta.textContent = t('download_eta_calculating');
-        progressBar.value = completedBefore / Math.max(1, stageTotal) * 100;
+        if (completedBefore > 0) {
+            progressBar.value = completedBefore / Math.max(1, stageTotal) * 100;
+        } else {
+            progressBar.removeAttribute('value');
+        }
         modal.hidden = false;
         modal.setAttribute('aria-hidden', 'false');
 
@@ -3720,10 +3744,18 @@ console.log('[Main] Inicializando script.js v28.0...');
                 const completed = completedBefore
                     + (Number.isFinite(progress.completedCount) ? progress.completedCount : 0);
                 const currentPercent = Number.isFinite(progress.videoPercent) ? progress.videoPercent : 0;
-                const stagePercent = Math.min(100, Math.max(0, (
-                    completed + (progress.status === 'downloading' ? currentPercent / 100 : 0)
-                ) / Math.max(1, total) * 100));
-                progressBar.value = stagePercent;
+                const stagePercent = Number.isFinite(progress.overallPercent)
+                    ? Math.min(100, Math.max(0, (
+                        completedBefore + (total - completedBefore) * progress.overallPercent / 100
+                    ) / Math.max(1, total) * 100))
+                    : Math.min(100, Math.max(0, (
+                        completed + (['downloading', 'saving'].includes(progress.status) ? currentPercent / 100 : 0)
+                    ) / Math.max(1, total) * 100));
+                if (progress.status === 'starting' && !Number.isFinite(progress.videoPercent)) {
+                    progressBar.removeAttribute('value');
+                } else {
+                    progressBar.value = stagePercent;
+                }
                 count.textContent = t('download_progress_count', { completed, total });
                 percent.textContent = t('download_progress_percent', { percent: Math.floor(stagePercent) });
                 current.textContent = progress.currentTitle || '';
@@ -3754,6 +3786,8 @@ console.log('[Main] Inicializando script.js v28.0...');
                             : progress.currentIndex,
                         total
                     });
+                } else if (progress.status === 'saving') {
+                    status.textContent = t('download_progress_saving');
                 } else if (progress.status === 'retrying') {
                     status.textContent = t('download_progress_retrying', {
                         attempt: progress.attempt,
@@ -3883,8 +3917,8 @@ console.log('[Main] Inicializando script.js v28.0...');
                         renderUnifiedCourseContent();
                     });
                 }
-                const desktopApi = window.universidadeLivreDesktop;
-                if (desktopApi) {
+                const downloadApi = window.universidadeLivreDesktop || window.universidadeLivreMobile;
+                if (downloadApi) {
                     const subtitleLanguage = getCourseLanguage({
                         id: currentCourse,
                         language: currentCourseDetails?.language
@@ -3973,9 +4007,9 @@ console.log('[Main] Inicializando script.js v28.0...');
                         updateDownloadButton();
                         if (isComplete) {
                             try {
-                                await desktopApi.removeStageDownloads({ videos: downloadableVideos, language: subtitleLanguage });
+                                await downloadApi.removeStageDownloads({ videos: downloadableVideos, language: subtitleLanguage });
                                 downloadedIndexes = [];
-                                const status = await desktopApi.getStageDownloadStatus({ videos: downloadableVideos, language: subtitleLanguage });
+                                const status = await downloadApi.getStageDownloadStatus({ videos: downloadableVideos, language: subtitleLanguage });
                                 downloadedIndexes = status.downloadedIndexes;
                                 statusError = false;
                             } catch (error) {
@@ -4004,10 +4038,10 @@ console.log('[Main] Inicializando script.js v28.0...');
                                 downloadableVideos.length,
                                 pendingIndexes
                             );
-                            removeProgressListener = desktopApi.onDownloadProgress(progress => {
+                            removeProgressListener = downloadApi.onDownloadProgress(progress => {
                                 if (progress.downloadId === downloadId) progressWindow.update(progress);
                             });
-                            const result = await desktopApi.downloadStage({
+                            const result = await downloadApi.downloadStage({
                                 videos: videosToDownload,
                                 language: subtitleLanguage,
                                 downloadId
@@ -4019,6 +4053,7 @@ console.log('[Main] Inicializando script.js v28.0...');
                                 failedCount: result.failed.length,
                                 totalCount: videosToDownload.length,
                                 videoPercent: 100,
+                                overallPercent: 100,
                                 estimatedRemainingSeconds: 0
                             });
                             if (result.failed.length) {
@@ -4030,7 +4065,7 @@ console.log('[Main] Inicializando script.js v28.0...');
                         } finally {
                             removeProgressListener();
                             try {
-                                const status = await desktopApi.getStageDownloadStatus({ videos: downloadableVideos, language: subtitleLanguage });
+                                const status = await downloadApi.getStageDownloadStatus({ videos: downloadableVideos, language: subtitleLanguage });
                                 downloadedIndexes = status.downloadedIndexes;
                                 statusError = false;
                             } catch (error) {
@@ -4044,7 +4079,7 @@ console.log('[Main] Inicializando script.js v28.0...');
                     });
                     stageCardContainer.appendChild(downloadButton);
                     if (downloadableVideos.length) {
-                        desktopApi.getStageDownloadStatus({ videos: downloadableVideos, language: subtitleLanguage }).then(status => {
+                        downloadApi.getStageDownloadStatus({ videos: downloadableVideos, language: subtitleLanguage }).then(status => {
                             if (!Array.isArray(status.downloadedIndexes)) {
                                 throw new Error('O progresso dos downloads da etapa é inválido.');
                             }
@@ -4217,6 +4252,29 @@ console.log('[Main] Inicializando script.js v28.0...');
         if (backToDisciplineBtn) backToDisciplineBtn.hidden = true;
         renderUnifiedCourseContent();
     }
+
+    window.__handleUniversidadeLivreAndroidBack = function() {
+        const courseView = document.getElementById('courseView');
+        if (courseView?.classList.contains('lesson-open')) {
+            backToDiscipline();
+            return true;
+        }
+
+        const contentList = document.getElementById('unifiedContentList');
+        if (contentList?.dataset.stageSelected === 'true') {
+            delete contentList.dataset.stageSelected;
+            activeStageIndex = 0;
+            renderUnifiedCourseContent();
+            return true;
+        }
+
+        if (courseView?.style.display === 'block' || courseView?.classList.contains('active')) {
+            backToHome();
+            return true;
+        }
+
+        return false;
+    };
 
     const disciplineQuizCache = new Map();
 
@@ -5310,15 +5368,6 @@ console.log('[Main] Inicializando script.js v28.0...');
     }
 
     // ========== NOTAS DO CURSO ==========
-    function getCourseNotes() {
-        try {
-            const stored = localStorage.getItem('ulivre_notas_estudo');
-            return stored ? JSON.parse(stored) : [];
-        } catch (error) {
-            return [];
-        }
-    }
-
     function getCurrentCourseDiscipline() {
         return (stagesData || []).flatMap(stage => stage.disciplines || [])
             .find(discipline => discipline.name === currentDiscipline);
@@ -5335,72 +5384,52 @@ console.log('[Main] Inicializando script.js v28.0...');
     function renderCourseNotes() {
         const container = document.getElementById('courseNotesContent');
         if (!container) return;
-        const notes = getCourseNotes().filter(note =>
-            note.courseId === currentCourse && note.disciplineName === currentDiscipline
-        );
         const lessonNumber = getCourseNoteLessonNumber();
-        const lessonOptions = (getCurrentCourseDiscipline()?.videos || []).map((video, index) =>
-            `<option value="${index + 1}"${String(lessonNumber) === String(index + 1) ? ' selected' : ''}>${escapeHtml(video.title)}</option>`
-        ).join('');
+        const notesUrl = new URL('notas/notas.html', window.location.href);
+        notesUrl.searchParams.set('embed', 'discipline');
+        notesUrl.searchParams.set('courseId', currentCourse);
+        notesUrl.searchParams.set('discipline', currentDiscipline);
+        if (lessonNumber) notesUrl.searchParams.set('lesson', String(lessonNumber));
+        else notesUrl.searchParams.delete('lesson');
 
-        container.innerHTML = `
-            <div class="course-notes-header">
-                <div>
-                    <h3><i class="fas fa-note-sticky"></i> ${t('course_notes_title')}</h3>
-                    <p>${escapeHtml(currentDiscipline || t('select_discipline'))}</p>
-                </div>
-                <a class="course-notes-link" href="notas/notas.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-up-right-from-square"></i> ${t('course_notes_open')}</a>
-            </div>
-            <form id="courseNoteForm" class="course-note-form">
-                <input id="courseNoteTitle" type="text" placeholder="${escapeHtml(t('course_notes_title_placeholder'))}" aria-label="${escapeHtml(t('course_notes_title_placeholder'))}" required>
-                <select id="courseNoteLesson" aria-label="${escapeHtml(t('lesson_label'))}"><option value="">${t('course_notes_select_lesson')}</option>${lessonOptions}</select>
-                <div id="courseNoteBody" class="course-note-editor" aria-label="${escapeHtml(t('course_notes_body_placeholder'))}"></div>
-                <button class="btn-primary" type="submit"><i class="fas fa-save"></i> ${t('course_notes_save')}</button>
-            </form>
-            <div class="course-notes-list">
-                ${notes.length ? notes.map(note => `
-                    <article class="course-note-card">
-                        <h4>${escapeHtml(note.titulo || t('course_notes_untitled'))}</h4>
-                        <small><i class="fas fa-book-open"></i> ${escapeHtml(note.disciplineName || '')}${note.lessonNumber ? ` · ${t('lesson_label')} ${note.lessonNumber}` : ''}</small>
-                        <div>${note.conteudo || ''}</div>
-                    </article>
-                `).join('') : `<p class="course-notes-empty">${t('course_notes_empty')}</p>`}
-            </div>
-        `;
-        if (window.Quill) {
-            courseNoteQuill = new Quill('#courseNoteBody', {
-                theme: 'snow',
-                placeholder: t('course_notes_body_placeholder'),
-                modules: { toolbar: [
-                    [{ header: [1, 2, 3, false] }],
-                    ['bold', 'italic', 'underline', 'strike'],
-                    ['blockquote', 'code-block'],
-                    [{ list: 'ordered' }, { list: 'bullet' }, { list: 'check' }],
-                    [{ script: 'sub' }, { script: 'super' }],
-                    [{ indent: '-1' }, { indent: '+1' }],
-                    [{ size: ['small', false, 'large', 'huge'] }],
-                    [{ color: courseNotePalette }, { background: courseNotePalette }],
-                    [{ align: [] }],
-                    ['link', 'clean']
-                ] }
-            });
+        const existingFrame = container.querySelector('.course-notes-frame');
+        const sameContext = existingFrame?.dataset.courseId === currentCourse
+            && existingFrame?.dataset.discipline === currentDiscipline;
+        const frame = sameContext
+            ? existingFrame
+            : document.createElement('iframe');
+        if (frame !== existingFrame) {
+            frame.className = 'course-notes-frame';
+            frame.title = t('course_notes_title');
+            frame.dataset.courseId = currentCourse;
+            frame.dataset.discipline = currentDiscipline;
+            frame.src = notesUrl.href;
         }
-        container.querySelector('#courseNoteForm')?.addEventListener('submit', saveCourseNote);
-    }
 
-    function saveCourseNote(event) {
-        event.preventDefault();
-        const title = document.getElementById('courseNoteTitle')?.value.trim();
-        const body = courseNoteQuill?.root.innerHTML.trim();
-        const bodyText = courseNoteQuill?.getText().trim();
-        if (!title || !bodyText || !currentCourse || !currentDiscipline) return;
-        const lessonNumber = document.getElementById('courseNoteLesson')?.value || '';
-        const courseInfo = allCourses.find(course => course.id === currentCourse);
-        const notes = getCourseNotes();
-        const now = new Date().toISOString();
-        notes.unshift({ id: Date.now().toString(), titulo: title, conteudo: body, createdAt: now, updatedAt: now, favorite: false, tags: [], courseId: currentCourse, courseName: courseInfo?.name || currentCourse, disciplineName: currentDiscipline, lessonNumber: lessonNumber ? Number(lessonNumber) : '', lessonName: lessonNumber ? `${t('lesson_label')} ${lessonNumber}` : '' });
-        localStorage.setItem('ulivre_notas_estudo', JSON.stringify(notes));
-        renderCourseNotes();
+        const header = document.createElement('div');
+        header.className = 'course-notes-header';
+        const heading = document.createElement('div');
+        const title = document.createElement('h3');
+        title.innerHTML = `<i class="fas fa-note-sticky" aria-hidden="true"></i> ${escapeHtml(t('course_notes_title'))}`;
+        const discipline = document.createElement('p');
+        discipline.textContent = currentDiscipline || t('select_discipline');
+        heading.append(title, discipline);
+
+        const openLink = document.createElement('a');
+        openLink.className = 'course-notes-link';
+        openLink.href = notesUrl.href;
+        openLink.target = '_blank';
+        openLink.rel = 'noopener noreferrer';
+        openLink.innerHTML = `<i class="fas fa-up-right-from-square" aria-hidden="true"></i> ${escapeHtml(t('course_notes_open'))}`;
+
+        header.append(heading, openLink);
+        if (frame === existingFrame) {
+            const existingHeader = container.querySelector('.course-notes-header');
+            if (existingHeader) existingHeader.replaceWith(header);
+            else container.prepend(header);
+        } else {
+            container.replaceChildren(header, frame);
+        }
     }
 
     // ========== GRÁFICO DE PROGRESSO ==========
@@ -5486,6 +5515,7 @@ console.log('[Main] Inicializando script.js v28.0...');
             stylesheet.onload = resolve;
             stylesheet.onerror = () => reject(new Error(`Não foi possível carregar o estilo do player: ${href}`));
             document.head.appendChild(stylesheet);
+            window.setTimeout(() => reject(new Error(`Tempo esgotado ao carregar o estilo do player: ${href}`)), 5000);
         });
         const loadScript = src => new Promise((resolve, reject) => {
             const script = document.createElement('script');
@@ -5493,18 +5523,26 @@ console.log('[Main] Inicializando script.js v28.0...');
             script.onload = resolve;
             script.onerror = () => reject(new Error(`Não foi possível carregar o script do player: ${src}`));
             document.head.appendChild(script);
+            window.setTimeout(() => reject(new Error(`Tempo esgotado ao carregar o script do player: ${src}`)), 5000);
         });
         if (!videojsElement) return;
         videojsElement.classList.remove('video-js', 'vjs-default-skin');
         videojsElement.removeAttribute('controls');
         try {
+            const withTimeout = promise => Promise.race([
+                promise,
+                new Promise((_, reject) => window.setTimeout(
+                    () => reject(new Error('Tempo esgotado ao inicializar componentes do player')),
+                    5000
+                ))
+            ]);
             await Promise.all([
                 loadStylesheet('base/video/videojs-v10.bundle.css'),
                 loadScript('base/video/videojs-v10.bundle.js'),
-                customElements.whenDefined('media-i18n'),
-                customElements.whenDefined('video-player'),
-                customElements.whenDefined('video-skin'),
-                customElements.whenDefined('youtube-video')
+                withTimeout(customElements.whenDefined('media-i18n')),
+                withTimeout(customElements.whenDefined('video-player')),
+                withTimeout(customElements.whenDefined('video-skin')),
+                withTimeout(customElements.whenDefined('youtube-video'))
             ]);
             exposeWebPlayerCaptionAndPipControls();
             const createAdapter = window.UniversidadeLivreVideoJs10?.createCompatibilityAdapter;
@@ -5897,8 +5935,6 @@ console.log('[Main] Inicializando script.js v28.0...');
     if (markWatchedBtn) markWatchedBtn.addEventListener("click", markCurrentVideoWatched);
 
     loadSavedVolume();
-
-    await initializePlayers();
 
     initTabs();
     bindNotificationPositionUpdates();

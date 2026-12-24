@@ -120,6 +120,43 @@ function isPeArchitecture(filePath, architecture) {
     }
 }
 
+function isMachOArchitecture(filePath, architecture) {
+    const expectedCpuType = { x64: 0x01000007, arm64: 0x0100000c }[architecture];
+    if (!expectedCpuType) throw new Error(`Arquitetura Mach-O não suportada: ${architecture}.`);
+
+    const fileDescriptor = fs.openSync(filePath, 'r');
+    try {
+        const header = Buffer.alloc(8);
+        const fileSize = fs.fstatSync(fileDescriptor).size;
+        if (fs.readSync(fileDescriptor, header, 0, header.length, 0) !== header.length) return false;
+
+        const littleEndianMagic = header.readUInt32LE(0);
+        if (littleEndianMagic === 0xfeedfacf || littleEndianMagic === 0xfeedface) {
+            return header.readUInt32LE(4) === expectedCpuType;
+        }
+
+        const bigEndianMagic = header.readUInt32BE(0);
+        if (bigEndianMagic === 0xfeedfacf || bigEndianMagic === 0xfeedface) {
+            return header.readUInt32BE(4) === expectedCpuType;
+        }
+
+        if (bigEndianMagic !== 0xcafebabe && bigEndianMagic !== 0xcafebabf) return false;
+        const architectureCount = header.readUInt32BE(4);
+        const architectureSize = bigEndianMagic === 0xcafebabf ? 32 : 20;
+        const tableSize = architectureCount * architectureSize;
+        if (architectureCount === 0 || architectureCount > 64 || 8 + tableSize > fileSize) return false;
+
+        const architectureTable = Buffer.alloc(tableSize);
+        if (fs.readSync(fileDescriptor, architectureTable, 0, tableSize, 8) !== tableSize) return false;
+        for (let offset = 0; offset < tableSize; offset += architectureSize) {
+            if (architectureTable.readUInt32BE(offset) === expectedCpuType) return true;
+        }
+        return false;
+    } finally {
+        fs.closeSync(fileDescriptor);
+    }
+}
+
 function formatExecutionDiagnostics(result) {
     const diagnostics = [
         result.error && `spawn error: ${result.error.message}`,
@@ -238,8 +275,21 @@ async function prepareBinaries(platform = process.platform, architecture = proce
             }
             return spawnSync(executablePath, args, { encoding: 'utf8' });
         };
-        const ytDlpVersion = runCrossPlatform(ytDlpPath, ['--version']);
-        const denoVersion = runCrossPlatform(path.join(binaryDirectory, denoName), ['--version']);
+        const isCrossPlatformMacBuild = platform === 'darwin' && process.platform !== 'darwin';
+        const denoPath = path.join(binaryDirectory, denoName);
+        let ytDlpVersion;
+        let denoVersion;
+        if (isCrossPlatformMacBuild) {
+            if (
+                !isMachOArchitecture(ytDlpPath, architecture)
+                || !isMachOArchitecture(denoPath, architecture)
+            ) {
+                throw new Error(`Os binários macOS preparados não passaram na inspeção de arquitetura ${architecture}.`);
+            }
+        } else {
+            ytDlpVersion = runCrossPlatform(ytDlpPath, ['--version']);
+            denoVersion = runCrossPlatform(denoPath, ['--version']);
+        }
         if (platform === 'win32' && architecture === 'arm64') {
             if (
                 !isPeArchitecture(ytDlpPath, architecture)
@@ -247,13 +297,17 @@ async function prepareBinaries(platform = process.platform, architecture = proce
             ) {
                 throw new Error('Os binários Windows ARM64 preparados não passaram na inspeção de arquitetura.');
             }
-        } else if (ytDlpVersion.status !== 0 || !ytDlpVersion.stdout.trim().startsWith(YT_DLP_VERSION)) {
+        } else if (
+            !isCrossPlatformMacBuild
+            && (ytDlpVersion.status !== 0 || !ytDlpVersion.stdout.trim().startsWith(YT_DLP_VERSION))
+        ) {
             throw new Error(
                 `O binário yt-dlp preparado não passou na verificação de versão.\n${formatExecutionDiagnostics(ytDlpVersion)}`
             );
         }
         if (
-            !(platform === 'win32' && architecture === 'arm64')
+            !isCrossPlatformMacBuild
+            && !(platform === 'win32' && architecture === 'arm64')
             && (denoVersion.status !== 0 || !denoVersion.stdout.includes(`deno ${DENO_VERSION}`))
         ) {
             throw new Error(
@@ -280,6 +334,7 @@ module.exports = {
     formatExecutionDiagnostics,
     getBuildTarget,
     getPlatformDirectory,
+    isMachOArchitecture,
     isPeArchitecture,
     prepareBinaries
 };

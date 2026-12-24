@@ -4,7 +4,76 @@ const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
-const { createOfflineDownloads, getDownloadableStageVideos } = require('./offline-downloads.cjs');
+const { spawnSync } = require('node:child_process');
+const {
+    createOfflineDownloads,
+    getDownloadableStageVideos,
+    getYoutubeDownloadArgs
+} = require('./offline-downloads.cjs');
+const { createPhpOfflineDownloads } = require('./php-offline-downloads.cjs');
+
+test('configures YouTube downloads for parallel fragments and resumable retries', () => {
+    const args = getYoutubeDownloadArgs('/tmp/video', '/tmp/deno', 'rwbho0CgEAE');
+
+    assert.equal(args[args.indexOf('--concurrent-fragments') + 1], '16');
+    assert.equal(args[args.indexOf('--buffer-size') + 1], '4M');
+    assert.equal(args[args.indexOf('--retries') + 1], '10');
+    assert.equal(args[args.indexOf('--fragment-retries') + 1], '20');
+    assert.ok(args.includes('--continue'));
+    assert.ok(args.includes('deno:/tmp/deno'));
+    assert.ok(args.includes('https://www.youtube.com/watch?v=rwbho0CgEAE'));
+});
+
+test('PHP YouTube downloads use the TV and embedded clients', async () => {
+    const phpSource = await fs.readFile(
+        path.resolve(__dirname, '..', 'api', 'offline-download.php'),
+        'utf8'
+    );
+    assert.match(phpSource, /youtube:player_client=tv,web_embedded/);
+    assert.doesNotMatch(phpSource, /player_client=android,web/);
+});
+
+test('uses the PHP backend for offline status and removal', async t => {
+    const php = spawnSync('php', ['-v'], { encoding: 'utf8' });
+    if (php.status !== 0) {
+        t.skip('The PHP runtime is not available in this environment.');
+        return;
+    }
+
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ulivre-php-offline-'));
+    t.after(() => fs.rm(root, { recursive: true, force: true }));
+    const location = {
+        type: 'course',
+        language: 'pt',
+        category: 'trilha',
+        course: 'Curso',
+        stage: 'Etapa',
+        discipline: 'Disciplina'
+    };
+    const videoUrl = 'https://www.youtube.com/embed/rwbho0CgEAE';
+    const hash = crypto.createHash('sha256').update('youtube:rwbho0CgEAE').digest('hex');
+    const directory = path.join(root, 'Cursos', 'Português', 'Trilhas', 'Curso', 'Etapa', 'Disciplina');
+    await fs.mkdir(directory, { recursive: true });
+    await fs.writeFile(path.join(directory, `${hash}.mp4`), 'video');
+
+    const downloads = createPhpOfflineDownloads(
+        root,
+        'http://localhost',
+        { ytDlpPath: '/tmp/yt-dlp', denoPath: '/tmp/deno' },
+        null,
+        'php',
+        path.resolve(__dirname, '..', 'api', 'offline-download.php')
+    );
+    const videos = [{ title: 'Aula', url: videoUrl, subtitleLanguage: 'pt', location }];
+
+    assert.match(
+        await downloads.resolveVideo(videoUrl),
+        /\/offline-media\/Cursos\/Portugu%C3%AAs\/Trilhas\/Curso\/Etapa\/Disciplina\/[a-f0-9]{64}\.mp4/
+    );
+    assert.deepEqual(await downloads.getStageDownloadStatus(videos), { downloadedIndexes: [0] });
+    assert.deepEqual(await downloads.removeStageDownloads(videos), { removedCount: 1 });
+    assert.deepEqual(await downloads.getStageDownloadStatus(videos), { downloadedIndexes: [] });
+});
 
 const courseStages = [
     {

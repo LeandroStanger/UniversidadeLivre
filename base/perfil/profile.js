@@ -4451,9 +4451,12 @@
         const updateStatus = document.getElementById('aboutUpdateStatus');
         const updateButton = document.getElementById('aboutUpdateButton');
         const updatePackages = document.getElementById('aboutUpdatePackages');
-        if (!button || !modal || !closeButton || button.dataset.aboutBound === 'true') return;
+        if (!button || !modal || !closeButton || modal.dataset.aboutBound === 'true') return;
 
-        button.dataset.aboutBound = 'true';
+        const profileScript = [...document.scripts].find(script => /\/base\/perfil\/profile\.js(?:\?|$)/.test(script.src));
+        const appRoot = profileScript ? new URL('../../', profileScript.src) : new URL('./', document.baseURI);
+        const projectInfoUrl = new URL('base/project-info.json', appRoot);
+        modal.dataset.aboutBound = 'true';
         let previousFocus = null;
         const translate = (key, fallback) => typeof window.t === 'function'
             ? window.t(key)
@@ -4461,7 +4464,7 @@
 
         const loadLocalizedAbout = async () => {
             try {
-                const response = await fetch('base/project-info.json');
+                const response = await fetch(projectInfoUrl);
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const projectInfo = await response.json();
                 const language = window.getCurrentLanguage?.() || 'pt-br';
@@ -4473,9 +4476,10 @@
                         ? 'Versión'
                         : 'Versão');
 
-                if (typeof projectInfo.version === 'string') {
-                    if (versionElement) versionElement.textContent = `${versionPrefix} ${projectInfo.version}`;
-                    if (headerVersionElement) headerVersionElement.textContent = `${versionPrefix} ${projectInfo.version}`;
+                const appVersion = projectInfo.version || projectInfo.desktopVersion;
+                if (typeof appVersion === 'string') {
+                    if (versionElement) versionElement.textContent = `${versionPrefix} ${appVersion}`;
+                    if (headerVersionElement) headerVersionElement.textContent = `${versionPrefix} ${appVersion}`;
                 }
 
                 const aboutText = document.getElementById('aboutText');
@@ -4500,7 +4504,7 @@
                 const licenseText = document.getElementById('aboutLicenseText');
                 if (licenseText) {
                     licenseText.textContent = translate('about_license_loading', 'Loading the complete license text...');
-                    const licenseResponse = await fetch(localizedLicense?.file || 'LICENSE');
+                    const licenseResponse = await fetch(new URL(localizedLicense?.file || 'LICENSE', appRoot));
                     if (!licenseResponse.ok) throw new Error(`HTTP ${licenseResponse.status}`);
                     licenseText.textContent = await licenseResponse.text();
                 }
@@ -4574,7 +4578,7 @@
                     console.warn('[About] Falha no atualizador nativo', error);
                 });
             }
-            fetch('base/project-info.json')
+            fetch(projectInfoUrl)
                 .then(response => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
                 .then(projectInfo => {
                     const params = new URLSearchParams({
@@ -4672,8 +4676,12 @@
             });
         });
 
-        const openModal = () => {
-            previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : button;
+        const openModal = trigger => {
+            previousFocus = trigger instanceof HTMLElement
+                ? trigger
+                : document.activeElement instanceof HTMLElement
+                    ? document.activeElement
+                    : button;
             modal.hidden = false;
             modal.classList.add('show');
             modal.setAttribute('aria-hidden', 'false');
@@ -4689,7 +4697,12 @@
             (previousFocus || button).focus();
         };
 
-        button.addEventListener('click', openModal);
+        document.addEventListener('click', event => {
+            const trigger = event.target instanceof Element ? event.target.closest('#aboutBtn') : null;
+            if (!trigger) return;
+            event.preventDefault();
+            openModal(trigger);
+        }, true);
         closeButton.addEventListener('click', closeModal);
         modal.addEventListener('click', event => {
             if (event.target === modal) closeModal();

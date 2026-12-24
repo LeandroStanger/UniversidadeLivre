@@ -6,6 +6,7 @@ const test = require('node:test');
 const {
     findSha256,
     formatExecutionDiagnostics,
+    isMachOArchitecture,
     isPeArchitecture
 } = require('./download-yt-dlp.cjs');
 
@@ -48,6 +49,32 @@ test('identifies Windows ARM64 executables from their PE headers', async () => {
 
         assert.equal(isPeArchitecture(executablePath, 'arm64'), true);
         assert.equal(isPeArchitecture(executablePath, 'x64'), false);
+    } finally {
+        await fs.promises.rm(temporaryDirectory, { recursive: true, force: true });
+    }
+});
+
+test('identifies x64 and ARM64 slices in thin and universal Mach-O binaries', async () => {
+    const temporaryDirectory = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'macho-architecture-'));
+    try {
+        const x64Path = path.join(temporaryDirectory, 'x64');
+        const x64Executable = Buffer.alloc(8);
+        x64Executable.writeUInt32LE(0xfeedfacf, 0);
+        x64Executable.writeUInt32LE(0x01000007, 4);
+        await fs.promises.writeFile(x64Path, x64Executable);
+
+        const universalPath = path.join(temporaryDirectory, 'universal');
+        const universalExecutable = Buffer.alloc(48);
+        universalExecutable.writeUInt32BE(0xcafebabe, 0);
+        universalExecutable.writeUInt32BE(2, 4);
+        universalExecutable.writeUInt32BE(0x01000007, 8);
+        universalExecutable.writeUInt32BE(0x0100000c, 28);
+        await fs.promises.writeFile(universalPath, universalExecutable);
+
+        assert.equal(isMachOArchitecture(x64Path, 'x64'), true);
+        assert.equal(isMachOArchitecture(x64Path, 'arm64'), false);
+        assert.equal(isMachOArchitecture(universalPath, 'x64'), true);
+        assert.equal(isMachOArchitecture(universalPath, 'arm64'), true);
     } finally {
         await fs.promises.rm(temporaryDirectory, { recursive: true, force: true });
     }

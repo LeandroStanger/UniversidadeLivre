@@ -1,6 +1,6 @@
 {
   "name": "universidade-livre-desktop",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Aplicativo desktop multiplataforma da Universidade Livre",
   "author": "Leandro Stanger",
@@ -17,10 +17,13 @@
     "dist": "electron-builder --publish never",
     "build:desktop-player": "node desktop/build-videojs-v10.cjs",
     "build:iconify-icons": "node desktop/build-iconify-icons.cjs",
+    "build:android:assets": "node mobile/build-android-assets.cjs",
+    "android:sync": "npm run build:android:assets && cap sync android",
     "prepare:php": "node desktop/prepare-php.cjs",
     "test:desktop": "node --test desktop/*.test.cjs"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
     "@iconify/json": "^2.2.573",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.1",
@@ -54,6 +57,7 @@
       "desktop/main.cjs",
       "desktop/preload.cjs",
       "desktop/offline-downloads.cjs",
+      "desktop/php-offline-downloads.cjs",
       "desktop/download-destinations.cjs",
       "desktop/prepare-php.cjs",
       "desktop/static-server.cjs",
@@ -75,6 +79,14 @@
       {
         "from": "api/check-update.php",
         "to": "api/check-update.php"
+      },
+      {
+        "from": "api/offline-download.php",
+        "to": "api/offline-download.php"
+      },
+      {
+        "from": "api/notes.php",
+        "to": "api/notes.php"
       },
       {
         "from": "desktop/bin/php/${os}-${arch}",
@@ -156,9 +168,11 @@
     }
   },
   "dependencies": {
-    "electron-updater": "^6.6.2",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
     "@videojs/google-cast": "^10.10.0",
     "@videojs/html": "^10.10.0",
-    "@videojs/youtube-video": "^10.10.0"
+    "@videojs/youtube-video": "^10.10.0",
+    "electron-updater": "^6.6.2"
   }
 }

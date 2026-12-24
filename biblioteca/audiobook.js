@@ -231,7 +231,28 @@ document.addEventListener('DOMContentLoaded', async () => {
         return false;
     }
 
-    async function forceDownload(url, filename, fallbackUrl = null) {
+    async function forceDownload(
+        url,
+        filename,
+        fallbackUrl = null,
+        progressButton = null,
+        directory = 'Biblioteca/Livros'
+    ) {
+        if (window.universidadeLivreMobile?.downloadFile) {
+            try {
+                await window.universidadeLivreMobile.downloadFile({
+                    url,
+                    filename,
+                    directory,
+                    button: progressButton
+                });
+            } catch (error) {
+                console.error('[Download] Falha ao iniciar o download no Android:', error);
+                window.alert(error?.message || 'Não foi possível iniciar o download.');
+            }
+            return;
+        }
+
         try {
             const a = document.createElement('a');
             a.href = url;
@@ -1056,7 +1077,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         btn.addEventListener('click', async (e) => {
             e.preventDefault();
             if (label === t('download_book') && url) {
-                await forceDownload(url, (book.title || 'documento').replace(/[^a-z0-9]/gi, '_') + '.pdf', repoLink);
+                await forceDownload(
+                    url,
+                    (book.title || 'documento').replace(/[^a-z0-9]/gi, '_') + '.pdf',
+                    repoLink,
+                    btn,
+                    isAudiobook(book) ? 'Biblioteca/Áudio' : 'Biblioteca/Livros'
+                );
             } else if (url) {
                 window.open(url, '_blank');
             } else if (repoLink) {

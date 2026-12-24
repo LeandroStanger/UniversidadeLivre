@@ -1060,10 +1060,35 @@
     function loadNotes() {
         try {
             const stored = localStorage.getItem(STORAGE_KEY_NOTES);
-            state.notes = stored ? JSON.parse(stored) : [];
-        } catch (_) {
+            const parsed = stored ? JSON.parse(stored) : [];
+            state.notes = Array.isArray(parsed) ? parsed : [];
+        } catch (error) {
+            console.error('[Comunidade] Não foi possível carregar as notas salvas.', error);
             state.notes = [];
         }
+    }
+
+    function getNoteTitle(note) {
+        return String(note?.titulo || note?.pageTitle || note?.title || 'Nota sem título');
+    }
+
+    function getNotePreview(note) {
+        const content = String(note?.conteudo ?? note?.content ?? '');
+        const plainText = note?.format === 'markdown'
+            ? content
+                .replace(/```[\s\S]*?```/g, ' ')
+                .replace(/!?\[([^\]]*)\]\([^)]+\)/g, '$1')
+                .replace(/[`*_~#>]/g, ' ')
+            : new DOMParser().parseFromString(content, 'text/html').body.textContent || '';
+        return plainText.replace(/\s+/g, ' ').trim();
+    }
+
+    function createNoteAttachment(note) {
+        return {
+            id: String(note.id),
+            title: maskDigits(getNoteTitle(note)),
+            preview: maskDigits(getNotePreview(note).slice(0, 100))
+        };
     }
 
     function populateNoteSelector() {
@@ -1072,9 +1097,12 @@
         loadNotes();
         select.innerHTML = '<option value="">' + t('no_note') + '</option>';
         state.notes.forEach(note => {
+            if (note?.id == null) return;
             const opt = document.createElement('option');
-            opt.value = note.id;
-            opt.textContent = note.titulo || 'Nota sem título';
+            opt.value = String(note.id);
+            const lessonName = note.lessonName || (note.lessonNumber ? `${t('lesson_label')} ${note.lessonNumber}` : '');
+            const context = [note.courseName, note.disciplineName, lessonName].filter(Boolean).join(' · ');
+            opt.textContent = `${getNoteTitle(note)}${context ? ` — ${context}` : ''}`;
             select.appendChild(opt);
         });
     }
@@ -1407,14 +1435,8 @@
         const posts = loadPosts(courseId, discipline);
         let attachedNote = null;
         if (noteId) {
-            const note = state.notes.find(n => n.id === noteId);
-            if (note) {
-                attachedNote = {
-                    id: note.id,
-                    title: maskDigits(note.titulo),
-                    preview: maskDigits(note.conteudo ? note.conteudo.substring(0, 100) : '')
-                };
-            }
+            const note = state.notes.find(n => n && String(n.id) === String(noteId));
+            if (note) attachedNote = createNoteAttachment(note);
         }
         const newPost = {
             id: generateId(),
@@ -1488,16 +1510,8 @@
         posts[idx].edited = true;
         posts[idx].censored = censored;
         if (noteId) {
-            const note = state.notes.find(n => n.id === noteId);
-            if (note) {
-                posts[idx].note = {
-                    id: note.id,
-                    title: maskDigits(note.titulo),
-                    preview: maskDigits(note.conteudo ? note.conteudo.substring(0, 100) : '')
-                };
-            } else {
-                posts[idx].note = null;
-            }
+            const note = state.notes.find(n => n && String(n.id) === String(noteId));
+            posts[idx].note = note ? createNoteAttachment(note) : null;
         } else {
             posts[idx].note = null;
         }
@@ -3012,6 +3026,11 @@
             const likeCount = post.likes.length;
             const commentCount = post.comments.length;
             const isOwner = post.author === state.currentUser.name;
+            const linkedNote = post.note
+                ? state.notes.find(note => note && String(note.id) === String(post.note.id))
+                : null;
+            const attachedNoteTitle = linkedNote ? getNoteTitle(linkedNote) : post.note?.title;
+            const attachedNotePreview = linkedNote ? getNotePreview(linkedNote).slice(0, 100) : post.note?.preview;
             const avatar = (post.author === state.currentUser.name && state.currentUser.avatar)
                 ? state.currentUser.avatar
                 : post.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(post.author)}&background=6C8CFF&color=fff&size=40`;
@@ -3043,8 +3062,8 @@
                     ${post.note ? `
                         <div class="note-attachment">
                             <i class="fas fa-paperclip"></i>
-                            <span class="note-title">${escapeHtml(maskDigits(post.note.title))}</span>
-                            <span class="note-preview">${escapeHtml(maskDigits(post.note.preview))}</span>
+                            <span class="note-title">${escapeHtml(maskDigits(String(attachedNoteTitle || 'Nota sem título')))}</span>
+                            <span class="note-preview">${escapeHtml(maskDigits(String(attachedNotePreview || '')))}</span>
                         </div>
                     ` : ''}
                     <div class="post-actions">
@@ -3749,6 +3768,7 @@
             if (e.key === STORAGE_KEY_NOTES) {
                 loadNotes();
                 populateNoteSelector();
+                if (state.currentCourseId && state.currentDiscipline) renderPosts();
             }
         });
     }

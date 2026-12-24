@@ -6,9 +6,6 @@
    Universidade Livre · Todos os módulos
    ============================================================ */
 
-/* ========== IMPORTAÇÃO DE FONTES ========== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap');
-
 /* ========== RESET E BASE ========== */
 * {
     margin: 0;
@@ -1138,7 +1135,7 @@ a:hover {
 .player-modal {
     position: fixed;
     inset: 0;
-    z-index: 2000;
+    z-index: 10060;
     display: grid;
     place-items: center;
     padding: 1.25rem;
@@ -1161,7 +1158,9 @@ a:hover {
     z-index: 1;
     width: min(1100px, 100%);
     max-height: calc(100vh - 2.5rem);
+    max-height: calc(100dvh - 2.5rem);
     overflow: auto;
+    overscroll-behavior: contain;
     background: var(--bg-secondary);
     border: 1px solid var(--border);
     border-radius: var(--card-radius);
@@ -2080,6 +2079,13 @@ a:hover {
 }
 
 @media (max-width: 768px) {
+    .auditorio-filter-menu {
+        width: min(340px, 100%);
+        max-height: min(70dvh, 30rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
     .header {
         flex-direction: column;
         align-items: stretch;
@@ -2241,6 +2247,51 @@ a:hover {
 }
 
 @media (max-width: 600px) {
+    .player-modal {
+        padding: max(0.5rem, env(safe-area-inset-top))
+            max(0.5rem, env(safe-area-inset-right))
+            max(0.5rem, env(safe-area-inset-bottom))
+            max(0.5rem, env(safe-area-inset-left));
+    }
+
+    .player-modal-dialog {
+        width: 100%;
+        max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1rem);
+        border-radius: 0.9rem;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .player-info {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 0.9rem;
+    }
+
+    .player-info:has(.player-info-actions .offline-media-button:not([hidden])) h3 {
+        padding-right: 0;
+    }
+
+    .player-info:has(.player-info-actions .offline-media-button:not([hidden])) #playerDescription {
+        margin-top: 0.5rem;
+    }
+
+    .player-info-actions {
+        position: static;
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .player-info .offline-media-button {
+        max-width: 100%;
+        min-height: 44px;
+        white-space: normal;
+    }
+
+    .player-info p {
+        max-height: none;
+        overflow: visible;
+    }
+
     .unified-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }

@@ -7,20 +7,21 @@
     <meta name="description" content="Mural de posts e artigos organizado por cursos e disciplinas." />
     <link rel="canonical" href="https://leandrostanger.github.io/UniversidadeLivre/comunidade/comunidade.html" />
     <link rel="icon" type="image/png" href="../base/logo-da-universidade-livre3.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="../base/iconify-compat.css" />
-    <script src="../base/iconify-element.js?v=fluent-eye-48-regular" defer></script>
-    <script src="../base/iconify-compat.js?v=fluent-arrow-enter" defer></script>
+    <script src="../base/iconify-element.js?v=notes-ribbon-controls" defer></script>
+    <script src="../base/iconify-compat.js?v=notes-ribbon-controls" defer></script>
     <!-- Quill Editor CSS -->
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet" />
     <!-- DOMPurify -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.7/purify.min.js"></script>
     <!-- PeerJS / uPeerJS -->
     <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <!-- Estilos da comunidade -->
-    <link rel="stylesheet" href="comunidade.css?v=community-chat-button-colors" />
+    <link rel="stylesheet" href="comunidade.css?v=community-chat-mobile-overlay" />
     <link rel="stylesheet" href="../style.css" />
     <script src="../base/theme/theme.js"></script>
     <link rel="stylesheet" href="../base/perfil/profile.css?v=profile-password-eye-icon" />
@@ -1638,7 +1639,7 @@
         @media (max-width: 768px) {
             .comunidade-wrapper { flex-direction: column; }
             .sidebar { width:100%; max-height:min(48vh, 460px); border-right:none; border-bottom:1px solid var(--com-border); }
-            .main-content { max-height:none; padding:1rem; }
+            .main-content { max-height:none; padding:1rem 1rem max(1rem, env(safe-area-inset-bottom)); }
             .app-header { flex-direction:column; align-items:stretch; }
             .app-actions { justify-content:center; flex-wrap:wrap; border-radius:1.5rem; padding:0.4rem 0.8rem; }
             .discipline-header { flex-direction:column; align-items:stretch; }
@@ -1754,6 +1755,9 @@
                 </a>
                 <button id="profileBtn" class="btn-back profile-button" style="background: var(--com-accent-purple); color: white;" data-profile-custom="false" type="button">
                     <i class="fas fa-user"></i> <span data-i18n="profile">Perfil</span>
+                </button>
+                <button id="aboutBtn" class="btn-back about-button" type="button" aria-haspopup="dialog" aria-controls="aboutModal" style="--accent-orange: var(--com-accent-orange);">
+                    <i class="fas fa-circle-info" aria-hidden="true"></i> <span>Sobre</span>
                 </button>
             </div>
         </header>
@@ -2406,6 +2410,39 @@
 
     <!-- ONBOARDING MODAL (vazio, apenas para compatibilidade) -->
     <div id="onboardingModal" class="onboarding-modal" style="display: none;" aria-hidden="true" inert></div>
+
+    <div id="aboutModal" class="about-modal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" aria-hidden="true" hidden>
+        <div class="about-modal-content">
+            <div class="about-modal-header">
+                <h2 id="aboutModalTitle"><i class="fas fa-university" aria-hidden="true"></i> <span data-i18n="about_modal_title">Sobre a Universidade Livre</span></h2>
+                <button type="button" id="closeAboutModal" class="close-about-modal" data-i18n-aria="close" aria-label="Fechar">&times;</button>
+            </div>
+            <div class="about-modal-body">
+                <img class="about-modal-logo" src="../base/logo-da-universidade-livre.png" alt="Universidade Livre">
+                <div id="aboutVersion" class="about-version" aria-label="Versão da Universidade Livre"></div>
+                <div id="aboutUpdateSection" class="about-update-section" hidden>
+                    <p id="aboutUpdateStatus" class="about-update-status" data-i18n="about_update_checking">Verificando atualizações...</p>
+                    <button type="button" id="aboutUpdateButton" class="about-update-button" hidden>
+                        <i class="fas fa-download" aria-hidden="true"></i> <span data-i18n="about_update_download">Baixar e instalar nova versão</span>
+                    </button>
+                    <div id="aboutUpdatePackages" class="about-update-packages" hidden></div>
+                </div>
+                <nav class="about-tabs" role="tablist" aria-label="Informações da Universidade Livre" data-i18n-aria="about_sections_label">
+                    <button type="button" class="about-tab active" role="tab" aria-selected="true" aria-controls="aboutTabAbout" data-about-tab="aboutTabAbout" data-i18n="about_tab_about">Sobre</button>
+                    <button type="button" class="about-tab" role="tab" aria-selected="false" aria-controls="aboutTabLicense" data-about-tab="aboutTabLicense" data-i18n="about_tab_license">Licença</button>
+                </nav>
+                <section id="aboutTabAbout" class="about-tab-panel active" role="tabpanel">
+                    <div id="aboutText"></div>
+                </section>
+                <section id="aboutTabLicense" class="about-tab-panel" role="tabpanel" hidden>
+                    <h3 id="aboutLicenseName"></h3>
+                    <p id="aboutLicenseDescription"></p>
+                    <pre id="aboutLicenseText" class="about-license-text" tabindex="0" aria-label="Texto completo da licença GPL 3.0" data-i18n="about_license_loading" data-i18n-aria="about_license_full_link">Carregando texto completo da licença...</pre>
+                    <a id="aboutLicenseLink" href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer" data-i18n="about_license_full_link">Ler texto completo da licença GNU GPL 3.0</a>
+                </section>
+            </div>
+        </div>
+    </div>
 
     <!-- SCRIPTS -->
     <script src="../base/analytics.js"></script>

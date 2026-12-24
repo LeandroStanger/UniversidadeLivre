@@ -11,9 +11,6 @@
    Universidade Livre · Todos os módulos
    ============================================================ */
 
-/* ========== IMPORTAÇÃO DE FONTES ========== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap');
-
 /* ========== MODAL PRINCIPAL ========== */
 .onboarding-modal {
     position: fixed;

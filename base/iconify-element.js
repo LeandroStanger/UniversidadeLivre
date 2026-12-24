@@ -6,12 +6,50 @@
     const iconDataUrl = new URL('./iconify-icons.json', scriptUrl);
     const assetVersion = new URL(scriptUrl).searchParams.get('v');
     if (assetVersion) iconDataUrl.searchParams.set('v', assetVersion);
-    const iconDataPromise = fetch(iconDataUrl).then(response => {
-        if (!response.ok) {
-            throw new Error(`Unable to load offline icon data: ${response.status} ${response.statusText}`);
+    const cacheKey = `ulivre-offline-icon-data-v1-${assetVersion || 'latest'}`;
+
+    async function loadIconData(attempt = 1) {
+        try {
+            const cached = sessionStorage.getItem(cacheKey);
+            if (cached) {
+                try {
+                    return JSON.parse(cached);
+                } catch (_) {
+                    sessionStorage.removeItem(cacheKey);
+                }
+            }
+
+            const controller = new AbortController();
+            const timeout = window.setTimeout(() => controller.abort(), 5000);
+            let response;
+            try {
+                response = await fetch(iconDataUrl, {
+                    cache: 'force-cache',
+                    signal: controller.signal
+                });
+            } finally {
+                window.clearTimeout(timeout);
+            }
+            if (!response.ok) {
+                throw new Error(`Unable to load offline icon data: ${response.status} ${response.statusText}`);
+            }
+            const data = await response.json();
+            try {
+                sessionStorage.setItem(cacheKey, JSON.stringify(data));
+            } catch (_) {
+                // Icon data can still be used when session storage is unavailable.
+            }
+            return data;
+        } catch (error) {
+            if (attempt < 3) {
+                await new Promise(resolve => window.setTimeout(resolve, 150 * attempt));
+                return loadIconData(attempt + 1);
+            }
+            throw error;
         }
-        return response.json();
-    });
+    }
+
+    const iconDataPromise = loadIconData();
 
     class IconifyOfflineElement extends HTMLElement {
         static get observedAttributes() {

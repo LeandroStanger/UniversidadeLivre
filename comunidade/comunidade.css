@@ -30,8 +30,6 @@
    Chat com textarea, contador de caracteres, bloqueio por ofensas
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap');
-
 /* ========== VARIÁVEIS ========== */
 :root {
     --com-bg-primary: var(--bg-primary, #0f0f0f);
@@ -2622,5 +2620,12 @@ body {
         min-width: max-content;
         flex: 0 0 auto;
         white-space: nowrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .chat-widget-panel,
+    .chat-widget-toggle {
+        z-index: 10060;
     }
 }

@@ -90,9 +90,8 @@
 
     function randomTrackIndex() {
         if (tracks.length < 2) return currentIndex;
-        let nextIndex = currentIndex;
-        while (nextIndex === currentIndex) nextIndex = Math.floor(Math.random() * tracks.length);
-        return nextIndex;
+        let nextIndex = (currentIndex + 1 + Math.floor(Math.random() * (tracks.length - 1))) % tracks.length;
+        return nextIndex === currentIndex ? (currentIndex + 1) % tracks.length : nextIndex;
     }
 
     function createPlayer() {

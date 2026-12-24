@@ -1411,7 +1411,7 @@ function playVideo(videoId, title, description, sourceUrl = `https://www.youtube
         }, 'auditorio');
     }
     if (offlineMedia?.isSupported(sourceUrl)) {
-        offlineMedia.resolve(sourceUrl).then(offlineUrl => {
+        offlineMedia.resolve(sourceUrl, 'auditorio').then(offlineUrl => {
             if (requestId !== playbackRequestId) return;
             if (offlineUrl) {
                 playOfflineVideo(videoId, title, description, offlineUrl, sourceUrl, requestId);

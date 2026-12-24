@@ -47,6 +47,7 @@ const PHP_DESCRIPTION_ENDPOINT = '/api/youtube-description.php';
 const PHP_TYPING_PROGRESS_ENDPOINT = '/api/typing-progress.php';
 const PHP_COURSE_PROGRESS_ENDPOINT = '/api/course-progress.php';
 const PHP_CHECK_UPDATE_ENDPOINT = '/api/check-update.php';
+const PHP_NOTES_ENDPOINT = '/api/notes.php';
 const PHP_RESPONSE_MARKER = '__ULIVRE_HTTP_STATUS__:';
 const MAX_REQUEST_BODY_BYTES = 65_536;
 
@@ -307,6 +308,7 @@ function servePhpEndpoint(request, response, root, phpExecutable, phpEndpointPat
             ULIVRE_PHP_ENDPOINT: phpEndpoint,
             ULIVRE_REQUEST_BODY: options.requestBody || '',
             ULIVRE_PROGRESS_ROOT: options.progressRoot || '',
+            ULIVRE_NOTES_ROOT: options.notesRoot || '',
             CONTENT_TYPE: request.headers['content-type'] || ''
         },
         stdio: ['ignore', 'pipe', 'pipe']
@@ -396,7 +398,9 @@ function createStaticServer(
     legacyOfflineDirectory,
     checkUpdateEndpointPath,
     courseProgressEndpointPath,
-    progressRoot
+    progressRoot,
+    notesEndpointPath,
+    notesRoot
 ) {
     const root = path.resolve(rootDirectory);
 
@@ -414,7 +418,8 @@ function createStaticServer(
 
         const isPostProgressRequest = [
             PHP_TYPING_PROGRESS_ENDPOINT,
-            PHP_COURSE_PROGRESS_ENDPOINT
+            PHP_COURSE_PROGRESS_ENDPOINT,
+            PHP_NOTES_ENDPOINT
         ].includes(pathname);
         if (
             request.method !== 'GET'
@@ -486,6 +491,26 @@ function createStaticServer(
                 phpExecutable,
                 checkUpdateEndpointPath || path.join(root, 'api', 'check-update.php'),
                 { cacheControl: 'no-store' }
+            );
+            return;
+        }
+        if (pathname === PHP_NOTES_ENDPOINT) {
+            let requestBody = '';
+            if (request.method === 'POST') {
+                try {
+                    requestBody = await readRequestBody(request);
+                } catch (error) {
+                    sendError(response, error.statusCode || 400, error.message);
+                    return;
+                }
+            }
+            servePhpEndpoint(
+                request,
+                response,
+                root,
+                phpExecutable,
+                notesEndpointPath || path.join(root, 'api', 'notes.php'),
+                { requestBody, cacheControl: 'no-store', notesRoot }
             );
             return;
         }
@@ -562,7 +587,9 @@ function startStaticServer(
     checkUpdateEndpointPath,
     port = 0,
     courseProgressEndpointPath,
-    progressRoot
+    progressRoot,
+    notesEndpointPath,
+    notesRoot
 ) {
     const server = createStaticServer(
         rootDirectory,
@@ -573,7 +600,9 @@ function startStaticServer(
         legacyOfflineDirectory,
         checkUpdateEndpointPath,
         courseProgressEndpointPath,
-        progressRoot
+        progressRoot,
+        notesEndpointPath,
+        notesRoot
     );
 
     return new Promise((resolve, reject) => {

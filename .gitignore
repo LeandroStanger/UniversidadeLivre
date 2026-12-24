@@ -1,3 +1,7 @@
 node_modules/
 release/
 desktop/bin/
+mobile-web/
+android/.gradle/
+android/local.properties
+android/app/build/

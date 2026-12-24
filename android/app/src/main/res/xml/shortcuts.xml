@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="library"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_library"
+        android:shortcutLongLabel="@string/shortcut_library_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.leandrostanger.universidadelivre"
+            android:targetClass="com.leandrostanger.universidadelivre.MainActivity"
+            android:data="universidadelivre://shortcut/library" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="auditorium"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_auditorium"
+        android:shortcutLongLabel="@string/shortcut_auditorium_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.leandrostanger.universidadelivre"
+            android:targetClass="com.leandrostanger.universidadelivre.MainActivity"
+            android:data="universidadelivre://shortcut/auditorium" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="notes"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_notes"
+        android:shortcutLongLabel="@string/shortcut_notes_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.leandrostanger.universidadelivre"
+            android:targetClass="com.leandrostanger.universidadelivre.MainActivity"
+            android:data="universidadelivre://shortcut/notes" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="community"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_community"
+        android:shortcutLongLabel="@string/shortcut_community_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.leandrostanger.universidadelivre"
+            android:targetClass="com.leandrostanger.universidadelivre.MainActivity"
+            android:data="universidadelivre://shortcut/community" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="profile"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_profile"
+        android:shortcutLongLabel="@string/shortcut_profile_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.leandrostanger.universidadelivre"
+            android:targetClass="com.leandrostanger.universidadelivre.MainActivity"
+            android:data="universidadelivre://shortcut/profile" />
+    </shortcut>
+</shortcuts>

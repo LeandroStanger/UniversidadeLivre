@@ -62,6 +62,10 @@ A Universidade Livre também pode ser executada como aplicativo desktop em Windo
 
 A versão desktop também oferece suporte local aos recursos PHP necessários, sem exigir configuração do PHP no sistema.
 
+### Aplicativo Android
+
+No Android, o botão **Sobre** abre as informações do projeto e os downloads exibem progresso enquanto são gravados. Os arquivos ficam em `Documentos/Universidade Livre`: aulas em `Cursos/<idioma>/<categoria>/<curso>/<etapa>/<disciplina>`, vídeos do Auditório em `Auditório`, livros em `Biblioteca/Livros` e audiolivros em `Biblioteca/Áudio`. Aulas e vídeos do Auditório hospedados no YouTube ou em links HTTPS diretos MP4/WebM podem ser baixados para reprodução offline dentro do aplicativo. Downloads em lote de videoaulas processam até três vídeos simultaneamente; livros e audiolivros são gerenciados pelo serviço de downloads do Android. O botão Voltar navega entre aula, disciplina e curso; na página inicial, dois toques rápidos são necessários para sair. Ao manter pressionado o ícone do aplicativo, o usuário também pode abrir atalhos para Biblioteca, Auditório, Notas, Comunidade e Perfil/Entrar.
+
 Na versão web, o player e o adaptador do YouTube são carregados com estes módulos:
 
 ```html

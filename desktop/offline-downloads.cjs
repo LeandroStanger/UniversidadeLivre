@@ -11,11 +11,12 @@ const { pipeline } = require('node:stream/promises');
 const MAX_VIDEO_BYTES = 5 * 1024 * 1024 * 1024;
 const MAX_DOWNLOADABLE_STAGE_VIDEOS = 1500;
 const MAX_CONCURRENT_DOWNLOAD_STATUS_CHECKS = 16;
-const MAX_CONCURRENT_STAGE_DOWNLOADS = 3;
+const MAX_CONCURRENT_STAGE_DOWNLOADS = 4;
 const MAX_DOWNLOAD_ATTEMPTS = 3;
 const SUBTITLE_RATE_LIMIT_COOLDOWN_MS = 15 * 60 * 1000;
 const YOUTUBE_PLAYBACK_FORMAT_VERSION = 2;
 const YOUTUBE_MAX_HEIGHT = 1080;
+const YOUTUBE_CONCURRENT_FRAGMENTS = 16;
 const DOWNLOADABLE_EXTENSIONS = ['.mp4', '.webm'];
 const MEDIA_EXTENSIONS = new Set(['.mp4', '.webm']);
 const CAPTION_LANGUAGES = new Set(['pt', 'en', 'es']);
@@ -33,6 +34,31 @@ const YOUTUBE_FORMAT = [
     `bestvideo[height<=${YOUTUBE_MAX_HEIGHT}][ext=webm]+bestaudio[ext=webm]`,
     `best[height<=${YOUTUBE_MAX_HEIGHT}][ext=webm]`
 ].join('/');
+
+function getYoutubeDownloadArgs(outputPrefix, denoPath, youtubeId) {
+    return [
+        '--no-warnings',
+        '--no-playlist',
+        '--newline',
+        '--max-filesize', '5G',
+        '--concurrent-fragments', String(YOUTUBE_CONCURRENT_FRAGMENTS),
+        '--buffer-size', '4M',
+        '--socket-timeout', '30',
+        '--retries', '10',
+        '--fragment-retries', '20',
+        '--retry-sleep', 'fragment:exp=1:10',
+        '--continue',
+        '--format', YOUTUBE_FORMAT,
+        '--merge-output-format', 'mp4/webm',
+        '--output', `${outputPrefix}.%(ext)s`,
+        '--no-mtime',
+        '--js-runtimes', `deno:${denoPath}`,
+        '--progress-template',
+        'download:UL_PROGRESS:%(progress._percent)s|%(progress._downloaded_bytes)s|%(progress._total_bytes)s|%(progress._speed)s|%(progress._eta)s',
+        '--',
+        `https://www.youtube.com/watch?v=${youtubeId}`
+    ];
+}
 const MIME_TYPES = {
     '.mp4': 'video/mp4',
     '.webm': 'video/webm'
@@ -813,33 +839,14 @@ function createOfflineDownloads(directory, origin, tools = {}, legacyDirectory =
             ));
             try {
                 await new Promise((resolve, reject) => {
-                    const args = [
-                        '--no-warnings',
-                        '--no-playlist',
-                        '--newline',
-                        '--max-filesize', '5G',
-                        '--concurrent-fragments', '8',
-                        '--buffer-size', '1M',
-                        '--socket-timeout', '30',
-                        '--retries', '5',
-                        '--fragment-retries', '10',
-                        '--retry-sleep', 'fragment:exp=1:10',
-                        '--format', YOUTUBE_FORMAT,
-                        '--merge-output-format', 'mp4/webm',
-                        '--output', `${outputPrefix}.%(ext)s`,
-                        '--js-runtimes', `deno:${denoPath}`,
-                        '--progress-template',
-                        'download:UL_PROGRESS:%(progress._percent)s|%(progress._downloaded_bytes)s|%(progress._total_bytes)s|%(progress._speed)s|%(progress._eta)s',
-                        '--',
-                        `https://www.youtube.com/watch?v=${youtubeId}`
-                    ];
-                    const downloader = spawn(ytDlpPath, args, { stdio: ['ignore', 'ignore', 'pipe'] });
+                    const args = getYoutubeDownloadArgs(outputPrefix, denoPath, youtubeId);
+                    const downloader = spawn(ytDlpPath, args, { stdio: ['ignore', 'pipe', 'pipe'] });
                     let errorOutput = '';
                     let lineBuffer = '';
-                    downloader.stderr.setEncoding('utf8');
-                    downloader.stderr.on('data', chunk => {
-                        errorOutput = `${errorOutput}${chunk}`.slice(-8000);
-                        lineBuffer += chunk;
+                    const consumeOutput = chunk => {
+                        const text = chunk.toString('utf8');
+                        errorOutput = `${errorOutput}${text}`.slice(-8000);
+                        lineBuffer += text;
                         const lines = lineBuffer.split(/\r?\n/);
                         lineBuffer = lines.pop() || '';
                         for (const line of lines) {
@@ -860,7 +867,11 @@ function createOfflineDownloads(directory, origin, tools = {}, legacyDirectory =
                                 etaSeconds: parseProgressNumber(eta)
                             });
                         }
-                    });
+                    };
+                    downloader.stdout.setEncoding('utf8');
+                    downloader.stderr.setEncoding('utf8');
+                    downloader.stdout.on('data', consumeOutput);
+                    downloader.stderr.on('data', consumeOutput);
                     downloader.once('error', reject);
                     downloader.once('close', code => {
                         if (code === 0) resolve();
@@ -1120,4 +1131,10 @@ function createOfflineDownloads(directory, origin, tools = {}, legacyDirectory =
     return { resolveVideo, resolveOfflineSubtitle, getStageDownloadStatus, removeStageDownloads, downloadStage };
 }
 
-module.exports = { createOfflineDownloads, getDownloadableStageVideos, getMediaDetails, getYouTubeVideoId };
+module.exports = {
+    createOfflineDownloads,
+    getDownloadableStageVideos,
+    getMediaDetails,
+    getYouTubeVideoId,
+    getYoutubeDownloadArgs
+};

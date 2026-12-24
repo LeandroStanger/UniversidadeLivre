@@ -5,13 +5,13 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { startStaticServer } = require('./static-server.cjs');
 const { getDownloadDestination } = require('./download-destinations.cjs');
-const { createOfflineDownloads, getDownloadableStageVideos } = require('./offline-downloads.cjs');
+const { getDownloadableStageVideos } = require('./offline-downloads.cjs');
+const { createPhpOfflineDownloads } = require('./php-offline-downloads.cjs');
 const { getPhpTarget } = require('./prepare-php.cjs');
 const { autoUpdater } = require('electron-updater');
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
-const DESKTOP_CONTENT_PORT = 48723;
 let staticServer;
 let applicationOrigin;
 let offlineDownloads;
@@ -242,6 +242,7 @@ const desktopMenuTranslations = {
         file: 'Arquivo', close: 'Fechar janela', quit: 'Sair',
         edit: 'Editar', undo: 'Desfazer', redo: 'Refazer', cut: 'Recortar',
         copy: 'Copiar', paste: 'Colar', selectAll: 'Selecionar tudo',
+        tools: 'Ferramentas', clearCookies: 'Apagar cookies', clearLocalStorage: 'Apagar armazenamento local',
         view: 'Ver', reload: 'Recarregar página', forceReload: 'Forçar recarregamento',
         toggleDevTools: 'Alternar ferramentas do desenvolvedor', resetZoom: 'Tamanho real',
         zoomIn: 'Aumentar zoom', zoomOut: 'Diminuir zoom', toggleFullscreen: 'Alternar tela cheia',
@@ -252,6 +253,7 @@ const desktopMenuTranslations = {
         file: 'File', close: 'Close Window', quit: 'Quit',
         edit: 'Edit', undo: 'Undo', redo: 'Redo', cut: 'Cut',
         copy: 'Copy', paste: 'Paste', selectAll: 'Select All',
+        tools: 'Tools', clearCookies: 'Clear Cookies', clearLocalStorage: 'Clear Local Storage',
         view: 'View', reload: 'Reload Page', forceReload: 'Force Reload',
         toggleDevTools: 'Toggle Developer Tools', resetZoom: 'Actual Size',
         zoomIn: 'Zoom In', zoomOut: 'Zoom Out', toggleFullscreen: 'Toggle Fullscreen',
@@ -262,6 +264,7 @@ const desktopMenuTranslations = {
         file: 'Archivo', close: 'Cerrar ventana', quit: 'Salir',
         edit: 'Editar', undo: 'Deshacer', redo: 'Rehacer', cut: 'Cortar',
         copy: 'Copiar', paste: 'Pegar', selectAll: 'Seleccionar todo',
+        tools: 'Herramientas', clearCookies: 'Borrar cookies', clearLocalStorage: 'Borrar almacenamiento local',
         view: 'Ver', reload: 'Recargar página', forceReload: 'Recarga forzada',
         toggleDevTools: 'Alternar herramientas de desarrollo', resetZoom: 'Tamaño real',
         zoomIn: 'Ampliar', zoomOut: 'Reducir', toggleFullscreen: 'Alternar pantalla completa',
@@ -289,6 +292,18 @@ function buildApplicationMenu(language) {
         const target = BrowserWindow.getFocusedWindow() || focusedWindow;
         target?.webContents.reloadIgnoringCache();
     };
+    const clearSiteData = async (storages, originOnly = false) => {
+        const target = BrowserWindow.getFocusedWindow() || focusedWindow;
+        try {
+            await session.defaultSession.clearStorageData({
+                ...(originOnly && applicationOrigin ? { origin: applicationOrigin } : {}),
+                storages
+            });
+            target?.webContents.reload();
+        } catch (error) {
+            console.error('Unable to clear desktop site data:', error);
+        }
+    };
 
     const template = [
         {
@@ -309,6 +324,19 @@ function buildApplicationMenu(language) {
                 { label: text.copy, role: 'copy' },
                 { label: text.paste, role: 'paste' },
                 { label: text.selectAll, role: 'selectAll' }
+            ]
+        },
+        {
+            label: text.tools,
+            submenu: [
+                {
+                    label: text.clearCookies,
+                    click: () => clearSiteData(['cookies'])
+                },
+                {
+                    label: text.clearLocalStorage,
+                    click: () => clearSiteData(['localstorage'], true)
+                }
             ]
         },
         {
@@ -477,8 +505,44 @@ function createWindow(url) {
     });
 
     window.once('ready-to-show', () => window.show());
+    window.webContents.on('did-finish-load', () => {
+        window.webContents.executeJavaScript(`
+            document.getElementById('siteLoadingScreen')?.remove();
+            document.body?.classList.remove('site-loading');
+        `).catch(error => {
+            console.error('Unable to dismiss the loading screen:', error);
+        });
+        window.show();
+    });
+    window.webContents.on('did-fail-load', (_event, errorCode, errorDescription, validatedURL, isMainFrame) => {
+        if (isMainFrame) {
+            console.error('Desktop page failed to load:', { errorCode, errorDescription, validatedURL });
+        }
+    });
+    window.webContents.on('console-message', event => {
+        const message = event.message || '';
+        const line = event.line || 0;
+        const sourceId = event.sourceId || '';
+        if (/error|falha|exception|uncaught/i.test(message)) {
+            console.error('Desktop renderer:', { message, line, sourceId });
+        }
+    });
 
-    return window.loadURL(url).then(() => window);
+    async function loadUrlWithRetry(attempt = 1) {
+        try {
+            await window.loadURL(url);
+            return window;
+        } catch (error) {
+            if (attempt < 5 && (error.code === 'ERR_FAILED' || error.errno === -2)) {
+                console.warn(`Retrying desktop page load (${attempt}/5):`, url);
+                await new Promise(resolve => setTimeout(resolve, 300 * attempt));
+                return loadUrlWithRetry(attempt + 1);
+            }
+            throw error;
+        }
+    }
+
+    return loadUrlWithRetry();
 }
 
 app.whenReady().then(async () => {
@@ -502,10 +566,18 @@ app.whenReady().then(async () => {
         const courseProgressEndpoint = app.isPackaged
             ? path.join(process.resourcesPath, 'api', 'course-progress.php')
             : path.join(app.getAppPath(), 'api', 'course-progress.php');
+        const offlineDownloadEndpoint = app.isPackaged
+            ? path.join(process.resourcesPath, 'api', 'offline-download.php')
+            : path.join(app.getAppPath(), 'api', 'offline-download.php');
         const offlineDirectory = path.join(app.getPath('documents'), 'Universidade Livre');
         const legacyOfflineDirectory = path.join(app.getPath('userData'), 'offline-videos');
         const progressDirectory = path.join(app.getPath('userData'), 'progress');
+        const notesDirectory = path.join(app.getPath('documents'), 'Universidade Livre', 'Notas');
+        const notesEndpoint = app.isPackaged
+            ? path.join(process.resourcesPath, 'api', 'notes.php')
+            : path.join(app.getAppPath(), 'api', 'notes.php');
         await fs.mkdir(offlineDirectory, { recursive: true });
+        await fs.mkdir(notesDirectory, { recursive: true });
         const result = await startStaticServer(
             app.getAppPath(),
             offlineDirectory,
@@ -514,9 +586,11 @@ app.whenReady().then(async () => {
             typingProgressEndpoint,
             legacyOfflineDirectory,
             checkUpdateEndpoint,
-            DESKTOP_CONTENT_PORT,
+            0,
             courseProgressEndpoint,
-            progressDirectory
+            progressDirectory,
+            notesEndpoint,
+            notesDirectory
         );
         staticServer = result.server;
         applicationOrigin = result.url;
@@ -531,14 +605,16 @@ app.whenReady().then(async () => {
             ? path.join(process.resourcesPath, 'yt-dlp')
             : path.join(__dirname, 'bin', 'yt-dlp', `${platformNames[process.platform]}-${process.arch}`);
         const executableExtension = process.platform === 'win32' ? '.exe' : '';
-        offlineDownloads = createOfflineDownloads(
+        offlineDownloads = createPhpOfflineDownloads(
             offlineDirectory,
             applicationOrigin,
             {
                 ytDlpPath: path.join(toolDirectory, `yt-dlp${executableExtension}`),
                 denoPath: path.join(toolDirectory, `deno${executableExtension}`)
             },
-            legacyOfflineDirectory
+            legacyOfflineDirectory,
+            phpExecutable,
+            offlineDownloadEndpoint
         );
         ipcMain.handle('offline:resolve-video', async (event, url) => {
             if (!isApplicationUrl(event.senderFrame?.url || '')) throw new Error('Solicitação de origem inválida.');
