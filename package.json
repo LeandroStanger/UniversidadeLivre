@@ -1,6 +1,6 @@
 {
   "name": "universidade-livre-launcher",
-  "version": "2.2.1",
+  "version": "3.0.0",
   "private": true,
   "description": "Universidade Livre Launcher para desktop",
   "author": "Leandro Stanger",
@@ -99,7 +99,7 @@
     "mac": {
       "electronUpdaterCompatibility": ">=6",
       "category": "public.app-category.education",
-      "artifactName": "Universidade_Livre_Launcher-${version}-${arch}.${ext}",
+      "artifactName": "Universidade_Livre_Launcher-${version}-macOS-${arch}.${ext}",
       "target": [
         "dmg",
         "zip"

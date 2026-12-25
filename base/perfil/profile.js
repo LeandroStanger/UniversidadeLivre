@@ -4705,7 +4705,9 @@
                 const currentDate = Date.parse(update.currentReleaseDate || '');
                 return Number.isFinite(latestDate) && Number.isFinite(currentDate) && latestDate > currentDate;
             };
-            const fetchAndroidRelease = async (currentVersion, signal) => {
+            const isDateBasedUpdate = update => Boolean(update?.hasUpdate)
+                && compareVersions(update.latestVersion, update.currentVersion) !== 1;
+            const fetchAndroidRelease = async (currentVersion, currentReleaseDate, signal) => {
                 const response = await fetch(
                     'https://api.github.com/repos/LeandroStanger/UniversidadeLivre/releases/latest',
                     {
@@ -4721,7 +4723,7 @@
                 const latestPublishedAt = String(release.published_at || release.created_at || '');
                 const update = {
                     currentVersion,
-                    currentReleaseDate: '',
+                    currentReleaseDate,
                     latestVersion,
                     releaseName: String(release.name || latestVersion),
                     releaseNotes: String(release.body || ''),
@@ -4898,6 +4900,12 @@
                             || translate('about_update_error', 'Updates could not be checked right now.');
                         return;
                     }
+                    if (
+                        (status.state === 'checking' || status.state === 'latest')
+                        && isDateBasedUpdate(latestCheckedUpdate)
+                    ) {
+                        return;
+                    }
                     nativeUpdaterActive = true;
                     if (status.state === 'checking') {
                         if (!cancelledUpdateCheck) {
@@ -4978,7 +4986,11 @@
                     installedAppInfo = await getInstalledAppInfo(projectInfo);
                     let update;
                     if (hasAndroidUpdater) {
-                        update = await fetchAndroidRelease(installedAppInfo.version, controller.signal);
+                        update = await fetchAndroidRelease(
+                            installedAppInfo.version,
+                            projectInfo.launcherReleaseDate || projectInfo.desktopReleaseDate || '',
+                            controller.signal
+                        );
                     } else {
                         const params = new URLSearchParams({
                             current: installedAppInfo.version,
@@ -4994,6 +5006,15 @@
                     if (requestSequence !== updateCheckSequence) return;
 
                     showReleaseNotes(update);
+                    if (
+                        !hasAndroidUpdater
+                        && installedAppInfo.supportsAutomaticUpdates
+                        && isDateBasedUpdate(update)
+                    ) {
+                        updateStatus.textContent = `${translate('about_update_available', 'New version available:')} ${update.latestVersion}`;
+                        showReleasePageButton(update);
+                        return;
+                    }
                     if (!nativeUpdaterActive) {
                         updateStatus.textContent = update.hasUpdate
                             ? `${translate('about_update_available', 'New version available:')} ${update.latestVersion}`

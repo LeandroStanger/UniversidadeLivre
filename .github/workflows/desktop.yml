@@ -141,7 +141,7 @@ jobs:
             done
           }
 
-          dmg_file="release/Universidade_Livre_Launcher-$(node -p "require('./package.json').version")-${{ matrix.architecture }}.dmg"
+          dmg_file="release/Universidade_Livre_Launcher-$(node -p "require('./package.json').version")-macOS-${{ matrix.architecture }}.dmg"
           rm -f "$dmg_file"
           cleanup_macos_dmg_volumes
 
