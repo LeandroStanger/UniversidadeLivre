@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, ipcMain, net, session, shell } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, net, screen, session, shell } = require('electron');
 const fsSync = require('node:fs');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -10,6 +10,10 @@ const { createPhpOfflineDownloads } = require('./php-offline-downloads.cjs');
 const { getPhpTarget } = require('./prepare-php.cjs');
 const { autoUpdater } = require('electron-updater');
 
+app.setName('Universidade Livre Launcher');
+if (process.platform === 'win32') {
+    app.setAppUserModelId('com.leandrostanger.universidadelivre');
+}
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 let staticServer;
@@ -18,8 +22,10 @@ let offlineDownloads;
 const reservedDownloadPaths = new Set();
 let desktopLanguage = 'pt-br';
 let updateCheckTimer;
+let latestDesktopUpdateStatus = null;
 
 function sendDesktopUpdateStatus(status) {
+    latestDesktopUpdateStatus = status;
     for (const window of BrowserWindow.getAllWindows()) {
         if (!window.isDestroyed()) {
             window.webContents.send('desktop:update-status', status);
@@ -139,6 +145,21 @@ function installDownloadedPackage() {
 }
 
 function configureDesktopUpdater() {
+    const supportsAutomaticUpdates =
+        app.isPackaged
+        && (
+            process.platform === 'darwin'
+            || process.platform === 'win32'
+            || (process.platform === 'linux' && Boolean(process.env.APPIMAGE))
+        );
+
+    ipcMain.handle('desktop:get-version', () => app.getVersion());
+    ipcMain.handle('desktop:get-update-capabilities', () => ({
+        platform: process.platform,
+        arch: process.arch,
+        supportsAutomaticUpdates
+    }));
+    ipcMain.handle('desktop:get-update-status', () => latestDesktopUpdateStatus);
     ipcMain.handle('desktop:download-package', async (_event, payload) => {
         return downloadUpdatePackage(payload?.url, payload?.filename);
     });
@@ -150,11 +171,6 @@ function configureDesktopUpdater() {
         sendDesktopUpdateStatus({ state: 'development' });
         return;
     }
-
-    const supportsAutomaticUpdates =
-        process.platform === 'darwin'
-        || process.platform === 'win32'
-        || (process.platform === 'linux' && Boolean(process.env.APPIMAGE));
 
     autoUpdater.autoDownload = supportsAutomaticUpdates;
     autoUpdater.autoInstallOnAppQuit = true;
@@ -472,11 +488,17 @@ function organizeBrowserDownloads(directory) {
 }
 
 function createWindow(url) {
+    const flatpakWorkArea = process.env.FLATPAK_ID
+        ? screen.getPrimaryDisplay().workAreaSize
+        : null;
+    const width = flatpakWorkArea ? Math.min(1440, flatpakWorkArea.width) : 1440;
+    const height = flatpakWorkArea ? Math.min(960, flatpakWorkArea.height) : 960;
     const window = new BrowserWindow({
-        width: 1440,
-        height: 960,
-        minWidth: 800,
-        minHeight: 600,
+        width,
+        height,
+        title: 'Universidade Livre Launcher',
+        minWidth: flatpakWorkArea ? Math.min(800, width) : 800,
+        minHeight: flatpakWorkArea ? Math.min(600, height) : 600,
         show: false,
         webPreferences: {
             contextIsolation: true,
@@ -653,7 +675,7 @@ app.whenReady().then(async () => {
         });
         await createWindow(`${applicationOrigin}/`);
     } catch (error) {
-        console.error('Unable to start Universidade Livre Desktop:', error);
+        console.error('Unable to start Universidade Livre Launcher:', error);
         app.quit();
     }
 });
@@ -661,7 +683,7 @@ app.whenReady().then(async () => {
 app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0 && applicationOrigin) {
         createWindow(`${applicationOrigin}/`).catch(error => {
-            console.error('Unable to restore Universidade Livre Desktop window:', error);
+            console.error('Unable to restore Universidade Livre Launcher window:', error);
         });
     }
 });

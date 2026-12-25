@@ -34,10 +34,10 @@ jobs:
         run: |
           mkdir -p release
           version="$(node -p "require('./package.json').version")"
-          cp android/app/build/outputs/apk/debug/app-arm64-v8a.apk "release/Universidade_Livre-${version}-arm64.apk"
-          cp android/app/build/outputs/apk/debug/app-x86_64.apk "release/Universidade_Livre-${version}-x86_64.apk"
+          cp android/app/build/outputs/apk/debug/app-arm64-v8a.apk "release/Universidade_Livre_Launcher-${version}-arm64.apk"
+          cp android/app/build/outputs/apk/debug/app-x86_64.apk "release/Universidade_Livre_Launcher-${version}-x86_64.apk"
       - uses: actions/upload-artifact@v7
         with:
           name: universidade-livre-android-${{ github.run_number }}
-          path: release/Universidade_Livre-*.apk
+          path: release/Universidade_Livre_Launcher-*.apk
           if-no-files-found: error

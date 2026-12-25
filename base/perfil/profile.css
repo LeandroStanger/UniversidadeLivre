@@ -100,6 +100,14 @@
     text-align: center;
 }
 
+.about-update-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+}
+
 .about-update-status {
     margin: 0 0 0.65rem;
     color: var(--text-secondary);
@@ -117,6 +125,23 @@
     font-weight: 700;
 }
 
+.about-update-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.about-update-progress {
+    display: block;
+    width: min(100%, 28rem);
+    height: 0.7rem;
+    margin: 0.65rem auto 1rem;
+    accent-color: var(--accent-green);
+}
+
+.about-update-progress[hidden] {
+    display: none;
+}
+
 .about-update-packages {
     display: flex;
     flex-wrap: wrap;
@@ -124,9 +149,33 @@
     gap: 0.5rem;
 }
 
-.about-update-packages .about-update-button:disabled {
-    cursor: wait;
-    opacity: 0.65;
+.about-update-release-notes {
+    max-height: 14rem;
+    margin: 1rem auto 0;
+    overflow: auto;
+    padding: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--bg-tertiary);
+    text-align: left;
+}
+
+.about-update-release-notes[hidden] {
+    display: none;
+}
+
+.about-update-release-heading {
+    margin: 0 0 0.55rem;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.about-update-release-body {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .about-tabs {

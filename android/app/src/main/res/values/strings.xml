@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Universidade Livre</string>
-    <string name="title_activity_main">Universidade Livre</string>
+    <string name="app_name">Universidade Livre Launcher</string>
+    <string name="title_activity_main">Universidade Livre Launcher</string>
     <string name="package_name">com.leandrostanger.universidadelivre</string>
     <string name="custom_url_scheme">com.leandrostanger.universidadelivre</string>
     <string name="shortcut_library">Biblioteca</string>

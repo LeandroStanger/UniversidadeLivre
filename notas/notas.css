@@ -3535,3 +3535,9 @@ body.notes-page.notes-embedded .notes-main {
         color: black !important;
     }
 }
+
+@media (min-width: 1600px) {
+    body.notes-page:not(.notes-embedded) .container {
+        max-width: 1680px;
+    }
+}

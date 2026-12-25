@@ -24,9 +24,9 @@
     <script src="base/theme/theme.js"></script>
     <link rel="canonical" href="https://leandrostanger.github.io/UniversidadeLivre/">
     <link rel="stylesheet" href="https://uicdn.toast.com/calendar/latest/toastui-calendar.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=large-screen-layout">
     <link rel="stylesheet" href="base/typing/typing-trainer.css">
-    <link rel="stylesheet" href="base/perfil/profile.css?v=profile-password-eye-icon">
+    <link rel="stylesheet" href="base/perfil/profile.css?v=about-update-cancel-button">
     <link rel="stylesheet" href="cursos/ajuda/help-modal.css">
     <link rel="stylesheet" href="cursos/course-intro.css">
     <link rel="stylesheet" href="cursos/feedback/lesson-feedback.css">
@@ -91,6 +91,9 @@
             </a>
             <a href="comunidade/comunidade.html" class="btn-biblioteca" target="_blank" rel="noopener noreferrer" style="background: var(--accent-teal);" data-i18n="comunidade_title">
                 <i class="fas fa-users"></i> <span data-i18n="comunidade_title">Comunidade</span>
+            </a>
+            <a id="downloadLauncherBtn" class="btn-biblioteca download-launcher-button" href="https://github.com/LeandroStanger/UniversidadeLivre/releases" target="_blank" rel="noopener noreferrer" style="background: var(--accent-orange);" data-i18n="download_launcher">
+                <i class="fas fa-download"></i> <span data-i18n="download_launcher">Baixar Universidade Livre Launcher</span>
             </a>
             <button id="profileBtn" class="btn-biblioteca" style="background: var(--accent-purple);" data-profile-custom="false">
                 <i class="fas fa-user"></i> <span data-i18n="profile">Perfil</span> <i class="fas fa-chevron-down header-dropdown-chevron" aria-hidden="true"></i>
@@ -183,7 +186,6 @@
                                     <video id="videojs-player" class="video-js vjs-default-skin" controls playsinline hidden></video>
                                 </video-skin>
                                 <google-cast></google-cast>
-                                <output id="videoPlayerVolumePercentage" class="video-player-volume-percentage" aria-hidden="true" hidden>80%</output>
                             </video-player>
                         </media-i18n>
                         <div id="externalLessonContainer" style="display: none;" class="external-lesson-container"></div>
@@ -908,7 +910,7 @@
 <script src="base/analytics.js" defer></script>
 <script src="base/menu/auditorio-menu.js?v=fluent-live-menu" defer></script>
 <script src="base/menu/biblioteca-menu.js" defer></script>
-<script src="base/menu/mobile-menu.js" defer></script>
+<script src="base/menu/mobile-menu.js?v=tablet-sidebar-default" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js" defer></script>
 <!-- ========== MÓDULO CENTRAL DE TRADUÇÃO (i18n) ========== -->
@@ -925,7 +927,7 @@
 <script src="cursos/final-completion.js" defer></script>
 <script src="https://uicdn.toast.com/calendar/latest/toastui-calendar.min.js" defer></script>
 <script src="cursos/study-calendar.js" defer></script>
-<script src="base/perfil/profile.js?v=profile-password-eye-icon" defer></script>
+<script src="base/perfil/profile.js?v=about-desktop-version" defer></script>
 <script src="base/onboarding/onboarding.js?v=onboarding-login-switch-icon" defer></script>
 <script src="base/audio-player/audio-player.js" defer></script>
 <script src="base/tutorIA/ai-tutor.js" defer></script>

@@ -1700,24 +1700,6 @@ a:hover {
     height: 100%;
 }
 
-.video-player-volume-percentage {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    z-index: 2;
-    padding: 0.3rem 0.55rem;
-    border: 1px solid rgb(255 255 255 / 20%);
-    border-radius: 0.4rem;
-    background: rgb(0 0 0 / 72%);
-    color: #fff;
-    font: 600 0.8rem/1.2 Inter, Arial, sans-serif;
-    pointer-events: none;
-}
-
-.video-player-volume-percentage[hidden] {
-    display: none;
-}
-
 .video-wrapper > media-i18n > video-player[hidden] {
     display: none;
 }
@@ -6551,6 +6533,16 @@ body {
     white-space: nowrap !important;
 }
 
+.mobile-menu-panel.mobile-menu-collapsed > .mobile-menu-brand > .header-version {
+    width: 3.25rem;
+    max-width: 100%;
+    margin-top: 0.15rem;
+    font-size: 0.48rem;
+    line-height: 1.1;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
 .mobile-menu-panel .mobile-menu-toggle {
     position: static !important;
     z-index: auto;
@@ -6720,14 +6712,23 @@ body {
 }
 
 .mobile-menu-panel > #profileBtn {
+    margin-top: 0 !important;
+}
+
+.mobile-menu-panel > .download-launcher-button {
+    order: 997;
     margin-top: auto !important;
+    margin-bottom: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
 }
 
 .mobile-menu-panel > .profile-header-dropdown {
     display: flex !important;
     width: 100%;
     flex: 0 0 auto;
-    margin-top: auto !important;
+    order: 998;
+    margin-top: 0 !important;
 }
 
 .mobile-menu-panel > .profile-header-dropdown > #profileBtn {
@@ -6738,6 +6739,17 @@ body {
     justify-content: flex-start;
     gap: 0.85rem;
     margin: 0 !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+}
+
+.mobile-menu-panel > .about-button {
+    order: 999;
+    width: 100%;
+    min-height: 3rem;
+    margin-top: 0 !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
 }
 
 .mobile-menu-panel .header-dropdown-menu,
@@ -7078,4 +7090,66 @@ body {
 
 .mobile-menu-tooltip[hidden] {
     display: none !important;
+}
+
+@media (any-pointer: coarse) {
+    :where(button, input[type="button"], input[type="submit"], [role="button"], select) {
+        min-height: 44px;
+        touch-action: manipulation;
+    }
+
+    :where(a, input, textarea) {
+        touch-action: manipulation;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+    .header,
+    .app-header {
+        flex-wrap: wrap;
+    }
+
+    .header > .stats,
+    .app-header > .app-actions {
+        flex: 1 1 100%;
+        justify-content: flex-start;
+        margin-left: 0;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+    .carousel-slide,
+    .simple-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)) !important;
+    }
+}
+
+@media (min-width: 880px) and (max-width: 1100px) {
+    .main-layout {
+        grid-template-columns: minmax(0, 1.8fr) minmax(260px, 0.8fr);
+        gap: 1.1rem;
+    }
+
+    .right-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (min-width: 1600px) {
+    .container {
+        max-width: 1680px;
+    }
+}
+
+@media (min-width: 1800px) {
+    .carousel-slide,
+    .simple-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (any-pointer: coarse) and (min-width: 769px) {
+    :where(button, input[type="button"], input[type="submit"], [role="button"], select) {
+        min-height: 48px;
+    }
 }

@@ -12,10 +12,10 @@ if ($currentVersion === '') {
     if (is_readable($projectInfoPath)) {
         $projectInfo = json_decode(file_get_contents($projectInfoPath), true);
         $currentVersion = is_array($projectInfo)
-            ? (string) ($projectInfo['desktopVersion'] ?? $projectInfo['version'] ?? '')
+            ? (string) ($projectInfo['launcherVersion'] ?? $projectInfo['desktopVersion'] ?? $projectInfo['version'] ?? '')
             : '';
         $currentReleaseDate = is_array($projectInfo)
-            ? (string) ($projectInfo['desktopReleaseDate'] ?? '')
+            ? (string) ($projectInfo['launcherReleaseDate'] ?? $projectInfo['desktopReleaseDate'] ?? '')
             : '';
     }
 }
@@ -34,7 +34,7 @@ curl_setopt_array($ch, [
     CURLOPT_CONNECTTIMEOUT => 5,
     CURLOPT_SSL_VERIFYPEER => true,
     CURLOPT_SSL_VERIFYHOST => 2,
-    CURLOPT_USERAGENT => 'Universidade-Livre-Desktop',
+    CURLOPT_USERAGENT => 'Universidade-Livre-Launcher',
     CURLOPT_HTTPHEADER => ['Accept: application/vnd.github+json']
 ]);
 $response = curl_exec($ch);
@@ -87,6 +87,8 @@ function ulivre_valid_release_date(string $value): ?DateTimeImmutable
 }
 
 $latestVersion = (string) ($release['tag_name'] ?? $release['name'] ?? '');
+$releaseName = (string) ($release['name'] ?? $latestVersion);
+$releaseNotes = (string) ($release['body'] ?? '');
 $latestPublishedAt = (string) ($release['published_at'] ?? $release['created_at'] ?? '');
 $currentSemver = ulivre_normalize_semver($currentVersion);
 $latestSemver = ulivre_normalize_semver($latestVersion);
@@ -125,6 +127,8 @@ foreach (($release['assets'] ?? []) as $asset) {
 echo json_encode([
     'currentVersion' => $currentVersion,
     'latestVersion' => $latestVersion,
+    'releaseName' => $releaseName,
+    'releaseNotes' => $releaseNotes,
     'hasUpdate' => $hasUpdate,
     'compareMethod' => $compareMethod,
     'currentReleaseDate' => $currentReleaseDate,

@@ -8,6 +8,10 @@
 // CORREÇÃO: Slider com loop infinito e preview lateral
 // CORREÇÃO: Todos os cursos com imagem de fallback via placehold.co
 
+if (window.universidadeLivreDesktop || window.universidadeLivreMobile) {
+    document.getElementById('downloadLauncherBtn')?.remove();
+}
+
 function releasePlatformLoadingScreen() {
     document.getElementById('siteLoadingScreen')?.remove();
     document.body?.classList.remove('site-loading');
@@ -323,8 +327,6 @@ console.log('[Main] Inicializando script.js v28.0...');
         const normalizedValue = Math.max(0, Math.min(100, Number(value) || 0));
         const percentage = document.getElementById('volumePercentage');
         if (percentage) percentage.textContent = `${normalizedValue}%`;
-        const videoPlayerPercentage = document.getElementById('videoPlayerVolumePercentage');
-        if (videoPlayerPercentage) videoPlayerPercentage.textContent = `${normalizedValue}%`;
     }
 
     function loadSavedVolume() {
@@ -3030,12 +3032,10 @@ console.log('[Main] Inicializando script.js v28.0...');
         const youtubeWrapper = document.getElementById('youtube-player');
         const videojsShell = document.getElementById('videojs-player-shell');
         const videojsElement = document.getElementById('videojs-player');
-        const videoPlayerPercentage = document.getElementById('videoPlayerVolumePercentage');
         const volumeControlDiv = document.getElementById('volumeControl');
         if (youtubeWrapper) youtubeWrapper.style.display = 'none';
         if (videojsShell) videojsShell.hidden = true;
         if (videojsElement) videojsElement.hidden = true;
-        if (videoPlayerPercentage) videoPlayerPercentage.hidden = true;
         if (volumeControlDiv) volumeControlDiv.style.display = 'none';
 
         const lesson = lessons[currentLessonId];
@@ -3097,7 +3097,6 @@ console.log('[Main] Inicializando script.js v28.0...');
         const videojsElement = document.getElementById('videojs-player');
         const videojsShell = document.getElementById('videojs-player-shell');
         const volumeControlDiv = document.getElementById('volumeControl');
-        const videoPlayerPercentage = document.getElementById('videoPlayerVolumePercentage');
         videoWrapper?.classList.remove('typing-lesson-active');
         if (container) {
             container.style.display = 'none';
@@ -3108,7 +3107,6 @@ console.log('[Main] Inicializando script.js v28.0...');
         if (youtubeWrapper) youtubeWrapper.style.display = 'block';
         if (videojsShell) videojsShell.hidden = true;
         if (videojsElement) videojsElement.hidden = true;
-        if (videoPlayerPercentage) videoPlayerPercentage.hidden = true;
         if (volumeControlDiv) volumeControlDiv.style.display = 'flex';
     }
 
@@ -3146,11 +3144,9 @@ console.log('[Main] Inicializando script.js v28.0...');
         const youtubeWrapper = document.getElementById('youtube-player');
         const videojsElement = document.getElementById('videojs-player');
         const videojsShell = document.getElementById('videojs-player-shell');
-        const videoPlayerPercentage = document.getElementById('videoPlayerVolumePercentage');
         if (youtubeWrapper) youtubeWrapper.style.display = 'none';
         if (videojsShell) videojsShell.hidden = false;
         if (videojsElement) videojsElement.hidden = false;
-        if (videoPlayerPercentage) videoPlayerPercentage.hidden = false;
         activePlayerType = 'videojs';
         document.querySelector('.player-section')?.classList.add('videojs-active');
     }

@@ -3,7 +3,7 @@
   <id>io.github.leandrostanger.universidadelivre</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
-  <name>Universidade Livre</name>
+  <name>Universidade Livre Launcher</name>
   <summary>Cursos gratuitos de graduação e pós-graduação</summary>
   <description>
     <p>
@@ -12,6 +12,17 @@
       acompanhamento dos estudos.
     </p>
   </description>
+  <keywords>
+    <keyword>mobile</keyword>
+    <keyword>tablet</keyword>
+    <keyword>touchscreen</keyword>
+    <keyword>ARM64</keyword>
+    <keyword>AArch64</keyword>
+    <keyword>education</keyword>
+    <keyword>courses</keyword>
+    <keyword>learning</keyword>
+    <keyword>study</keyword>
+  </keywords>
   <screenshots>
     <screenshot type="default">
       <caption>Página inicial com descoberta de cursos e carrossel de destaques</caption>
@@ -20,6 +31,10 @@
     <screenshot>
       <caption>Catálogo de cursos de graduação</caption>
       <image>https://raw.githubusercontent.com/LeandroStanger/UniversidadeLivre/main/packaging/flatpak/screenshots/degree-program-catalog.png</image>
+    </screenshot>
+        <screenshot type="default">
+      <caption>Páginas das minhas notas.</caption>
+      <image>https://raw.githubusercontent.com/LeandroStanger/UniversidadeLivre/main/packaging/flatpak/screenshots/pages-from-my-notes.png</image>
     </screenshot>
   </screenshots>
   <launchable type="desktop-id">io.github.leandrostanger.universidadelivre.desktop</launchable>
@@ -30,6 +45,7 @@
   <url type="vcs-browser">https://github.com/LeandroStanger/UniversidadeLivre</url>
   <url type="bugtracker">https://github.com/LeandroStanger/UniversidadeLivre/issues</url>
   <releases>
+    <release version="2.2.0" date="2026-12-25"/>
     <release version="1.7.3" date="2026-12-20"/>
     <release version="1.6.1" date="2026-12-13"/>
     <release version="1.6.0" date="2026-12-12"/>

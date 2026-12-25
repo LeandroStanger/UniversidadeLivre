@@ -1,10 +1,13 @@
 [Desktop Entry]
 Type=Application
-Name=Universidade Livre
+Name=Universidade Livre Launcher
 Comment=Cursos gratuitos de graduação e pós-graduação
-Exec=universidade-livre
+Exec=universidade-livre-launcher
 Icon=io.github.leandrostanger.universidadelivre
 Terminal=false
 Categories=Education;
+Keywords=mobile;tablet;touchscreen;arm64;aarch64;education;courses;learning;study;
+Keywords[pt_BR]=celular;tablet;tela sensível ao toque;arm64;aarch64;educação;cursos;aprendizado;estudo;
+X-Purism-FormFactor=Workstation;Mobile;
 StartupNotify=true
-StartupWMClass=universidade-livre-desktop
+StartupWMClass=universidade-livre-launcher
