@@ -22,6 +22,12 @@ test('desktop workflows do not generate old Universidade Livre Desktop names', (
     assert.match(workflow, /Universidade_Livre_Launcher-/);
 });
 
+test('Windows desktop builds require and use Authenticode signing secrets', () => {
+    assert.match(workflow, /name: Validate Windows code-signing certificate/);
+    assert.match(workflow, /WIN_CSC_LINK: \$\{\{ secrets\.WIN_CSC_LINK \}\}/);
+    assert.match(workflow, /WIN_CSC_KEY_PASSWORD: \$\{\{ secrets\.WIN_CSC_KEY_PASSWORD \}\}/);
+});
+
 test('launcher updater identity and architecture support are configured', () => {
     const main = fs.readFileSync(path.join(root, 'desktop', 'main.cjs'), 'utf8');
     const updateApi = fs.readFileSync(path.join(root, 'api', 'check-update.php'), 'utf8');
