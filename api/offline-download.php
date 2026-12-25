@@ -135,6 +135,7 @@ function findCaptionFile(string $root, string $hash, string $language, string $l
     $directories = [$root];
     if ($legacyRoot !== '' && $legacyRoot !== $root) $directories[] = $legacyRoot;
     foreach ($directories as $base) {
+        if (!is_dir($base)) continue;
         $iterator = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($base, FilesystemIterator::SKIP_DOTS),
             RecursiveIteratorIterator::SELF_FIRST
