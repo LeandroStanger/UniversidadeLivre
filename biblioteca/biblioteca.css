@@ -2738,3 +2738,15 @@ a:hover {
     }
 
 }
+
+@media (min-width: 1600px) {
+    .container {
+        max-width: 1680px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .book-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)) !important;
+    }
+}

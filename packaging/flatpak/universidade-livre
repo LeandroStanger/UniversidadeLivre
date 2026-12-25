@@ -1,2 +1,2 @@
 #!/bin/sh
-exec /app/lib/universidade-livre/universidade-livre-desktop "$@"
+exec /app/lib/universidade-livre/universidade-livre-launcher "$@"

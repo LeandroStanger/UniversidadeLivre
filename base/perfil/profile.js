@@ -4462,11 +4462,49 @@
             ? window.t(key)
             : fallback;
 
+        const getInstalledAppInfo = async projectInfo => {
+            const fallback = {
+                version: projectInfo.launcherVersion || projectInfo.desktopVersion || projectInfo.version || '',
+                platform: window.universidadeLivreMobile?.getAppInfo ? 'android' : '',
+                arch: '',
+                supportedAbis: '',
+                supportsAutomaticUpdates: false
+            };
+            try {
+                if (window.universidadeLivreDesktop) {
+                    const [version, capabilities] = await Promise.all([
+                        window.universidadeLivreDesktop.getVersion?.(),
+                        window.universidadeLivreDesktop.getUpdateCapabilities?.()
+                    ]);
+                    return {
+                        ...fallback,
+                        version: version || fallback.version,
+                        platform: capabilities?.platform || '',
+                        arch: capabilities?.arch || '',
+                        supportsAutomaticUpdates: Boolean(capabilities?.supportsAutomaticUpdates)
+                    };
+                }
+                if (window.universidadeLivreMobile?.getAppInfo) {
+                    const info = await window.universidadeLivreMobile.getAppInfo();
+                    return {
+                        ...fallback,
+                        version: info?.version || fallback.version,
+                        platform: 'android',
+                        supportedAbis: info?.supportedAbis || ''
+                    };
+                }
+            } catch (error) {
+                console.warn('[About] Não foi possível consultar a versão instalada do aplicativo.', error);
+            }
+            return fallback;
+        };
+
         const loadLocalizedAbout = async () => {
             try {
                 const response = await fetch(projectInfoUrl);
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const projectInfo = await response.json();
+                const installedAppInfo = await getInstalledAppInfo(projectInfo);
                 const language = window.getCurrentLanguage?.() || 'pt-br';
                 const localizedAbout = projectInfo.aboutByLanguage?.[language] || projectInfo.about || [];
                 const localizedLicense = projectInfo.licenseByLanguage?.[language] || projectInfo.license;
@@ -4476,10 +4514,23 @@
                         ? 'Versión'
                         : 'Versão');
 
-                const appVersion = projectInfo.version || projectInfo.desktopVersion;
-                if (typeof appVersion === 'string') {
-                    if (versionElement) versionElement.textContent = `${versionPrefix} ${appVersion}`;
-                    if (headerVersionElement) headerVersionElement.textContent = `${versionPrefix} ${appVersion}`;
+                const desktopVersionPrefix = translate(
+                    'about_desktop_version_prefix',
+                    language === 'en'
+                        ? 'Launcher version'
+                        : language === 'es'
+                            ? 'Versión del Launcher'
+                            : 'Versão do Launcher'
+                );
+                const projectVersion = typeof projectInfo.version === 'string' && projectInfo.version
+                    ? projectInfo.version
+                    : installedAppInfo.version;
+                const versionDisplay = window.universidadeLivreDesktop && installedAppInfo.version
+                    ? `${versionPrefix} ${projectVersion} · ${desktopVersionPrefix} ${installedAppInfo.version}`
+                    : `${versionPrefix} ${projectVersion}`;
+                if (typeof projectVersion === 'string') {
+                    if (versionElement) versionElement.textContent = versionDisplay;
+                    if (headerVersionElement) headerVersionElement.textContent = versionDisplay;
                 }
 
                 const aboutText = document.getElementById('aboutText');
@@ -4518,146 +4569,493 @@
         loadLocalizedAbout();
         window.addEventListener('languageChanged', loadLocalizedAbout);
 
-        if (window.universidadeLivreDesktop && updateSection) {
+        const hasDesktopUpdater = Boolean(window.universidadeLivreDesktop);
+        const hasAndroidUpdater = Boolean(window.universidadeLivreMobile?.getAppInfo);
+        if ((hasDesktopUpdater || hasAndroidUpdater) && updateSection && updateStatus) {
             updateSection.hidden = false;
-            if (updateStatus) updateStatus.textContent = translate('about_update_checking', 'Checking for updates...');
-            if (updateButton) updateButton.innerHTML = `<i class="fas fa-download" aria-hidden="true"></i> ${translate('about_update_download', 'Download and install new version')}`;
+            const controls = document.createElement('div');
+            controls.className = 'about-update-controls';
+            const checkButton = document.createElement('button');
+            checkButton.type = 'button';
+            checkButton.className = 'about-update-button';
+            checkButton.textContent = translate('about_update_verify', 'Check for updates');
+            controls.append(checkButton);
+            updateSection.insertBefore(controls, updateStatus);
+
+            const updateProgress = document.createElement('progress');
+            updateProgress.className = 'about-update-progress';
+            updateProgress.max = 100;
+            updateProgress.value = 0;
+            updateProgress.hidden = true;
+            updateProgress.setAttribute('aria-label', translate('about_update_progress', 'Update download progress'));
+            updateSection.insertBefore(updateProgress, updateButton || updatePackages);
+
+            const releaseNotes = document.createElement('section');
+            releaseNotes.className = 'about-update-release-notes';
+            releaseNotes.hidden = true;
+            const releaseNotesHeading = document.createElement('h3');
+            releaseNotesHeading.className = 'about-update-release-heading';
+            const releaseNotesBody = document.createElement('div');
+            releaseNotesBody.className = 'about-update-release-body';
+            releaseNotes.append(releaseNotesHeading, releaseNotesBody);
+            if (updatePackages) updatePackages.insertAdjacentElement('afterend', releaseNotes);
+            else updateSection.appendChild(releaseNotes);
+
             let nativeUpdaterActive = false;
-            let manualPlatform = 'linux';
-            let manualArch = '';
-            if (typeof window.universidadeLivreDesktop.onUpdateStatus === 'function') {
-                window.universidadeLivreDesktop.onUpdateStatus(status => {
+            let cancelledUpdateCheck = false;
+            let updateCheckController = null;
+            let updateCheckSequence = 0;
+            let latestCheckedUpdate = null;
+            let installedAppInfo = {
+                platform: hasAndroidUpdater ? 'android' : 'linux',
+                arch: '',
+                supportedAbis: '',
+                supportsAutomaticUpdates: false
+            };
+
+            const setDownloadProgress = percent => {
+                updateProgress.hidden = false;
+                if (Number.isFinite(percent)) {
+                    const normalized = Math.max(0, Math.min(100, percent));
+                    updateProgress.value = normalized;
+                    updateProgress.setAttribute('aria-valuetext', `${Math.round(normalized)}%`);
+                } else {
+                    updateProgress.removeAttribute('value');
+                    updateProgress.removeAttribute('aria-valuetext');
+                }
+            };
+            const clearDownloadProgress = () => {
+                updateProgress.hidden = true;
+                updateProgress.value = 0;
+                updateProgress.removeAttribute('aria-valuetext');
+            };
+            const showReleaseNotes = update => {
+                latestCheckedUpdate = update;
+                const version = update.releaseName || update.latestVersion || '';
+                releaseNotesHeading.textContent = version
+                    ? `${translate('about_update_release_notes', "What's new")} — ${version}`
+                    : translate('about_update_release_notes', "What's new");
+                releaseNotesBody.textContent = String(update.releaseNotes || '').trim()
+                    || translate('about_update_no_release_notes', 'This release has no notes.');
+                releaseNotes.hidden = false;
+            };
+            const isTrustedUpdateUrl = value => {
+                try {
+                    const url = new URL(value);
+                    return url.protocol === 'https:'
+                        && ['github.com', 'objects.githubusercontent.com'].includes(url.hostname);
+                } catch {
+                    return false;
+                }
+            };
+            const makeDownloadButton = (label, handler) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'about-update-button';
+                button.textContent = label;
+                button.addEventListener('click', handler);
+                return button;
+            };
+            const showReleasePageButton = update => {
+                if (!updateButton || !update.releaseUrl || !isTrustedUpdateUrl(update.releaseUrl)) return;
+                updateButton.hidden = false;
+                updateButton.textContent = translate('about_update_release_page', 'Open release page');
+                updateButton.onclick = () => window.open(update.releaseUrl, '_blank', 'noopener,noreferrer');
+            };
+            const compareVersions = (left, right) => {
+                const parse = value => {
+                    const match = String(value || '').trim().match(
+                        /^[vV]?(\d+(?:\.\d+)*)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/
+                    );
+                    return match ? {
+                        numbers: match[1].split('.').map(Number),
+                        prerelease: match[2] ? match[2].split('.') : null
+                    } : null;
+                };
+                const a = parse(left);
+                const b = parse(right);
+                if (!a || !b) return null;
+                const count = Math.max(a.numbers.length, b.numbers.length);
+                for (let index = 0; index < count; index += 1) {
+                    const difference = (a.numbers[index] || 0) - (b.numbers[index] || 0);
+                    if (difference) return Math.sign(difference);
+                }
+                if (!a.prerelease && !b.prerelease) return 0;
+                if (!a.prerelease) return 1;
+                if (!b.prerelease) return -1;
+                const prereleaseCount = Math.max(a.prerelease.length, b.prerelease.length);
+                for (let index = 0; index < prereleaseCount; index += 1) {
+                    if (a.prerelease[index] === undefined) return -1;
+                    if (b.prerelease[index] === undefined) return 1;
+                    if (a.prerelease[index] === b.prerelease[index]) continue;
+                    const leftNumeric = /^\d+$/.test(a.prerelease[index]);
+                    const rightNumeric = /^\d+$/.test(b.prerelease[index]);
+                    if (leftNumeric && rightNumeric) {
+                        return Math.sign(Number(a.prerelease[index]) - Number(b.prerelease[index]));
+                    }
+                    if (leftNumeric !== rightNumeric) return leftNumeric ? -1 : 1;
+                    return a.prerelease[index] < b.prerelease[index] ? -1 : 1;
+                }
+                return 0;
+            };
+            const isNewerRelease = update => {
+                const comparison = compareVersions(update.latestVersion, update.currentVersion);
+                if (comparison !== null && comparison !== 0) return comparison > 0;
+                const latestDate = Date.parse(update.latestPublishedAt || '');
+                const currentDate = Date.parse(update.currentReleaseDate || '');
+                return Number.isFinite(latestDate) && Number.isFinite(currentDate) && latestDate > currentDate;
+            };
+            const fetchAndroidRelease = async (currentVersion, signal) => {
+                const response = await fetch(
+                    'https://api.github.com/repos/LeandroStanger/UniversidadeLivre/releases/latest',
+                    {
+                        cache: 'no-store',
+                        headers: { Accept: 'application/vnd.github+json' },
+                        signal
+                    }
+                );
+                if (!response.ok) throw new Error(`GitHub HTTP ${response.status}`);
+                const release = await response.json();
+                const latestVersion = String(release.tag_name || release.name || '');
+                if (!latestVersion) throw new Error('A publicação mais recente não informou sua versão.');
+                const latestPublishedAt = String(release.published_at || release.created_at || '');
+                const update = {
+                    currentVersion,
+                    currentReleaseDate: '',
+                    latestVersion,
+                    releaseName: String(release.name || latestVersion),
+                    releaseNotes: String(release.body || ''),
+                    latestPublishedAt,
+                    releaseUrl: String(release.html_url || ''),
+                    assets: Array.isArray(release.assets) ? release.assets.map(asset => ({
+                        name: String(asset.name || ''),
+                        downloadUrl: String(asset.browser_download_url || '')
+                    })) : []
+                };
+                update.hasUpdate = isNewerRelease(update);
+                return update;
+            };
+            const renderUpdateAssets = update => {
+                if (!updatePackages) return;
+                updatePackages.replaceChildren();
+                updatePackages.hidden = false;
+
+                if (installedAppInfo.platform === 'android') {
+                    const apkAssets = (update.assets || []).filter(asset =>
+                        /\.apk$/i.test(asset.name || '') && isTrustedUpdateUrl(asset.downloadUrl)
+                    );
+                    const supportedAbis = String(installedAppInfo.supportedAbis || '')
+                        .split(',')
+                        .map(abi => abi.trim().toLowerCase())
+                        .filter(Boolean);
+                    const compatibleAsset = supportedAbis
+                        .map(abi => apkAssets.find(asset => asset.name.toLowerCase().includes(abi)))
+                        .find(Boolean)
+                        || apkAssets.find(asset => /universal|all-arch/i.test(asset.name))
+                        || (apkAssets.length === 1 ? apkAssets[0] : null);
+                    if (!compatibleAsset) {
+                        updateStatus.textContent = translate(
+                            'about_update_package_missing',
+                            'No compatible installer was found for this device.'
+                        );
+                        updatePackages.hidden = true;
+                        showReleasePageButton(update);
+                        return;
+                    }
+                    const button = makeDownloadButton(
+                        translate('about_update_download_apk', 'Download APK'),
+                        async event => {
+                            const downloadButton = event.currentTarget;
+                            if (!isTrustedUpdateUrl(compatibleAsset.downloadUrl)) {
+                                updateStatus.textContent = translate(
+                                    'about_update_error',
+                                    'Updates could not be checked right now.'
+                                );
+                                return;
+                            }
+                            const downloadId = window.crypto?.randomUUID?.()
+                                || `update-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+                            const removeProgressListener = window.universidadeLivreMobile.onDownloadProgress?.(
+                                progress => {
+                                    if (progress.downloadId !== downloadId) return;
+                                    setDownloadProgress(progress.videoPercent);
+                                    if (progress.status === 'downloading') {
+                                        const percent = Number.isFinite(progress.videoPercent)
+                                            ? ` ${Math.round(progress.videoPercent)}%`
+                                            : '';
+                                        updateStatus.textContent = `${translate('about_update_downloading', 'Downloading update...')}${percent}`;
+                                    }
+                                }
+                            );
+                            downloadButton.disabled = true;
+                            clearDownloadProgress();
+                            setDownloadProgress(0);
+                            updateStatus.textContent = translate('about_update_downloading', 'Downloading update...');
+                            try {
+                                await window.universidadeLivreMobile.downloadFile({
+                                    url: compatibleAsset.downloadUrl,
+                                    filename: compatibleAsset.name,
+                                    directory: 'Atualizacoes',
+                                    downloadId
+                                });
+                                setDownloadProgress(100);
+                                updateStatus.textContent = translate(
+                                    'about_update_apk_downloaded',
+                                    'APK downloaded. Tap the Android notification to install it.'
+                                );
+                            } catch (error) {
+                                clearDownloadProgress();
+                                updateStatus.textContent = error?.message
+                                    || translate('about_update_error', 'Updates could not be checked right now.');
+                                console.error('[About] Falha ao baixar o APK.', error);
+                            } finally {
+                                removeProgressListener?.();
+                                downloadButton.disabled = false;
+                            }
+                        }
+                    );
+                    updatePackages.appendChild(button);
+                    return;
+                }
+
+                if (installedAppInfo.platform !== 'linux' || installedAppInfo.supportsAutomaticUpdates) return;
+                const arm64 = /arm64|aarch64/i.test(installedAppInfo.arch);
+                const packageTypes = [
+                    { extension: '.flatpak', label: 'Flatpak', matches: arm64 ? /arm64|aarch64/i : /x86_64|x64|amd64/i },
+                    { extension: '.deb', label: 'DEB', matches: arm64 ? /arm64|aarch64/i : /x86_64|x64|amd64/i },
+                    { extension: '.rpm', label: 'RPM', matches: arm64 ? /arm64|aarch64/i : /x86_64|x64|amd64/i },
+                    { extension: '.pacman', label: 'Pacman', matches: arm64 ? /arm64|aarch64/i : /x86_64|x64|amd64/i }
+                ];
+                for (const packageType of packageTypes) {
+                    const asset = (update.assets || []).find(candidate =>
+                        String(candidate.name || '').toLowerCase().endsWith(packageType.extension)
+                        && packageType.matches.test(candidate.name || '')
+                        && isTrustedUpdateUrl(candidate.downloadUrl)
+                    );
+                    if (!asset) continue;
+                    updatePackages.appendChild(makeDownloadButton(
+                        `${packageType.label}: ${asset.name}`,
+                        async event => {
+                            const downloadButton = event.currentTarget;
+                            downloadButton.disabled = true;
+                            clearDownloadProgress();
+                            setDownloadProgress(0);
+                            updateStatus.textContent = translate('about_update_downloading', 'Downloading update...');
+                            try {
+                                await window.universidadeLivreDesktop.downloadPackage(
+                                    asset.downloadUrl,
+                                    asset.name
+                                );
+                            } catch (error) {
+                                clearDownloadProgress();
+                                updateStatus.textContent = error?.message
+                                    || translate('about_update_error', 'Updates could not be checked right now.');
+                                downloadButton.disabled = false;
+                            }
+                        }
+                    ));
+                }
+                if (updatePackages.childElementCount === 0) {
+                    updatePackages.hidden = true;
+                    showReleasePageButton(update);
+                }
+            };
+
+            if (hasDesktopUpdater && typeof window.universidadeLivreDesktop.onUpdateStatus === 'function') {
+                const handleDesktopUpdateStatus = status => {
                     if (status.state === 'development') return;
                     if (status.state === 'manual-package') {
-                        manualPlatform = status.platform || 'linux';
-                        manualArch = status.arch || '';
+                        installedAppInfo.platform = status.platform || 'linux';
+                        installedAppInfo.arch = status.arch || '';
                         return;
                     }
                     if (status.state === 'package-downloading') {
                         const percent = Number.isFinite(status.percent) ? ` ${Math.round(status.percent)}%` : '';
-                        if (updateStatus) updateStatus.textContent = `${translate('about_update_downloading', 'Downloading update...')}${percent}`;
+                        updateStatus.textContent = `${translate('about_update_downloading', 'Downloading update...')}${percent}`;
+                        setDownloadProgress(status.percent);
                         return;
                     }
                     if (status.state === 'package-downloaded') {
-                        if (updateStatus) updateStatus.textContent = translate('about_update_downloaded', 'Update downloaded and ready to install.');
+                        updateStatus.textContent = translate('about_update_downloaded', 'Update downloaded and ready to install.');
+                        setDownloadProgress(100);
                         if (updatePackages) updatePackages.hidden = true;
                         if (updateButton) {
                             updateButton.hidden = false;
-                            updateButton.innerHTML = `<i class="fas fa-check" aria-hidden="true"></i> ${translate('about_update_install_package', 'Install downloaded package')}`;
-                            updateButton.onclick = () => window.universidadeLivreDesktop.installPackage();
+                            updateButton.textContent = translate('about_update_install_package', 'Install downloaded package');
+                            updateButton.onclick = async () => {
+                                try {
+                                    await window.universidadeLivreDesktop.installPackage();
+                                } catch (error) {
+                                    updateStatus.textContent = error?.message
+                                        || translate('about_update_error', 'Updates could not be checked right now.');
+                                }
+                            };
                         }
                         return;
                     }
                     if (status.state === 'package-error') {
-                        if (updateStatus) updateStatus.textContent = status.message || translate('about_update_error', 'Updates could not be checked right now.');
+                        updateStatus.textContent = status.message
+                            || translate('about_update_error', 'Updates could not be checked right now.');
                         return;
                     }
                     nativeUpdaterActive = true;
                     if (status.state === 'checking') {
-                        if (updateStatus) updateStatus.textContent = translate('about_update_checking', 'Checking for updates...');
+                        if (!cancelledUpdateCheck) {
+                            updateStatus.textContent = translate('about_update_checking', 'Checking for updates...');
+                        }
                     } else if (status.state === 'available') {
-                        if (updateStatus) updateStatus.textContent = `${translate('about_update_available', 'New version available:')} ${status.version}`;
+                        updateStatus.textContent = `${translate('about_update_available', 'New version available:')} ${status.version}`;
+                        clearDownloadProgress();
                     } else if (status.state === 'downloading') {
                         const percent = Number.isFinite(status.percent) ? ` ${Math.round(status.percent)}%` : '';
-                        if (updateStatus) updateStatus.textContent = `${translate('about_update_downloading', 'Downloading update...')}${percent}`;
+                        updateStatus.textContent = `${translate('about_update_downloading', 'Downloading update...')}${percent}`;
+                        setDownloadProgress(status.percent);
                     } else if (status.state === 'downloaded') {
-                        if (updateStatus) updateStatus.textContent = `${translate('about_update_downloaded', 'Update downloaded. Closing to install...')}`;
+                        updateStatus.textContent = translate('about_update_downloaded', 'Update downloaded. Installation will finish when the app closes.');
+                        setDownloadProgress(100);
                         if (updateButton) {
                             updateButton.hidden = false;
-                            updateButton.onclick = () => window.universidadeLivreDesktop.installUpdate();
+                            updateButton.textContent = translate('about_update_download', 'Download and install new version');
+                            updateButton.onclick = () => window.universidadeLivreDesktop.installUpdate()
+                                .catch(error => {
+                                    updateStatus.textContent = error?.message
+                                        || translate('about_update_error', 'Updates could not be checked right now.');
+                                });
                         }
                     } else if (status.state === 'latest') {
-                        if (updateStatus) updateStatus.textContent = `${translate('about_update_latest', 'You are using the latest version')}.`;
+                        updateStatus.textContent = `${translate('about_update_latest', 'You are using the latest version')}.`;
+                        clearDownloadProgress();
                     } else if (status.state === 'error') {
-                        if (updateStatus) updateStatus.textContent = translate('about_update_error', 'Updates could not be checked right now.');
+                        updateStatus.textContent = translate('about_update_error', 'Updates could not be checked right now.');
+                        clearDownloadProgress();
                     }
-                });
+                };
+                window.universidadeLivreDesktop.onUpdateStatus(handleDesktopUpdateStatus);
+                if (typeof window.universidadeLivreDesktop.getUpdateStatus === 'function') {
+                    window.universidadeLivreDesktop.getUpdateStatus()
+                        .then(status => {
+                            if (status) handleDesktopUpdateStatus(status);
+                        })
+                        .catch(error => {
+                            console.warn('[About] Não foi possível consultar o estado do atualizador.', error);
+                        });
+                }
             }
-            if (typeof window.universidadeLivreDesktop.checkForUpdates === 'function') {
-                window.universidadeLivreDesktop.checkForUpdates().catch(error => {
-                    console.warn('[About] Falha no atualizador nativo', error);
-                });
-            }
-            fetch(projectInfoUrl)
-                .then(response => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
-                .then(projectInfo => {
-                    const params = new URLSearchParams({
-                        current: projectInfo.desktopVersion || projectInfo.version || '',
-                        date: projectInfo.desktopReleaseDate || ''
+
+            const runUpdateCheck = async (manual = false) => {
+                updateCheckController?.abort();
+                const controller = new AbortController();
+                updateCheckController = controller;
+                const requestSequence = ++updateCheckSequence;
+                let timedOut = false;
+                cancelledUpdateCheck = false;
+                const timeoutId = window.setTimeout(() => {
+                    timedOut = true;
+                    controller.abort();
+                }, 30000);
+
+                checkButton.textContent = translate('about_update_cancel_check', 'Cancel update');
+                updateStatus.textContent = translate('about_update_checking', 'Checking for updates...');
+                clearDownloadProgress();
+                if (updateButton) {
+                    updateButton.hidden = true;
+                    updateButton.onclick = null;
+                }
+                if (updatePackages) {
+                    updatePackages.replaceChildren();
+                    updatePackages.hidden = true;
+                }
+                releaseNotes.hidden = true;
+                latestCheckedUpdate = null;
+
+                try {
+                    const projectResponse = await fetch(projectInfoUrl, {
+                        cache: 'no-store',
+                        signal: controller.signal
                     });
-                    return fetch(`/api/check-update.php?${params.toString()}`);
-                })
-                .then(response => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
-                .then(update => {
-                    if (nativeUpdaterActive) return;
-                    if (updateStatus) {
+                    if (!projectResponse.ok) throw new Error(`HTTP ${projectResponse.status}`);
+                    const projectInfo = await projectResponse.json();
+                    installedAppInfo = await getInstalledAppInfo(projectInfo);
+                    let update;
+                    if (hasAndroidUpdater) {
+                        update = await fetchAndroidRelease(installedAppInfo.version, controller.signal);
+                    } else {
+                        const params = new URLSearchParams({
+                            current: installedAppInfo.version,
+                            date: projectInfo.launcherReleaseDate || projectInfo.desktopReleaseDate || ''
+                        });
+                        const response = await fetch(`/api/check-update.php?${params.toString()}`, {
+                            cache: 'no-store',
+                            signal: controller.signal
+                        });
+                        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                        update = await response.json();
+                    }
+                    if (requestSequence !== updateCheckSequence) return;
+
+                    showReleaseNotes(update);
+                    if (!nativeUpdaterActive) {
                         updateStatus.textContent = update.hasUpdate
                             ? `${translate('about_update_available', 'New version available:')} ${update.latestVersion}`
                             : update.latestPublishedAt
                                 ? `${translate('about_update_latest', 'You are using the latest version')} (${formatReleaseDate(update.latestPublishedAt)}).`
                                 : `${translate('about_update_latest', 'You are using the latest version')}.`;
                     }
-                    if (!update.hasUpdate || !updateButton) return;
+                    if (!update.hasUpdate) return;
 
-                    if (manualPlatform === 'linux') {
-                        const arm64 = /arm64|aarch64/i.test(manualArch);
-                        const packageTypes = [
-                            { extension: '.flatpak', label: 'Flatpak', matches: arm64 ? /arm64|aarch64/i : /x86_64|x64|amd64/i },
-                            { extension: '.deb', label: 'DEB', matches: arm64 ? /arm64/i : /amd64/i },
-                            { extension: '.rpm', label: 'RPM', matches: arm64 ? /aarch64/i : /x86_64/i },
-                            { extension: '.pacman', label: 'Pacman', matches: arm64 ? /aarch64/i : /x86_64/i }
-                        ];
-                        if (updatePackages) {
-                            updatePackages.replaceChildren();
-                            updatePackages.hidden = false;
-                        }
-                        for (const packageType of packageTypes) {
-                            const asset = (update.assets || []).find(candidate => {
-                                const name = String(candidate.name || '').toLowerCase();
-                                return name.endsWith(packageType.extension)
-                                    && packageType.matches.test(candidate.name || '')
-                                    && candidate.downloadUrl;
-                            });
-                            if (!asset || !updatePackages) continue;
-                            const button = document.createElement('button');
-                            button.type = 'button';
-                            button.className = 'about-update-button';
-                            button.innerHTML = `<i class="fas fa-download" aria-hidden="true"></i> ${packageType.label}: ${asset.name}`;
-                            button.onclick = async () => {
-                                if (typeof window.universidadeLivreDesktop.downloadPackage !== 'function') {
-                                    window.open(asset.downloadUrl, '_blank', 'noopener,noreferrer');
-                                    return;
-                                }
-                                button.disabled = true;
-                                try {
-                                    await window.universidadeLivreDesktop.downloadPackage(asset.downloadUrl, asset.name);
-                                } catch (error) {
-                                    if (updateStatus) updateStatus.textContent = error?.message || translate('about_update_error', 'Updates could not be checked right now.');
-                                    button.disabled = false;
-                                }
-                            };
-                            updatePackages.appendChild(button);
-                        }
-                        if (updateButton) updateButton.hidden = true;
-                    } else {
-                        const userAgent = navigator.userAgent.toLowerCase();
-                        const platformPattern = userAgent.includes('windows')
-                            ? /\.(exe|msi)$/i
-                            : /\.(dmg|pkg)$/i;
-                        const platformAsset = (update.assets || []).find(asset =>
-                            platformPattern.test(asset.name || '') && asset.downloadUrl
-                        );
-                        const downloadUrl = platformAsset?.downloadUrl || update.releaseUrl;
-                        if (updateButton) {
-                            updateButton.hidden = false;
-                            updateButton.onclick = () => window.open(downloadUrl, '_blank', 'noopener,noreferrer');
-                        }
+                    if (hasAndroidUpdater || (
+                        installedAppInfo.platform === 'linux'
+                        && !installedAppInfo.supportsAutomaticUpdates
+                    )) {
+                        renderUpdateAssets(update);
+                    } else if (
+                        manual
+                        && installedAppInfo.supportsAutomaticUpdates
+                        && typeof window.universidadeLivreDesktop.checkForUpdates === 'function'
+                    ) {
+                        window.universidadeLivreDesktop.checkForUpdates().catch(error => {
+                            updateStatus.textContent = error?.message
+                                || translate('about_update_error', 'Updates could not be checked right now.');
+                            console.warn('[About] Falha ao iniciar a atualização nativa.', error);
+                        });
                     }
-                })
-                .catch(error => {
-                    if (updateStatus) updateStatus.textContent = translate('about_update_error', 'Updates could not be checked right now.');
-                    console.warn('[About] Falha ao verificar atualização', error);
-                });
+                } catch (error) {
+                    if (requestSequence !== updateCheckSequence) return;
+                    if (controller.signal.aborted) {
+                        cancelledUpdateCheck = !timedOut;
+                        updateStatus.textContent = timedOut
+                            ? translate('about_update_error', 'Updates could not be checked right now.')
+                            : translate('about_update_cancelled', 'Update check cancelled.');
+                        if (timedOut) console.warn('[About] A verificação de atualização excedeu o tempo limite.');
+                    } else {
+                        updateStatus.textContent = translate('about_update_error', 'Updates could not be checked right now.');
+                        console.warn('[About] Falha ao verificar atualização', error);
+                    }
+                } finally {
+                    window.clearTimeout(timeoutId);
+                    if (requestSequence === updateCheckSequence) {
+                        updateCheckController = null;
+                        checkButton.textContent = translate('about_update_verify', 'Check for updates');
+                    }
+                }
+            };
+
+            checkButton.addEventListener('click', () => {
+                if (updateCheckController) updateCheckController.abort();
+                else runUpdateCheck(true);
+            });
+            window.addEventListener('languageChanged', () => {
+                checkButton.textContent = translate(
+                    updateCheckController ? 'about_update_cancel_check' : 'about_update_verify',
+                    updateCheckController ? 'Cancel update' : 'Check for updates'
+                );
+                updateProgress.setAttribute(
+                    'aria-label',
+                    translate('about_update_progress', 'Update download progress')
+                );
+                if (latestCheckedUpdate) showReleaseNotes(latestCheckedUpdate);
+            });
+            runUpdateCheck();
         }
 
         modal.querySelectorAll('.about-tab').forEach(tab => {

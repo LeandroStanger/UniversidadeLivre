@@ -1,8 +1,8 @@
 {
-  "name": "universidade-livre-desktop",
-  "version": "2.1.0",
+  "name": "universidade-livre-launcher",
+  "version": "2.2.0",
   "private": true,
-  "description": "Aplicativo desktop multiplataforma da Universidade Livre",
+  "description": "Universidade Livre Launcher para desktop",
   "author": "Leandro Stanger",
   "homepage": "https://leandrostanger.github.io/UniversidadeLivre/",
   "desktopName": "io.github.leandrostanger.universidadelivre",
@@ -31,7 +31,7 @@
   },
   "build": {
     "appId": "com.leandrostanger.universidadelivre",
-    "productName": "Universidade Livre",
+    "productName": "Universidade Livre Launcher",
     "asar": true,
     "publish": [
       {
@@ -112,7 +112,7 @@
       "output": "release"
     },
     "appImage": {
-      "artifactName": "Universidade_Livre-${version}-${arch}.${ext}"
+      "artifactName": "Universidade_Livre_Launcher-${version}-${arch}.${ext}"
     },
     "win": {
       "target": [
@@ -122,10 +122,11 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "Universidade_Livre-Setup-${version}-${arch}.${ext}"
+      "artifactName": "Universidade_Livre_Launcher-Setup-${version}-${arch}.${ext}"
     },
     "linux": {
-      "executableName": "io.github.leandrostanger.universidadelivre",
+      "executableName": "universidade-livre-launcher",
+      "artifactName": "Universidade_Livre_Launcher-${version}-${arch}.${ext}",
       "icon": "packaging/flatpak/io.github.leandrostanger.universidadelivre.png",
       "syncDesktopName": true,
       "desktop": {
@@ -161,6 +162,7 @@
     },
     "mac": {
       "category": "public.app-category.education",
+      "artifactName": "Universidade_Livre_Launcher-${version}-${arch}.${ext}",
       "target": [
         "dmg",
         "zip"

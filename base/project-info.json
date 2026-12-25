@@ -1,7 +1,10 @@
 {
-  "version": "8.8.1-Vega",
-  "desktopVersion": "2.1.1",
-  "desktopReleaseDate": "2026-12-24",
+  "version": "8.9.0-Vega",
+  "launcherName": "Universidade Livre Launcher",
+  "launcherVersion": "2.2.0",
+  "launcherReleaseDate": "2026-12-25",
+  "desktopVersion": "2.2.0",
+  "desktopReleaseDate": "2026-12-25",
   "about": [
     "A Universidade Livre é um projeto educacional aberto e gratuito, criado para levar cursos de graduação, pós-graduação e outros conteúdos de estudo a qualquer pessoa com acesso à internet.",
     "O projeto reúne disciplinas organizadas em trilhas de aprendizagem, aulas, bibliografia, práticas, biblioteca, comunidade e ferramentas de acompanhamento de progresso. Todo o conteúdo busca incentivar uma educação acessível, colaborativa e independente.",

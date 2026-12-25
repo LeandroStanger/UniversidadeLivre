@@ -31,6 +31,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(AppInfoPlugin.class);
         registerPlugin(OfflineMediaPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);

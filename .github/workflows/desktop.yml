@@ -129,7 +129,7 @@ jobs:
             done
           }
 
-          dmg_file="release/Universidade Livre-$(node -p "require('./package.json').version").dmg"
+          dmg_file="release/Universidade_Livre_Launcher-$(node -p "require('./package.json').version")-${{ matrix.architecture }}.dmg"
           rm -f "$dmg_file"
           cleanup_macos_dmg_volumes
 
@@ -156,10 +156,10 @@ jobs:
             packaging/flatpak/io.github.leandrostanger.universidadelivre.yml
           flatpak build-bundle --arch=${{ matrix.flatpak_architecture }} \
             /tmp/universidade-livre-flatpak-repo-${{ matrix.architecture }} \
-            "release/Universidade_Livre-$(node -p "require('./package.json').version")-${{ matrix.architecture }}.flatpak" \
+            "release/Universidade_Livre_Launcher-$(node -p "require('./package.json').version")-${{ matrix.architecture }}.flatpak" \
             io.github.leandrostanger.universidadelivre stable
       - uses: actions/upload-artifact@v7
         with:
-          name: universidade-livre-${{ matrix.platform }}-${{ matrix.architecture }}
+          name: universidade-livre-launcher-${{ matrix.platform }}-${{ matrix.architecture }}
           path: release/*
           if-no-files-found: error

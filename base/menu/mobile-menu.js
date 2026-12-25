@@ -18,6 +18,21 @@
                 const value = typeof window.t === 'function' ? window.t(key) : '';
                 return value && value !== key ? value : fallback;
             };
+            const versionElement = logo.querySelector('.header-version') ||
+                document.getElementById('headerVersion') ||
+                document.createElement('span');
+            versionElement.id = 'headerVersion';
+            versionElement.classList.add('header-version');
+            versionElement.setAttribute(
+                'aria-label',
+                translate('about_version_label', 'Versão da Universidade Livre')
+            );
+            if (!logo.contains(versionElement)) {
+                const logoLink = logo.querySelector(':scope > a');
+                if (logoLink) logoLink.insertAdjacentElement('afterend', versionElement);
+                else logo.prepend(versionElement);
+            }
+
             const toggle = document.createElement('button');
             toggle.type = 'button';
             toggle.className = 'mobile-menu-toggle';
@@ -209,7 +224,7 @@
                 }
             });
 
-            setExpanded(window.matchMedia('(min-width: 769px)').matches);
+            setExpanded(window.matchMedia('(min-width: 1101px)').matches);
         });
     }
 

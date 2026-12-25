@@ -2629,3 +2629,12 @@ body {
         z-index: 10060;
     }
 }
+
+@media (max-width: 768px) {
+    #postModal,
+    #pollModal,
+    #jitsiModal,
+    #gamesModal {
+        z-index: 10050;
+    }
+}

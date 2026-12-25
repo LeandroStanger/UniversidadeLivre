@@ -1,6 +1,7 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
 const offlineMedia = registerPlugin('OfflineMedia');
+const appInfo = registerPlugin('AppInfo');
 
 function onDownloadProgress(listener) {
     let disposed = false;
@@ -64,6 +65,7 @@ async function downloadFile(options) {
 }
 
 window.universidadeLivreMobile = {
+    getAppInfo: () => appInfo.getInfo(),
     downloadFile,
     downloadStage: options => offlineMedia.downloadStage(options),
     getStageDownloadStatus: options => offlineMedia.getStageDownloadStatus(options),

@@ -11,7 +11,7 @@ colorTo: blue
 <div align="center">   
 
 [![GitHub Pages](https://img.shields.io/badge/Universidade_Livre-30a539?style=for-the-badge&Color=30a539&logo=googlescholar&logoColor=30a539&labelColor=000000)](https://universidadelivre.freedev.app/)
-[![Universidade Livre Desktop](https://img.shields.io/badge/Universidade_Livre_Desktop-04dda0?style=for-the-badge&logo=codementor&logoColor=04dda0&labelColor=000000)](https://github.com/LeandroStanger/UniversidadeLivre/releases)
+[![Universidade Livre Launcher](https://img.shields.io/badge/Universidade_Livre_Launcher-04dda0?style=for-the-badge&logo=codementor&logoColor=04dda0&labelColor=000000)](https://github.com/LeandroStanger/UniversidadeLivre/releases)
 [![GitHub Pages](https://img.shields.io/badge/Universidade_Livre-FFD21E?style=for-the-badge&Color=30a539&logo=huggingface&logoColor=FFD21E&labelColor=000000)](https://huggingface.co/spaces/LeandroStanger/UniversidadeLivre)
 </div>
 
@@ -56,7 +56,7 @@ Com base na proposta do projeto, as funcionalidades implementadas são:
 - Design responsivo – adapta-se a celulares, tablets e desktops.
 - Navegação intuitiva via menu suspenso ou hambúrguer em telas pequenas.
 
-## Aplicativo para Desktop
+## Universidade Livre Launcher
 
 A Universidade Livre também pode ser executada como aplicativo desktop em Windows, Linux e macOS. O aplicativo inclui o conteúdo do site e o serve localmente em uma origem persistente para preservar o login, o progresso e outros dados entre aberturas do aplicativo. O perfil e a autenticação ficam armazenados localmente neste dispositivo; eles não são sincronizados com o navegador ou com a versão online. O aplicativo desktop compila localmente o player Video.js 10.8.0, incluindo os adaptadores YouTube e Google Cast; isso evita buscar os módulos do player no CDN. O botão de transmissão permite enviar fontes compatíveis para dispositivos Chromecast. O bundle desktop é criado pelo script `npm run build:desktop-player`. O player fornece os controles para aulas do YouTube e arquivos de vídeo. As legendas disponíveis podem ser selecionadas nos controles do player, e as legendas WebVTT são centralizadas. A reprodução do YouTube, o Google Cast, as fontes e outros serviços de terceiros continuam dependendo de conexão com a internet.
 
@@ -106,7 +106,7 @@ O fluxo de integração contínua gera todos esses pacotes, incluindo instalador
 
 ### Gerar o bundle Flatpak localmente
 
-Instale `flatpak` e `flatpak-builder` e adicione o Flathub para obter o runtime Freedesktop 25.08:
+Instale `flatpak` e `flatpak-builder` e adicione o Flathub para obter o runtime Freedesktop 26.08:
 
 ```bash
 npm run prepare:php
@@ -120,6 +120,8 @@ flatpak build-bundle flatpak-repo \
 ```
 
 O manifest usa uma revisão pública do código-fonte e arquivos do checkout. O runtime Freedesktop e a integração do Electron são fornecidos pelo Flathub; o build não instala dependências npm nem usa `electron-builder`. O runtime Electron é obtido da distribuição oficial, com checksum fixado para cada arquitetura suportada. Instale o bundle com `flatpak install --user release/io.github.leandrostanger.universidadelivre.flatpak`. Para atualizar a versão empacotada, atualize a revisão e o checksum da fonte no manifest; ao atualizar o Electron, atualize também as URLs e os checksums para x86_64 e aarch64. Para gerar apenas o RPM, execute `npm run dist -- --linux rpm` em Linux.
+
+O pacote Flatpak oferece builds x86_64 e AArch64 para distribuições Linux desktop e móveis compatíveis com Flatpak. A interface adapta os controles para telas sensíveis ao toque e o tamanho inicial da janela acompanha a área disponível em shells móveis. As palavras-chave `mobile`, `tablet`, `touchscreen`, `ARM64` e `AArch64` auxiliam a descoberta; isso não torna o Flatpak instalável no Android.
 
 ## Como Executar o Site Localmente
 

@@ -1,0 +1,60 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const workflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'desktop.yml'), 'utf8');
+
+test('desktop packages use the Universidade Livre Launcher brand', () => {
+    assert.equal(packageJson.name, 'universidade-livre-launcher');
+    assert.equal(packageJson.build.productName, 'Universidade Livre Launcher');
+    assert.equal(packageJson.build.appImage.artifactName, 'Universidade_Livre_Launcher-${version}-${arch}.${ext}');
+    assert.equal(packageJson.build.nsis.artifactName, 'Universidade_Livre_Launcher-Setup-${version}-${arch}.${ext}');
+    assert.equal(packageJson.build.mac.artifactName, 'Universidade_Livre_Launcher-${version}-${arch}.${ext}');
+    assert.equal(packageJson.build.linux.artifactName, 'Universidade_Livre_Launcher-${version}-${arch}.${ext}');
+    assert.equal(packageJson.build.linux.executableName, 'universidade-livre-launcher');
+});
+
+test('desktop workflows do not generate old Universidade Livre Desktop names', () => {
+    assert.doesNotMatch(workflow, /Universidade Livre Desktop|Universidade_Livre-|universidade-livre-desktop/i);
+    assert.match(workflow, /Universidade_Livre_Launcher-/);
+});
+
+test('launcher updater identity and architecture support are configured', () => {
+    const main = fs.readFileSync(path.join(root, 'desktop', 'main.cjs'), 'utf8');
+    const updateApi = fs.readFileSync(path.join(root, 'api', 'check-update.php'), 'utf8');
+
+    assert.match(main, /app\.setName\('Universidade Livre Launcher'\)/);
+    assert.match(main, /title: 'Universidade Livre Launcher'/);
+    assert.match(updateApi, /launcherVersion/);
+    assert.match(updateApi, /Universidade-Livre-Launcher/);
+});
+
+test('Flatpak uses the Freedesktop 26.08 runtime and Electron base', () => {
+    const manifest = fs.readFileSync(
+        path.join(root, 'packaging', 'flatpak', 'io.github.leandrostanger.universidadelivre.yml'),
+        'utf8'
+    );
+
+    assert.match(manifest, /runtime-version: '26\.08'/);
+    assert.match(manifest, /base-version: '26\.08'/);
+    assert.doesNotMatch(manifest, /25\.08/);
+});
+
+test('web launcher download is placed directly above Profile on the mobile menu', () => {
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const css = fs.readFileSync(path.join(root, 'style.css'), 'utf8');
+    const downloadIndex = html.indexOf('id="downloadLauncherBtn"');
+    const profileIndex = html.indexOf('id="profileBtn"');
+    const aboutIndex = html.indexOf('id="aboutBtn"');
+
+    assert.ok(downloadIndex >= 0);
+    assert.ok(profileIndex > downloadIndex);
+    assert.ok(aboutIndex > profileIndex);
+    assert.match(html, /href="https:\/\/github\.com\/LeandroStanger\/UniversidadeLivre\/releases"[^>]*target="_blank"/);
+    assert.match(css, /\.mobile-menu-panel > \.download-launcher-button[\s\S]*order: 997;/);
+    assert.match(css, /\.mobile-menu-panel > \.profile-header-dropdown[\s\S]*order: 998;/);
+    assert.match(css, /\.mobile-menu-panel > \.about-button[\s\S]*order: 999;/);
+});
