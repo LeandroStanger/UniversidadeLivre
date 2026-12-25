@@ -2158,10 +2158,19 @@ console.log('[Main] Inicializando script.js v28.0...');
     }
 
     function queueServerCourseProgress(progress) {
+        if (!progress || typeof progress !== 'object' || Array.isArray(progress) || Object.keys(progress).length === 0) {
+            return;
+        }
+        const progressToSync = { ...progress };
+        if (typeof progressToSync.time_updated !== 'string' || !Number.isFinite(Date.parse(progressToSync.time_updated))) {
+            const timestamp = generateTimeSet();
+            progressToSync.time_created = progressToSync.time_created || timestamp;
+            progressToSync.time_updated = timestamp;
+        }
         if (courseProgressPostTimer) clearTimeout(courseProgressPostTimer);
         courseProgressPostTimer = window.setTimeout(() => {
             courseProgressPostTimer = null;
-            postServerCourseProgress(progress).catch(error => {
+            postServerCourseProgress(progressToSync).catch(error => {
                 console.warn('[Progresso] Sincronização PHP indisponível; mantendo progresso local.', error);
             });
         }, 400);

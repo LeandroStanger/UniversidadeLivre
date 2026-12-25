@@ -40,7 +40,6 @@ curl_setopt_array($ch, [
 $response = curl_exec($ch);
 $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
 $curlError = curl_error($ch);
-curl_close($ch);
 
 if ($response === false || $status < 200 || $status >= 300) {
     http_response_code($status >= 400 ? 502 : 500);

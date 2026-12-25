@@ -1,6 +1,6 @@
 {
   "name": "universidade-livre-launcher",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "private": true,
   "description": "Universidade Livre Launcher para desktop",
   "author": "Leandro Stanger",
@@ -26,13 +26,12 @@
     "@capacitor/cli": "^9.2.1",
     "@iconify/json": "^2.2.573",
     "electron": "^45.8.2",
-    "electron-builder": "^26.18.1",
+    "electron-builder": "27.0.0-alpha.18",
     "esbuild": "^0.28.2"
   },
   "build": {
     "appId": "com.leandrostanger.universidadelivre",
     "productName": "Universidade Livre Launcher",
-    "asar": true,
     "publish": [
       {
         "provider": "github",
@@ -41,73 +40,9 @@
         "releaseType": "release"
       }
     ],
-    "files": [
-      "index.html",
-      "style.css",
-      "script.js",
-      "auditorio/**/*",
-      "base/**/*",
-      "biblioteca/**/*",
-      "comunidade/**/*",
-      "cursos/**/*",
-      "notas/**/*",
-      "LICENSE",
-      "LICENSE.pt-br.txt",
-      "LICENSE.es.txt",
-      "desktop/main.cjs",
-      "desktop/preload.cjs",
-      "desktop/offline-downloads.cjs",
-      "desktop/php-offline-downloads.cjs",
-      "desktop/download-destinations.cjs",
-      "desktop/prepare-php.cjs",
-      "desktop/static-server.cjs",
-      "package.json"
-    ],
-    "extraResources": [
-      {
-        "from": "api/youtube-description.php",
-        "to": "api/youtube-description.php"
-      },
-      {
-        "from": "api/typing-progress.php",
-        "to": "api/typing-progress.php"
-      },
-      {
-        "from": "api/course-progress.php",
-        "to": "api/course-progress.php"
-      },
-      {
-        "from": "api/check-update.php",
-        "to": "api/check-update.php"
-      },
-      {
-        "from": "api/offline-download.php",
-        "to": "api/offline-download.php"
-      },
-      {
-        "from": "api/notes.php",
-        "to": "api/notes.php"
-      },
-      {
-        "from": "desktop/bin/php/${os}-${arch}",
-        "to": "php",
-        "filter": [
-          "php",
-          "php.exe",
-          "licenses/**/*"
-        ]
-      },
-      {
-        "from": "desktop/bin/yt-dlp/${os}-${arch}",
-        "to": "yt-dlp",
-        "filter": [
-          "yt-dlp*",
-          "deno*",
-          "LICENSE*",
-          "THIRD_PARTY_LICENSES*"
-        ]
-      }
-    ],
+    "toolsets": {
+      "nsis": "2.0.4"
+    },
     "directories": {
       "output": "release"
     },
@@ -115,6 +50,7 @@
       "artifactName": "Universidade_Livre_Launcher-${version}-${arch}.${ext}"
     },
     "win": {
+      "electronUpdaterCompatibility": ">=6",
       "target": [
         "nsis"
       ]
@@ -128,7 +64,6 @@
       "executableName": "universidade-livre-launcher",
       "artifactName": "Universidade_Livre_Launcher-${version}-${arch}.${ext}",
       "icon": "packaging/flatpak/io.github.leandrostanger.universidadelivre.png",
-      "syncDesktopName": true,
       "desktop": {
         "entry": {
           "Icon": "io.github.leandrostanger.universidadelivre"
@@ -136,6 +71,7 @@
       },
       "category": "Education",
       "maintainer": "Universidade Livre",
+      "electronUpdaterCompatibility": ">=6",
       "target": [
         "AppImage",
         "pacman",
@@ -161,11 +97,81 @@
       ]
     },
     "mac": {
+      "electronUpdaterCompatibility": ">=6",
       "category": "public.app-category.education",
       "artifactName": "Universidade_Livre_Launcher-${version}-${arch}.${ext}",
       "target": [
         "dmg",
         "zip"
+      ]
+    },
+    "fileOptions": {
+      "files": [
+        "index.html",
+        "style.css",
+        "script.js",
+        "auditorio/**/*",
+        "base/**/*",
+        "biblioteca/**/*",
+        "comunidade/**/*",
+        "cursos/**/*",
+        "notas/**/*",
+        "LICENSE",
+        "LICENSE.pt-br.txt",
+        "LICENSE.es.txt",
+        "desktop/main.cjs",
+        "desktop/preload.cjs",
+        "desktop/offline-downloads.cjs",
+        "desktop/php-offline-downloads.cjs",
+        "desktop/download-destinations.cjs",
+        "desktop/prepare-php.cjs",
+        "desktop/static-server.cjs",
+        "package.json"
+      ],
+      "extraResources": [
+        {
+          "from": "api/youtube-description.php",
+          "to": "api/youtube-description.php"
+        },
+        {
+          "from": "api/typing-progress.php",
+          "to": "api/typing-progress.php"
+        },
+        {
+          "from": "api/course-progress.php",
+          "to": "api/course-progress.php"
+        },
+        {
+          "from": "api/check-update.php",
+          "to": "api/check-update.php"
+        },
+        {
+          "from": "api/offline-download.php",
+          "to": "api/offline-download.php"
+        },
+        {
+          "from": "api/notes.php",
+          "to": "api/notes.php"
+        },
+        {
+          "from": "desktop/bin/php/${os}-${arch}",
+          "to": "php",
+          "filter": [
+            "php",
+            "php.exe",
+            "licenses/**/*"
+          ]
+        },
+        {
+          "from": "desktop/bin/yt-dlp/${os}-${arch}",
+          "to": "yt-dlp",
+          "filter": [
+            "yt-dlp*",
+            "deno*",
+            "LICENSE*",
+            "THIRD_PARTY_LICENSES*"
+          ]
+        }
       ]
     }
   },

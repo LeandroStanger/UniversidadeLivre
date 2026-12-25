@@ -75,6 +75,30 @@ test('uses the PHP backend for offline status and removal', async t => {
     assert.deepEqual(await downloads.getStageDownloadStatus(videos), { downloadedIndexes: [] });
 });
 
+test('returns no offline subtitle when the download directory does not exist', async t => {
+    const php = spawnSync('php', ['-v'], { encoding: 'utf8' });
+    if (php.status !== 0) {
+        t.skip('The PHP runtime is not available in this environment.');
+        return;
+    }
+
+    const temporaryRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'ulivre-missing-subtitles-'));
+    t.after(() => fs.rm(temporaryRoot, { recursive: true, force: true }));
+    const downloads = createPhpOfflineDownloads(
+        path.join(temporaryRoot, 'Documents', 'Universidade Livre'),
+        'http://localhost',
+        {},
+        null,
+        'php',
+        path.resolve(__dirname, '..', 'api', 'offline-download.php')
+    );
+
+    assert.equal(
+        await downloads.resolveOfflineSubtitle('https://www.youtube.com/embed/rwbho0CgEAE', 'pt'),
+        null
+    );
+});
+
 const courseStages = [
     {
         language: 'pt',
