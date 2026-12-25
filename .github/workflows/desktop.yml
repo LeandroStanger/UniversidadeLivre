@@ -114,9 +114,21 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: npm run test:desktop
+      - name: Validate Windows code-signing certificate
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:WIN_CSC_LINK)) {
+            throw "Configure the WIN_CSC_LINK repository secret with the Authenticode PFX certificate (base64-encoded or accessible URL)."
+          }
       - name: Build desktop packages
         if: matrix.platform != 'macos'
         run: npx electron-builder --publish never --${{ matrix.electron_platform }} --${{ matrix.architecture }}
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
       - name: Build macOS packages
         if: matrix.platform == 'macos'
         shell: /bin/bash -e {0}
@@ -129,7 +141,7 @@ jobs:
             done
           }
 
-          dmg_file="release/Universidade_Livre_Launcher-$(node -p "require('./package.json').version")-${{ matrix.architecture }}.dmg"
+          dmg_file="release/Universidade_Livre_Launcher-$(node -p "require('./package.json').version")-macOS-${{ matrix.architecture }}.dmg"
           rm -f "$dmg_file"
           cleanup_macos_dmg_volumes
 

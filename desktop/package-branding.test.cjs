@@ -12,7 +12,7 @@ test('desktop packages use the Universidade Livre Launcher brand', () => {
     assert.equal(packageJson.build.productName, 'Universidade Livre Launcher');
     assert.equal(packageJson.build.appImage.artifactName, 'Universidade_Livre_Launcher-${version}-${arch}.${ext}');
     assert.equal(packageJson.build.nsis.artifactName, 'Universidade_Livre_Launcher-Setup-${version}-${arch}.${ext}');
-    assert.equal(packageJson.build.mac.artifactName, 'Universidade_Livre_Launcher-${version}-${arch}.${ext}');
+    assert.equal(packageJson.build.mac.artifactName, 'Universidade_Livre_Launcher-${version}-macOS-${arch}.${ext}');
     assert.equal(packageJson.build.linux.artifactName, 'Universidade_Livre_Launcher-${version}-${arch}.${ext}');
     assert.equal(packageJson.build.linux.executableName, 'universidade-livre-launcher');
 });
@@ -20,6 +20,13 @@ test('desktop packages use the Universidade Livre Launcher brand', () => {
 test('desktop workflows do not generate old Universidade Livre Desktop names', () => {
     assert.doesNotMatch(workflow, /Universidade Livre Desktop|Universidade_Livre-|universidade-livre-desktop/i);
     assert.match(workflow, /Universidade_Livre_Launcher-/);
+    assert.match(workflow, /dmg_file="release\/Universidade_Livre_Launcher-.*-macOS-\$\{\{ matrix\.architecture \}\}\.dmg"/);
+});
+
+test('Windows desktop builds require and use Authenticode signing secrets', () => {
+    assert.match(workflow, /name: Validate Windows code-signing certificate/);
+    assert.match(workflow, /WIN_CSC_LINK: \$\{\{ secrets\.WIN_CSC_LINK \}\}/);
+    assert.match(workflow, /WIN_CSC_KEY_PASSWORD: \$\{\{ secrets\.WIN_CSC_KEY_PASSWORD \}\}/);
 });
 
 test('launcher updater identity and architecture support are configured', () => {
