@@ -14,13 +14,14 @@ finish-args:
   - --socket=wayland
   - --socket=fallback-x11
   - --device=dri
+  - --filesystem=xdg-download
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
 
 modules:
   - name: universidade-livre
     buildsystem: simple
     build-commands:
-      - install -d /app/main/resources/api /app/main/resources/php /app/main/resources/yt-dlp /app/main/app/desktop
+      - install -d /app/main/resources/api /app/main/resources/icons /app/main/resources/php /app/main/resources/yt-dlp /app/main/app/desktop
       - cp -a electron/. /app/main/
       - cp -a source/auditorio source/base source/biblioteca source/comunidade source/cursos source/notas /app/main/app/
       - install -Dm644 source/index.html /app/main/app/index.html
@@ -45,6 +46,7 @@ modules:
       - install -Dm644 check-update.php /app/main/resources/api/check-update.php
       - install -Dm644 offline-download.php /app/main/resources/api/offline-download.php
       - install -Dm644 notes.php /app/main/resources/api/notes.php
+      - install -Dm644 source/packaging/flatpak/io.github.leandrostanger.universidadelivre.png /app/main/resources/icons/universidade-livre.png
       - install -Dm755 php/php /app/main/resources/php/php
       - cp -a php/licenses /app/main/resources/php/
       - cp -a yt-dlp/. /app/main/resources/yt-dlp/
