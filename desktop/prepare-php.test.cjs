@@ -4,7 +4,12 @@ const os = require('node:os');
 const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
 const test = require('node:test');
-const { createDarwinCmakeWrapper, getPhpTarget, runStaticPhpBuild } = require('./prepare-php.cjs');
+const {
+    createDarwinCmakeWrapper,
+    getPhpTarget,
+    getQemuAarch64Command,
+    runStaticPhpBuild
+} = require('./prepare-php.cjs');
 
 test('resolves bundled PHP targets for the supported desktop builds', () => {
     assert.equal(getPhpTarget('linux', 'x64').archive, 'php-8.5.13-cli-linux-x86_64.tar.gz');
@@ -16,6 +21,21 @@ test('resolves bundled PHP targets for the supported desktop builds', () => {
 
 test('builds the portable PHP runtime from source on Intel macOS', () => {
     assert.equal(getPhpTarget('darwin', 'x64').compileFromSource, true);
+});
+
+test('selects installed QEMU AArch64 command, including the static variant', () => {
+    assert.equal(getQemuAarch64Command(command => ({
+        status: command === 'qemu-aarch64' ? 0 : 1
+    })), 'qemu-aarch64');
+
+    const attempts = [];
+    assert.equal(getQemuAarch64Command(command => {
+        attempts.push(command);
+        return command === 'qemu-aarch64'
+            ? { error: { code: 'ENOENT' } }
+            : { status: 0 };
+    }), 'qemu-aarch64-static');
+    assert.deepEqual(attempts, ['qemu-aarch64', 'qemu-aarch64-static']);
 });
 
 test('retries transient StaticPHP download failures but not other errors', async () => {

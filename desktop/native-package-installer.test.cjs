@@ -86,19 +86,22 @@ test('native package installation uses argument arrays and the system auth promp
     });
 });
 
-test('Linux update selection uses the installed format and offers native installation', () => {
+test('Linux update selection uses the installed package and provides a restart action', () => {
     const root = path.resolve(__dirname, '..');
     const profile = fs.readFileSync(path.join(root, 'base', 'perfil', 'profile.js'), 'utf8');
     const main = fs.readFileSync(path.join(root, 'desktop', 'main.cjs'), 'utf8');
-    const flatpakManifest = fs.readFileSync(
-        path.join(root, 'packaging', 'flatpak', 'io.github.leandrostanger.universidadelivre.yml'),
-        'utf8'
-    );
+    const preload = fs.readFileSync(path.join(root, 'desktop', 'preload.cjs'), 'utf8');
+    const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
     assert.match(profile, /candidate\.type === installedAppInfo\.installedPackageType/);
-    assert.match(profile, /candidate\.type === installedAppInfo\.nativePackageType/);
-    assert.match(profile, /nativeInstallButton\.addEventListener\('click'/);
+    assert.doesNotMatch(profile, /nativeInstallButton|nativePackageType|about_update_verify/);
+    assert.match(profile, /updateSection\.hidden = false/);
+    assert.match(profile, /if \(!update\.hasUpdate\) return;[\s\S]*updateSection\.hidden = false/);
+    assert.match(index, /id="aboutUpdateSection" class="about-update-section" hidden/);
     assert.match(main, /installedPackageType:\s*isLinux/);
-    assert.match(main, /nativePackageType:\s*isLinux/);
-    assert.match(flatpakManifest, /desktop-native-package-installer\.cjs/);
+    assert.match(main, /ipcMain\.handle\('desktop:restart'/);
+    assert.match(main, /app\.relaunch\(\)/);
+    assert.match(preload, /restartApp: \(\) => ipcRenderer\.invoke\('desktop:restart'\)/);
+    assert.match(index, /id="aboutUpdateRestartButton"/);
+    assert.match(profile, /status\.state === 'package-install-complete'[\s\S]*restartButton\.hidden = false/);
 });

@@ -4450,6 +4450,7 @@
         const updateSection = document.getElementById('aboutUpdateSection');
         const updateStatus = document.getElementById('aboutUpdateStatus');
         const updateButton = document.getElementById('aboutUpdateButton');
+        const restartButton = document.getElementById('aboutUpdateRestartButton');
         const updatePackages = document.getElementById('aboutUpdatePackages');
         if (!button || !modal || !closeButton || modal.dataset.aboutBound === 'true') return;
 
@@ -4482,8 +4483,7 @@
                         platform: capabilities?.platform || '',
                         arch: capabilities?.arch || '',
                         supportsAutomaticUpdates: Boolean(capabilities?.supportsAutomaticUpdates),
-                        installedPackageType: capabilities?.installedPackageType || '',
-                        nativePackageType: capabilities?.nativePackageType || ''
+                        installedPackageType: capabilities?.installedPackageType || ''
                     };
                 }
                 if (window.universidadeLivreMobile?.getAppInfo) {
@@ -4574,25 +4574,6 @@
         const hasDesktopUpdater = Boolean(window.universidadeLivreDesktop);
         const hasAndroidUpdater = Boolean(window.universidadeLivreMobile?.getAppInfo);
         if ((hasDesktopUpdater || hasAndroidUpdater) && updateSection && updateStatus) {
-            updateSection.hidden = false;
-            const controls = document.createElement('div');
-            controls.className = 'about-update-controls';
-            const checkButton = document.createElement('button');
-            checkButton.type = 'button';
-            checkButton.className = 'about-update-button';
-            checkButton.textContent = translate('about_update_verify', 'Check for updates');
-            controls.append(checkButton);
-            const nativeInstallButton = hasDesktopUpdater
-                ? document.createElement('button')
-                : null;
-            if (nativeInstallButton) {
-                nativeInstallButton.type = 'button';
-                nativeInstallButton.className = 'about-update-button';
-                nativeInstallButton.hidden = true;
-                controls.append(nativeInstallButton);
-            }
-            updateSection.insertBefore(controls, updateStatus);
-
             const updateProgress = document.createElement('progress');
             updateProgress.className = 'about-update-progress';
             updateProgress.max = 100;
@@ -4613,7 +4594,6 @@
             else updateSection.appendChild(releaseNotes);
 
             let nativeUpdaterActive = false;
-            let cancelledUpdateCheck = false;
             let updateCheckController = null;
             let updateCheckSequence = 0;
             let latestCheckedUpdate = null;
@@ -4622,8 +4602,7 @@
                 arch: '',
                 supportedAbis: '',
                 supportsAutomaticUpdates: false,
-                installedPackageType: '',
-                nativePackageType: ''
+                installedPackageType: ''
             };
 
             const setDownloadProgress = percent => {
@@ -4690,21 +4669,6 @@
                     && architecture.test(asset.name || '')
                     && isTrustedUpdateUrl(asset.downloadUrl)
                 ) || null;
-            };
-            const updateNativeInstallButton = () => {
-                if (!nativeInstallButton) return;
-                const packageType = linuxPackageTypes.find(
-                    candidate => candidate.type === installedAppInfo.nativePackageType
-                );
-                nativeInstallButton.hidden = installedAppInfo.platform !== 'linux'
-                    || !packageType
-                    || !getLinuxArchitecturePattern();
-                if (packageType) {
-                    nativeInstallButton.textContent = `${translate(
-                        'about_update_install_native',
-                        'Install natively'
-                    )} · ${packageType.label}`;
-                }
             };
             const showReleasePageButton = update => {
                 if (!updateButton || !update.releaseUrl || !isTrustedUpdateUrl(update.releaseUrl)) return;
@@ -4931,9 +4895,12 @@
                 if (installedAppInfo.platform !== 'linux' || installedAppInfo.supportsAutomaticUpdates) return;
                 const installedType = linuxPackageTypes.some(
                     candidate => candidate.type === installedAppInfo.installedPackageType
-                )
-                    ? installedAppInfo.installedPackageType
-                    : installedAppInfo.nativePackageType;
+                ) ? installedAppInfo.installedPackageType : null;
+                if (!installedType) {
+                    updatePackages.hidden = true;
+                    showReleasePageButton(update);
+                    return;
+                }
                 const packageTypes = linuxPackageTypes.filter(
                     candidate => candidate.type === installedType
                 );
@@ -4968,71 +4935,30 @@
                 }
             };
 
-            if (nativeInstallButton) {
-                nativeInstallButton.addEventListener('click', async () => {
-                    if (nativeInstallButton.disabled) return;
-                    nativeInstallButton.disabled = true;
-                    clearDownloadProgress();
-                    setDownloadProgress(0);
-                    updateStatus.textContent = translate(
-                        'about_update_downloading',
-                        'Downloading update...'
-                    );
-                    try {
-                        let release = latestCheckedUpdate;
-                        if (!release?.assets) {
-                            release = await fetchLatestRelease(
-                                installedAppInfo.version,
-                                '',
-                                undefined
-                            );
-                        }
-                        const asset = getCompatibleLinuxAsset(
-                            release,
-                            installedAppInfo.nativePackageType
-                        );
-                        if (!asset) {
-                            throw new Error(translate(
-                                'about_update_native_package_missing',
-                                'No compatible native installer was found for this system.'
-                            ));
-                        }
-                        await window.universidadeLivreDesktop.downloadPackage(
-                            asset.downloadUrl,
-                            asset.name
-                        );
-                    } catch (error) {
-                        clearDownloadProgress();
-                        updateStatus.textContent = error?.message
-                            || translate('about_update_error', 'Updates could not be checked right now.');
-                        console.error('[About] Falha ao baixar o instalador nativo.', error);
-                    } finally {
-                        nativeInstallButton.disabled = false;
-                    }
-                });
-            }
-
             if (hasDesktopUpdater && typeof window.universidadeLivreDesktop.onUpdateStatus === 'function') {
                 const handleDesktopUpdateStatus = status => {
                     if (status.state === 'development') return;
                     if (status.state === 'manual-package') {
                         installedAppInfo.platform = status.platform || 'linux';
                         installedAppInfo.arch = status.arch || '';
-                        installedAppInfo.installedPackageType = status.installedPackageType || '';
-                        installedAppInfo.nativePackageType = status.nativePackageType || '';
-                        updateNativeInstallButton();
+                        installedAppInfo.installedPackageType = status.installedPackageType
+                            || installedAppInfo.installedPackageType
+                            || '';
                         return;
                     }
                     if (status.state === 'package-downloading') {
+                        updateSection.hidden = false;
                         const percent = Number.isFinite(status.percent) ? ` ${Math.round(status.percent)}%` : '';
                         updateStatus.textContent = `${translate('about_update_downloading', 'Downloading update...')}${percent}`;
                         setDownloadProgress(status.percent);
                         return;
                     }
                     if (status.state === 'package-downloaded') {
+                        updateSection.hidden = false;
                         updateStatus.textContent = translate('about_update_downloaded', 'Update downloaded and ready to install.');
                         setDownloadProgress(100);
                         if (updatePackages) updatePackages.hidden = true;
+                        if (restartButton) restartButton.hidden = true;
                         if (updateButton) {
                             updateButton.hidden = false;
                             updateButton.textContent = translate('about_update_install_package', 'Install downloaded package');
@@ -5048,6 +4974,7 @@
                         return;
                     }
                     if (status.state === 'package-installing') {
+                        updateSection.hidden = false;
                         updateStatus.textContent = translate(
                             'about_update_installing_package',
                             'Installing with the system package manager...'
@@ -5056,13 +4983,28 @@
                         return;
                     }
                     if (status.state === 'package-install-complete') {
+                        updateSection.hidden = false;
                         updateStatus.textContent = translate(
                             'about_update_install_complete',
-                            'Native installation completed. Restart the launcher to use the updated version.'
+                            'Update installed. Restart the app to use the new version.'
                         );
                         if (updateButton) {
                             updateButton.disabled = false;
                             updateButton.hidden = true;
+                        }
+                        if (restartButton) {
+                            restartButton.hidden = false;
+                            restartButton.disabled = false;
+                            restartButton.onclick = async () => {
+                                restartButton.disabled = true;
+                                try {
+                                    await window.universidadeLivreDesktop.restartApp();
+                                } catch (error) {
+                                    restartButton.disabled = false;
+                                    updateStatus.textContent = error?.message
+                                        || translate('about_update_error', 'Updates could not be checked right now.');
+                                }
+                            };
                         }
                         return;
                     }
@@ -5080,17 +5022,18 @@
                     }
                     nativeUpdaterActive = true;
                     if (status.state === 'checking') {
-                        if (!cancelledUpdateCheck) {
-                            updateStatus.textContent = translate('about_update_checking', 'Checking for updates...');
-                        }
+                        updateStatus.textContent = translate('about_update_checking', 'Checking for updates...');
                     } else if (status.state === 'available') {
+                        updateSection.hidden = false;
                         updateStatus.textContent = `${translate('about_update_available', 'New version available:')} ${status.version}`;
                         clearDownloadProgress();
                     } else if (status.state === 'downloading') {
+                        updateSection.hidden = false;
                         const percent = Number.isFinite(status.percent) ? ` ${Math.round(status.percent)}%` : '';
                         updateStatus.textContent = `${translate('about_update_downloading', 'Downloading update...')}${percent}`;
                         setDownloadProgress(status.percent);
                     } else if (status.state === 'downloaded') {
+                        updateSection.hidden = false;
                         updateStatus.textContent = translate('about_update_downloaded', 'Update downloaded. Installation will finish when the app closes.');
                         setDownloadProgress(100);
                         if (updateButton) {
@@ -5122,25 +5065,24 @@
                 }
             }
 
-            const runUpdateCheck = async (manual = false) => {
+            const runUpdateCheck = async () => {
                 updateCheckController?.abort();
                 const controller = new AbortController();
                 updateCheckController = controller;
                 const requestSequence = ++updateCheckSequence;
                 let timedOut = false;
-                cancelledUpdateCheck = false;
                 const timeoutId = window.setTimeout(() => {
                     timedOut = true;
                     controller.abort();
                 }, 30000);
 
-                checkButton.textContent = translate('about_update_cancel_check', 'Cancel update');
-                updateStatus.textContent = translate('about_update_checking', 'Checking for updates...');
+                updateSection.hidden = true;
                 clearDownloadProgress();
                 if (updateButton) {
                     updateButton.hidden = true;
                     updateButton.onclick = null;
                 }
+                if (restartButton) restartButton.hidden = true;
                 if (updatePackages) {
                     updatePackages.replaceChildren();
                     updatePackages.hidden = true;
@@ -5176,8 +5118,17 @@
                         update = await response.json();
                     }
                     if (requestSequence !== updateCheckSequence) return;
-                    updateNativeInstallButton();
+                    latestCheckedUpdate = update;
+                    if (!nativeUpdaterActive) {
+                        updateStatus.textContent = update.hasUpdate
+                            ? `${translate('about_update_available', 'New version available:')} ${update.latestVersion}`
+                            : update.latestPublishedAt
+                                ? `${translate('about_update_latest', 'You are using the latest version')} (${formatReleaseDate(update.latestPublishedAt)}).`
+                                : `${translate('about_update_latest', 'You are using the latest version')}.`;
+                    }
+                    if (!update.hasUpdate) return;
 
+                    updateSection.hidden = false;
                     showReleaseNotes(update);
                     if (
                         !hasAndroidUpdater
@@ -5188,14 +5139,6 @@
                         showReleasePageButton(update);
                         return;
                     }
-                    if (!nativeUpdaterActive) {
-                        updateStatus.textContent = update.hasUpdate
-                            ? `${translate('about_update_available', 'New version available:')} ${update.latestVersion}`
-                            : update.latestPublishedAt
-                                ? `${translate('about_update_latest', 'You are using the latest version')} (${formatReleaseDate(update.latestPublishedAt)}).`
-                                : `${translate('about_update_latest', 'You are using the latest version')}.`;
-                    }
-                    if (!update.hasUpdate) return;
 
                     if (hasAndroidUpdater || (
                         installedAppInfo.platform === 'linux'
@@ -5203,8 +5146,7 @@
                     )) {
                         renderUpdateAssets(update);
                     } else if (
-                        manual
-                        && installedAppInfo.supportsAutomaticUpdates
+                        installedAppInfo.supportsAutomaticUpdates
                         && typeof window.universidadeLivreDesktop.checkForUpdates === 'function'
                     ) {
                         window.universidadeLivreDesktop.checkForUpdates().catch(error => {
@@ -5216,10 +5158,7 @@
                 } catch (error) {
                     if (requestSequence !== updateCheckSequence) return;
                     if (controller.signal.aborted) {
-                        cancelledUpdateCheck = !timedOut;
-                        updateStatus.textContent = timedOut
-                            ? translate('about_update_error', 'Updates could not be checked right now.')
-                            : translate('about_update_cancelled', 'Update check cancelled.');
+                        updateStatus.textContent = translate('about_update_error', 'Updates could not be checked right now.');
                         if (timedOut) console.warn('[About] A verificação de atualização excedeu o tempo limite.');
                     } else {
                         updateStatus.textContent = translate('about_update_error', 'Updates could not be checked right now.');
@@ -5229,26 +5168,19 @@
                     window.clearTimeout(timeoutId);
                     if (requestSequence === updateCheckSequence) {
                         updateCheckController = null;
-                        checkButton.textContent = translate('about_update_verify', 'Check for updates');
                     }
                 }
             };
 
-            checkButton.addEventListener('click', () => {
-                if (updateCheckController) updateCheckController.abort();
-                else runUpdateCheck(true);
-            });
             window.addEventListener('languageChanged', () => {
-                checkButton.textContent = translate(
-                    updateCheckController ? 'about_update_cancel_check' : 'about_update_verify',
-                    updateCheckController ? 'Cancel update' : 'Check for updates'
-                );
                 updateProgress.setAttribute(
                     'aria-label',
                     translate('about_update_progress', 'Update download progress')
                 );
-                updateNativeInstallButton();
                 if (latestCheckedUpdate) showReleaseNotes(latestCheckedUpdate);
+                if (restartButton && !restartButton.hidden) {
+                    restartButton.textContent = translate('about_update_restart_app', 'Restart app');
+                }
             });
             runUpdateCheck();
         }

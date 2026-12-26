@@ -45,6 +45,7 @@
   <url type="vcs-browser">https://github.com/LeandroStanger/UniversidadeLivre</url>
   <url type="bugtracker">https://github.com/LeandroStanger/UniversidadeLivre/issues</url>
   <releases>
+    <release version="3.1.2" date="2026-12-26"/>
     <release version="3.1.1" date="2026-12-26"/>
     <release version="3.1.0" date="2026-12-25"/>
     <release version="3.0.0" date="2026-12-25"/>

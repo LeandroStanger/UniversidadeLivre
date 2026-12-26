@@ -21,6 +21,7 @@ contextBridge.exposeInMainWorld('universidadeLivreDesktop', {
     installUpdate: () => ipcRenderer.invoke('desktop:install-update'),
     downloadPackage: (url, filename) => ipcRenderer.invoke('desktop:download-package', { url, filename }),
     installPackage: () => ipcRenderer.invoke('desktop:install-package'),
+    restartApp: () => ipcRenderer.invoke('desktop:restart'),
     onUpdateStatus: listener => {
         const handler = (_event, status) => listener(status);
         ipcRenderer.on('desktop:update-status', handler);

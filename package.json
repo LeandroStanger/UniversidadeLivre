@@ -1,6 +1,6 @@
 {
   "name": "universidade-livre-launcher",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "private": true,
   "description": "Universidade Livre Launcher para desktop",
   "author": "Leandro Stanger",
@@ -50,6 +50,7 @@
       "artifactName": "Universidade_Livre_Launcher-${version}-${arch}.${ext}"
     },
     "win": {
+      "icon": "packaging/icons/universidade-livre.ico",
       "electronUpdaterCompatibility": ">=6",
       "target": [
         "nsis"
@@ -97,6 +98,7 @@
       ]
     },
     "mac": {
+      "icon": "packaging/icons/universidade-livre.icns",
       "electronUpdaterCompatibility": ">=6",
       "category": "public.app-category.education",
       "artifactName": "Universidade_Livre_Launcher-${version}-macOS-${arch}.${ext}",

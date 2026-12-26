@@ -26,11 +26,18 @@ test('desktop, Android, and Flatpak metadata use the same launcher version', () 
 test('desktop packages use the Universidade Livre Launcher brand', () => {
     assert.equal(packageJson.name, 'universidade-livre-launcher');
     assert.equal(packageJson.build.productName, 'Universidade Livre Launcher');
+    assert.equal(packageJson.build.win.icon, 'packaging/icons/universidade-livre.ico');
+    assert.equal(packageJson.build.mac.icon, 'packaging/icons/universidade-livre.icns');
+    assert.equal(packageJson.build.linux.icon, 'packaging/flatpak/io.github.leandrostanger.universidadelivre.png');
     assert.equal(packageJson.build.appImage.artifactName, 'Universidade_Livre_Launcher-${version}-${arch}.${ext}');
     assert.equal(packageJson.build.nsis.artifactName, 'Universidade_Livre_Launcher-Setup-${version}-${arch}.${ext}');
     assert.equal(packageJson.build.mac.artifactName, 'Universidade_Livre_Launcher-${version}-macOS-${arch}.${ext}');
     assert.equal(packageJson.build.linux.artifactName, 'Universidade_Livre_Launcher-${version}-${arch}.${ext}');
     assert.equal(packageJson.build.linux.executableName, 'universidade-livre-launcher');
+
+    for (const icon of [packageJson.build.win.icon, packageJson.build.mac.icon, packageJson.build.linux.icon]) {
+        assert.ok(fs.existsSync(path.join(root, icon)), `Missing desktop icon: ${icon}`);
+    }
 });
 
 test('desktop workflows do not generate old Universidade Livre Desktop names', () => {
@@ -39,8 +46,8 @@ test('desktop workflows do not generate old Universidade Livre Desktop names', (
     assert.match(workflow, /dmg_file="release\/Universidade_Livre_Launcher-.*-macOS-\$\{\{ matrix\.architecture \}\}\.dmg"/);
 });
 
-test('Windows desktop builds require and use Authenticode signing secrets', () => {
-    assert.match(workflow, /name: Validate Windows code-signing certificate/);
+test('Windows code signing remains optional', () => {
+    assert.doesNotMatch(workflow, /name: Validate Windows code-signing certificate/);
     assert.match(workflow, /WIN_CSC_LINK: \$\{\{ secrets\.WIN_CSC_LINK \}\}/);
     assert.match(workflow, /WIN_CSC_KEY_PASSWORD: \$\{\{ secrets\.WIN_CSC_KEY_PASSWORD \}\}/);
 });
