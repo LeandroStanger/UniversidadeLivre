@@ -31,6 +31,7 @@ modules:
       - install -Dm644 source/LICENSE.es.txt /app/main/app/LICENSE.es.txt
       - install -Dm644 source/package.json /app/main/app/package.json
       - install -Dm644 desktop-main.cjs /app/main/app/desktop/main.cjs
+      - install -Dm644 desktop-native-package-installer.cjs /app/main/app/desktop/native-package-installer.cjs
       - install -Dm644 desktop-static-server.cjs /app/main/app/desktop/static-server.cjs
       - install -Dm644 desktop-prepare-php.cjs /app/main/app/desktop/prepare-php.cjs
       - install -Dm644 desktop-download-destinations.cjs /app/main/app/desktop/download-destinations.cjs
@@ -101,6 +102,9 @@ modules:
       - type: file
         path: ../../desktop/main.cjs
         dest-filename: desktop-main.cjs
+      - type: file
+        path: ../../desktop/native-package-installer.cjs
+        dest-filename: desktop-native-package-installer.cjs
       - type: file
         path: ../../desktop/static-server.cjs
         dest-filename: desktop-static-server.cjs

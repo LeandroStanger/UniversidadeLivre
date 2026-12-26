@@ -276,6 +276,7 @@ async function prepareBinaries(platform = process.platform, architecture = proce
             return spawnSync(executablePath, args, { encoding: 'utf8' });
         };
         const isCrossPlatformMacBuild = platform === 'darwin' && process.platform !== 'darwin';
+        const isCrossPlatformWindowsBuild = platform === 'win32' && process.platform !== 'win32';
         const denoPath = path.join(binaryDirectory, denoName);
         let ytDlpVersion;
         let denoVersion;
@@ -286,19 +287,21 @@ async function prepareBinaries(platform = process.platform, architecture = proce
             ) {
                 throw new Error(`Os binários macOS preparados não passaram na inspeção de arquitetura ${architecture}.`);
             }
+        } else if (isCrossPlatformWindowsBuild || (platform === 'win32' && architecture === 'arm64')) {
+            if (
+                !isPeArchitecture(ytDlpPath, architecture)
+                || !isPeArchitecture(denoPath, architecture)
+            ) {
+                throw new Error(`Os binários Windows preparados não passaram na inspeção de arquitetura ${architecture}.`);
+            }
         } else {
             ytDlpVersion = runCrossPlatform(ytDlpPath, ['--version']);
             denoVersion = runCrossPlatform(denoPath, ['--version']);
         }
-        if (platform === 'win32' && architecture === 'arm64') {
-            if (
-                !isPeArchitecture(ytDlpPath, architecture)
-                || !isPeArchitecture(path.join(binaryDirectory, denoName), architecture)
-            ) {
-                throw new Error('Os binários Windows ARM64 preparados não passaram na inspeção de arquitetura.');
-            }
-        } else if (
+        if (
             !isCrossPlatformMacBuild
+            && !isCrossPlatformWindowsBuild
+            && !(platform === 'win32' && architecture === 'arm64')
             && (ytDlpVersion.status !== 0 || !ytDlpVersion.stdout.trim().startsWith(YT_DLP_VERSION))
         ) {
             throw new Error(
@@ -307,6 +310,7 @@ async function prepareBinaries(platform = process.platform, architecture = proce
         }
         if (
             !isCrossPlatformMacBuild
+            && !isCrossPlatformWindowsBuild
             && !(platform === 'win32' && architecture === 'arm64')
             && (denoVersion.status !== 0 || !denoVersion.stdout.includes(`deno ${DENO_VERSION}`))
         ) {

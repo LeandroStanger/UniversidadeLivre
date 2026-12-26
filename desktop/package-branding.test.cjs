@@ -5,7 +5,23 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const packageLock = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8'));
 const workflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'desktop.yml'), 'utf8');
+
+test('desktop, Android, and Flatpak metadata use the same launcher version', () => {
+    const projectInfo = JSON.parse(fs.readFileSync(path.join(root, 'base', 'project-info.json'), 'utf8'));
+    const androidGradle = fs.readFileSync(path.join(root, 'android', 'app', 'build.gradle'), 'utf8');
+    const flatpakMetadata = fs.readFileSync(
+        path.join(root, 'packaging', 'flatpak', 'io.github.leandrostanger.universidadelivre.metainfo.xml'),
+        'utf8'
+    );
+
+    assert.equal(packageLock.version, packageJson.version);
+    assert.equal(packageLock.packages[''].version, packageJson.version);
+    assert.equal(projectInfo.launcherVersion, packageJson.version);
+    assert.match(androidGradle, new RegExp(`versionName "${packageJson.version}"`));
+    assert.match(flatpakMetadata, new RegExp(`<release version="${packageJson.version}"`));
+});
 
 test('desktop packages use the Universidade Livre Launcher brand', () => {
     assert.equal(packageJson.name, 'universidade-livre-launcher');
