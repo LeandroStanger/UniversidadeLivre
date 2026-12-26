@@ -5,6 +5,7 @@
   <project_license>GPL-3.0-or-later</project_license>
   <name>Universidade Livre Launcher</name>
   <summary>Cursos gratuitos de graduação e pós-graduação</summary>
+  <icon type="stock">io.github.leandrostanger.universidadelivre</icon>
   <description>
     <p>
       A Universidade Livre reúne cursos gratuitos de graduação e pós-graduação,
@@ -23,6 +24,9 @@
     <keyword>learning</keyword>
     <keyword>study</keyword>
   </keywords>
+  <categories>
+    <category>Education</category>
+  </categories>
   <screenshots>
     <screenshot type="default">
       <caption>Página inicial com descoberta de cursos e carrossel de destaques</caption>
@@ -45,6 +49,7 @@
   <url type="vcs-browser">https://github.com/LeandroStanger/UniversidadeLivre</url>
   <url type="bugtracker">https://github.com/LeandroStanger/UniversidadeLivre/issues</url>
   <releases>
+    <release version="3.1.3" date="2026-12-26"/>
     <release version="3.1.2" date="2026-12-26"/>
     <release version="3.1.1" date="2026-12-26"/>
     <release version="3.1.0" date="2026-12-25"/>

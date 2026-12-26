@@ -520,6 +520,9 @@ function createWindow(url) {
         width,
         height,
         title: 'Universidade Livre Launcher',
+        ...(process.env.FLATPAK_ID ? {
+            icon: '/app/share/icons/hicolor/128x128/apps/io.github.leandrostanger.universidadelivre.png'
+        } : {}),
         minWidth: flatpakWorkArea ? Math.min(800, width) : 800,
         minHeight: flatpakWorkArea ? Math.min(600, height) : 600,
         show: false,

@@ -27,6 +27,7 @@ test('desktop packages use the Universidade Livre Launcher brand', () => {
     assert.equal(packageJson.name, 'universidade-livre-launcher');
     assert.equal(packageJson.build.productName, 'Universidade Livre Launcher');
     assert.equal(packageJson.build.win.icon, 'packaging/icons/universidade-livre.ico');
+    assert.equal(packageJson.build.win.verifyUpdateCodeSignature, false);
     assert.equal(packageJson.build.mac.icon, 'packaging/icons/universidade-livre.icns');
     assert.equal(packageJson.build.linux.icon, 'packaging/flatpak/io.github.leandrostanger.universidadelivre.png');
     assert.equal(packageJson.build.appImage.artifactName, 'Universidade_Livre_Launcher-${version}-${arch}.${ext}');
@@ -38,6 +39,27 @@ test('desktop packages use the Universidade Livre Launcher brand', () => {
     for (const icon of [packageJson.build.win.icon, packageJson.build.mac.icon, packageJson.build.linux.icon]) {
         assert.ok(fs.existsSync(path.join(root, icon)), `Missing desktop icon: ${icon}`);
     }
+});
+
+test('Flatpak exports its icon for software centers and the app window', () => {
+    const flatpakDesktop = fs.readFileSync(
+        path.join(root, 'packaging', 'flatpak', 'io.github.leandrostanger.universidadelivre.desktop'),
+        'utf8'
+    );
+    const flatpakMetadata = fs.readFileSync(
+        path.join(root, 'packaging', 'flatpak', 'io.github.leandrostanger.universidadelivre.metainfo.xml'),
+        'utf8'
+    );
+    const flatpakManifest = fs.readFileSync(
+        path.join(root, 'packaging', 'flatpak', 'io.github.leandrostanger.universidadelivre.yml'),
+        'utf8'
+    );
+    const main = fs.readFileSync(path.join(root, 'desktop', 'main.cjs'), 'utf8');
+
+    assert.match(flatpakDesktop, /^Icon=io\.github\.leandrostanger\.universidadelivre$/m);
+    assert.match(flatpakManifest, /install -Dm644 source\/packaging\/flatpak\/io\.github\.leandrostanger\.universidadelivre\.png \/app\/share\/icons\/hicolor\/128x128\/apps\/io\.github\.leandrostanger\.universidadelivre\.png/);
+    assert.match(flatpakMetadata, /<icon type="stock">io\.github\.leandrostanger\.universidadelivre<\/icon>/);
+    assert.match(main, /icon: '\/app\/share\/icons\/hicolor\/128x128\/apps\/io\.github\.leandrostanger\.universidadelivre\.png'/);
 });
 
 test('desktop workflows do not generate old Universidade Livre Desktop names', () => {
