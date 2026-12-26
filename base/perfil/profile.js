@@ -4447,6 +4447,7 @@
         const closeButton = document.getElementById('closeAboutModal');
         const versionElement = document.getElementById('aboutVersion');
         const headerVersionElement = document.getElementById('headerVersion');
+        const updateCheckButton = document.getElementById('aboutUpdateCheckButton');
         const updateSection = document.getElementById('aboutUpdateSection');
         const updateStatus = document.getElementById('aboutUpdateStatus');
         const updateButton = document.getElementById('aboutUpdateButton');
@@ -4573,6 +4574,7 @@
 
         const hasDesktopUpdater = Boolean(window.universidadeLivreDesktop);
         const hasAndroidUpdater = Boolean(window.universidadeLivreMobile?.getAppInfo);
+        if (updateCheckButton) updateCheckButton.hidden = !hasDesktopUpdater && !hasAndroidUpdater;
         if ((hasDesktopUpdater || hasAndroidUpdater) && updateSection && updateStatus) {
             const updateProgress = document.createElement('progress');
             updateProgress.className = 'about-update-progress';
@@ -5065,7 +5067,7 @@
                 }
             }
 
-            const runUpdateCheck = async () => {
+            const runUpdateCheck = async (manual = false) => {
                 updateCheckController?.abort();
                 const controller = new AbortController();
                 updateCheckController = controller;
@@ -5076,7 +5078,11 @@
                     controller.abort();
                 }, 30000);
 
-                updateSection.hidden = true;
+                updateSection.hidden = !manual;
+                if (manual) {
+                    updateStatus.textContent = translate('about_update_checking', 'Checking for updates...');
+                    if (updateCheckButton) updateCheckButton.disabled = true;
+                }
                 clearDownloadProgress();
                 if (updateButton) {
                     updateButton.hidden = true;
@@ -5168,9 +5174,14 @@
                     window.clearTimeout(timeoutId);
                     if (requestSequence === updateCheckSequence) {
                         updateCheckController = null;
+                        if (manual && updateCheckButton) updateCheckButton.disabled = false;
                     }
                 }
             };
+
+            updateCheckButton?.addEventListener('click', () => {
+                runUpdateCheck(true);
+            });
 
             window.addEventListener('languageChanged', () => {
                 updateProgress.setAttribute(

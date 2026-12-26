@@ -117,6 +117,15 @@
     font-weight: 700;
 }
 
+.about-update-check {
+    display: block;
+    margin: 0 auto 1.25rem;
+}
+
+.about-update-check[hidden] {
+    display: none;
+}
+
 .about-update-button:disabled {
     cursor: wait;
     opacity: 0.65;

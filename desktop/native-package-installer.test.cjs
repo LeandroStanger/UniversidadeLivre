@@ -94,9 +94,11 @@ test('Linux update selection uses the installed package and provides a restart a
     const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
     assert.match(profile, /candidate\.type === installedAppInfo\.installedPackageType/);
-    assert.doesNotMatch(profile, /nativeInstallButton|nativePackageType|about_update_verify/);
+    assert.doesNotMatch(profile, /nativeInstallButton|nativePackageType/);
+    assert.match(profile, /updateCheckButton\?\.addEventListener\('click'[\s\S]*runUpdateCheck\(true\)/);
     assert.match(profile, /updateSection\.hidden = false/);
     assert.match(profile, /if \(!update\.hasUpdate\) return;[\s\S]*updateSection\.hidden = false/);
+    assert.match(index, /id="aboutUpdateCheckButton" class="about-update-button about-update-check"[^>]*hidden/);
     assert.match(index, /id="aboutUpdateSection" class="about-update-section" hidden/);
     assert.match(main, /installedPackageType:\s*isLinux/);
     assert.match(main, /ipcMain\.handle\('desktop:restart'/);

@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="https://uicdn.toast.com/calendar/latest/toastui-calendar.min.css">
     <link rel="stylesheet" href="style.css?v=large-screen-layout">
     <link rel="stylesheet" href="base/typing/typing-trainer.css">
-    <link rel="stylesheet" href="base/perfil/profile.css?v=about-update-restart">
+    <link rel="stylesheet" href="base/perfil/profile.css?v=about-update-manual-check">
     <link rel="stylesheet" href="cursos/ajuda/help-modal.css">
     <link rel="stylesheet" href="cursos/course-intro.css">
     <link rel="stylesheet" href="cursos/feedback/lesson-feedback.css">
@@ -671,6 +671,9 @@
         <div class="about-modal-body">
             <img class="about-modal-logo" src="base/logo-da-universidade-livre.png" alt="Universidade Livre">
             <div id="aboutVersion" class="about-version" aria-label="Versão da Universidade Livre"></div>
+            <button type="button" id="aboutUpdateCheckButton" class="about-update-button about-update-check" hidden>
+                <i class="fas fa-rotate" aria-hidden="true"></i> <span data-i18n="about_update_verify">Verificar atualizações</span>
+            </button>
             <div id="aboutUpdateSection" class="about-update-section" hidden>
                 <p id="aboutUpdateStatus" class="about-update-status" data-i18n="about_update_checking">Verificando atualizações...</p>
                 <button type="button" id="aboutUpdateButton" class="about-update-button" hidden>
@@ -930,7 +933,7 @@
 <script src="cursos/final-completion.js" defer></script>
 <script src="https://uicdn.toast.com/calendar/latest/toastui-calendar.min.js" defer></script>
 <script src="cursos/study-calendar.js" defer></script>
-<script src="base/perfil/profile.js?v=about-update-restart" defer></script>
+<script src="base/perfil/profile.js?v=about-update-manual-check" defer></script>
 <script src="base/onboarding/onboarding.js?v=onboarding-login-switch-icon" defer></script>
 <script src="base/audio-player/audio-player.js" defer></script>
 <script src="base/tutorIA/ai-tutor.js" defer></script>
