@@ -4448,6 +4448,7 @@
         const versionElement = document.getElementById('aboutVersion');
         const headerVersionElement = document.getElementById('headerVersion');
         const updateCheckButton = document.getElementById('aboutUpdateCheckButton');
+        const updateCheckButtonLabel = updateCheckButton?.querySelector('[data-i18n="about_update_verify"]');
         const updateSection = document.getElementById('aboutUpdateSection');
         const updateStatus = document.getElementById('aboutUpdateStatus');
         const updateButton = document.getElementById('aboutUpdateButton');
@@ -4597,6 +4598,7 @@
 
             let nativeUpdaterActive = false;
             let updateCheckController = null;
+            let manualUpdateCheckController = null;
             let updateCheckSequence = 0;
             let latestCheckedUpdate = null;
             let installedAppInfo = {
@@ -5080,8 +5082,11 @@
 
                 updateSection.hidden = !manual;
                 if (manual) {
+                    manualUpdateCheckController = controller;
                     updateStatus.textContent = translate('about_update_checking', 'Checking for updates...');
-                    if (updateCheckButton) updateCheckButton.disabled = true;
+                    if (updateCheckButtonLabel) {
+                        updateCheckButtonLabel.textContent = translate('about_update_cancel_check', 'Cancel check');
+                    }
                 }
                 clearDownloadProgress();
                 if (updateButton) {
@@ -5164,7 +5169,9 @@
                 } catch (error) {
                     if (requestSequence !== updateCheckSequence) return;
                     if (controller.signal.aborted) {
-                        updateStatus.textContent = translate('about_update_error', 'Updates could not be checked right now.');
+                        updateStatus.textContent = manual && controller.signal.reason === 'manual-check-cancelled'
+                            ? translate('about_update_cancelled', 'Update check cancelled.')
+                            : translate('about_update_error', 'Updates could not be checked right now.');
                         if (timedOut) console.warn('[About] A verificação de atualização excedeu o tempo limite.');
                     } else {
                         updateStatus.textContent = translate('about_update_error', 'Updates could not be checked right now.');
@@ -5174,12 +5181,23 @@
                     window.clearTimeout(timeoutId);
                     if (requestSequence === updateCheckSequence) {
                         updateCheckController = null;
-                        if (manual && updateCheckButton) updateCheckButton.disabled = false;
+                        if (manual && manualUpdateCheckController === controller) {
+                            manualUpdateCheckController = null;
+                            if (updateCheckButtonLabel) {
+                                updateCheckButtonLabel.textContent = translate('about_update_verify', 'Check for updates');
+                            }
+                            if (updateCheckButton) updateCheckButton.disabled = false;
+                        }
                     }
                 }
             };
 
             updateCheckButton?.addEventListener('click', () => {
+                if (manualUpdateCheckController) {
+                    updateCheckButton.disabled = true;
+                    manualUpdateCheckController.abort('manual-check-cancelled');
+                    return;
+                }
                 runUpdateCheck(true);
             });
 
@@ -5191,6 +5209,12 @@
                 if (latestCheckedUpdate) showReleaseNotes(latestCheckedUpdate);
                 if (restartButton && !restartButton.hidden) {
                     restartButton.textContent = translate('about_update_restart_app', 'Restart app');
+                }
+                if (updateCheckButtonLabel) {
+                    updateCheckButtonLabel.textContent = translate(
+                        manualUpdateCheckController ? 'about_update_cancel_check' : 'about_update_verify',
+                        manualUpdateCheckController ? 'Cancel check' : 'Check for updates'
+                    );
                 }
             });
             runUpdateCheck();

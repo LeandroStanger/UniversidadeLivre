@@ -685,6 +685,8 @@
   "about_version_prefix": "Versión",
   "about_desktop_version_prefix": "Versión del Launcher",
   "about_update_verify": "Buscar actualizaciones",
+  "about_update_cancel_check": "Cancelar búsqueda",
+  "about_update_cancelled": "Búsqueda de actualizaciones cancelada.",
   "about_update_checking": "Buscando actualizaciones...",
   "about_update_progress": "Progreso de descarga de la actualización",
   "about_update_download": "Descargar e instalar la nueva versión",

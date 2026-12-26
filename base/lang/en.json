@@ -700,6 +700,8 @@
   "about_version_prefix": "Version",
   "about_desktop_version_prefix": "Launcher version",
   "about_update_verify": "Check for updates",
+  "about_update_cancel_check": "Cancel check",
+  "about_update_cancelled": "Update check cancelled.",
   "about_update_checking": "Checking for updates...",
   "about_update_progress": "Update download progress",
   "about_update_download": "Download and install new version",

@@ -96,6 +96,8 @@ test('Linux update selection uses the installed package and provides a restart a
     assert.match(profile, /candidate\.type === installedAppInfo\.installedPackageType/);
     assert.doesNotMatch(profile, /nativeInstallButton|nativePackageType/);
     assert.match(profile, /updateCheckButton\?\.addEventListener\('click'[\s\S]*runUpdateCheck\(true\)/);
+    assert.match(profile, /manualUpdateCheckController\.abort\('manual-check-cancelled'\)/);
+    assert.match(profile, /about_update_cancelled/);
     assert.match(profile, /updateSection\.hidden = false/);
     assert.match(profile, /if \(!update\.hasUpdate\) return;[\s\S]*updateSection\.hidden = false/);
     assert.match(index, /id="aboutUpdateCheckButton" class="about-update-button about-update-check"[^>]*hidden/);
