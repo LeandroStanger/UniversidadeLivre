@@ -118,6 +118,17 @@ function extractPhp(archivePath, destinationDirectory, platform) {
     execFileSync('tar', ['-xzf', archivePath, '-C', destinationDirectory, 'php'], { stdio: 'inherit' });
 }
 
+function getQemuAarch64Command(run = spawnSync) {
+    for (const command of ['qemu-aarch64', 'qemu-aarch64-static']) {
+        const result = run(command, ['--version'], { encoding: 'utf8' });
+        if (!result.error) return command;
+        if (result.error.code !== 'ENOENT') {
+            throw new Error(`Não foi possível iniciar ${command}: ${result.error.message}`, { cause: result.error });
+        }
+    }
+    throw new Error('QEMU AArch64 não está instalado (qemu-aarch64 ou qemu-aarch64-static).');
+}
+
 function verifyPhp(executablePath, platform = process.platform, architecture = process.arch) {
     if (platform === 'darwin' && process.platform !== 'darwin') {
         const inspection = spawnSync('file', [executablePath], { encoding: 'utf8' });
@@ -131,13 +142,14 @@ function verifyPhp(executablePath, platform = process.platform, architecture = p
         return;
     }
 
+    const qemuCommand = platform === 'linux' && architecture === 'arm64' && process.arch !== 'arm64'
+        ? getQemuAarch64Command()
+        : null;
     const runPhp = args => {
         const command = platform === 'win32' && process.platform !== 'win32'
             ? 'wine'
-            : platform === 'linux' && architecture === 'arm64' && process.arch !== 'arm64'
-                ? 'qemu-aarch64'
-                : executablePath;
-        const commandArgs = command === 'wine' || command === 'qemu-aarch64'
+            : qemuCommand || executablePath;
+        const commandArgs = command === 'wine' || command === qemuCommand
             ? [executablePath, ...args]
             : args;
         const result = spawnSync(command, commandArgs, { encoding: 'utf8' });
@@ -336,4 +348,10 @@ if (require.main === module) {
     });
 }
 
-module.exports = { createDarwinCmakeWrapper, getPhpTarget, preparePhp, runStaticPhpBuild };
+module.exports = {
+    createDarwinCmakeWrapper,
+    getPhpTarget,
+    getQemuAarch64Command,
+    preparePhp,
+    runStaticPhpBuild
+};

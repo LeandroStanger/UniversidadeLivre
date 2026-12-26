@@ -10,7 +10,6 @@ const { createPhpOfflineDownloads } = require('./php-offline-downloads.cjs');
 const { getPhpTarget } = require('./prepare-php.cjs');
 const {
     detectInstalledPackageType,
-    detectNativePackageType,
     getNativeInstallCommand
 } = require('./native-package-installer.cjs');
 const { autoUpdater } = require('electron-updater');
@@ -176,8 +175,7 @@ function configureDesktopUpdater() {
                 ? detectInstalledPackageType({
                     executablePaths: [process.execPath, app.getAppPath()]
                 })
-                : null,
-            nativePackageType: isLinux ? detectNativePackageType() : null
+                : null
         };
     });
     ipcMain.handle('desktop:get-update-status', () => latestDesktopUpdateStatus);
@@ -186,6 +184,10 @@ function configureDesktopUpdater() {
     });
     ipcMain.handle('desktop:install-package', async () => {
         return installDownloadedPackage();
+    });
+    ipcMain.handle('desktop:restart', () => {
+        app.relaunch();
+        app.quit();
     });
 
     if (!app.isPackaged) {
