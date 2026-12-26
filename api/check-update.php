@@ -59,6 +59,10 @@ if (!is_array($release)) {
 
 function ulivre_normalize_semver(string $version): ?string
 {
+    if (preg_match('/(?:^|[-_])launcher[-_]v?(\d+(?:\.\d+){1,2})(?:-[a-z][a-z0-9.-]*)?$/i', $version, $launcherRelease)) {
+        $version = $launcherRelease[1];
+    }
+
     if (!preg_match('/(?:^|[vV_-])(\d+(?:\.\d+){0,2})(?:[-+.]([0-9A-Za-z.-]+))?/', $version, $matches)) {
         return null;
     }
@@ -103,7 +107,7 @@ if (!$hasUpdate && $currentSemver !== null && $latestSemver !== null && version_
     $latestDate = ulivre_valid_release_date($latestPublishedAt);
     if ($currentDate !== null && $latestDate !== null) {
         $compareMethod = 'release-date';
-        $hasUpdate = $latestDate > $currentDate;
+        $hasUpdate = $latestDate->format('Y-m-d') > $currentDate->format('Y-m-d');
     }
 }
 
@@ -113,7 +117,7 @@ if ($currentSemver === null || $latestSemver === null) {
     $compareMethod = 'release-date';
     $hasUpdate = $latestDate !== null
         && $currentDate !== null
-        && $latestDate > $currentDate;
+        && $latestDate->format('Y-m-d') > $currentDate->format('Y-m-d');
 }
 $assets = [];
 foreach (($release['assets'] ?? []) as $asset) {

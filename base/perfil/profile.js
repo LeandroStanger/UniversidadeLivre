@@ -4696,7 +4696,11 @@
             };
             const compareVersions = (left, right) => {
                 const parse = value => {
-                    const match = String(value || '').trim().match(
+                    const text = String(value || '').trim();
+                    const launcherRelease = text.match(
+                        /(?:^|[-_])launcher[-_]v?(\d+(?:\.\d+){1,2})(?:-[a-z][a-z0-9.-]*)?$/i
+                    );
+                    const match = (launcherRelease ? launcherRelease[1] : text).match(
                         /^[vV]?(\d+(?:\.\d+)*)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/
                     );
                     return match ? {
@@ -4733,9 +4737,13 @@
             const isNewerRelease = update => {
                 const comparison = compareVersions(update.latestVersion, update.currentVersion);
                 if (comparison !== null && comparison !== 0) return comparison > 0;
-                const latestDate = Date.parse(update.latestPublishedAt || '');
-                const currentDate = Date.parse(update.currentReleaseDate || '');
-                return Number.isFinite(latestDate) && Number.isFinite(currentDate) && latestDate > currentDate;
+                const getReleaseDay = value => {
+                    const timestamp = Date.parse(value || '');
+                    return Number.isFinite(timestamp) ? new Date(timestamp).toISOString().slice(0, 10) : '';
+                };
+                const latestDate = getReleaseDay(update.latestPublishedAt);
+                const currentDate = getReleaseDay(update.currentReleaseDate);
+                return Boolean(latestDate && currentDate && latestDate > currentDate);
             };
             const fetchLatestRelease = async (currentVersion, currentReleaseDate, signal) => {
                 const response = await fetch(

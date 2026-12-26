@@ -17,7 +17,11 @@ test('Android update checks compare same-version releases using the installed re
     );
     assert.match(
         profile,
-        /if \(comparison !== null && comparison !== 0\) return comparison > 0;[\s\S]*latestDate > currentDate/
+        /launcherRelease = text\.match\([\s\S]*launcher\[-_\]v\?/
+    );
+    assert.match(
+        profile,
+        /if \(comparison !== null && comparison !== 0\) return comparison > 0;[\s\S]*latestDate && currentDate && latestDate > currentDate/
     );
 });
 
@@ -76,7 +80,8 @@ test('desktop update checks use the release date and expose date-only updates', 
         /date: projectInfo\.launcherReleaseDate \|\| projectInfo\.desktopReleaseDate \|\| ''/
     );
     assert.match(updateApi, /version_compare\(\$latestSemver, \$currentSemver, '>'\)/);
-    assert.match(updateApi, /\$latestDate > \$currentDate/);
+    assert.match(updateApi, /launcherRelease\)\) \{\s*\$version = \$launcherRelease\[1\];/);
+    assert.match(updateApi, /\$latestDate->format\('Y-m-d'\) > \$currentDate->format\('Y-m-d'\)/);
     assert.match(profile, /installedAppInfo\.platform === 'win32' \|\| installedAppInfo\.platform === 'darwin'/);
     assert.match(profile, /for \(const extension of extensions\)[\s\S]*String\(asset\.name \|\| ''\)\.toLowerCase\(\)\.endsWith\(extension\)/);
     assert.match(profile, /const linuxPackageTypes = \[[\s\S]*type: 'appimage'[\s\S]*type: 'flatpak'[\s\S]*type: 'pacman'/);
