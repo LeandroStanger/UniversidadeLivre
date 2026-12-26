@@ -14,10 +14,12 @@ test('installed package detection prioritizes AppImage and Flatpak markers', () 
     };
 
     assert.equal(detectInstalledPackageType({
+        platform: 'linux',
         env: { APPIMAGE: '/tmp/launcher.AppImage' },
         run
     }), 'appimage');
     assert.equal(detectInstalledPackageType({
+        platform: 'linux',
         env: { FLATPAK_ID: 'io.github.leandrostanger.universidadelivre' },
         run
     }), 'flatpak');
@@ -26,6 +28,7 @@ test('installed package detection prioritizes AppImage and Flatpak markers', () 
 test('installed package detection identifies the owner of the executable', () => {
     const calls = [];
     const result = detectInstalledPackageType({
+        platform: 'linux',
         executablePaths: ['/opt/universidade-livre-launcher/universidade-livre-launcher'],
         env: {},
         run: (command, args) => {
@@ -43,14 +46,17 @@ test('installed package detection identifies the owner of the executable', () =>
 
 test('native manager detection maps Arch, Debian and Fedora families', () => {
     assert.equal(detectNativePackageType({
+        platform: 'linux',
         osReleaseText: 'ID=manjaro\nID_LIKE=arch\n',
         commandAvailable: command => command === 'pacman'
     }), 'pacman');
     assert.equal(detectNativePackageType({
+        platform: 'linux',
         osReleaseText: 'ID=ubuntu\nID_LIKE=debian\n',
         commandAvailable: command => command === 'apt'
     }), 'deb');
     assert.equal(detectNativePackageType({
+        platform: 'linux',
         osReleaseText: 'ID=fedora\n',
         commandAvailable: command => command === 'dnf'
     }), 'rpm');
