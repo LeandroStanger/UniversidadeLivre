@@ -94,8 +94,13 @@ test('Linux update selection uses the installed package and provides a restart a
     const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
     assert.match(profile, /candidate\.type === installedAppInfo\.installedPackageType/);
+    assert.match(profile, /\{ type: 'pacman', extension: '\.pacman', label: 'Pacman' \}/);
+    assert.match(profile, /candidate\.type === installedType/);
+    assert.match(profile, /getCompatibleLinuxAsset\(update, packageType\.type\)/);
+    assert.match(profile, /updatePackages\.childElementCount === 0[\s\S]*about_update_package_missing/);
     assert.doesNotMatch(profile, /nativeInstallButton|nativePackageType/);
     assert.match(profile, /updateCheckButton\?\.addEventListener\('click'[\s\S]*runUpdateCheck\(true\)/);
+    assert.doesNotMatch(profile, /^\s*runUpdateCheck\(\);\s*$/m);
     assert.match(profile, /manualUpdateCheckController\.abort\('manual-check-cancelled'\)/);
     assert.match(profile, /about_update_cancelled/);
     assert.match(profile, /updateSection\.hidden = false/);
@@ -105,6 +110,8 @@ test('Linux update selection uses the installed package and provides a restart a
     assert.match(main, /installedPackageType:\s*isLinux/);
     assert.match(main, /ipcMain\.handle\('desktop:restart'/);
     assert.match(main, /app\.relaunch\(\)/);
+    assert.doesNotMatch(main, /setInterval\(checkForUpdates/);
+    assert.doesNotMatch(main, /console\.error\('Unable to check for desktop updates:'/);
     assert.match(preload, /restartApp: \(\) => ipcRenderer\.invoke\('desktop:restart'\)/);
     assert.match(index, /id="aboutUpdateRestartButton"/);
     assert.match(profile, /status\.state === 'package-install-complete'[\s\S]*restartButton\.hidden = false/);

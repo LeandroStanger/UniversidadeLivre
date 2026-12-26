@@ -60,6 +60,7 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
+      "runAfterFinish": true,
       "artifactName": "Universidade_Livre_Launcher-Setup-${version}-${arch}.${ext}"
     },
     "linux": {
@@ -188,7 +189,6 @@
     "@capacitor/core": "^9.2.1",
     "@videojs/google-cast": "^10.10.0",
     "@videojs/html": "^10.10.0",
-    "@videojs/youtube-video": "^10.10.0",
-    "electron-updater": "^6.6.2"
+    "@videojs/youtube-video": "^10.10.0"
   }
 }

@@ -4518,8 +4518,8 @@
                         ? 'Versión'
                         : 'Versão');
 
-                const desktopVersionPrefix = translate(
-                    'about_desktop_version_prefix',
+                const launcherVersionPrefix = translate(
+                    'about_launcher_version_prefix',
                     language === 'en'
                         ? 'Launcher version'
                         : language === 'es'
@@ -4529,8 +4529,10 @@
                 const projectVersion = typeof projectInfo.version === 'string' && projectInfo.version
                     ? projectInfo.version
                     : installedAppInfo.version;
-                const versionDisplay = window.universidadeLivreDesktop && installedAppInfo.version
-                    ? `${versionPrefix} ${projectVersion} · ${desktopVersionPrefix} ${installedAppInfo.version}`
+                const hasNativeLauncherVersion = Boolean(window.universidadeLivreDesktop)
+                    || installedAppInfo.platform === 'android';
+                const versionDisplay = hasNativeLauncherVersion && installedAppInfo.version
+                    ? `${versionPrefix} ${projectVersion} · ${launcherVersionPrefix} ${installedAppInfo.version}`
                     : `${versionPrefix} ${projectVersion}`;
                 if (typeof projectVersion === 'string') {
                     if (versionElement) versionElement.textContent = versionDisplay;
@@ -4596,7 +4598,6 @@
             if (updatePackages) updatePackages.insertAdjacentElement('afterend', releaseNotes);
             else updateSection.appendChild(releaseNotes);
 
-            let nativeUpdaterActive = false;
             let updateCheckController = null;
             let manualUpdateCheckController = null;
             let updateCheckSequence = 0;
@@ -4653,20 +4654,21 @@
                 return button;
             };
             const linuxPackageTypes = [
+                { type: 'appimage', extension: '.appimage', label: 'AppImage' },
                 { type: 'flatpak', extension: '.flatpak', label: 'Flatpak' },
                 { type: 'deb', extension: '.deb', label: 'DEB/APT' },
                 { type: 'rpm', extension: '.rpm', label: 'RPM/DNF' },
                 { type: 'pacman', extension: '.pacman', label: 'Pacman' }
             ];
-            const getLinuxArchitecturePattern = () => {
+            const getDesktopArchitecturePattern = () => {
                 const architecture = String(installedAppInfo.arch || '').toLowerCase();
-                if (/^(arm64|aarch64)$/.test(architecture)) return /arm64|aarch64/i;
-                if (/^(x64|x86_64|amd64)$/.test(architecture)) return /x86_64|x64|amd64/i;
+                if (/^(arm64|aarch64)$/.test(architecture)) return /(?:^|[-_.])(?:arm64|aarch64)(?=[-_.]|$)/i;
+                if (/^(x64|x86_64|amd64)$/.test(architecture)) return /(?:^|[-_.])(?:x86_64|x64|amd64)(?=[-_.]|$)/i;
                 return null;
             };
             const getCompatibleLinuxAsset = (update, packageType) => {
                 const format = linuxPackageTypes.find(candidate => candidate.type === packageType);
-                const architecture = getLinuxArchitecturePattern();
+                const architecture = getDesktopArchitecturePattern();
                 if (!format || !architecture) return null;
                 return (update.assets || []).find(asset =>
                     String(asset.name || '').toLowerCase().endsWith(format.extension)
@@ -4674,11 +4676,23 @@
                     && isTrustedUpdateUrl(asset.downloadUrl)
                 ) || null;
             };
-            const showReleasePageButton = update => {
-                if (!updateButton || !update.releaseUrl || !isTrustedUpdateUrl(update.releaseUrl)) return;
-                updateButton.hidden = false;
-                updateButton.textContent = translate('about_update_release_page', 'Open release page');
-                updateButton.onclick = () => window.open(update.releaseUrl, '_blank', 'noopener,noreferrer');
+            const getCompatibleDesktopAsset = update => {
+                const architecture = getDesktopArchitecturePattern();
+                if (!architecture) return null;
+                const extensions = installedAppInfo.platform === 'win32'
+                    ? ['.exe']
+                    : installedAppInfo.platform === 'darwin'
+                        ? ['.dmg', '.zip']
+                        : [];
+                for (const extension of extensions) {
+                    const compatibleAsset = (update.assets || []).find(asset =>
+                        String(asset.name || '').toLowerCase().endsWith(extension)
+                        && architecture.test(asset.name || '')
+                        && isTrustedUpdateUrl(asset.downloadUrl)
+                    );
+                    if (compatibleAsset) return compatibleAsset;
+                }
+                return null;
             };
             const compareVersions = (left, right) => {
                 const parse = value => {
@@ -4723,8 +4737,6 @@
                 const currentDate = Date.parse(update.currentReleaseDate || '');
                 return Number.isFinite(latestDate) && Number.isFinite(currentDate) && latestDate > currentDate;
             };
-            const isDateBasedUpdate = update => Boolean(update?.hasUpdate)
-                && compareVersions(update.latestVersion, update.currentVersion) !== 1;
             const fetchLatestRelease = async (currentVersion, currentReleaseDate, signal) => {
                 const response = await fetch(
                     'https://api.github.com/repos/LeandroStanger/UniversidadeLivre/releases/latest',
@@ -4788,7 +4800,6 @@
                             'No compatible installer was found for this device.'
                         );
                         updatePackages.hidden = true;
-                        showReleasePageButton(update);
                         return;
                     }
                     let downloadedPlatformId = null;
@@ -4896,13 +4907,51 @@
                     return;
                 }
 
-                if (installedAppInfo.platform !== 'linux' || installedAppInfo.supportsAutomaticUpdates) return;
+                if (installedAppInfo.platform === 'win32' || installedAppInfo.platform === 'darwin') {
+                    const compatibleAsset = getCompatibleDesktopAsset(update);
+                    if (!compatibleAsset) {
+                        updatePackages.hidden = true;
+                        updateStatus.textContent = translate(
+                            'about_update_package_missing',
+                            'No compatible installer was found for this device.'
+                        );
+                        return;
+                    }
+                    const platformLabel = installedAppInfo.platform === 'win32' ? 'Windows' : 'macOS';
+                    updatePackages.appendChild(makeDownloadButton(
+                        `${platformLabel}: ${compatibleAsset.name}`,
+                        async event => {
+                            const downloadButton = event.currentTarget;
+                            downloadButton.disabled = true;
+                            clearDownloadProgress();
+                            setDownloadProgress(0);
+                            updateStatus.textContent = translate('about_update_downloading', 'Downloading update...');
+                            try {
+                                await window.universidadeLivreDesktop.downloadPackage(
+                                    compatibleAsset.downloadUrl,
+                                    compatibleAsset.name
+                                );
+                            } catch (error) {
+                                clearDownloadProgress();
+                                updateStatus.textContent = error?.message
+                                    || translate('about_update_error', 'Updates could not be checked right now.');
+                                downloadButton.disabled = false;
+                            }
+                        }
+                    ));
+                    return;
+                }
+
+                if (installedAppInfo.platform !== 'linux') return;
                 const installedType = linuxPackageTypes.some(
                     candidate => candidate.type === installedAppInfo.installedPackageType
                 ) ? installedAppInfo.installedPackageType : null;
                 if (!installedType) {
                     updatePackages.hidden = true;
-                    showReleasePageButton(update);
+                    updateStatus.textContent = translate(
+                        'about_update_package_missing',
+                        'No compatible installer was found for this device.'
+                    );
                     return;
                 }
                 const packageTypes = linuxPackageTypes.filter(
@@ -4935,7 +4984,10 @@
                 }
                 if (updatePackages.childElementCount === 0) {
                     updatePackages.hidden = true;
-                    showReleasePageButton(update);
+                    updateStatus.textContent = translate(
+                        'about_update_package_missing',
+                        'No compatible installer was found for this device.'
+                    );
                 }
             };
 
@@ -4965,7 +5017,9 @@
                         if (restartButton) restartButton.hidden = true;
                         if (updateButton) {
                             updateButton.hidden = false;
-                            updateButton.textContent = translate('about_update_install_package', 'Install downloaded package');
+                            updateButton.textContent = /\.(exe|dmg|zip)$/i.test(status.filename || '')
+                                ? translate('about_update_open_installer', 'Open downloaded installer')
+                                : translate('about_update_install_package', 'Install downloaded package');
                             updateButton.onclick = async () => {
                                 try {
                                     await window.universidadeLivreDesktop.installPackage();
@@ -5018,43 +5072,19 @@
                         if (updateButton) updateButton.disabled = false;
                         return;
                     }
-                    if (
-                        (status.state === 'checking' || status.state === 'latest')
-                        && isDateBasedUpdate(latestCheckedUpdate)
-                    ) {
+                    if (status.state === 'installer-opened') {
+                        updateStatus.textContent = translate(
+                            'about_update_installer_opened',
+                            'Installer opened. Complete its steps, then restart the app if needed.'
+                        );
+                        if (updateButton) updateButton.hidden = true;
                         return;
                     }
-                    nativeUpdaterActive = true;
-                    if (status.state === 'checking') {
-                        updateStatus.textContent = translate('about_update_checking', 'Checking for updates...');
-                    } else if (status.state === 'available') {
-                        updateSection.hidden = false;
-                        updateStatus.textContent = `${translate('about_update_available', 'New version available:')} ${status.version}`;
-                        clearDownloadProgress();
-                    } else if (status.state === 'downloading') {
-                        updateSection.hidden = false;
-                        const percent = Number.isFinite(status.percent) ? ` ${Math.round(status.percent)}%` : '';
-                        updateStatus.textContent = `${translate('about_update_downloading', 'Downloading update...')}${percent}`;
-                        setDownloadProgress(status.percent);
-                    } else if (status.state === 'downloaded') {
-                        updateSection.hidden = false;
-                        updateStatus.textContent = translate('about_update_downloaded', 'Update downloaded. Installation will finish when the app closes.');
-                        setDownloadProgress(100);
-                        if (updateButton) {
-                            updateButton.hidden = false;
-                            updateButton.textContent = translate('about_update_download', 'Download and install new version');
-                            updateButton.onclick = () => window.universidadeLivreDesktop.installUpdate()
-                                .catch(error => {
-                                    updateStatus.textContent = error?.message
-                                        || translate('about_update_error', 'Updates could not be checked right now.');
-                                });
-                        }
-                    } else if (status.state === 'latest') {
-                        updateStatus.textContent = `${translate('about_update_latest', 'You are using the latest version')}.`;
-                        clearDownloadProgress();
-                    } else if (status.state === 'error') {
-                        updateStatus.textContent = translate('about_update_error', 'Updates could not be checked right now.');
-                        clearDownloadProgress();
+                    if (status.state === 'installer-launched') {
+                        updateStatus.textContent = translate(
+                            'about_update_installer_opened',
+                            'Installer opened. Complete its steps, then restart the app if needed.'
+                        );
                     }
                 };
                 window.universidadeLivreDesktop.onUpdateStatus(handleDesktopUpdateStatus);
@@ -5130,41 +5160,17 @@
                     }
                     if (requestSequence !== updateCheckSequence) return;
                     latestCheckedUpdate = update;
-                    if (!nativeUpdaterActive) {
-                        updateStatus.textContent = update.hasUpdate
-                            ? `${translate('about_update_available', 'New version available:')} ${update.latestVersion}`
-                            : update.latestPublishedAt
-                                ? `${translate('about_update_latest', 'You are using the latest version')} (${formatReleaseDate(update.latestPublishedAt)}).`
-                                : `${translate('about_update_latest', 'You are using the latest version')}.`;
-                    }
+                    updateStatus.textContent = update.hasUpdate
+                        ? `${translate('about_update_available', 'New version available:')} ${update.latestVersion}`
+                        : update.latestPublishedAt
+                            ? `${translate('about_update_latest', 'You are using the latest version')} (${formatReleaseDate(update.latestPublishedAt)}).`
+                            : `${translate('about_update_latest', 'You are using the latest version')}.`;
                     if (!update.hasUpdate) return;
 
                     updateSection.hidden = false;
                     showReleaseNotes(update);
-                    if (
-                        !hasAndroidUpdater
-                        && installedAppInfo.supportsAutomaticUpdates
-                        && isDateBasedUpdate(update)
-                    ) {
-                        updateStatus.textContent = `${translate('about_update_available', 'New version available:')} ${update.latestVersion}`;
-                        showReleasePageButton(update);
-                        return;
-                    }
-
-                    if (hasAndroidUpdater || (
-                        installedAppInfo.platform === 'linux'
-                        && !installedAppInfo.supportsAutomaticUpdates
-                    )) {
+                    if (hasAndroidUpdater || hasDesktopUpdater) {
                         renderUpdateAssets(update);
-                    } else if (
-                        installedAppInfo.supportsAutomaticUpdates
-                        && typeof window.universidadeLivreDesktop.checkForUpdates === 'function'
-                    ) {
-                        window.universidadeLivreDesktop.checkForUpdates().catch(error => {
-                            updateStatus.textContent = error?.message
-                                || translate('about_update_error', 'Updates could not be checked right now.');
-                            console.warn('[About] Falha ao iniciar a atualização nativa.', error);
-                        });
                     }
                 } catch (error) {
                     if (requestSequence !== updateCheckSequence) return;
@@ -5217,7 +5223,6 @@
                     );
                 }
             });
-            runUpdateCheck();
         }
 
         modal.querySelectorAll('.about-tab').forEach(tab => {

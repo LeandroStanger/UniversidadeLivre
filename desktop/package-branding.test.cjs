@@ -63,6 +63,7 @@ test('Flatpak exports its icon for software centers and the app window', () => {
     assert.match(flatpakDesktop, /^Icon=io\.github\.leandrostanger\.universidadelivre$/m);
     assert.match(flatpakManifest, /install -Dm644 source\/packaging\/flatpak\/io\.github\.leandrostanger\.universidadelivre\.png \/app\/main\/resources\/icons\/universidade-livre\.png/);
     assert.match(flatpakManifest, /install -Dm644 source\/packaging\/flatpak\/io\.github\.leandrostanger\.universidadelivre\.png \/app\/share\/icons\/hicolor\/128x128\/apps\/io\.github\.leandrostanger\.universidadelivre\.png/);
+    assert.match(flatpakManifest, /--filesystem=xdg-download/);
     assert.match(flatpakMetadata, /<icon type="stock">io\.github\.leandrostanger\.universidadelivre<\/icon>/);
     assert.match(main, /const linuxAppIconPath = process\.platform === 'linux'[\s\S]*path\.join\(process\.resourcesPath, 'icons', 'universidade-livre\.png'\)/);
     assert.match(main, /icon: linuxAppIconPath/);
@@ -78,14 +79,19 @@ test('Windows code signing remains optional', () => {
     assert.doesNotMatch(workflow, /name: Validate Windows code-signing certificate/);
     assert.match(workflow, /WIN_CSC_LINK: \$\{\{ secrets\.WIN_CSC_LINK \}\}/);
     assert.match(workflow, /WIN_CSC_KEY_PASSWORD: \$\{\{ secrets\.WIN_CSC_KEY_PASSWORD \}\}/);
+    assert.equal(packageJson.build.nsis.runAfterFinish, true);
 });
 
-test('launcher updater identity and architecture support are configured', () => {
+test('launcher identity and release-asset updates are configured', () => {
     const main = fs.readFileSync(path.join(root, 'desktop', 'main.cjs'), 'utf8');
     const updateApi = fs.readFileSync(path.join(root, 'api', 'check-update.php'), 'utf8');
 
     assert.match(main, /app\.setName\('Universidade Livre Launcher'\)/);
     assert.match(main, /title: 'Universidade Livre Launcher'/);
+    assert.match(main, /supportsAutomaticUpdates:\s*false/);
+    assert.doesNotMatch(main, /autoUpdater/);
+    assert.equal(packageJson.dependencies['electron-updater'], undefined);
+    assert.equal(packageLock.packages['node_modules/electron-updater'], undefined);
     assert.match(updateApi, /launcherVersion/);
     assert.match(updateApi, /Universidade-Livre-Launcher/);
 });
