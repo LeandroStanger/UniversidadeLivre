@@ -36,19 +36,26 @@ test('rejects metadata for a different asset', () => {
     );
 });
 
-test('identifies Windows ARM64 executables from their PE headers', async () => {
+test('identifies Windows x64 and ARM64 executables from their PE headers', async () => {
     const temporaryDirectory = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'pe-architecture-'));
     try {
-        const executablePath = path.join(temporaryDirectory, 'arm64.exe');
-        const executable = Buffer.alloc(0x86);
-        executable.write('MZ', 0, 'ascii');
-        executable.writeUInt32LE(0x80, 0x3c);
-        executable.write('PE\u0000\u0000', 0x80, 'binary');
-        executable.writeUInt16LE(0xaa64, 0x84);
-        await fs.promises.writeFile(executablePath, executable);
+        const createExecutable = async (name, machine) => {
+            const executablePath = path.join(temporaryDirectory, name);
+            const executable = Buffer.alloc(0x86);
+            executable.write('MZ', 0, 'ascii');
+            executable.writeUInt32LE(0x80, 0x3c);
+            executable.write('PE\u0000\u0000', 0x80, 'binary');
+            executable.writeUInt16LE(machine, 0x84);
+            await fs.promises.writeFile(executablePath, executable);
+            return executablePath;
+        };
+        const arm64Path = await createExecutable('arm64.exe', 0xaa64);
+        const x64Path = await createExecutable('x64.exe', 0x8664);
 
-        assert.equal(isPeArchitecture(executablePath, 'arm64'), true);
-        assert.equal(isPeArchitecture(executablePath, 'x64'), false);
+        assert.equal(isPeArchitecture(arm64Path, 'arm64'), true);
+        assert.equal(isPeArchitecture(arm64Path, 'x64'), false);
+        assert.equal(isPeArchitecture(x64Path, 'x64'), true);
+        assert.equal(isPeArchitecture(x64Path, 'arm64'), false);
     } finally {
         await fs.promises.rm(temporaryDirectory, { recursive: true, force: true });
     }

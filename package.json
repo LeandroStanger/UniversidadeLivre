@@ -1,6 +1,6 @@
 {
   "name": "universidade-livre-launcher",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "private": true,
   "description": "Universidade Livre Launcher para desktop",
   "author": "Leandro Stanger",
@@ -124,6 +124,7 @@
         "desktop/offline-downloads.cjs",
         "desktop/php-offline-downloads.cjs",
         "desktop/download-destinations.cjs",
+        "desktop/native-package-installer.cjs",
         "desktop/prepare-php.cjs",
         "desktop/static-server.cjs",
         "package.json"

@@ -67,6 +67,7 @@ async function downloadFile(options) {
 window.universidadeLivreMobile = {
     getAppInfo: () => appInfo.getInfo(),
     downloadFile,
+    installApk: options => offlineMedia.installApk(options),
     downloadStage: options => offlineMedia.downloadStage(options),
     getStageDownloadStatus: options => offlineMedia.getStageDownloadStatus(options),
     removeStageDownloads: options => offlineMedia.removeStageDownloads(options),

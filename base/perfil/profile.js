@@ -4481,7 +4481,9 @@
                         version: version || fallback.version,
                         platform: capabilities?.platform || '',
                         arch: capabilities?.arch || '',
-                        supportsAutomaticUpdates: Boolean(capabilities?.supportsAutomaticUpdates)
+                        supportsAutomaticUpdates: Boolean(capabilities?.supportsAutomaticUpdates),
+                        installedPackageType: capabilities?.installedPackageType || '',
+                        nativePackageType: capabilities?.nativePackageType || ''
                     };
                 }
                 if (window.universidadeLivreMobile?.getAppInfo) {
@@ -4580,6 +4582,15 @@
             checkButton.className = 'about-update-button';
             checkButton.textContent = translate('about_update_verify', 'Check for updates');
             controls.append(checkButton);
+            const nativeInstallButton = hasDesktopUpdater
+                ? document.createElement('button')
+                : null;
+            if (nativeInstallButton) {
+                nativeInstallButton.type = 'button';
+                nativeInstallButton.className = 'about-update-button';
+                nativeInstallButton.hidden = true;
+                controls.append(nativeInstallButton);
+            }
             updateSection.insertBefore(controls, updateStatus);
 
             const updateProgress = document.createElement('progress');
@@ -4610,7 +4621,9 @@
                 platform: hasAndroidUpdater ? 'android' : 'linux',
                 arch: '',
                 supportedAbis: '',
-                supportsAutomaticUpdates: false
+                supportsAutomaticUpdates: false,
+                installedPackageType: '',
+                nativePackageType: ''
             };
 
             const setDownloadProgress = percent => {
@@ -4655,6 +4668,43 @@
                 button.textContent = label;
                 button.addEventListener('click', handler);
                 return button;
+            };
+            const linuxPackageTypes = [
+                { type: 'flatpak', extension: '.flatpak', label: 'Flatpak' },
+                { type: 'deb', extension: '.deb', label: 'DEB/APT' },
+                { type: 'rpm', extension: '.rpm', label: 'RPM/DNF' },
+                { type: 'pacman', extension: '.pacman', label: 'Pacman' }
+            ];
+            const getLinuxArchitecturePattern = () => {
+                const architecture = String(installedAppInfo.arch || '').toLowerCase();
+                if (/^(arm64|aarch64)$/.test(architecture)) return /arm64|aarch64/i;
+                if (/^(x64|x86_64|amd64)$/.test(architecture)) return /x86_64|x64|amd64/i;
+                return null;
+            };
+            const getCompatibleLinuxAsset = (update, packageType) => {
+                const format = linuxPackageTypes.find(candidate => candidate.type === packageType);
+                const architecture = getLinuxArchitecturePattern();
+                if (!format || !architecture) return null;
+                return (update.assets || []).find(asset =>
+                    String(asset.name || '').toLowerCase().endsWith(format.extension)
+                    && architecture.test(asset.name || '')
+                    && isTrustedUpdateUrl(asset.downloadUrl)
+                ) || null;
+            };
+            const updateNativeInstallButton = () => {
+                if (!nativeInstallButton) return;
+                const packageType = linuxPackageTypes.find(
+                    candidate => candidate.type === installedAppInfo.nativePackageType
+                );
+                nativeInstallButton.hidden = installedAppInfo.platform !== 'linux'
+                    || !packageType
+                    || !getLinuxArchitecturePattern();
+                if (packageType) {
+                    nativeInstallButton.textContent = `${translate(
+                        'about_update_install_native',
+                        'Install natively'
+                    )} · ${packageType.label}`;
+                }
             };
             const showReleasePageButton = update => {
                 if (!updateButton || !update.releaseUrl || !isTrustedUpdateUrl(update.releaseUrl)) return;
@@ -4707,7 +4757,7 @@
             };
             const isDateBasedUpdate = update => Boolean(update?.hasUpdate)
                 && compareVersions(update.latestVersion, update.currentVersion) !== 1;
-            const fetchAndroidRelease = async (currentVersion, currentReleaseDate, signal) => {
+            const fetchLatestRelease = async (currentVersion, currentReleaseDate, signal) => {
                 const response = await fetch(
                     'https://api.github.com/repos/LeandroStanger/UniversidadeLivre/releases/latest',
                     {
@@ -4750,11 +4800,20 @@
                         .split(',')
                         .map(abi => abi.trim().toLowerCase())
                         .filter(Boolean);
-                    const compatibleAsset = supportedAbis
-                        .map(abi => apkAssets.find(asset => asset.name.toLowerCase().includes(abi)))
-                        .find(Boolean)
-                        || apkAssets.find(asset => /universal|all-arch/i.test(asset.name))
-                        || (apkAssets.length === 1 ? apkAssets[0] : null);
+                    const getApkArchitecture = name => {
+                        const assetName = String(name || '').toLowerCase();
+                        if (/(?:^|[-_.])(?:arm64-v8a|arm64|aarch64)(?=[-_.]|$)/.test(assetName)) return 'arm64';
+                        if (/(?:^|[-_.])(?:x86_64|x64|amd64)(?=[-_.]|$)/.test(assetName)) return 'x86_64';
+                        return null;
+                    };
+                    const normalizedAbis = new Set(supportedAbis.map(abi => {
+                        if (/^(arm64-v8a|arm64|aarch64)$/.test(abi)) return 'arm64';
+                        if (/^(x86_64|x64|amd64)$/.test(abi)) return 'x86_64';
+                        return abi;
+                    }));
+                    const compatibleAsset = apkAssets.find(asset =>
+                        normalizedAbis.has(getApkArchitecture(asset.name))
+                    ) || apkAssets.find(asset => /universal|all-arch/i.test(asset.name));
                     if (!compatibleAsset) {
                         updateStatus.textContent = translate(
                             'about_update_package_missing',
@@ -4764,10 +4823,48 @@
                         showReleasePageButton(update);
                         return;
                     }
+                    let downloadedPlatformId = null;
+                    const installDownloadedApk = async downloadButton => {
+                        if (!Number.isSafeInteger(downloadedPlatformId) || downloadedPlatformId <= 0) {
+                            throw new Error(translate(
+                                'about_update_apk_install_error',
+                                'The downloaded APK could not be located for installation.'
+                            ));
+                        }
+                        const result = await window.universidadeLivreMobile.installApk({
+                            platformDownloadId: downloadedPlatformId
+                        });
+                        downloadButton.textContent = translate(
+                            'about_update_install_apk',
+                            'Install downloaded APK'
+                        );
+                        updateStatus.textContent = result?.status === 'permission-required'
+                            ? translate(
+                                'about_update_install_permission_required',
+                                'Allow installs from Universidade Livre in Android settings, then tap Install APK again.'
+                            )
+                            : translate(
+                                'about_update_install_prompt',
+                                'Confirm the installation in the Android installer.'
+                            );
+                    };
                     const button = makeDownloadButton(
                         translate('about_update_download_apk', 'Download APK'),
                         async event => {
                             const downloadButton = event.currentTarget;
+                            if (downloadedPlatformId !== null) {
+                                downloadButton.disabled = true;
+                                try {
+                                    await installDownloadedApk(downloadButton);
+                                } catch (error) {
+                                    updateStatus.textContent = error?.message
+                                        || translate('about_update_apk_install_error', 'The APK could not be opened for installation.');
+                                    console.error('[About] Falha ao abrir o instalador de APK.', error);
+                                } finally {
+                                    downloadButton.disabled = false;
+                                }
+                                return;
+                            }
                             if (!isTrustedUpdateUrl(compatibleAsset.downloadUrl)) {
                                 updateStatus.textContent = translate(
                                     'about_update_error',
@@ -4794,25 +4891,36 @@
                             setDownloadProgress(0);
                             updateStatus.textContent = translate('about_update_downloading', 'Downloading update...');
                             try {
-                                await window.universidadeLivreMobile.downloadFile({
+                                const downloadResult = await window.universidadeLivreMobile.downloadFile({
                                     url: compatibleAsset.downloadUrl,
                                     filename: compatibleAsset.name,
                                     directory: 'Atualizacoes',
                                     downloadId
                                 });
+                                const platformDownloadId = Number(downloadResult?.platformDownloadId);
+                                if (!Number.isSafeInteger(platformDownloadId) || platformDownloadId <= 0) {
+                                    throw new Error(translate(
+                                        'about_update_apk_install_error',
+                                        'The downloaded APK could not be located for installation.'
+                                    ));
+                                }
+                                downloadedPlatformId = platformDownloadId;
                                 setDownloadProgress(100);
-                                updateStatus.textContent = translate(
-                                    'about_update_apk_downloaded',
-                                    'APK downloaded. Tap the Android notification to install it.'
-                                );
+                                await installDownloadedApk(downloadButton);
                             } catch (error) {
-                                clearDownloadProgress();
+                                if (downloadedPlatformId === null) clearDownloadProgress();
                                 updateStatus.textContent = error?.message
                                     || translate('about_update_error', 'Updates could not be checked right now.');
-                                console.error('[About] Falha ao baixar o APK.', error);
+                                console.error('[About] Falha ao baixar ou instalar o APK.', error);
                             } finally {
                                 removeProgressListener?.();
                                 downloadButton.disabled = false;
+                                if (downloadedPlatformId !== null) {
+                                    downloadButton.textContent = translate(
+                                        'about_update_install_apk',
+                                        'Install downloaded APK'
+                                    );
+                                }
                             }
                         }
                     );
@@ -4821,19 +4929,16 @@
                 }
 
                 if (installedAppInfo.platform !== 'linux' || installedAppInfo.supportsAutomaticUpdates) return;
-                const arm64 = /arm64|aarch64/i.test(installedAppInfo.arch);
-                const packageTypes = [
-                    { extension: '.flatpak', label: 'Flatpak', matches: arm64 ? /arm64|aarch64/i : /x86_64|x64|amd64/i },
-                    { extension: '.deb', label: 'DEB', matches: arm64 ? /arm64|aarch64/i : /x86_64|x64|amd64/i },
-                    { extension: '.rpm', label: 'RPM', matches: arm64 ? /arm64|aarch64/i : /x86_64|x64|amd64/i },
-                    { extension: '.pacman', label: 'Pacman', matches: arm64 ? /arm64|aarch64/i : /x86_64|x64|amd64/i }
-                ];
+                const installedType = linuxPackageTypes.some(
+                    candidate => candidate.type === installedAppInfo.installedPackageType
+                )
+                    ? installedAppInfo.installedPackageType
+                    : installedAppInfo.nativePackageType;
+                const packageTypes = linuxPackageTypes.filter(
+                    candidate => candidate.type === installedType
+                );
                 for (const packageType of packageTypes) {
-                    const asset = (update.assets || []).find(candidate =>
-                        String(candidate.name || '').toLowerCase().endsWith(packageType.extension)
-                        && packageType.matches.test(candidate.name || '')
-                        && isTrustedUpdateUrl(candidate.downloadUrl)
-                    );
+                    const asset = getCompatibleLinuxAsset(update, packageType.type);
                     if (!asset) continue;
                     updatePackages.appendChild(makeDownloadButton(
                         `${packageType.label}: ${asset.name}`,
@@ -4863,12 +4968,59 @@
                 }
             };
 
+            if (nativeInstallButton) {
+                nativeInstallButton.addEventListener('click', async () => {
+                    if (nativeInstallButton.disabled) return;
+                    nativeInstallButton.disabled = true;
+                    clearDownloadProgress();
+                    setDownloadProgress(0);
+                    updateStatus.textContent = translate(
+                        'about_update_downloading',
+                        'Downloading update...'
+                    );
+                    try {
+                        let release = latestCheckedUpdate;
+                        if (!release?.assets) {
+                            release = await fetchLatestRelease(
+                                installedAppInfo.version,
+                                '',
+                                undefined
+                            );
+                        }
+                        const asset = getCompatibleLinuxAsset(
+                            release,
+                            installedAppInfo.nativePackageType
+                        );
+                        if (!asset) {
+                            throw new Error(translate(
+                                'about_update_native_package_missing',
+                                'No compatible native installer was found for this system.'
+                            ));
+                        }
+                        await window.universidadeLivreDesktop.downloadPackage(
+                            asset.downloadUrl,
+                            asset.name
+                        );
+                    } catch (error) {
+                        clearDownloadProgress();
+                        updateStatus.textContent = error?.message
+                            || translate('about_update_error', 'Updates could not be checked right now.');
+                        console.error('[About] Falha ao baixar o instalador nativo.', error);
+                    } finally {
+                        nativeInstallButton.disabled = false;
+                    }
+                });
+            }
+
             if (hasDesktopUpdater && typeof window.universidadeLivreDesktop.onUpdateStatus === 'function') {
                 const handleDesktopUpdateStatus = status => {
                     if (status.state === 'development') return;
                     if (status.state === 'manual-package') {
                         installedAppInfo.platform = status.platform || 'linux';
                         installedAppInfo.arch = status.arch || '';
+                        installedAppInfo.installedPackageType = status.installedPackageType || '';
+                        installedAppInfo.nativePackageType = status.nativePackageType || '';
+                        updateNativeInstallButton();
                         return;
                     }
                     if (status.state === 'package-downloading') {
@@ -4895,9 +5047,29 @@
                         }
                         return;
                     }
+                    if (status.state === 'package-installing') {
+                        updateStatus.textContent = translate(
+                            'about_update_installing_package',
+                            'Installing with the system package manager...'
+                        );
+                        if (updateButton) updateButton.disabled = true;
+                        return;
+                    }
+                    if (status.state === 'package-install-complete') {
+                        updateStatus.textContent = translate(
+                            'about_update_install_complete',
+                            'Native installation completed. Restart the launcher to use the updated version.'
+                        );
+                        if (updateButton) {
+                            updateButton.disabled = false;
+                            updateButton.hidden = true;
+                        }
+                        return;
+                    }
                     if (status.state === 'package-error') {
                         updateStatus.textContent = status.message
                             || translate('about_update_error', 'Updates could not be checked right now.');
+                        if (updateButton) updateButton.disabled = false;
                         return;
                     }
                     if (
@@ -4986,7 +5158,7 @@
                     installedAppInfo = await getInstalledAppInfo(projectInfo);
                     let update;
                     if (hasAndroidUpdater) {
-                        update = await fetchAndroidRelease(
+                        update = await fetchLatestRelease(
                             installedAppInfo.version,
                             projectInfo.launcherReleaseDate || projectInfo.desktopReleaseDate || '',
                             controller.signal
@@ -5004,6 +5176,7 @@
                         update = await response.json();
                     }
                     if (requestSequence !== updateCheckSequence) return;
+                    updateNativeInstallButton();
 
                     showReleaseNotes(update);
                     if (
@@ -5074,6 +5247,7 @@
                     'aria-label',
                     translate('about_update_progress', 'Update download progress')
                 );
+                updateNativeInstallButton();
                 if (latestCheckedUpdate) showReleaseNotes(latestCheckedUpdate);
             });
             runUpdateCheck();

@@ -8,6 +8,11 @@ const { getDownloadDestination } = require('./download-destinations.cjs');
 const { getDownloadableStageVideos } = require('./offline-downloads.cjs');
 const { createPhpOfflineDownloads } = require('./php-offline-downloads.cjs');
 const { getPhpTarget } = require('./prepare-php.cjs');
+const {
+    detectInstalledPackageType,
+    detectNativePackageType,
+    getNativeInstallCommand
+} = require('./native-package-installer.cjs');
 const { autoUpdater } = require('electron-updater');
 
 app.setName('Universidade Livre Launcher');
@@ -113,32 +118,39 @@ async function downloadUpdatePackage(url, filename) {
 
 function installDownloadedPackage() {
     if (!downloadedPackagePath) throw new Error('Nenhum pacote foi baixado.');
-    const extension = path.extname(downloadedPackagePath).toLower();
+    const extension = path.extname(downloadedPackagePath).toLowerCase();
+    const packageType = {
+        '.flatpak': 'flatpak',
+        '.pacman': 'pacman',
+        '.deb': 'deb',
+        '.rpm': 'rpm'
+    }[extension];
+    if (!packageType) throw new Error('Formato de pacote não suportado.');
 
-    let command;
-    let args;
-    if (extension === '.flatpak') {
-        command = 'flatpak';
-        args = ['install', '--user', '--noninteractive', '--assumeyes', downloadedPackagePath];
-    } else if (extension === '.pacman') {
-        command = 'pkexec';
-        args = ['pacman', '-U', '--noconfirm', downloadedPackagePath];
-    } else if (extension === '.deb' || extension === '.rpm') {
-        command = 'xdg-open';
-        args = [downloadedPackagePath];
-    } else {
-        throw new Error('Formato de pacote não suportado.');
-    }
-
-    const processHandle = spawn(command, args, {
-        detached: true,
-        stdio: 'ignore'
-    });
-    processHandle.unref();
+    const { command, args } = getNativeInstallCommand(packageType, downloadedPackagePath);
+    sendDesktopUpdateStatus({ state: 'package-installing' });
+    const processHandle = spawn(command, args, { stdio: 'ignore' });
+    let statusSent = false;
+    const reportInstallFailure = message => {
+        if (statusSent) return;
+        statusSent = true;
+        sendDesktopUpdateStatus({ state: 'package-error', message });
+    };
     processHandle.on('error', error => {
+        reportInstallFailure(error?.message || 'Não foi possível iniciar a instalação.');
+    });
+    processHandle.on('close', (code, signal) => {
+        if (statusSent) return;
+        statusSent = true;
+        if (code === 0) {
+            sendDesktopUpdateStatus({ state: 'package-install-complete' });
+            return;
+        }
         sendDesktopUpdateStatus({
             state: 'package-error',
-            message: error?.message || 'Não foi possível iniciar a instalação.'
+            message: signal
+                ? `A instalação foi interrompida (${signal}).`
+                : `A instalação falhou (código ${code ?? 'desconhecido'}).`
         });
     });
     return true;
@@ -154,11 +166,20 @@ function configureDesktopUpdater() {
         );
 
     ipcMain.handle('desktop:get-version', () => app.getVersion());
-    ipcMain.handle('desktop:get-update-capabilities', () => ({
-        platform: process.platform,
-        arch: process.arch,
-        supportsAutomaticUpdates
-    }));
+    ipcMain.handle('desktop:get-update-capabilities', () => {
+        const isLinux = process.platform === 'linux';
+        return {
+            platform: process.platform,
+            arch: process.arch,
+            supportsAutomaticUpdates,
+            installedPackageType: isLinux
+                ? detectInstalledPackageType({
+                    executablePaths: [process.execPath, app.getAppPath()]
+                })
+                : null,
+            nativePackageType: isLinux ? detectNativePackageType() : null
+        };
+    });
     ipcMain.handle('desktop:get-update-status', () => latestDesktopUpdateStatus);
     ipcMain.handle('desktop:download-package', async (_event, payload) => {
         return downloadUpdatePackage(payload?.url, payload?.filename);
