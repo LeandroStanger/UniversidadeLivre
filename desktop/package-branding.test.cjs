@@ -30,6 +30,10 @@ test('desktop packages use the Universidade Livre Launcher brand', () => {
     assert.equal(packageJson.build.win.verifyUpdateCodeSignature, false);
     assert.equal(packageJson.build.mac.icon, 'packaging/icons/universidade-livre.icns');
     assert.equal(packageJson.build.linux.icon, 'packaging/flatpak/io.github.leandrostanger.universidadelivre.png');
+    assert.ok(packageJson.build.fileOptions.extraResources.some(resource =>
+        resource.from === packageJson.build.linux.icon
+        && resource.to === 'icons/universidade-livre.png'
+    ));
     assert.equal(packageJson.build.appImage.artifactName, 'Universidade_Livre_Launcher-${version}-${arch}.${ext}');
     assert.equal(packageJson.build.nsis.artifactName, 'Universidade_Livre_Launcher-Setup-${version}-${arch}.${ext}');
     assert.equal(packageJson.build.mac.artifactName, 'Universidade_Livre_Launcher-${version}-macOS-${arch}.${ext}');
@@ -57,9 +61,11 @@ test('Flatpak exports its icon for software centers and the app window', () => {
     const main = fs.readFileSync(path.join(root, 'desktop', 'main.cjs'), 'utf8');
 
     assert.match(flatpakDesktop, /^Icon=io\.github\.leandrostanger\.universidadelivre$/m);
+    assert.match(flatpakManifest, /install -Dm644 source\/packaging\/flatpak\/io\.github\.leandrostanger\.universidadelivre\.png \/app\/main\/resources\/icons\/universidade-livre\.png/);
     assert.match(flatpakManifest, /install -Dm644 source\/packaging\/flatpak\/io\.github\.leandrostanger\.universidadelivre\.png \/app\/share\/icons\/hicolor\/128x128\/apps\/io\.github\.leandrostanger\.universidadelivre\.png/);
     assert.match(flatpakMetadata, /<icon type="stock">io\.github\.leandrostanger\.universidadelivre<\/icon>/);
-    assert.match(main, /icon: '\/app\/share\/icons\/hicolor\/128x128\/apps\/io\.github\.leandrostanger\.universidadelivre\.png'/);
+    assert.match(main, /const linuxAppIconPath = process\.platform === 'linux'[\s\S]*path\.join\(process\.resourcesPath, 'icons', 'universidade-livre\.png'\)/);
+    assert.match(main, /icon: linuxAppIconPath/);
 });
 
 test('desktop workflows do not generate old Universidade Livre Desktop names', () => {

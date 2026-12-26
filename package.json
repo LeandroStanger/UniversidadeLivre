@@ -134,6 +134,10 @@
       ],
       "extraResources": [
         {
+          "from": "packaging/flatpak/io.github.leandrostanger.universidadelivre.png",
+          "to": "icons/universidade-livre.png"
+        },
+        {
           "from": "api/youtube-description.php",
           "to": "api/youtube-description.php"
         },

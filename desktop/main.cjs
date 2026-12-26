@@ -514,15 +514,16 @@ function createWindow(url) {
     const flatpakWorkArea = process.env.FLATPAK_ID
         ? screen.getPrimaryDisplay().workAreaSize
         : null;
+    const linuxAppIconPath = process.platform === 'linux'
+        ? path.join(process.resourcesPath, 'icons', 'universidade-livre.png')
+        : null;
     const width = flatpakWorkArea ? Math.min(1440, flatpakWorkArea.width) : 1440;
     const height = flatpakWorkArea ? Math.min(960, flatpakWorkArea.height) : 960;
     const window = new BrowserWindow({
         width,
         height,
         title: 'Universidade Livre Launcher',
-        ...(process.env.FLATPAK_ID ? {
-            icon: '/app/share/icons/hicolor/128x128/apps/io.github.leandrostanger.universidadelivre.png'
-        } : {}),
+        ...(linuxAppIconPath && fsSync.existsSync(linuxAppIconPath) ? { icon: linuxAppIconPath } : {}),
         minWidth: flatpakWorkArea ? Math.min(800, width) : 800,
         minHeight: flatpakWorkArea ? Math.min(600, height) : 600,
         show: false,
