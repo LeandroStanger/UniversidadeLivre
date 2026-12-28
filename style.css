@@ -7020,8 +7020,37 @@ body {
     position: fixed !important;
     z-index: 10041;
     left: 0.45rem;
-    width: min(16.1rem, calc(100vw - 0.9rem)) !important;
     margin: 0 !important;
+}
+
+.mobile-menu-panel.mobile-menu-expanded > .download-launcher-button,
+.mobile-menu-panel.mobile-menu-expanded > .profile-header-dropdown,
+.mobile-menu-panel.mobile-menu-expanded > #profileBtn,
+.mobile-menu-panel.mobile-menu-expanded > .about-button,
+.mobile-menu-panel.mobile-menu-expanded > #aboutBtn {
+    width: min(16.1rem, calc(100vw - 0.9rem)) !important;
+}
+
+.mobile-menu-panel.mobile-menu-collapsed > .download-launcher-button,
+.mobile-menu-panel.mobile-menu-collapsed > .profile-header-dropdown,
+.mobile-menu-panel.mobile-menu-collapsed > #profileBtn,
+.mobile-menu-panel.mobile-menu-collapsed > .about-button,
+.mobile-menu-panel.mobile-menu-collapsed > #aboutBtn {
+    width: var(--mobile-menu-control-size) !important;
+    max-width: var(--mobile-menu-control-size) !important;
+}
+
+.mobile-menu-panel.mobile-menu-collapsed > .profile-header-dropdown {
+    display: flex;
+}
+
+.mobile-menu-panel.mobile-menu-collapsed > .profile-header-dropdown > #profileBtn,
+.mobile-menu-panel.mobile-menu-collapsed > #profileBtn,
+.mobile-menu-panel.mobile-menu-collapsed > .about-button,
+.mobile-menu-panel.mobile-menu-collapsed > #aboutBtn,
+.mobile-menu-panel.mobile-menu-collapsed > .download-launcher-button {
+    justify-content: center;
+    padding: 0 !important;
 }
 
 .mobile-menu-panel.mobile-menu-expanded > .download-launcher-button {
