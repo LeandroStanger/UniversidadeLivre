@@ -2560,6 +2560,17 @@
             window.UniversidadeLivreCourseVideoPlayer?.exposeControls(videoElement.closest('video-skin'));
             const source = videoElement.querySelector('source')?.src || videoElement.currentSrc || videoElement.src;
             const offlineMedia = window.UniversidadeLivreOfflineMedia;
+            videoElement.addEventListener('ended', () => {
+                window.dispatchEvent(new CustomEvent('lessonFeedback:videoCompleted', {
+                    detail: {
+                        location: t('comunidade_title', 'Comunidade'),
+                        title: videoElement.getAttribute('aria-label')
+                            || videoElement.getAttribute('title')
+                            || t('video_feedback_default_title', 'Vídeo'),
+                        videoId: source
+                    }
+                }));
+            });
             if (offlineMedia?.isSupported(source)) {
                 const offlineButton = document.createElement('button');
                 offlineButton.className = 'offline-media-button community-offline-media-button';

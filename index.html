@@ -24,7 +24,7 @@
     <script src="base/theme/theme.js"></script>
     <link rel="canonical" href="https://leandrostanger.github.io/UniversidadeLivre/">
     <link rel="stylesheet" href="https://uicdn.toast.com/calendar/latest/toastui-calendar.min.css">
-    <link rel="stylesheet" href="style.css?v=large-screen-layout">
+    <link rel="stylesheet" href="style.css?v=menu-actions-fixed-bottom">
     <link rel="stylesheet" href="base/typing/typing-trainer.css">
     <link rel="stylesheet" href="base/perfil/profile.css?v=about-update-manual-check">
     <link rel="stylesheet" href="cursos/ajuda/help-modal.css">
@@ -74,6 +74,11 @@
             <a href="#doacoes" class="donate-button" aria-haspopup="dialog" data-i18n="donate_button">
                 <i class="fas fa-heart"></i><span data-i18n="donate_text">Doar</span>
             </a>
+            <button type="button" id="offlineLibraryButton" class="btn-biblioteca offline-library-launcher" style="background: var(--accent-teal);" aria-haspopup="dialog" aria-controls="offlineLibraryModal" hidden>
+                <i class="fas fa-cloud-arrow-down" aria-hidden="true"></i>
+                <span data-i18n="offline_library_title">Offline</span>
+                <span id="offlineLibraryCount" class="offline-library-count" aria-live="polite">0</span>
+            </button>
             <div class="library-dropdown" data-library-base="biblioteca/biblioteca.html">
                 <button type="button" class="btn-biblioteca library-dropdown-toggle" style="background: var(--brand-green);" aria-expanded="false" aria-controls="libraryTypeMenu">
                     <i class="fas fa-book"></i> <span data-i18n="library_button">Biblioteca</span> <i class="fas fa-chevron-down header-dropdown-chevron" aria-hidden="true"></i>
@@ -701,6 +706,31 @@
     </div>
 </div>
 
+<div id="offlineLibraryModal" class="offline-library-modal" role="dialog" aria-modal="true" aria-labelledby="offlineLibraryTitle" aria-hidden="true" hidden>
+    <section class="offline-library-panel">
+        <header class="offline-library-header">
+            <div>
+                <h2 id="offlineLibraryTitle"><i class="fas fa-cloud-arrow-down" aria-hidden="true"></i> <span data-i18n="offline_library_title">Offline</span></h2>
+                <p data-i18n="offline_library_description">Vídeos salvos em Documentos/Universidade Livre.</p>
+            </div>
+            <button type="button" id="closeOfflineLibrary" class="close-about-modal" data-i18n-aria="close" aria-label="Fechar">&times;</button>
+        </header>
+        <div class="offline-library-body">
+            <label class="offline-library-search">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input id="offlineLibrarySearch" type="search" autocomplete="off" data-i18n-placeholder="offline_library_search" placeholder="Buscar por aula, curso ou pasta">
+            </label>
+            <p id="offlineLibraryStatus" class="offline-library-status" role="status" data-i18n="offline_library_checking">Verificando conteúdo salvo...</p>
+            <div id="offlineLibraryItems" class="offline-library-items" role="list"></div>
+            <section id="offlineLibraryPlayerPanel" class="offline-library-player-panel" hidden>
+                <h3 id="offlineLibraryPlayingTitle"></h3>
+                <video id="offlineLibraryPlayer" controls playsinline preload="metadata"></video>
+                <p id="offlineLibraryPlayerStatus" class="offline-library-status" role="status"></p>
+            </section>
+        </div>
+    </section>
+</div>
+
 <div id="certificateModal" class="certificate-modal" hidden aria-hidden="true">
     <div class="certificate-modal-content" role="dialog" aria-modal="true" aria-labelledby="certificateTitle">
         <div class="certificate-modal-header">
@@ -927,13 +957,14 @@
 <script src="cursos/cursor-timeset.js" defer></script>
 <script src="base/typing/typing-trainer.js" defer></script>
 <script src="script.js" defer></script>
+<script src="base/offline-media/offline-library.js" defer></script>
 <script src="cursos/feedback/lesson-feedback.js" defer></script>
 <script src="cursos/ajuda/help-modal.js" defer></script>
 <script src="cursos/course-intro.js" defer></script>
 <script src="cursos/final-completion.js" defer></script>
 <script src="https://uicdn.toast.com/calendar/latest/toastui-calendar.min.js" defer></script>
 <script src="cursos/study-calendar.js" defer></script>
-<script src="base/perfil/profile.js?v=about-launcher-version-android" defer></script>
+<script src="base/perfil/profile.js?v=menu-actions-at-bottom" defer></script>
 <script src="base/onboarding/onboarding.js?v=onboarding-login-switch-icon" defer></script>
 <script src="base/audio-player/audio-player.js" defer></script>
 <script src="base/tutorIA/ai-tutor.js" defer></script>

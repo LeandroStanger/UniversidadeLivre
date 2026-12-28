@@ -30,16 +30,20 @@ window.setTimeout(() => {
 document.addEventListener('DOMContentLoaded', async () => {
     'use strict';
 
-    const descriptionEndpoint = new URL('api/youtube-description.php', window.location.href);
-    fetch(descriptionEndpoint, { headers: { Accept: 'application/json' }, cache: 'no-store' })
-        .then(response => response.headers.get('content-type') || '')
-        .then(contentType => {
-            if (!contentType.toLowerCase().includes('application/json')) throw new Error('PHP description endpoint unavailable');
-        })
-        .catch(() => {
-            document.querySelector('.lesson-tabs .tab-btn[data-tab="video-description"]')?.remove();
-            document.getElementById('video-description-tab')?.remove();
-        });
+    if (typeof window.universidadeLivreMobile?.getYouTubeDescription !== 'function') {
+        const descriptionEndpoint = new URL('api/youtube-description.php', window.location.href);
+        fetch(descriptionEndpoint, { headers: { Accept: 'application/json' }, cache: 'no-store' })
+            .then(response => response.headers.get('content-type') || '')
+            .then(contentType => {
+                if (!contentType.toLowerCase().includes('application/json')) {
+                    throw new Error('PHP description endpoint unavailable');
+                }
+            })
+            .catch(() => {
+                document.querySelector('.lesson-tabs .tab-btn[data-tab="video-description"]')?.remove();
+                document.getElementById('video-description-tab')?.remove();
+            });
+    }
 
 attachDisciplineQuizModalHandlers();
 console.log('[Main] Inicializando script.js v28.0...');
@@ -295,6 +299,7 @@ console.log('[Main] Inicializando script.js v28.0...');
     let captionTrackListChangeHandler = null;
     let captionActivationMedia = null;
     let youtubeEmbedFallbackActive = false;
+    let youtubeStartupTimeout = null;
     const CAPTION_LANGUAGE_STORAGE_KEY = 'captionLanguage';
     const TEST_USER_MATRICULA = '20260815064514840';
     let currentDiscipline = null;
@@ -3312,11 +3317,15 @@ console.log('[Main] Inicializando script.js v28.0...');
         }
     }
 
-    async function addOfflineCaptionTrack(videoUrl, language, loadSequence) {
-        const desktopApi = window.universidadeLivreDesktop;
-        if (!desktopApi?.resolveOfflineSubtitle) return;
+    async function addOfflineCaptionTrack(videoUrl, language, loadSequence, location) {
+        const offlineApi = window.universidadeLivreDesktop || window.universidadeLivreMobile;
+        if (!offlineApi?.resolveOfflineSubtitle) return;
         try {
-            const subtitleUrl = await desktopApi.resolveOfflineSubtitle(videoUrl, language);
+            const subtitleUrl = await offlineApi.resolveOfflineSubtitle(
+                videoUrl,
+                language,
+                window.universidadeLivreMobile ? location : null
+            );
             if (!subtitleUrl || loadSequence !== playbackLoadSequence || activePlayerType !== 'videojs') return;
             const labels = { pt: 'Português', en: 'English', es: 'Español' };
             if (videojsPlayer?.addRemoteTextTrack) {
@@ -3344,8 +3353,26 @@ console.log('[Main] Inicializando script.js v28.0...');
         }
     }
 
+    function getOfflineVideoLocation(videoObj) {
+        const stage = stagesData[videoObj.stageIdx];
+        const discipline = stage?.disciplines?.[videoObj.disciplineIdx];
+        if (!stage?.name || !discipline?.name) return null;
+        return {
+            language: getCourseLanguage({
+                id: currentCourse,
+                language: currentCourseDetails?.language
+            }),
+            category: currentCourseDetails?.courseLevel || 'outros',
+            course: currentCourseDetails?.name || currentCourse,
+            stage: stage.name,
+            discipline: discipline.name
+        };
+    }
+
     function loadVideoInPlayer(videoObj) {
         const loadSequence = ++playbackLoadSequence;
+        window.clearTimeout(youtubeStartupTimeout);
+        youtubeStartupTimeout = null;
         loadCourseVideoDescription(videoObj);
         window.beginFloatingMedia?.();
         youtubeEmbedFallbackActive = false;
@@ -3363,6 +3390,29 @@ console.log('[Main] Inicializando script.js v28.0...');
                 clearOfflineCaptionTrack();
                 document.querySelector('.player-section')?.classList.remove('offline-video-active');
                 activateDirectVideoPlayer();
+                videojsPlayer.autoplay(true);
+                let youtubePlaybackStarted = false;
+                youtubeStartupTimeout = window.setTimeout(() => {
+                    if (
+                        loadSequence === playbackLoadSequence
+                        && !youtubePlaybackStarted
+                        && !youtubeEmbedFallbackActive
+                    ) {
+                        showYouTubeEmbedFallback(videoObj);
+                    }
+                }, 15000);
+                videojsPlayer.one('playing', () => {
+                    youtubePlaybackStarted = true;
+                    window.clearTimeout(youtubeStartupTimeout);
+                    youtubeStartupTimeout = null;
+                });
+                videojsPlayer.one('error', () => {
+                    window.clearTimeout(youtubeStartupTimeout);
+                    youtubeStartupTimeout = null;
+                    if (loadSequence === playbackLoadSequence && !youtubePlaybackStarted) {
+                        showYouTubeEmbedFallback(videoObj);
+                    }
+                });
                 videojsPlayer.useYouTube(sourceUrl);
                 configureDefaultCaptionActivation(loadSequence);
                 videojsPlayer.volume(playerVolume / 100);
@@ -3370,6 +3420,7 @@ console.log('[Main] Inicializando script.js v28.0...');
                     if (loadSequence !== playbackLoadSequence) return;
                     if (videoObj.time > 5) videojsPlayer.currentTime(videoObj.time);
                     else updateVideoProgress(videojsPlayer.currentTime() || 0);
+                    startLessonPlayback(loadSequence, 'videojs');
                 });
             } else if (videojsPlayer && videojsElement) {
                 clearOfflineCaptionTrack();
@@ -3394,7 +3445,7 @@ console.log('[Main] Inicializando script.js v28.0...');
                             id: currentCourse,
                             language: currentCourseDetails?.language
                         });
-                        addOfflineCaptionTrack(videoObj.url, language, loadSequence);
+                        addOfflineCaptionTrack(videoObj.url, language, loadSequence, getOfflineVideoLocation(videoObj));
                     }
                     videojsPlayer.focus();
                 });
@@ -3414,7 +3465,7 @@ console.log('[Main] Inicializando script.js v28.0...');
                             id: currentCourse,
                             language: currentCourseDetails?.language
                         });
-                        addOfflineCaptionTrack(videoObj.url, language, loadSequence);
+                        addOfflineCaptionTrack(videoObj.url, language, loadSequence, getOfflineVideoLocation(videoObj));
                     }
                 };
                 videojsElement.oncanplay = () => startLessonPlayback(loadSequence, 'videojs');
@@ -3429,7 +3480,7 @@ console.log('[Main] Inicializando script.js v28.0...');
         };
         const offlineApi = window.universidadeLivreDesktop || window.universidadeLivreMobile;
         if (offlineApi && isOfflineDownloadableVideo(videoObj.url)) {
-            offlineApi.resolveOfflineVideo(videoObj.url)
+            offlineApi.resolveOfflineVideo(videoObj.url, getOfflineVideoLocation(videoObj))
                 .then(offlineUrl => setVideoSource(offlineUrl || videoObj.url, Boolean(offlineUrl)))
                 .catch(error => {
                     console.error('[Offline] Não foi possível localizar o vídeo baixado:', error);
@@ -3444,7 +3495,7 @@ console.log('[Main] Inicializando script.js v28.0...');
         saveAllProgress();
     }
 
-    function loadCourseVideoDescription(videoObj) {
+    async function loadCourseVideoDescription(videoObj) {
         const content = document.getElementById('videoDescriptionContent');
         const requestSequence = ++videoDescriptionRequestSequence;
         if (!content) return;
@@ -3454,33 +3505,36 @@ console.log('[Main] Inicializando script.js v28.0...');
         if (!videoId || !/^[A-Za-z0-9_-]{11}$/.test(videoId)) return;
 
         content.textContent = t('loading', 'Carregando...');
-        const endpoint = new URL('api/youtube-description.php', window.location.href);
-        endpoint.searchParams.set('id', videoId);
-
-        fetch(endpoint, { headers: { Accept: 'application/json' } })
-            .then(async response => {
+        try {
+            let result;
+            if (typeof window.universidadeLivreMobile?.getYouTubeDescription === 'function') {
+                result = await window.universidadeLivreMobile.getYouTubeDescription({ videoId });
+            } else {
+                const endpoint = new URL('api/youtube-description.php', window.location.href);
+                endpoint.searchParams.set('id', videoId);
+                const response = await fetch(endpoint, { headers: { Accept: 'application/json' } });
                 const contentType = response.headers.get('content-type') || '';
                 if (!contentType.toLowerCase().includes('application/json')) {
                     throw new Error(`O serviço de descrição retornou ${contentType || 'uma resposta sem tipo definido'} em vez de JSON.`);
                 }
-                const result = await response.json();
-                if (requestSequence !== videoDescriptionRequestSequence) return;
+                result = await response.json();
                 if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
-                if (result.videoId !== videoId || typeof result.description !== 'string') {
-                    throw new Error('A resposta do serviço de descrição não é válida.');
-                }
-                const description = result.description.trim();
-                if (description) {
-                    renderVideoDescription(content, description);
-                } else {
-                    content.textContent = t('no_description', 'Sem descrição disponível.');
-                }
-            })
-            .catch(error => {
-                if (requestSequence !== videoDescriptionRequestSequence) return;
-                console.error('[Cursos] Não foi possível carregar a descrição do vídeo:', error);
+            }
+            if (requestSequence !== videoDescriptionRequestSequence) return;
+            if (result.videoId !== videoId || typeof result.description !== 'string') {
+                throw new Error('A resposta do serviço de descrição não é válida.');
+            }
+            const description = result.description.trim();
+            if (description) {
+                renderVideoDescription(content, description);
+            } else {
                 content.textContent = t('no_description', 'Sem descrição disponível.');
-            });
+            }
+        } catch (error) {
+            if (requestSequence !== videoDescriptionRequestSequence) return;
+            console.error('[Cursos] Não foi possível carregar a descrição do vídeo:', error);
+            content.textContent = t('no_description', 'Sem descrição disponível.');
+        }
     }
 
     function renderVideoDescription(content, description) {
@@ -3722,6 +3776,8 @@ console.log('[Main] Inicializando script.js v28.0...');
 
         let estimatedRemainingSeconds = null;
         let etaUpdatedAt = Date.now();
+        let highestDisplayedCompleted = completedBefore;
+        let highestDisplayedPercent = completedBefore / Math.max(1, stageTotal) * 100;
         const renderEta = () => {
             eta.textContent = estimatedRemainingSeconds === null
                 ? t('download_eta_calculating')
@@ -3746,16 +3802,22 @@ console.log('[Main] Inicializando script.js v28.0...');
             close,
             update(progress) {
                 const total = stageTotal;
-                const completed = completedBefore
+                let completed = completedBefore
                     + (Number.isFinite(progress.completedCount) ? progress.completedCount : 0);
                 const currentPercent = Number.isFinite(progress.videoPercent) ? progress.videoPercent : 0;
-                const stagePercent = Number.isFinite(progress.overallPercent)
+                let stagePercent = Number.isFinite(progress.overallPercent)
                     ? Math.min(100, Math.max(0, (
                         completedBefore + (total - completedBefore) * progress.overallPercent / 100
                     ) / Math.max(1, total) * 100))
                     : Math.min(100, Math.max(0, (
                         completed + (['downloading', 'saving'].includes(progress.status) ? currentPercent / 100 : 0)
                     ) / Math.max(1, total) * 100));
+                if (window.universidadeLivreMobile) {
+                    completed = Math.min(stageTotal, Math.max(highestDisplayedCompleted, completed));
+                    highestDisplayedCompleted = completed;
+                    stagePercent = Math.min(100, Math.max(highestDisplayedPercent, stagePercent));
+                    highestDisplayedPercent = stagePercent;
+                }
                 if (progress.status === 'starting' && !Number.isFinite(progress.videoPercent)) {
                     progressBar.removeAttribute('value');
                 } else {
@@ -3778,12 +3840,17 @@ console.log('[Main] Inicializando script.js v28.0...');
                     || progress.status === 'video-failed') {
                     estimatedRemainingSeconds = null;
                     eta.textContent = t('download_eta_calculating');
+                } else if (progress.status === 'waiting-network') {
+                    estimatedRemainingSeconds = null;
+                    eta.textContent = t('download_progress_waiting_network');
                 } else if (estimatedRemainingSeconds === null) {
                     renderEta();
                 }
 
                 if (progress.status === 'starting') {
                     status.textContent = t('download_progress_preparing');
+                } else if (progress.status === 'waiting-network') {
+                    status.textContent = t('download_progress_waiting_network');
                 } else if (progress.status === 'downloading') {
                     status.textContent = t('download_progress_video', {
                         current: Number.isInteger(stageVideoIndexes[progress.currentIndex - 1])
@@ -3796,7 +3863,7 @@ console.log('[Main] Inicializando script.js v28.0...');
                 } else if (progress.status === 'retrying') {
                     status.textContent = t('download_progress_retrying', {
                         attempt: progress.attempt,
-                        maxAttempts: progress.maxAttempts
+                        reason: progress.retryReason || t('download_progress_retrying_unknown')
                     });
                 } else if (progress.status === 'video-complete') {
                     status.textContent = t('download_progress_video_done');
@@ -3957,9 +4024,20 @@ console.log('[Main] Inicializando script.js v28.0...');
                     downloadButton.type = 'button';
                     downloadButton.className = 'stage-download-btn';
                     let downloadedIndexes = [];
+                    let partialIndexes = [];
                     let statusReady = false;
                     let statusError = false;
                     let isBusy = false;
+                    const applyDownloadStatus = status => {
+                        if (!Array.isArray(status.downloadedIndexes)) {
+                            throw new Error('O progresso dos downloads da etapa é inválido.');
+                        }
+                        downloadedIndexes = status.downloadedIndexes;
+                        partialIndexes = window.universidadeLivreMobile
+                            && Array.isArray(status.partialIndexes)
+                            ? status.partialIndexes
+                            : [];
+                    };
                     const updateDownloadButton = () => {
                         const downloadedCount = downloadedIndexes.length;
                         const isComplete = downloadableVideos.length > 0
@@ -3981,7 +4059,7 @@ console.log('[Main] Inicializando script.js v28.0...');
                         } else if (isComplete) {
                             label = t('download_stage_delete');
                             icon = 'fa-trash';
-                        } else if (downloadedCount > 0) {
+                        } else if (downloadedCount > 0 || partialIndexes.length > 0) {
                             label = t('download_stage_continue');
                             icon = 'fa-download';
                         } else {
@@ -4007,15 +4085,42 @@ console.log('[Main] Inicializando script.js v28.0...');
                             return;
                         }
                         if (downloadButton.disabled || isBusy) return;
-                        const isComplete = downloadedIndexes.length === downloadableVideos.length;
+                        const requestedRemove = downloadedIndexes.length === downloadableVideos.length;
                         isBusy = true;
+                        updateDownloadButton();
+                        if (window.universidadeLivreMobile) {
+                            try {
+                                const latestStatus = await downloadApi.getStageDownloadStatus({
+                                    videos: downloadableVideos,
+                                    language: subtitleLanguage
+                                });
+                                applyDownloadStatus(latestStatus);
+                                statusError = false;
+                            } catch (error) {
+                                console.error('[Offline] Não foi possível atualizar o progresso antes da retomada:', error);
+                                statusError = true;
+                                isBusy = false;
+                                statusReady = true;
+                                updateDownloadButton();
+                                alert(t('download_stage_status_error'));
+                                return;
+                            }
+                        }
+                        const isComplete = downloadedIndexes.length === downloadableVideos.length;
+                        if (isComplete !== requestedRemove) {
+                            isBusy = false;
+                            statusReady = true;
+                            updateDownloadButton();
+                            return;
+                        }
                         updateDownloadButton();
                         if (isComplete) {
                             try {
                                 await downloadApi.removeStageDownloads({ videos: downloadableVideos, language: subtitleLanguage });
                                 downloadedIndexes = [];
+                                partialIndexes = [];
                                 const status = await downloadApi.getStageDownloadStatus({ videos: downloadableVideos, language: subtitleLanguage });
-                                downloadedIndexes = status.downloadedIndexes;
+                                applyDownloadStatus(status);
                                 statusError = false;
                             } catch (error) {
                                 console.error('[Offline] Não foi possível apagar os downloads da etapa:', error);
@@ -4044,7 +4149,8 @@ console.log('[Main] Inicializando script.js v28.0...');
                                 pendingIndexes
                             );
                             removeProgressListener = downloadApi.onDownloadProgress(progress => {
-                                if (progress.downloadId === downloadId) progressWindow.update(progress);
+                                if (progress.downloadId !== downloadId) return;
+                                progressWindow.update(progress);
                             });
                             const result = await downloadApi.downloadStage({
                                 videos: videosToDownload,
@@ -4063,15 +4169,23 @@ console.log('[Main] Inicializando script.js v28.0...');
                             });
                             if (result.failed.length) {
                                 console.warn('[Offline] Algumas videoaulas não puderam ser baixadas:', result.failed);
+                                const firstFailure = result.failed[0];
+                                const failureMessage = String(firstFailure.error || t('download_stage_error')).slice(0, 800);
+                                alert(`${t('download_stage_partial', {
+                                    downloaded: result.downloaded,
+                                    failed: result.failed.length
+                                })}\n\n${firstFailure.title}: ${failureMessage}`);
                             }
                         } catch (error) {
                             console.error('[Offline] Não foi possível baixar a etapa:', error);
                             progressWindow?.update({ status: 'error' });
+                            const errorMessage = error?.message || t('download_stage_error');
+                            alert(errorMessage);
                         } finally {
                             removeProgressListener();
                             try {
                                 const status = await downloadApi.getStageDownloadStatus({ videos: downloadableVideos, language: subtitleLanguage });
-                                downloadedIndexes = status.downloadedIndexes;
+                                applyDownloadStatus(status);
                                 statusError = false;
                             } catch (error) {
                                 console.error('[Offline] Não foi possível verificar os downloads da etapa:', error);
@@ -4085,10 +4199,7 @@ console.log('[Main] Inicializando script.js v28.0...');
                     stageCardContainer.appendChild(downloadButton);
                     if (downloadableVideos.length) {
                         downloadApi.getStageDownloadStatus({ videos: downloadableVideos, language: subtitleLanguage }).then(status => {
-                            if (!Array.isArray(status.downloadedIndexes)) {
-                                throw new Error('O progresso dos downloads da etapa é inválido.');
-                            }
-                            downloadedIndexes = status.downloadedIndexes;
+                            applyDownloadStatus(status);
                             statusReady = true;
                             updateDownloadButton();
                         }).catch(error => {
@@ -5227,6 +5338,9 @@ console.log('[Main] Inicializando script.js v28.0...');
         } else if (tabId === 'team') {
             const teamGrid = document.getElementById('team-grid');
             if (teamGrid && teamGrid.innerHTML === '') loadTeamAndContributors(currentCourse);
+        } else if (tabId === 'video-description') {
+            const video = lessons[currentLessonId]?.videos[currentVideoInLesson];
+            loadCourseVideoDescription(video || null);
         } else if (tabId === 'contributors') {
             renderContributorsTab();
         } else if (tabId === 'license') {

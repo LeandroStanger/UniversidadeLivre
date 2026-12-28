@@ -1,5 +1,26 @@
 [
   {
+    "title": "O nascimento de DEUS e a literatura dos Evangelhos!",
+    "url": "https://www.youtube.com/watch?v=tKjGz0RjfuE",
+    "thumbnail": "https://i.ytimg.com/vi/tKjGz0RjfuE/hqdefault.jpg",
+    "type": "video",
+    "subject": "literatura"
+  },
+  {
+    "title": "C. S. Lewis explica o que foi arrancado do Natal (Deus no banco dos réus, C. S. Lewis)",
+    "url": "https://www.youtube.com/watch?v=SU_6OesOK1E",
+    "thumbnail": "https://i.ytimg.com/vi/SU_6OesOK1E/hqdefault.jpg",
+    "type": "video",
+    "subject": "religiao"
+  },
+  {
+    "title": "Entre Nárnia e Dickens: o Natal e o nascimento do Indivíduo",
+    "url": "https://www.youtube.com/watch?v=3_cdTaSGHaM",
+    "thumbnail": "https://i.ytimg.com/vi/3_cdTaSGHaM/hqdefault.jpg",
+    "type": "video",
+    "subject": "tecnologia"
+  },
+  {
     "title": "Ler LITERATURA te ajuda a resistir",
     "url": "https://www.youtube.com/watch?v=-VK3f_JT9Xk",
     "thumbnail": "https://i.ytimg.com/vi/-VK3f_JT9Xk/hqdefault.jpg",
@@ -3356,11 +3377,12 @@
     "subject": "outros"
   },
   {
-    "title": "OpenShift Commons SLC | Prêmio Super-heróis OpenShift",
+    "title": "OpenShift Commons SLC | The OpenShift Superhero Awards",
     "url": "https://www.youtube.com/watch?v=MQJGy20dFZM",
     "thumbnail": "https://i.ytimg.com/vi/MQJGy20dFZM/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "OpenShift Commons SLC | Cigna: Innovating with OpenShift for Scalability and Portability",
@@ -3483,12 +3505,11 @@
     "subject": "tecnologia"
   },
   {
-    "title": "Run your VMs on a modern platform with Red Hat OpenShift Virtualization",
+    "title": "Execute suas VMs em uma plataforma moderna com o Red Hat OpenShift Virtualization",
     "url": "https://www.youtube.com/watch?v=cP1FXZ_JmcI",
     "thumbnail": "https://i.ytimg.com/vi/cP1FXZ_JmcI/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "en"
+    "subject": "outros"
   },
   {
     "title": "Deploy and run Agentic AI applications on Intel Xeon CPUs with Red Hat AI Quickstarts",
@@ -3506,20 +3527,19 @@
     "subject": "arte"
   },
   {
-    "title": "Generative AI on Kubernetes, Inside the Infrastructure Behind AI at Scale",
+    "title": "IA Generativa no Kubernetes: Por Dentro da Infraestrutura por Trás da IA em Escala",
     "url": "https://www.youtube.com/watch?v=NoT1_FL4-Go",
     "thumbnail": "https://i.ytimg.com/vi/NoT1_FL4-Go/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "en"
+    "subject": "tecnologia"
   },
   {
-    "title": "Modernizing Virtualization with Red Hat OpenShift and Portworx by Everpure",
+    "title": "Modernizando a virtualização com Red Hat OpenShift e Portworx by Everpure",
     "url": "https://www.youtube.com/watch?v=0us4-Z72zDk",
     "thumbnail": "https://i.ytimg.com/vi/0us4-Z72zDk/hqdefault.jpg",
     "type": "video",
     "subject": "outros",
-    "language": "en"
+    "language": "pt"
   },
   {
     "title": "From Automatic CI/CD to Autonomous Agentic Workflows: Continuous AI with OpenShiftsreagent pipelines",
@@ -3568,12 +3588,12 @@
     "subject": "outros"
   },
   {
-    "title": "Stop Fighting Your Infrastructure: Inside the New OpenShift Evolution",
+    "title": "Pare de Lutar Contra Sua Infraestrutura: Por Dentro da Nova Evolução do OpenShift",
     "url": "https://www.youtube.com/watch?v=GQMJJrWHGQU",
     "thumbnail": "https://i.ytimg.com/vi/GQMJJrWHGQU/hqdefault.jpg",
     "type": "video",
     "subject": "outros",
-    "language": "en"
+    "language": "pt"
   },
   {
     "title": "Red Hat Lightspeed cost management: custom cost models, rates & metering",
@@ -3591,12 +3611,12 @@
     "language": "en"
   },
   {
-    "title": "Red Hat Virtualization: What´s New?",
+    "title": "Virtualização Red Hat: O que há de novo?",
     "url": "https://www.youtube.com/watch?v=otlhbyzm8gg",
     "thumbnail": "https://i.ytimg.com/vi/otlhbyzm8gg/hqdefault.jpg",
     "type": "video",
     "subject": "outros",
-    "language": "en"
+    "language": "pt"
   },
   {
     "title": "Gerenciamento de conectividade nativa da Red Hat para Kubernetes",
@@ -3666,12 +3686,11 @@
     "language": "en"
   },
   {
-    "title": "Grupo de Trabalho OKD - OKDerators - Visão Geral do Desenvolvimento de Operadores OKD",
+    "title": "OKD Working Group - OKDerators - OKD Operator Development Overview",
     "url": "https://www.youtube.com/watch?v=_uUNnUWQQ9E",
     "thumbnail": "https://i.ytimg.com/vi/_uUNnUWQQ9E/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "OpenShift Commons Amsterdam: Shift-left platform engineering for Schiphol’s Hybrid Future",
@@ -3689,12 +3708,11 @@
     "language": "en"
   },
   {
-    "title": "OpenShift Commons Amsterdam: Ask the OpenShift expert panel",
+    "title": "OpenShift Commons Amsterdam: Pergunte ao painel de especialistas do OpenShift",
     "url": "https://www.youtube.com/watch?v=nxTHL4ylu_c",
     "thumbnail": "https://i.ytimg.com/vi/nxTHL4ylu_c/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "en"
+    "subject": "tecnologia"
   },
   {
     "title": "OpenShift Commons Amsterdam: The OpenShift superhero awards",
@@ -3713,12 +3731,11 @@
     "language": "en"
   },
   {
-    "title": "OpenShift Commons Amsterdam: How Garanti BBVA solves size challenges in large OpenShift environments",
+    "title": "OpenShift Commons Amsterdam: Como o Garanti BBVA resolve os desafios de escala em grandes ambient...",
     "url": "https://www.youtube.com/watch?v=LbzY9bfXJyM",
     "thumbnail": "https://i.ytimg.com/vi/LbzY9bfXJyM/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "en"
+    "subject": "outros"
   },
   {
     "title": "OpenShift Commons Amsterdam: UKHSA enables secure AI model training & inference on sensitive data",
@@ -3728,11 +3745,12 @@
     "subject": "outros"
   },
   {
-    "title": "OpenShift Commons Amsterdam: Diebold Nixdorf rompe com as amarras da infraestrutura de pagamentos...",
+    "title": "OpenShift Commons Amsterdam: Diebold Nixdorf Breaks the Shackles of Legacy Payments Infrastructure",
     "url": "https://www.youtube.com/watch?v=7Hy6rr2Jm3Q",
     "thumbnail": "https://i.ytimg.com/vi/7Hy6rr2Jm3Q/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "Commons Keynote: Control, Security, Independence: The RH OpenShift Blueprint for Digital Sovereignty",
@@ -3758,11 +3776,12 @@
     "language": "en"
   },
   {
-    "title": "OpenShift Migration Advisor Demo",
+    "title": "Demonstração do OpenShift Migration Advisor",
     "url": "https://www.youtube.com/watch?v=iDqlo42vOXs",
     "thumbnail": "https://i.ytimg.com/vi/iDqlo42vOXs/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "pt"
   },
   {
     "title": "Live cross cluster migrations with Red Hat OpenShift Virtualization",
@@ -4153,12 +4172,11 @@
     "subject": "outros"
   },
   {
-    "title": "Supercharge LiteLLMs and vLLMs with Dynamic Routing Models",
+    "title": "Turbine LiteLLMs e vLLMs com modelos de roteamento dinâmico",
     "url": "https://www.youtube.com/watch?v=Rzj-2YB_4TU",
     "thumbnail": "https://i.ytimg.com/vi/Rzj-2YB_4TU/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "en"
+    "subject": "outros"
   },
   {
     "title": "What's Next in RHACS! A Q3 Roadmap Update",
@@ -4222,11 +4240,12 @@
     "subject": "outros"
   },
   {
-    "title": "Red Hat Summit 2025: Um dia com Repo",
+    "title": "Red Hat Summit 2025: A Day with Repo",
     "url": "https://www.youtube.com/watch?v=d7WvUSzI0zs",
     "thumbnail": "https://i.ytimg.com/vi/d7WvUSzI0zs/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "Introduction to UserDefinedNetwork(UDN)",
@@ -4532,11 +4551,12 @@
     "language": "en"
   },
   {
-    "title": "Interactive Video Demos. Creating engaging technical demos that anyone can conduct",
+    "title": "Demonstrações em vídeo interativas. Criando demonstrações técnicas envolventes que qualquer pesso...",
     "url": "https://www.youtube.com/watch?v=P3xqg8BggxM",
     "thumbnail": "https://i.ytimg.com/vi/P3xqg8BggxM/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "tecnologia",
+    "language": "pt"
   },
   {
     "title": "Simplify App Modernization and Innovation with Red Hat OpenShift Service on AWS",
@@ -5297,12 +5317,12 @@
     "language": "en"
   },
   {
-    "title": "OpenShift Commons Denver - Estudo de Caso: A jornada da UPS para o OpenShift com a integração Red...",
+    "title": "OpenShift Commons Denver - Case Study: UPS's Journey to OpenShift with Red Hat Integration",
     "url": "https://www.youtube.com/watch?v=TDjwr16uaYU",
     "thumbnail": "https://i.ytimg.com/vi/TDjwr16uaYU/hqdefault.jpg",
     "type": "video",
     "subject": "outros",
-    "language": "pt"
+    "language": "en"
   },
   {
     "title": "OpenShift Commons Denver: Ortec Finance: Reduce your carbon footprint with dynamic workload shifting",
@@ -5435,12 +5455,11 @@
     "language": "en"
   },
   {
-    "title": "Virtualização: Primeiros passos",
+    "title": "Virtualization: Getting started",
     "url": "https://www.youtube.com/watch?v=2iHyrwz8ABE",
     "thumbnail": "https://i.ytimg.com/vi/2iHyrwz8ABE/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "pt"
+    "subject": "arte"
   },
   {
     "title": "Back to Basics: Sustainability in AI",
@@ -6499,11 +6518,12 @@
     "language": "en"
   },
   {
-    "title": "OpenShift Commons Gathering, Raleigh - Inteligência Artificial na Red Hat: O Que Vem Por Aí",
+    "title": "OpenShift Commons Gathering, Raleigh - Artificial Intelligence at Red Hat: What's Next",
     "url": "https://www.youtube.com/watch?v=RCwcEZtba4E",
     "thumbnail": "https://i.ytimg.com/vi/RCwcEZtba4E/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia"
+    "subject": "tecnologia",
+    "language": "en"
   },
   {
     "title": "OpenShift Commons Gathering, Raleigh - Ansible Lightspeed: The Evolution of Artificial Intelligence",
@@ -6906,12 +6926,11 @@
     "subject": "politica"
   },
   {
-    "title": "Demonstração do Red Hat Quay 3.9: Novo rastreamento do consumo de armazenamento",
+    "title": "Red Hat Quay 3.9 demo: New Storage Consumption Tracking",
     "url": "https://www.youtube.com/watch?v=39SbIZKG4dg",
     "thumbnail": "https://i.ytimg.com/vi/39SbIZKG4dg/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "Building a sustainable cloud RAN solution with Ericsson, Intel, and Red Hat",
@@ -8859,12 +8878,11 @@
     "language": "en"
   },
   {
-    "title": "IBM CloudPak for Integration on ROSA with Managed OpenShift Data Foundation Barry Mosakowski Red Hat",
+    "title": "IBM Cloud Pak for Integration no ROSA com OpenShift Data Foundation gerenciado por Barry Mosakows...",
     "url": "https://www.youtube.com/watch?v=4CnUQQAxAgc",
     "thumbnail": "https://i.ytimg.com/vi/4CnUQQAxAgc/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "en"
+    "subject": "tecnologia"
   },
   {
     "title": "IBM CloudPak for Data on ROSA demo - Frank La Vigne, Data Cloud Services GTM Leader",
@@ -10165,12 +10183,12 @@
     "subject": "tecnologia"
   },
   {
-    "title": "O que é Site Reliability Engineering (SRE)? Serviços em nuvem Red Hat OpenShift.",
+    "title": "What is Site Reliability Engineering (SRE)? Red Hat OpenShift cloud services.",
     "url": "https://www.youtube.com/watch?v=TVlQclvENrA",
     "thumbnail": "https://i.ytimg.com/vi/TVlQclvENrA/hqdefault.jpg",
     "type": "video",
     "subject": "tecnologia",
-    "language": "pt"
+    "language": "en"
   },
   {
     "title": "Security with Red Hat OpenShift for DevSecOps",
@@ -10344,12 +10362,12 @@
     "subject": "outros"
   },
   {
-    "title": "Site Reliability Engineering, Serviços Gerenciados e o caminho para o futuro Sasha Rosenbaum (Red...",
+    "title": "Site Reliability Engineering, Managed Services and the path to the future  Sasha Rosenbaum (Red Hat)",
     "url": "https://www.youtube.com/watch?v=IkK3gZFMvJI",
     "thumbnail": "https://i.ytimg.com/vi/IkK3gZFMvJI/hqdefault.jpg",
     "type": "video",
     "subject": "tecnologia",
-    "language": "pt"
+    "language": "en"
   },
   {
     "title": "Data Science as a Managed Service  Audrey Reznik (Red Hat) OpenShift Commons Gathering 2021",
@@ -10564,7 +10582,7 @@
     "subject": "outros"
   },
   {
-    "title": "Snyk Container para Red Hat OpenShift",
+    "title": "Snyk Container for Red Hat OpenShift",
     "url": "https://www.youtube.com/watch?v=HZ8HBpZIpI8",
     "thumbnail": "https://i.ytimg.com/vi/HZ8HBpZIpI8/hqdefault.jpg",
     "type": "video",
@@ -10643,12 +10661,11 @@
     "language": "en"
   },
   {
-    "title": "Ideias audaciosas: Pooch Food Co. -- Especialistas em refeições caninas desde 1993",
+    "title": "Moonshot ideas: Pooch Food Co. -- Dog dining experts since 1993",
     "url": "https://www.youtube.com/watch?v=V50yN-SZcHc",
     "thumbnail": "https://i.ytimg.com/vi/V50yN-SZcHc/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "OpenShift Coffee Break: ACS for Kubernetes - DevSecOps way",
@@ -11002,11 +11019,12 @@
     "subject": "outros"
   },
   {
-    "title": "OpenShift Pipelines: Adding CI/CD to your Red Hat OpenShift Deployments",
+    "title": "OpenShift Pipelines: Adicionando CI/CD às suas implantações do Red Hat OpenShift",
     "url": "https://www.youtube.com/watch?v=6vxw43txO7g",
     "thumbnail": "https://i.ytimg.com/vi/6vxw43txO7g/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "pt"
   },
   {
     "title": "Red Hat’s AI/ML Technology Partnerships",
@@ -11415,7 +11433,7 @@
     "language": "en"
   },
   {
-    "title": "Apresentando o Migration Toolkit for Virtualization - Miguel Perez Colino (Red Hat) OpenShift Com...",
+    "title": "Introducing Migration Toolkit for Virtualization - Miguel Perez Colino (Red Hat) OpenShift Commons",
     "url": "https://www.youtube.com/watch?v=8rEWSE-tWOY",
     "thumbnail": "https://i.ytimg.com/vi/8rEWSE-tWOY/hqdefault.jpg",
     "type": "video",
@@ -12019,12 +12037,12 @@
     "subject": "outros"
   },
   {
-    "title": "OpenShift Commons ao Vivo: Introdução ao Quarkus no OpenShift - Aurea Muñoz e Alex Soto (Red Hat)",
+    "title": "OpenShift Commons en Vivo: Introducción a Quarkus en OpenShift - Aurea Muñoz and Alex Soto (Red Hat)",
     "url": "https://www.youtube.com/watch?v=vk0M3csgt38",
     "thumbnail": "https://i.ytimg.com/vi/vk0M3csgt38/hqdefault.jpg",
     "type": "video",
     "subject": "outros",
-    "language": "pt"
+    "language": "es"
   },
   {
     "title": "Intro to Elasticsearch Operator for Kubernetes Peter Brachwitz (Elastic) OpenShift Commons Briefing",
@@ -12897,12 +12915,11 @@
     "subject": "outros"
   },
   {
-    "title": "IBM Db2 Warehouse MPP on OpenShift with Jana Wong (IBM), Michael St-Jean and Sagy Volkov (Red Hat)",
+    "title": "IBM Db2 Warehouse MPP no OpenShift com Jana Wong (IBM), Michael St-Jean e Sagy Volkov (Red Hat)",
     "url": "https://www.youtube.com/watch?v=GtjqHhexfXw",
     "thumbnail": "https://i.ytimg.com/vi/GtjqHhexfXw/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "en"
+    "subject": "outros"
   },
   {
     "title": "Data Driven Approach to Community Development Diane Mueller (Red Hat) Daniel Izquierdo (Bitergia)",
@@ -13068,12 +13085,12 @@
     "subject": "outros"
   },
   {
-    "title": "Apresentação do OpenShift Commons: Desenvolvimento e Implantação Contínuos de Modelos de IA/ML co...",
+    "title": "OpenShift Commons Briefing: Continuous Development and Deployment of AI/ML Models with Kubernetes",
     "url": "https://www.youtube.com/watch?v=ZSiHI-c3rCU",
     "thumbnail": "https://i.ytimg.com/vi/ZSiHI-c3rCU/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia",
-    "language": "pt"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "OpenShift Commons Briefing Deploying KPMG Ignite on OpenShift - Kevin Martelli Hongfei Cao (KPMG)",
@@ -13199,12 +13216,11 @@
     "language": "en"
   },
   {
-    "title": "Implantação do Red Hat OpenShift 4.4 no VMware vSphere 7",
+    "title": "Deploying Red Hat OpenShift 4.4 to VMware vSphere 7",
     "url": "https://www.youtube.com/watch?v=PdyNQXpYknI",
     "thumbnail": "https://i.ytimg.com/vi/PdyNQXpYknI/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "Securing your Pipeline on OpenShift - Marc Boorshtein (Tremolo Security)| OpenShift Commons Briefing",
@@ -13468,7 +13484,7 @@
     "subject": "tecnologia"
   },
   {
-    "title": "ML Workflows on Red Hat OpenShift",
+    "title": "Fluxos de trabalho de ML no Red Hat OpenShift",
     "url": "https://www.youtube.com/watch?v=1REuOX6egnQ",
     "thumbnail": "https://i.ytimg.com/vi/1REuOX6egnQ/hqdefault.jpg",
     "type": "video",
@@ -14697,7 +14713,7 @@
     "subject": "outros"
   },
   {
-    "title": "OpenShift 4.2 no Azure Preview",
+    "title": "OpenShift 4.2 on Azure Preview",
     "url": "https://www.youtube.com/watch?v=c4UbHQ3nR-8",
     "thumbnail": "https://i.ytimg.com/vi/c4UbHQ3nR-8/hqdefault.jpg",
     "type": "video",
@@ -15111,11 +15127,12 @@
     "subject": "outros"
   },
   {
-    "title": "Infraestrutura Provisionada pelo Usuário no OpenShift 4 com VMware vSphere",
+    "title": "OpenShift 4 User Provisioned Infrastructure with VMware vSphere",
     "url": "https://www.youtube.com/watch?v=TsAJEEDv-gg",
     "thumbnail": "https://i.ytimg.com/vi/TsAJEEDv-gg/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "OpenShift 4 Full Serverless Workflow: Knative Eventing, Serving, and Building",
@@ -17465,12 +17482,12 @@
     "language": "en"
   },
   {
-    "title": "OpenShift Commons Briefing #96: Criando aplicações nativas em nuvem com Spring Boot no OpenShift",
+    "title": "OpenShift Commons Briefing #96: Building Cloud Native Applications with Spring Boot on OpenShift",
     "url": "https://www.youtube.com/watch?v=wQ9QSvc0qi8",
     "thumbnail": "https://i.ytimg.com/vi/wQ9QSvc0qi8/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia",
-    "language": "pt"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "OpenShift Commons Briefing #95: OpenShift & Multi-access Edge Computing with Hyde Sugiyama",
@@ -17652,11 +17669,12 @@
     "subject": "outros"
   },
   {
-    "title": "OpenShift Commons Briefing #82: Rastreamento Distribuído com Jaeger e Prometheus no Kubernetes",
+    "title": "OpenShift Commons Briefing #82: Distributed Tracing with Jaeger & Prometheus on Kubernetes",
     "url": "https://www.youtube.com/watch?v=fjYAU3jayVo",
     "thumbnail": "https://i.ytimg.com/vi/fjYAU3jayVo/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "Tech N’ Talk #1: Kubernetes 1.7 Update with Aparna Sinha (Google)",
@@ -18517,12 +18535,12 @@
     "subject": "outros"
   },
   {
-    "title": "Building and running micro services on OpenShift: Part II",
+    "title": "Criando e executando microsserviços no OpenShift: Parte II",
     "url": "https://www.youtube.com/watch?v=KSSvQUH_-a0",
     "thumbnail": "https://i.ytimg.com/vi/KSSvQUH_-a0/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "en"
+    "subject": "tecnologia",
+    "language": "pt"
   },
   {
     "title": "Building and running micro services on OpenShift: Part I",
@@ -19219,12 +19237,11 @@
     "language": "en"
   },
   {
-    "title": "OpenShift and Microsoft .NET in Action",
+    "title": "OpenShift e Microsoft .NET na prática",
     "url": "https://www.youtube.com/watch?v=rtubl2QyqKQ",
     "thumbnail": "https://i.ytimg.com/vi/rtubl2QyqKQ/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "en"
+    "subject": "outros"
   },
   {
     "title": "OpenShift Operations Monitoring Overview",
@@ -21603,6 +21620,20 @@
     "subject": "outros"
   },
   {
+    "title": "#Nerdearla 2026 🇨🇱🇦🇷🇲🇽",
+    "url": "https://www.youtube.com/watch?v=jYo0dN7dLP4",
+    "thumbnail": "https://i.ytimg.com/vi/jYo0dN7dLP4/hqdefault.jpg",
+    "type": "video",
+    "subject": "outros"
+  },
+  {
+    "title": "RECAP NERDEARLA MÉXICO 2026 🇲🇽",
+    "url": "https://www.youtube.com/watch?v=fXBtLuq16SA",
+    "thumbnail": "https://i.ytimg.com/vi/fXBtLuq16SA/hqdefault.jpg",
+    "type": "video",
+    "subject": "outros"
+  },
+  {
     "title": "Uma Sessão, Múltiplas Superfícies: Um Fluxo de Trabalho Prático com Copilot - Humberto Tinoco",
     "url": "https://www.youtube.com/watch?v=7nN5eVYA96M",
     "thumbnail": "https://i.ytimg.com/vi/7nN5eVYA96M/hqdefault.jpg",
@@ -21747,12 +21778,11 @@
     "subject": "outros"
   },
   {
-    "title": "What Databases Reveal About the True Cost of Kubernetes - Peter Zaitsev",
+    "title": "O que os bancos de dados revelam sobre o custo real do Kubernetes - Peter Zaitsev",
     "url": "https://www.youtube.com/watch?v=t7kt9ZCWWlw",
     "thumbnail": "https://i.ytimg.com/vi/t7kt9ZCWWlw/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "en"
+    "subject": "outros"
   },
   {
     "title": "Fui promovido a Tech Lead, e agora? - Javier Ramírez",
@@ -21769,11 +21799,12 @@
     "subject": "outros"
   },
   {
-    "title": "Data Governance a AI Governance: de gobernar tablas a gobernar agentes - N. Butzmann & A. Fernandez",
+    "title": "Da Governança de Dados à Governança de IA: de governar tabelas a governar agentes - N. Butzmann &...",
     "url": "https://www.youtube.com/watch?v=KIHqyR-FBtE",
     "thumbnail": "https://i.ytimg.com/vi/KIHqyR-FBtE/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "tecnologia",
+    "language": "pt"
   },
   {
     "title": "Instrumentando sistemas agentivos com convenções semânticas GenAI do OTel - Wolfgang Therrien",
@@ -21851,25 +21882,27 @@
     "subject": "outros"
   },
   {
-    "title": "Christopher Tineo",
+    "title": "Free Software Isn't Gratis: why companies should treat Open Source as part of their Infrastructure",
     "url": "https://www.youtube.com/watch?v=0pZZmIoUeSU",
     "thumbnail": "https://i.ytimg.com/vi/0pZZmIoUeSU/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "tecnologia",
+    "language": "en"
   },
   {
-    "title": "Todd Walls",
+    "title": "Your Culture Is Running in Production: Building IT Teams That Adapt - Todd Walls",
     "url": "https://www.youtube.com/watch?v=0GsJfd1ORT8",
     "thumbnail": "https://i.ytimg.com/vi/0GsJfd1ORT8/hqdefault.jpg",
     "type": "video",
     "subject": "outros"
   },
   {
-    "title": "A Era NTP de 2036, o time_t de 2038 e o Epochalypse do Rollover da Semana GPS de 2038 - Harlan Stenn",
+    "title": "The 2036 NTP Era, 2038 time_t, and 2038 GPS Week Rollover Epochalypse - Harlan Stenn",
     "url": "https://www.youtube.com/watch?v=qJqRmi7kPOY",
     "thumbnail": "https://i.ytimg.com/vi/qJqRmi7kPOY/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "Giovanna Paolinelli",
@@ -22037,12 +22070,11 @@
     "subject": "outros"
   },
   {
-    "title": "Scaling Up and Out: How Valkey Does Both - Madelyn Olson",
+    "title": "Escalando para cima e para fora: como o Valkey faz ambos - Madelyn Olson",
     "url": "https://www.youtube.com/watch?v=UXc4JZtIGbU",
     "thumbnail": "https://i.ytimg.com/vi/UXc4JZtIGbU/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "en"
+    "subject": "outros"
   },
   {
     "title": "De volta à origem - Utkarsh Sengar",
@@ -22316,12 +22348,11 @@
     "language": "pt"
   },
   {
-    "title": "Death to the textarea (and what to do about it) - Frédéric Harper",
+    "title": "Morte à textarea (e o que fazer sobre isso) - Frédéric Harper",
     "url": "https://www.youtube.com/watch?v=omrJSw-1v0E",
     "thumbnail": "https://i.ytimg.com/vi/omrJSw-1v0E/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "en"
+    "subject": "outros"
   },
   {
     "title": "Como desenvolver tecnologia aeroespacial com software livre. - Fernando Victor Filippetti",
@@ -22532,11 +22563,12 @@
     "subject": "tecnologia"
   },
   {
-    "title": "La cultura se come a la estrategia en el desayuno (y hoy se queda con hambre) - Maximiliano Ferreyra",
+    "title": "A cultura engole a estratégia no café da manhã (e hoje ela continua com fome) - Maximiliano Ferreyra",
     "url": "https://www.youtube.com/watch?v=EoGl6PSLCvQ",
     "thumbnail": "https://i.ytimg.com/vi/EoGl6PSLCvQ/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia"
+    "subject": "religiao",
+    "language": "pt"
   },
   {
     "title": "Projetar um carinho: o que a IA não sabe que não sabe sobre o tato - Andres Rodriguez",
@@ -22621,7 +22653,7 @@
     "subject": "outros"
   },
   {
-    "title": "Seu primeiro robô copiloto - Javier Candalaft",
+    "title": "Tu primer robot copilotado - Javier Candalaft",
     "url": "https://www.youtube.com/watch?v=PpyjLSOlKeM",
     "thumbnail": "https://i.ytimg.com/vi/PpyjLSOlKeM/hqdefault.jpg",
     "type": "video",
@@ -22664,12 +22696,11 @@
     "language": "pt"
   },
   {
-    "title": "Solução de problemas falsificável: agentes de IA investigando sem fabricar evidências - Leopoldo ...",
+    "title": "Troubleshooting falsable: agentes de IA que investigan sin inventar evidencia - Leopoldo Brines",
     "url": "https://www.youtube.com/watch?v=gTo6yvAJuxA",
     "thumbnail": "https://i.ytimg.com/vi/gTo6yvAJuxA/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia",
-    "language": "pt"
+    "subject": "tecnologia"
   },
   {
     "title": "Do inferno dos prompts ao SKILL.md - Frédéric Harper",
@@ -22737,11 +22768,12 @@
     "subject": "tecnologia"
   },
   {
-    "title": "David Fernandez",
+    "title": "Auditorias de accesibilidad en smart TV, lo que el teletexto de 1970 nos enseña en 2026",
     "url": "https://www.youtube.com/watch?v=UkbJZ9Hywi0",
     "thumbnail": "https://i.ytimg.com/vi/UkbJZ9Hywi0/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "tecnologia",
+    "language": "es"
   },
   {
     "title": "Diseñar experiencia para cerebros cansados: UX, IA y carga cognitiva en productos digitales",
@@ -22824,7 +22856,7 @@
     "language": "es"
   },
   {
-    "title": "Integridade de Fluxo de Trabalho Preditivo: Triagem Autônoma e Resiliência em Escala - Rohit Wadhwa",
+    "title": "Predictive Workflow Integrity: Autonomous Triage & Resilience at Scale - Rohit Wadhwa",
     "url": "https://www.youtube.com/watch?v=vF_WDTAdfBE",
     "thumbnail": "https://i.ytimg.com/vi/vF_WDTAdfBE/hqdefault.jpg",
     "type": "video",
@@ -23214,7 +23246,7 @@
     "subject": "outros"
   },
   {
-    "title": "Personalizing Your Random Numbers - Scott Sosna",
+    "title": "Personalizando seus números aleatórios - Scott Sosna",
     "url": "https://www.youtube.com/watch?v=Wn5akSnh51o",
     "thumbnail": "https://i.ytimg.com/vi/Wn5akSnh51o/hqdefault.jpg",
     "type": "video",
@@ -23359,12 +23391,11 @@
     "subject": "outros"
   },
   {
-    "title": "Provocar el futuro con sentido: el rol del diseño en la era de la IA - Erika La Torre",
+    "title": "Provocar o futuro com sentido: o papel do design na era da IA - Erika La Torre",
     "url": "https://www.youtube.com/watch?v=SBKCxFljeeE",
     "thumbnail": "https://i.ytimg.com/vi/SBKCxFljeeE/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia",
-    "language": "es"
+    "subject": "tecnologia"
   },
   {
     "title": "Sesgos humanos, respuestas sesgadas: diseñar con IA sin repetir errores - Mariana Casasco",
@@ -23705,11 +23736,12 @@
     "subject": "tecnologia"
   },
   {
-    "title": "Como o GitHub protege o código aberto - Joseph Katsioloudes",
+    "title": "How GitHub secures open source - Joseph Katsioloudes",
     "url": "https://www.youtube.com/watch?v=DUr5KMX34cQ",
     "thumbnail": "https://i.ytimg.com/vi/DUr5KMX34cQ/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "A Arte de Donald Knuth - Volume II - Donald Knuth e John Moyano",
@@ -23823,12 +23855,11 @@
     "subject": "outros"
   },
   {
-    "title": "Criando documentação que os desenvolvedores realmente leiam - Damilola Ezekiel",
+    "title": "Creating documentation that developers will actually read - Damilola Ezekiel",
     "url": "https://www.youtube.com/watch?v=LrYvqD_smrU",
     "thumbnail": "https://i.ytimg.com/vi/LrYvqD_smrU/hqdefault.jpg",
     "type": "video",
-    "subject": "psicologia",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "Computer Sovereignty - Jon \"maddog\" Hall",
@@ -24454,12 +24485,12 @@
     "subject": "filosofia"
   },
   {
-    "title": "De Figma a la mesa chica: cómo dejar de ser choferes de mouse - Santiago Bustelo",
+    "title": "Do Figma à mesa de decisão: como deixar de ser operador de mouse - Santiago Bustelo",
     "url": "https://www.youtube.com/watch?v=kQYDDln6Llc",
     "thumbnail": "https://i.ytimg.com/vi/kQYDDln6Llc/hqdefault.jpg",
     "type": "video",
     "subject": "tecnologia",
-    "language": "es"
+    "language": "pt"
   },
   {
     "title": "Trawling: Transformando la Automatización de Correos en una Amenaza Crítica - Eduardo Berlanga",
@@ -24819,11 +24850,12 @@
     "subject": "outros"
   },
   {
-    "title": "Criando Agentes de IA Conversacional Multilíngues com ElevenLabs - Thor 雷神 Schaeff",
+    "title": "Building Multilingual Conversational AI Agents with ElevenLabs - Thor 雷神 Schaeff",
     "url": "https://www.youtube.com/watch?v=GkVjMxYi5gA",
     "thumbnail": "https://i.ytimg.com/vi/GkVjMxYi5gA/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "Anti-rosca workshop I Autoliderazgo para la resolución de conflictos - Julia Cacciapuoti",
@@ -25086,12 +25118,11 @@
     "subject": "outros"
   },
   {
-    "title": "Arquitetura de Frontend: Componentes multiformato em ação - Joel Humberto Gomez Paredes",
+    "title": "Arquitectura Frontend: Componentes multi-formatos en acción - Joel Humberto Gomez Paredes",
     "url": "https://www.youtube.com/watch?v=gM7bBXWePcA",
     "thumbnail": "https://i.ytimg.com/vi/gM7bBXWePcA/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "Aprendiendo a escribir sistemas de archivos en espacio de usuario con FUSE y Python - Gunnar Wolf",
@@ -25144,11 +25175,12 @@
     "subject": "arte"
   },
   {
-    "title": "KubeVirt: E se? O que aconteceria se pudéssemos criar máquinas virtuais em nosso cluster K8s?",
+    "title": "KubeVirt: What if ? ¿Qué pasaría si pudiéramos crear Máquinas Virtuales en nuestro cluster de K8s ?",
     "url": "https://www.youtube.com/watch?v=10gmJb4PxR8",
     "thumbnail": "https://i.ytimg.com/vi/10gmJb4PxR8/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia"
+    "subject": "outros",
+    "language": "es"
   },
   {
     "title": "Fireside chat with Ma.tt Mullenweg at Nerdearla",
@@ -25173,7 +25205,7 @@
     "subject": "outros"
   },
   {
-    "title": "Exploring Hugging Face: A Hub for Machine Learning Models - Juan Guillermo Gómez Torres",
+    "title": "Explorando o Hugging Face: um hub para modelos de Machine Learning - Juan Guillermo Gómez Torres",
     "url": "https://www.youtube.com/watch?v=rwfcGSH2YZ8",
     "thumbnail": "https://i.ytimg.com/vi/rwfcGSH2YZ8/hqdefault.jpg",
     "type": "video",
@@ -25258,11 +25290,12 @@
     "subject": "outros"
   },
   {
-    "title": "Lo que te has perdido por seguir en Java 8 - Javier Ramírez",
+    "title": "O que você tem perdido por continuar no Java 8 - Javier Ramírez",
     "url": "https://www.youtube.com/watch?v=0yItKwyuuD0",
     "thumbnail": "https://i.ytimg.com/vi/0yItKwyuuD0/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "pt"
   },
   {
     "title": "Ciencia de datos multilenguaje en un solo IDE de nueva generación - Luis D. Verde Arregoitia",
@@ -25497,7 +25530,7 @@
     "subject": "tecnologia"
   },
   {
-    "title": "Probar ideas programando lo menos posible (startups, prototipos) - Martin Sarsale",
+    "title": "Testar ideias programando o mínimo possível (startups, protótipos) - Martin Sarsale",
     "url": "https://www.youtube.com/watch?v=ljYlY-YdkzQ",
     "thumbnail": "https://i.ytimg.com/vi/ljYlY-YdkzQ/hqdefault.jpg",
     "type": "video",
@@ -25660,12 +25693,12 @@
     "language": "es"
   },
   {
-    "title": "Vanilla Web ¿Necesitás usar esa librería? con Maxi Firtman en Nerdearla",
+    "title": "Vanilla Web: Você precisa mesmo usar essa biblioteca? com Maxi Firtman na Nerdearla",
     "url": "https://www.youtube.com/watch?v=pxFkPSr98SQ",
     "thumbnail": "https://i.ytimg.com/vi/pxFkPSr98SQ/hqdefault.jpg",
     "type": "video",
     "subject": "outros",
-    "language": "es"
+    "language": "pt"
   },
   {
     "title": "¿Hubo vida en Marte? Clara O'Farrell en el 10mo aniversario de Nerdearla",
@@ -25792,7 +25825,7 @@
     "subject": "outros"
   },
   {
-    "title": "La raiz de todos los males: los 7 pecados capitales de la arquitectura y como la agilidad nos ayuda",
+    "title": "A raiz de todos os males: os 7 pecados capitais da arquitetura e como a agilidade nos ajuda",
     "url": "https://www.youtube.com/watch?v=m-VfIaRFrqU",
     "thumbnail": "https://i.ytimg.com/vi/m-VfIaRFrqU/hqdefault.jpg",
     "type": "video",
@@ -26143,11 +26176,12 @@
     "subject": "outros"
   },
   {
-    "title": "Disaster recovery en Kubernetes con el patrón App of Apps - Edgardo Izquierdo",
+    "title": "Disaster recovery no Kubernetes com o padrão App of Apps - Edgardo Izquierdo",
     "url": "https://www.youtube.com/watch?v=ZaDvruH9mTs",
     "thumbnail": "https://i.ytimg.com/vi/ZaDvruH9mTs/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "pt"
   },
   {
     "title": "Jugando en Serio: Beneficios de aplicar técnicas UX de videojuegos en tu APP - Luis Araujo",
@@ -26339,15 +26373,14 @@
     "subject": "outros"
   },
   {
-    "title": "Previsão e Grandes Modelos de Linguagem (LLMs) - Matias Callara",
+    "title": "Forecasting & Large Language Models (LLMs) - Matias Callara",
     "url": "https://www.youtube.com/watch?v=FuDzfjJOog0",
     "thumbnail": "https://i.ytimg.com/vi/FuDzfjJOog0/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia",
-    "language": "pt"
+    "subject": "tecnologia"
   },
   {
-    "title": "Aprendendo com o fracasso - Kevlin Henney",
+    "title": "Learning from Failure - Kevlin Henney",
     "url": "https://www.youtube.com/watch?v=OMJxCHeXuC8",
     "thumbnail": "https://i.ytimg.com/vi/OMJxCHeXuC8/hqdefault.jpg",
     "type": "video",
@@ -26391,12 +26424,11 @@
     "subject": "tecnologia"
   },
   {
-    "title": "Network Time Protocols and Network Time Foundation - Harlan Stenn",
+    "title": "Protocolos de Tempo de Rede e Network Time Foundation - Harlan Stenn",
     "url": "https://www.youtube.com/watch?v=qEipJRNml7o",
     "thumbnail": "https://i.ytimg.com/vi/qEipJRNml7o/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "en"
+    "subject": "outros"
   },
   {
     "title": "PHP: Pasado, presente y futuro - Rodrigo Río del Val",
@@ -26503,11 +26535,12 @@
     "subject": "outros"
   },
   {
-    "title": "Scaling: from 0 to 20 million users - Josip Stuhli",
+    "title": "Escalando: de 0 a 20 milhões de usuários - Josip Stuhli",
     "url": "https://www.youtube.com/watch?v=jdahFHUDLKc",
     "thumbnail": "https://i.ytimg.com/vi/jdahFHUDLKc/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "pt"
   },
   {
     "title": "Paseo por el Computer History Museum - Computer History Museum",
@@ -27733,12 +27766,12 @@
     "language": "es"
   },
   {
-    "title": "Riding with the Chollimas: Identificando un actor de amenazas norcoreano en 100 días",
+    "title": "Montando com os Chollimas: Identificando um agente de ameaças norte-coreano em 100 dias",
     "url": "https://www.youtube.com/watch?v=KCe-kRmgHao",
     "thumbnail": "https://i.ytimg.com/vi/KCe-kRmgHao/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "en"
+    "subject": "tecnologia",
+    "language": "pt"
   },
   {
     "title": "Malware en LATAM: La verdad de la milanesa - Martina Lopez",
@@ -27748,11 +27781,12 @@
     "subject": "outros"
   },
   {
-    "title": "Ransomware: Qual é a nossa responsabilidade diante do C-Level? - Julio Ernesto Lopez",
+    "title": "Ransomware: ¿Cual es nuestra responsabilidad frente al C-Level? - Julio Ernesto Lopez",
     "url": "https://www.youtube.com/watch?v=BwwY7NXSaSI",
     "thumbnail": "https://i.ytimg.com/vi/BwwY7NXSaSI/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia"
+    "subject": "outros",
+    "language": "es"
   },
   {
     "title": "Voltage glitching: hackeando hardware manipulando el voltaje - Octavio Gianatiempo",
@@ -27784,12 +27818,12 @@
     "language": "es"
   },
   {
-    "title": "LLMs em produção: o que aprendemos nestes dez meses? - Guillermo Watson",
+    "title": "LLMs en producción: ¿qué aprendimos en estos diez meses? - Guillermo Watson",
     "url": "https://www.youtube.com/watch?v=Issf1XJSQ2A",
     "thumbnail": "https://i.ytimg.com/vi/Issf1XJSQ2A/hqdefault.jpg",
     "type": "video",
     "subject": "outros",
-    "language": "pt"
+    "language": "es"
   },
   {
     "title": "Dark mode vs. Light mode. ¿De qué lado estás? - Jessica Cukierman & Clarisa Bossi",
@@ -28123,11 +28157,11 @@
     "subject": "outros"
   },
   {
-    "title": "Un framework de capacidades para construir equipos de ingeniería de productos excepcionales",
+    "title": "Um framework de capacidades para construir equipes de engenharia de produto excepcionais",
     "url": "https://www.youtube.com/watch?v=pmDqN5moHGg",
     "thumbnail": "https://i.ytimg.com/vi/pmDqN5moHGg/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "tecnologia"
   },
   {
     "title": "Seguridad wireless: Existen otras cosas aparte del Wi-Fi - Fernando Filippetti",
@@ -28411,7 +28445,7 @@
     "language": "es"
   },
   {
-    "title": "Sentido no trabalho e o papel das áreas de People - Guido Rubio Amestoy",
+    "title": "Sentido en el trabajo y el rol de las áreas de People - Guido Rubio Amestoy",
     "url": "https://www.youtube.com/watch?v=z32ryZhwPWU",
     "thumbnail": "https://i.ytimg.com/vi/z32ryZhwPWU/hqdefault.jpg",
     "type": "video",
@@ -28461,11 +28495,12 @@
     "subject": "outros"
   },
   {
-    "title": "Comece seu próprio negócio com FOSSHC - Jon \"Maddog\" Hall",
+    "title": "Start your own business with FOSSHC - Jon \"Maddog\" Hall",
     "url": "https://www.youtube.com/watch?v=94hanbJNHPc",
     "thumbnail": "https://i.ytimg.com/vi/94hanbJNHPc/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "The coming AI Hackers - Live Q&A with Bruce Schneier",
@@ -28627,7 +28662,7 @@
     "language": "es"
   },
   {
-    "title": "Panel de cierre del Track Testearla - María Cecilia Benassi, Federico Toledo y Claudia Solans",
+    "title": "Painel de encerramento da Trilha de Testes - María Cecilia Benassi, Federico Toledo e Claudia Solans",
     "url": "https://www.youtube.com/watch?v=kI_2lUUht3c",
     "thumbnail": "https://i.ytimg.com/vi/kI_2lUUht3c/hqdefault.jpg",
     "type": "video",
@@ -28700,12 +28735,11 @@
     "language": "es"
   },
   {
-    "title": "Química AR de outra dimensão - Mario Bustillo",
+    "title": "Química AR de otra dimensión - Mario Bustillo",
     "url": "https://www.youtube.com/watch?v=dr50CActg5k",
     "thumbnail": "https://i.ytimg.com/vi/dr50CActg5k/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "Como es trabajar en IT en Londres, Reino Unido - Alejandro Sarco",
@@ -28844,11 +28878,11 @@
     "subject": "outros"
   },
   {
-    "title": "Qualquer pessoa pode construir um robô sem ser engenheira - Martin Tamburelli, criador do R2-D2",
+    "title": "Cualquiera puede fabricar un robot sin ser ingeniero - Martin Tamburelli, creador de R2D2",
     "url": "https://www.youtube.com/watch?v=Y8qA9cCG-qU",
     "thumbnail": "https://i.ytimg.com/vi/Y8qA9cCG-qU/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia"
+    "subject": "outros"
   },
   {
     "title": "Tech Podcasts 101: A Primer - Kim Huang",
@@ -28986,12 +29020,11 @@
     "subject": "tecnologia"
   },
   {
-    "title": "Segurança de Código em Containers - Gastón de Sloover e Juan Paniagua",
+    "title": "Seguridad de Código en Containers - Gastón de Sloover y Juan Paniagua",
     "url": "https://www.youtube.com/watch?v=2-NIp-fjtvM",
     "thumbnail": "https://i.ytimg.com/vi/2-NIp-fjtvM/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia",
-    "language": "pt"
+    "subject": "tecnologia"
   },
   {
     "title": "No sos vos, es dar un buen feedback - Pablo Mesia Blanco",
@@ -29343,11 +29376,12 @@
     "language": "es"
   },
   {
-    "title": "Conversa informal com gregkh [EN] - Greg Kroah-Hartman",
+    "title": "Fireside chat with gregkh [EN] - Greg Kroah-Hartman",
     "url": "https://www.youtube.com/watch?v=dZ_B5Jke5L4",
     "thumbnail": "https://i.ytimg.com/vi/dZ_B5Jke5L4/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "Panel: Kubernetes Documentary",
@@ -29364,19 +29398,19 @@
     "subject": "tecnologia"
   },
   {
-    "title": "Cómo coordinar aplicaciones distribuidas - Orquestación o coreografía? - Marcia Villalba",
+    "title": "Como coordenar aplicações distribuídas - Orquestração ou coreografia? - Marcia Villalba",
     "url": "https://www.youtube.com/watch?v=oZlvabdqYDs",
     "thumbnail": "https://i.ytimg.com/vi/oZlvabdqYDs/hqdefault.jpg",
     "type": "video",
     "subject": "tecnologia",
-    "language": "es"
+    "language": "pt"
   },
   {
-    "title": "External Secrets Operator: Gerenciando Secrets de forma segura - Rodrigo Martinez",
+    "title": "External Secrets Operator: Administrando Secrets de forma segura - Rodrigo Martinez",
     "url": "https://www.youtube.com/watch?v=EKXKCbU-T-w",
     "thumbnail": "https://i.ytimg.com/vi/EKXKCbU-T-w/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia"
+    "subject": "outros"
   },
   {
     "title": "10 comandos para cambiarte la vida - Emiliano Carletti",
@@ -29430,12 +29464,12 @@
     "language": "es"
   },
   {
-    "title": "¿De qué hablamos cuando hablamos de Transformación Digital en empresas energía? - Eduardo Martínez",
+    "title": "O que queremos dizer quando falamos de Transformação Digital em empresas de energia? - Eduardo Ma...",
     "url": "https://www.youtube.com/watch?v=XhAbaXkoixU",
     "thumbnail": "https://i.ytimg.com/vi/XhAbaXkoixU/hqdefault.jpg",
     "type": "video",
     "subject": "negocios",
-    "language": "es"
+    "language": "pt"
   },
   {
     "title": "Cómo evolucionar hacia un banco digital - Leonardo Di Nucci",
@@ -29747,11 +29781,11 @@
     "language": "en"
   },
   {
-    "title": "Acessibilidade e pesquisa 101",
+    "title": "Accesibilidad e investigación 101",
     "url": "https://www.youtube.com/watch?v=ppgdll5xgfs",
     "thumbnail": "https://i.ytimg.com/vi/ppgdll5xgfs/hqdefault.jpg",
     "type": "video",
-    "subject": "ciencia"
+    "subject": "outros"
   },
   {
     "title": "It's a Long Way to the Top (If You Wanna TDD)",
@@ -30136,7 +30170,7 @@
     "subject": "outros"
   },
   {
-    "title": "Vint Cerf - Passado, presente e futuro da internet",
+    "title": "Vint Cerf - Internet past, present, future",
     "url": "https://www.youtube.com/watch?v=Ru7B7JPRoJ8",
     "thumbnail": "https://i.ytimg.com/vi/Ru7B7JPRoJ8/hqdefault.jpg",
     "type": "video",
@@ -30459,12 +30493,11 @@
     "subject": "tecnologia"
   },
   {
-    "title": "Como se você estivesse contando para sua avó - Consuelo Lopez",
+    "title": "Como si se lo contaras a tu abuele - Consuelo Lopez",
     "url": "https://www.youtube.com/watch?v=Evwo77f57EM",
     "thumbnail": "https://i.ytimg.com/vi/Evwo77f57EM/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "Vulnerando sistemas de salud, ¿Tus datos están seguros? - Javier Bernardo",
@@ -30475,12 +30508,11 @@
     "language": "es"
   },
   {
-    "title": "Transformação cultural em RH: Do mindset ao mindflex - Natalia Victoria Kingsland",
+    "title": "Transformación cultural en rH: Del mindset al mindflex - Natalia Victoria Kingsland",
     "url": "https://www.youtube.com/watch?v=dnD1-E6YZiA",
     "thumbnail": "https://i.ytimg.com/vi/dnD1-E6YZiA/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia",
-    "language": "pt"
+    "subject": "tecnologia"
   },
   {
     "title": "GitOps: Lo que nadie te cuenta - Francisco Bobadilla y Juan Pablo Caivano",
@@ -31065,7 +31097,7 @@
     "language": "es"
   },
   {
-    "title": "#Backups 101 - Infra, DBs, planejamento e mais - Frank Toledo",
+    "title": "#Backups 101- Infra, DBs, planificación y más - Frank Toledo",
     "url": "https://www.youtube.com/watch?v=oiifEPcr9uw",
     "thumbnail": "https://i.ytimg.com/vi/oiifEPcr9uw/hqdefault.jpg",
     "type": "video",
@@ -31295,11 +31327,11 @@
     "subject": "outros"
   },
   {
-    "title": "Smartphones, Apple e Magic: uma história de gênese",
+    "title": "Smart Phones, Apple & Magic: a Genesis story",
     "url": "https://www.youtube.com/watch?v=v6TutTksM4o",
     "thumbnail": "https://i.ytimg.com/vi/v6TutTksM4o/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia"
+    "subject": "outros"
   },
   {
     "title": "Artemis, SpaceX, Blue Origin y desarrollos futuros - Pablo De León",
@@ -31414,7 +31446,7 @@
     "subject": "outros"
   },
   {
-    "title": "Software Seguro e Domain Driven Design",
+    "title": "Secure Software & Domain Driven Design",
     "url": "https://www.youtube.com/watch?v=lbD94zAINYA",
     "thumbnail": "https://i.ytimg.com/vi/lbD94zAINYA/hqdefault.jpg",
     "type": "video",
@@ -31908,12 +31940,11 @@
     "language": "en"
   },
   {
-    "title": "Protegendo Arquiteturas Serverless em Serviços Financeiros - Ezequiel Mina",
+    "title": "Securing Serverless Architectures in Financial Services -  Ezequiel Mina",
     "url": "https://www.youtube.com/watch?v=jF-9No9xzA4",
     "thumbnail": "https://i.ytimg.com/vi/jF-9No9xzA4/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "pt"
+    "subject": "tecnologia"
   },
   {
     "title": "IoT y Kubernetes en tu casa - Francisco Bobadilla y Juan Pablo Caivano",
@@ -32127,11 +32158,11 @@
     "subject": "tecnologia"
   },
   {
-    "title": "Final del viaje - Guillermo López y Eze Apfel",
+    "title": "Fim da jornada - Guillermo López e Eze Apfel",
     "url": "https://www.youtube.com/watch?v=RKHRmc2Q16Y",
     "thumbnail": "https://i.ytimg.com/vi/RKHRmc2Q16Y/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia"
+    "subject": "outros"
   },
   {
     "title": "Del Burnout al Engagement - Carlos Spontón",
@@ -32178,11 +32209,12 @@
     "language": "es"
   },
   {
-    "title": "Subite a mi ilusión super-sport - José Sahad",
+    "title": "Suba na minha ilusão super-sport - José Sahad",
     "url": "https://www.youtube.com/watch?v=9Eyx5gA0jbI",
     "thumbnail": "https://i.ytimg.com/vi/9Eyx5gA0jbI/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "pt"
   },
   {
     "title": "Testabilidad y Arquitectura de Prueba - Nicolás Páez",
@@ -32199,7 +32231,7 @@
     "subject": "outros"
   },
   {
-    "title": "Reproducible build environments: mucho más que containers - Matías Lang",
+    "title": "Ambientes de build reproduzíveis: muito além de containers - Matías Lang",
     "url": "https://www.youtube.com/watch?v=UtO44uC_ykM",
     "thumbnail": "https://i.ytimg.com/vi/UtO44uC_ykM/hqdefault.jpg",
     "type": "video",
@@ -32221,11 +32253,12 @@
     "language": "es"
   },
   {
-    "title": "Sí, tenés una marca. No, no es tuya. - Ariel Jolo",
+    "title": "Sim, você tem uma marca. Não, ela não é sua. - Ariel Jolo",
     "url": "https://www.youtube.com/watch?v=XDOa8Aa_GAE",
     "thumbnail": "https://i.ytimg.com/vi/XDOa8Aa_GAE/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "pt"
   },
   {
     "title": "MERN Stack + GraphQL - Matías Thompson",
@@ -32305,7 +32338,7 @@
     "subject": "outros"
   },
   {
-    "title": "Dejá de deshabilitar SELinux",
+    "title": "Pare de desabilitar o SELinux",
     "url": "https://www.youtube.com/watch?v=hbHu6QyED9I",
     "thumbnail": "https://i.ytimg.com/vi/hbHu6QyED9I/hqdefault.jpg",
     "type": "video",
@@ -33161,12 +33194,11 @@
     "language": "pt"
   },
   {
-    "title": "Cibersegurança Integral na Era Digital | DOCENTES 2.0",
+    "title": "Ciberseguridad Integral en la Era Digital | DOCENTES 2.0",
     "url": "https://www.youtube.com/watch?v=uXQS5RYrWis",
     "thumbnail": "https://i.ytimg.com/vi/uXQS5RYrWis/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "XVIII CIVTAC 2027 | DOCENTES 2.0",
@@ -33176,12 +33208,11 @@
     "subject": "outros"
   },
   {
-    "title": "Prêmio Líder Docentes 2.0: primeira edição e premiados | Docentes 2.0",
+    "title": "Premio Líder Docentes 2.0: primera edición y galardonados | Docentes 2.0",
     "url": "https://www.youtube.com/watch?v=xCy9UqoQtMU",
     "thumbnail": "https://i.ytimg.com/vi/xCy9UqoQtMU/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "Estrategias Didácticas Decoloniales en la Institución Educativa | DOCENTES 2.0",
@@ -33314,7 +33345,7 @@
     "subject": "outros"
   },
   {
-    "title": "Arquitecturas Relacionales del Aprendizaje en Red | DOCENTES 2.0",
+    "title": "Arquiteturas Relacionais de Aprendizagem em Rede | DOCENTES 2.0",
     "url": "https://www.youtube.com/watch?v=44SxTpIiPiE",
     "thumbnail": "https://i.ytimg.com/vi/44SxTpIiPiE/hqdefault.jpg",
     "type": "video",
@@ -34082,11 +34113,12 @@
     "subject": "tecnologia"
   },
   {
-    "title": "⭐LA DIMENSIÓN PEDAGÓGICA EN LA COMPETENCIA DIGITAL DOCENTE | DOCENTES 2.0",
+    "title": "⭐A DIMENSÃO PEDAGÓGICA NA COMPETÊNCIA DIGITAL DOCENTE | DOCENTES 2.0",
     "url": "https://www.youtube.com/watch?v=LwMqqhdlHqo",
     "thumbnail": "https://i.ytimg.com/vi/LwMqqhdlHqo/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia"
+    "subject": "tecnologia",
+    "language": "pt"
   },
   {
     "title": "⭐EXPERIENCIA PEDAGÓGICA MEDIADA POR LAS TTAC EN EL NIVEL SUPERIOR | DOCENTES 2.0",
@@ -34488,11 +34520,12 @@
     "subject": "outros"
   },
   {
-    "title": "🔥 MEDIACIÓN TECNOLÓGICA PARA LA TRANSFORMACIÓN EDUCATIVA | DOCENTES 2.0",
+    "title": "🔥 MEDIAÇÃO TECNOLÓGICA PARA A TRANSFORMAÇÃO EDUCACIONAL | DOCENTES 2.0",
     "url": "https://www.youtube.com/watch?v=dVA0aigeKkU",
     "thumbnail": "https://i.ytimg.com/vi/dVA0aigeKkU/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia"
+    "subject": "tecnologia",
+    "language": "pt"
   },
   {
     "title": "🔥 TRANSFORMACIÓN DIGITAL EN LA EDUCACIÓN | DOCENTES 2.0",
@@ -34710,12 +34743,11 @@
     "subject": "outros"
   },
   {
-    "title": "📣CULTURA ORGANIZACIONAL NA ADMINISTRAÇÃO PÚBLICA | DOCENTES 2.0",
+    "title": "📣CULTURA ORGANIZACIONAL EN LA ADMINISTRACIÓN PÚBLICA | DOCENTES 2.0",
     "url": "https://www.youtube.com/watch?v=JqnFJIdeQn0",
     "thumbnail": "https://i.ytimg.com/vi/JqnFJIdeQn0/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "🔥RECONOCIMIENTO COMO EMBAJADORA LATINOAMERICANA DE LA TECNOLOGÍA EDUCATIVA | DOCENTES 2.0",
@@ -34854,7 +34886,7 @@
     "subject": "outros"
   },
   {
-    "title": "VIABILIDADE DO PROBLEMA DE PESQUISA | DOCENTES 2.0",
+    "title": "VIABILIDAD DEL PROBLEMA DE INVESTIGACIÓN  | DOCENTES 2.0",
     "url": "https://www.youtube.com/watch?v=V8699aoqUt4",
     "thumbnail": "https://i.ytimg.com/vi/V8699aoqUt4/hqdefault.jpg",
     "type": "video",
@@ -34882,11 +34914,11 @@
     "subject": "outros"
   },
   {
-    "title": "PROCESO DE INVESTIGACIÓN | DOCENTES 2.0",
+    "title": "PROCESSO DE PESQUISA | DOCENTES 2.0",
     "url": "https://www.youtube.com/watch?v=CHBT9jhtoZI",
     "thumbnail": "https://i.ytimg.com/vi/CHBT9jhtoZI/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "ciencia"
   },
   {
     "title": "COHERENCIA PARADIGMÁTICA | DOCENTES 2.0",
@@ -34903,7 +34935,7 @@
     "subject": "outros"
   },
   {
-    "title": "NATUREZA DA ATIVIDADE CIENTÍFICA | DOCENTES 2.0",
+    "title": "NATURALEZA DE LA ACTIVIDAD CIENTÍFICA | DOCENTES 2.0",
     "url": "https://www.youtube.com/watch?v=XaYba9NtY_A",
     "thumbnail": "https://i.ytimg.com/vi/XaYba9NtY_A/hqdefault.jpg",
     "type": "video",
@@ -35317,11 +35349,11 @@
     "subject": "politica"
   },
   {
-    "title": "TEORÍA SISTÉMICA EN LA ERA DIGITAL | DOCENTES 2.0",
+    "title": "TEORIA SISTÊMICA NA ERA DIGITAL | DOCENTES 2.0",
     "url": "https://www.youtube.com/watch?v=x2GLq2dKuhM",
     "thumbnail": "https://i.ytimg.com/vi/x2GLq2dKuhM/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "tecnologia"
   },
   {
     "title": "LA CURACIÓN DE CONTENIDO EN LA ERA DIGITAL | DOCENTES 2.0",
@@ -35402,11 +35434,11 @@
     "language": "es"
   },
   {
-    "title": "ENTORNOS PERSONALES DE APRENDIZAJE EN LA EDUCACIÓN SUPERIOR | DOCENTES 2.0",
+    "title": "AMBIENTES PESSOAIS DE APRENDIZAGEM NO ENSINO SUPERIOR | DOCENTES 2.0",
     "url": "https://www.youtube.com/watch?v=6Xp-WdSKk6k",
     "thumbnail": "https://i.ytimg.com/vi/6Xp-WdSKk6k/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "educacao"
   },
   {
     "title": "ACOMPAÑAMIENTO PEDAGÓGICO DIGITAL PARA DOCENTES | DOCENTES 2.0",
@@ -35552,11 +35584,12 @@
     "language": "es"
   },
   {
-    "title": "O QUE É o ReviewerCredits? | Docentes 2.0",
+    "title": "¿QUÉ ES ReviewerCredits? | Docentes 2.0",
     "url": "https://www.youtube.com/watch?v=IlMyLtqG7b8",
     "thumbnail": "https://i.ytimg.com/vi/IlMyLtqG7b8/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "es"
   },
   {
     "title": "¿CUÁL ES EL TIEMPO APROPIADO PARA PROGRAMAR UN EXAMEN EN UN AULA VIRTUAL? | DOCENTES 2.0",
@@ -35843,11 +35876,12 @@
     "subject": "outros"
   },
   {
-    "title": "COMO PUBLICAR NA REVISTA TECNOLÓGICO-EDUCACIONAL DOCENTES 2.0? | DOCENTES 2.0",
+    "title": "¿CÓMO PUBLICAR EN LA REVISTA TECNOLÓGICA-EDUCATIVA DOCENTES 2.0? | DOCENTES 2.0",
     "url": "https://www.youtube.com/watch?v=OY8akrODd20",
     "thumbnail": "https://i.ytimg.com/vi/OY8akrODd20/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "es"
   },
   {
     "title": "¿QUÉ ES LA NEUROANDRAGOGÍA? | DOCENTES 2.0",
@@ -36030,11 +36064,11 @@
     "subject": "outros"
   },
   {
-    "title": "DESENVOLVIMENTO DA LEITURA CRÍTICA SEGUNDO A TEORIA DE ISABEL SOLÉ - III CIVTAC 2019 | DOCENTES 2.0",
+    "title": "DESARROLLO DE LA LECTURA CRÍTICA SEGÚN LA TEORÍA DE ISABEL SOLÉ - III CIVTAC 2019 | DOCENTES 2.0",
     "url": "https://www.youtube.com/watch?v=yrH0F_dmKcM",
     "thumbnail": "https://i.ytimg.com/vi/yrH0F_dmKcM/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia"
+    "subject": "outros"
   },
   {
     "title": "PROPUESTA METODOLÓGICA PARA POTENCIAR LOS PROCESOS DE CONVIVENCIA - III CIVTAC 2019 | DOCENTES 2.0",
@@ -36464,12 +36498,11 @@
     "subject": "outros"
   },
   {
-    "title": "¿CUÁLES DE LOS MODELOS EDUCATIVOS, ES EL MEJOR? |  DOCENTES 2.0",
+    "title": "QUAL É O MELHOR MODELO EDUCACIONAL? | DOCENTES 2.0",
     "url": "https://www.youtube.com/watch?v=URZuHWc0GxE",
     "thumbnail": "https://i.ytimg.com/vi/URZuHWc0GxE/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "es"
+    "subject": "outros"
   },
   {
     "title": "MODELO DE APRENDIZAJE MIXTO  CIVTAC 2018 | DOCENTES 2.0",
@@ -36755,12 +36788,12 @@
     "subject": "educacao"
   },
   {
-    "title": "¿CUÁLES SON LAS FUNCIONES BÁSICAS DE LA EDUCACIÓN? | DOCENTES 2.0",
+    "title": "Quais são as funções básicas da educação? | Professores 2.0",
     "url": "https://www.youtube.com/watch?v=ttu3ybpVdAI",
     "thumbnail": "https://i.ytimg.com/vi/ttu3ybpVdAI/hqdefault.jpg",
     "type": "video",
-    "subject": "outros",
-    "language": "es"
+    "subject": "educacao",
+    "language": "pt"
   },
   {
     "title": "🔥QUAIS SÃO AS CONSEQUÊNCIAS DO ABUSO PSICOLÓGICO? | Docentes 2.0",
@@ -36832,11 +36865,12 @@
     "subject": "tecnologia"
   },
   {
-    "title": "O QUE É O CONHECIMENTO? | Docentes 2.0",
+    "title": "¿QUÉ ES EL CONOCIMIENTO? | Docentes 2.0",
     "url": "https://www.youtube.com/watch?v=lJmpaRTCRP0",
     "thumbnail": "https://i.ytimg.com/vi/lJmpaRTCRP0/hqdefault.jpg",
     "type": "video",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "es"
   },
   {
     "title": "¿POR QUÉ EL ÉXITO Y EL TRIUNFO NO ESTÁN DE SU LADO? | DOCENTES 2.0",
@@ -37001,12 +37035,12 @@
     "subject": "outros"
   },
   {
-    "title": "🔥 ¿CUÁLES SON LAS COMPETENCIAS DEL DOCENTE 2.0? | DOCENTES 2.0",
+    "title": "🔥 QUAIS SÃO AS COMPETÊNCIAS DO DOCENTE 2.0? | DOCENTES 2.0",
     "url": "https://www.youtube.com/watch?v=8c8kesCsRSI",
     "thumbnail": "https://i.ytimg.com/vi/8c8kesCsRSI/hqdefault.jpg",
     "type": "video",
     "subject": "tecnologia",
-    "language": "es"
+    "language": "pt"
   },
   {
     "title": "BIENVENIDOS A LA PLATAFORMA EDUCATIVA DOCENTES 2.0 | DOCENTES 2.0",
@@ -37210,12 +37244,11 @@
     "subject": "tecnologia"
   },
   {
-    "title": "AVALIAÇÃO PEDAGÓGICA E COGNITIVA | DOCENTES 2.0",
+    "title": "EVALUACIÓN PEDAGÓGICA Y COGNITIVA | DOCENTES 2.0",
     "url": "https://www.youtube.com/watch?v=WZsYa2Nd5xk",
     "thumbnail": "https://i.ytimg.com/vi/WZsYa2Nd5xk/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "¿CUÁLES SON LOS TIPOS DE INTELIGENCIAS? | DOCENTES 2.0",
@@ -37290,7 +37323,7 @@
     "subject": "outros"
   },
   {
-    "title": "El escritor Jordi Sierra i Fabra presentará su último libro en ‘Conversaciones EDUCACIÓN 3.0’",
+    "title": "O escritor Jordi Sierra i Fabra apresentará seu novo livro no ‘Conversaciones EDUCACIÓN 3.0’",
     "url": "https://www.youtube.com/watch?v=H3PaygYGBwM",
     "thumbnail": "https://i.ytimg.com/vi/H3PaygYGBwM/hqdefault.jpg",
     "type": "video",
@@ -37354,12 +37387,12 @@
     "subject": "tecnologia"
   },
   {
-    "title": "bMaker: Ensinando programação, robótica e muito mais no Ensino Fundamental e Médio",
+    "title": "bMaker: Enseñar programación, robótica y mucho más en Primaria y Secundaria",
     "url": "https://www.youtube.com/watch?v=H7f43dFkkbA",
     "thumbnail": "https://i.ytimg.com/vi/H7f43dFkkbA/hqdefault.jpg",
     "type": "video",
-    "subject": "educacao",
-    "language": "pt"
+    "subject": "tecnologia",
+    "language": "es"
   },
   {
     "title": "Next Steam Edelvives: enseñando materias STEAM a través del Aprendizaje Servicio",
@@ -37961,11 +37994,11 @@
     "subject": "outros"
   },
   {
-    "title": "Snappet: nueva plataforma de aprendizaje para Primaria",
+    "title": "Snappet: nova plataforma de aprendizagem para o Ensino Fundamental",
     "url": "https://www.youtube.com/watch?v=srIfkesObBA",
     "thumbnail": "https://i.ytimg.com/vi/srIfkesObBA/hqdefault.jpg",
     "type": "video",
-    "subject": "tecnologia"
+    "subject": "educacao"
   },
   {
     "title": "La plataforma ClassFlow de Promethean",
@@ -38261,7 +38294,7 @@
     "language": "es"
   },
   {
-    "title": "Análise do Grammata Papyre Pad 1010",
+    "title": "Análisis Grammata Papyre Pad 1010",
     "url": "https://www.youtube.com/watch?v=Dptdm1mrDFw",
     "thumbnail": "https://i.ytimg.com/vi/Dptdm1mrDFw/hqdefault.jpg",
     "type": "video",
@@ -38782,12 +38815,11 @@
     "subject": "arte"
   },
   {
-    "title": "¿Qué es el currículum bimodal? Metodología para evitar el fracaso escolar, por Pere Marquèss.",
+    "title": "O que é o currículo bimodal? Metodologia para evitar o fracasso escolar, por Pere Marquès.",
     "url": "https://www.youtube.com/watch?v=7VuvBT6WBKo",
     "thumbnail": "https://i.ytimg.com/vi/7VuvBT6WBKo/hqdefault.jpg",
     "type": "video",
-    "subject": "educacao",
-    "language": "es"
+    "subject": "educacao"
   },
   {
     "title": "Educación 3.0 en las VI Jornadas CAMPUSPDI 2013. Resumen y conclusiones.",
@@ -39310,12 +39342,39 @@
     "language": "pt"
   },
   {
-    "title": "Omarchy e código por agentes de IA: avanço ou risco?",
+    "title": "Sem título",
+    "url": "https://www.youtube.com/watch?v=ZUKlnRMzh70",
+    "thumbnail": "https://i.ytimg.com/vi/ZUKlnRMzh70/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Nextcloud no Linux vale a pena no uso pessoal?",
+    "url": "https://www.youtube.com/watch?v=jWCvPY2xYCI",
+    "thumbnail": "https://i.ytimg.com/vi/jWCvPY2xYCI/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Vibe coding: onde ajuda e onde vira armadilha",
+    "url": "https://www.youtube.com/watch?v=6TuhK5pOLfA",
+    "thumbnail": "https://i.ytimg.com/vi/6TuhK5pOLfA/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Jogos no Linux: quando o Windows ainda faz falta?",
+    "url": "https://www.youtube.com/watch?v=1ZVYcnBJous",
+    "thumbnail": "https://i.ytimg.com/vi/1ZVYcnBJous/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Por que o Omarchy divide tanto a comunidade Linux?",
     "url": "https://www.youtube.com/watch?v=NzQCa2PsjfQ",
     "thumbnail": "https://i.ytimg.com/vi/NzQCa2PsjfQ/hqdefault.jpg",
     "type": "podcast",
-    "subject": "tecnologia",
-    "language": "pt"
+    "subject": "tecnologia"
   },
   {
     "title": "E se você ficasse 1 dia sem acesso às suas contas na nuvem?",
@@ -39326,11 +39385,12 @@
     "language": "pt"
   },
   {
-    "title": "Depender das Big Techs é realmente uma má ideia?",
+    "title": "O preço de não depender das Big Techs",
     "url": "https://www.youtube.com/watch?v=b5L53KtTD_8",
     "thumbnail": "https://i.ytimg.com/vi/b5L53KtTD_8/hqdefault.jpg",
     "type": "podcast",
-    "subject": "psicologia"
+    "subject": "outros",
+    "language": "pt"
   },
   {
     "title": "A internet é mais frágil do que você imagina",
@@ -41992,11 +42052,11 @@
     "language": "pt"
   },
   {
-    "title": "Favorita ou Fecha? As APOSTAS E TRETAS DO ANO na mesa - Diocast",
+    "title": "IA, Games e Distros: o que favoritar ou fechar neste ano? - Diocast",
     "url": "https://www.youtube.com/watch?v=Ux2lwah4b8c",
     "thumbnail": "https://i.ytimg.com/vi/Ux2lwah4b8c/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros"
+    "subject": "tecnologia"
   },
   {
     "title": "Nisso que dá depender da Microsoft - Diocast",
@@ -42672,11 +42732,19 @@
     "subject": "tecnologia"
   },
   {
-    "title": "O futuro da SAÚDE CONECTADA: conectando wearables, IA e médicos sem substituir a consulta",
+    "title": "\"O Lito já usava agentes de IA antes de todo mundo!\": o lado geek, o legado e o futuro do canal!",
+    "url": "https://www.youtube.com/watch?v=8j8p6E8-2pY",
+    "thumbnail": "https://i.ytimg.com/vi/8j8p6E8-2pY/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "SEU RELÓGIO PODE SALVAR SUA MÃE À DISTÂNCIA! Como o app Wellnest funciona até com pulseira de R$ 50!",
     "url": "https://www.youtube.com/watch?v=ehvCGjSj86k",
     "thumbnail": "https://i.ytimg.com/vi/ehvCGjSj86k/hqdefault.jpg",
     "type": "podcast",
-    "subject": "tecnologia"
+    "subject": "tecnologia",
+    "language": "pt"
   },
   {
     "title": "O FUTURO DAS TVs: inteligência artificial, streaming e games ft. Samsung",
@@ -43102,6 +43170,13 @@
     "subject": "tecnologia"
   },
   {
+    "title": "Do Heliópolis ao doutorado em física quântica: A história do Doutor Cria | Triturando Dados #11",
+    "url": "https://www.youtube.com/watch?v=DVwHYbIm_fw",
+    "thumbnail": "https://i.ytimg.com/vi/DVwHYbIm_fw/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
     "title": "A Inteligência Artificial é uma bolha ou estamos só na pré-história? | Triturando Dados #10",
     "url": "https://www.youtube.com/watch?v=Ty8MgaIOow8",
     "thumbnail": "https://i.ytimg.com/vi/Ty8MgaIOow8/hqdefault.jpg",
@@ -43117,23 +43192,9 @@
     "language": "pt"
   },
   {
-    "title": "Sem título",
-    "url": "https://www.youtube.com/watch?v=4ZtrK-dhkcs",
-    "thumbnail": "https://i.ytimg.com/vi/4ZtrK-dhkcs/hqdefault.jpg",
-    "type": "podcast",
-    "subject": "outros"
-  },
-  {
     "title": "Por que o trânsito brasileiro mata tanto? | Triturando Dados #8",
     "url": "https://www.youtube.com/watch?v=psdxzVOIVYM",
     "thumbnail": "https://i.ytimg.com/vi/psdxzVOIVYM/hqdefault.jpg",
-    "type": "podcast",
-    "subject": "outros"
-  },
-  {
-    "title": "Sem título",
-    "url": "https://www.youtube.com/watch?v=PC9zgiLgGJ4",
-    "thumbnail": "https://i.ytimg.com/vi/PC9zgiLgGJ4/hqdefault.jpg",
     "type": "podcast",
     "subject": "outros"
   },
@@ -43844,12 +43905,12 @@
     "language": "pt"
   },
   {
-    "title": "Aprender a programar en la universidad - #programacionenespañol",
+    "title": "Aprender a programar na faculdade - #programaçãoemportuguês",
     "url": "https://www.youtube.com/watch?v=zXmPOWIAmPs",
     "thumbnail": "https://i.ytimg.com/vi/zXmPOWIAmPs/hqdefault.jpg",
     "type": "podcast",
     "subject": "educacao",
-    "language": "es"
+    "language": "pt"
   },
   {
     "title": "Cómo mentorizar a otros programadores - #programacionenespañol",
@@ -44873,6 +44934,27 @@
     "thumbnail": "https://i.ytimg.com/vi/Icn5mkESl8w/hqdefault.jpg",
     "type": "podcast",
     "subject": "tecnologia"
+  },
+  {
+    "title": "TertulIA diciembre 2026",
+    "url": "https://www.youtube.com/watch?v=Ve6igWqaiDU",
+    "thumbnail": "https://i.ytimg.com/vi/Ve6igWqaiDU/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Episodio 191. TertulIA diciembre 2026.",
+    "url": "https://www.youtube.com/watch?v=0xiRwI_coBk",
+    "thumbnail": "https://i.ytimg.com/vi/0xiRwI_coBk/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Episodio 190. DoomsdAI",
+    "url": "https://www.youtube.com/watch?v=AA80CSkxp3k",
+    "thumbnail": "https://i.ytimg.com/vi/AA80CSkxp3k/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
   },
   {
     "title": "Episodio 189. FrIdAys",
@@ -46241,6 +46323,27 @@
     "subject": "outros"
   },
   {
+    "title": "Sem título",
+    "url": "https://www.youtube.com/watch?v=qxuccursR3A",
+    "thumbnail": "https://i.ytimg.com/vi/qxuccursR3A/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "A loucura da OpenAI com Astra 6.3 e Skydive, catálogo IKEA e Tesla FSD na Europa | SANDIA BYTE #137",
+    "url": "https://www.youtube.com/watch?v=Uf_CPVn7g7w",
+    "thumbnail": "https://i.ytimg.com/vi/Uf_CPVn7g7w/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Crônica da #UnitedXR 2026, Muse na Europa, AbueloOS e o retorno da Kodak | SANDIA BYTE #136",
+    "url": "https://www.youtube.com/watch?v=0r8TE0_bdeM",
+    "thumbnail": "https://i.ytimg.com/vi/0r8TE0_bdeM/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
     "title": "Furby canário com IA, fones da Tacit que leem sua boca e Pico Space Pro | SANDIA BYTE #135",
     "url": "https://www.youtube.com/watch?v=8vOirfYk2TA",
     "thumbnail": "https://i.ytimg.com/vi/8vOirfYk2TA/hqdefault.jpg",
@@ -47142,6 +47245,14 @@
     "subject": "tecnologia"
   },
   {
+    "title": "Anthropic, Claude, Claude Code, AI Agents & the Future of Programming | Lex Fridman Podcast #507",
+    "url": "https://www.youtube.com/watch?v=Ghu6Od2nCuA",
+    "thumbnail": "https://i.ytimg.com/vi/Ghu6Od2nCuA/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "en"
+  },
+  {
     "title": "Threat of Superintelligent AI and the Future of Human Civilization | Lex Fridman Podcast #506",
     "url": "https://www.youtube.com/watch?v=69lmLakvDdE",
     "thumbnail": "https://i.ytimg.com/vi/69lmLakvDdE/hqdefault.jpg",
@@ -47150,7 +47261,7 @@
     "language": "en"
   },
   {
-    "title": "GTA 6, Crime, Jewel Heists, Prison, Corrupt Cops, Mafia, Miami & Money | Lex Fridman Podcast #505",
+    "title": "GTA 6, Crime, Prison Gangs, Jewel Heists, Miami, Corrupt Cops & Money | Lex Fridman Podcast #505",
     "url": "https://www.youtube.com/watch?v=v1X9Fqs5a14",
     "thumbnail": "https://i.ytimg.com/vi/v1X9Fqs5a14/hqdefault.jpg",
     "type": "podcast",
@@ -50617,6 +50728,66 @@
     "language": "en"
   },
   {
+    "title": "Sem título",
+    "url": "https://www.youtube.com/watch?v=C0dKfaoTbWs",
+    "thumbnail": "https://i.ytimg.com/vi/C0dKfaoTbWs/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Os modelos de IA sabem quando estão trapaceando? — Daniel Balsam, CTO da Goodfire",
+    "url": "https://www.youtube.com/watch?v=ftEec0Ein6E",
+    "thumbnail": "https://i.ytimg.com/vi/ftEec0Ein6E/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia",
+    "language": "pt"
+  },
+  {
+    "title": "Sem título",
+    "url": "https://www.youtube.com/watch?v=LEwN9fzu3zk",
+    "thumbnail": "https://i.ytimg.com/vi/LEwN9fzu3zk/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "O Fim da Revisão de Código Humana? — CEO da Greptile, Daksh Gupta",
+    "url": "https://www.youtube.com/watch?v=-qR0XiuQCDo",
+    "thumbnail": "https://i.ytimg.com/vi/-qR0XiuQCDo/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "pt"
+  },
+  {
+    "title": "Como a Y Combinator se reinventou para a IA — Jared Friedman | Forward Deployed",
+    "url": "https://www.youtube.com/watch?v=Jb9useQG_TE",
+    "thumbnail": "https://i.ytimg.com/vi/Jb9useQG_TE/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Fábricas escuras são uma grande besteira — Mike Cannon-Brookes, CEO da Atlassian",
+    "url": "https://www.youtube.com/watch?v=5AC_gIAjrtg",
+    "thumbnail": "https://i.ytimg.com/vi/5AC_gIAjrtg/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia",
+    "language": "pt"
+  },
+  {
+    "title": "O Estado da Engenharia de Agentes — Harrison Chase & Julia Schottenstein, LangChain",
+    "url": "https://www.youtube.com/watch?v=SX1e13JPYvA",
+    "thumbnail": "https://i.ytimg.com/vi/SX1e13JPYvA/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Como a Harbor se tornou o padrão para avaliações de agentes de IA — Alex Shaw, Manifest",
+    "url": "https://www.youtube.com/watch?v=RCHv_id4yJU",
+    "thumbnail": "https://i.ytimg.com/vi/RCHv_id4yJU/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia",
+    "language": "pt"
+  },
+  {
     "title": "Por dentro da Lovable: Engenharia da máquina de \"vibe coding\" de US$ 13 bilhões",
     "url": "https://www.youtube.com/watch?v=BSh9_j5MtOA",
     "thumbnail": "https://i.ytimg.com/vi/BSh9_j5MtOA/hqdefault.jpg",
@@ -50697,20 +50868,6 @@
     "thumbnail": "https://i.ytimg.com/vi/MRQTlwcW-aQ/hqdefault.jpg",
     "type": "podcast",
     "subject": "tecnologia"
-  },
-  {
-    "title": "Sem título",
-    "url": "https://www.youtube.com/watch?v=O9ae4RrfDxs",
-    "thumbnail": "https://i.ytimg.com/vi/O9ae4RrfDxs/hqdefault.jpg",
-    "type": "podcast",
-    "subject": "outros"
-  },
-  {
-    "title": "Sem título",
-    "url": "https://www.youtube.com/watch?v=TIa0NVSeCQo",
-    "thumbnail": "https://i.ytimg.com/vi/TIa0NVSeCQo/hqdefault.jpg",
-    "type": "podcast",
-    "subject": "outros"
   },
   {
     "title": "Por que o poder computacional de IA vem em retângulos — Erik Bernhardsson, Modal",
@@ -51051,12 +51208,11 @@
     "subject": "outros"
   },
   {
-    "title": "Why Every Agent Needs a Box — Aaron Levie, Box",
+    "title": "Por que todo agente precisa de uma Box — Aaron Levie, Box",
     "url": "https://www.youtube.com/watch?v=mMbPEf4V_hE",
     "thumbnail": "https://i.ytimg.com/vi/mMbPEf4V_hE/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros",
-    "language": "en"
+    "subject": "outros"
   },
   {
     "title": "Medindo Tendências Exponenciais em Ascensão (em IA) — Joel Becker, METR",
@@ -51682,12 +51838,11 @@
     "language": "en"
   },
   {
-    "title": "Cline: The Collaborative AI Coder",
+    "title": "Cline: O Programador de IA Colaborativo",
     "url": "https://www.youtube.com/watch?v=uIKmG3M0X3M",
     "thumbnail": "https://i.ytimg.com/vi/uIKmG3M0X3M/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros",
-    "language": "en"
+    "subject": "tecnologia"
   },
   {
     "title": "⚡️Ranking Agentic LLMs — Pratik Bhavsar, Galileo",
@@ -52280,12 +52435,11 @@
     "language": "en"
   },
   {
-    "title": "Breaking down the OG GPT Paper by Alec Radford",
+    "title": "Analisando o artigo original do GPT de Alec Radford",
     "url": "https://www.youtube.com/watch?v=kAlD1Wx8lzw",
     "thumbnail": "https://i.ytimg.com/vi/kAlD1Wx8lzw/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros",
-    "language": "en"
+    "subject": "outros"
   },
   {
     "title": "Supervisionando o Processo de Pesquisa em IA — com Jungwon Byun e Andreas Stuhlmüller da Elicit",
@@ -52341,12 +52495,11 @@
     "subject": "psicologia"
   },
   {
-    "title": "Building an open AI company - with Ce and Vipul of Together AI",
+    "title": "Construindo uma empresa de IA aberta - com Ce e Vipul da Together AI",
     "url": "https://www.youtube.com/watch?v=lLbQSB0dpXA",
     "thumbnail": "https://i.ytimg.com/vi/lLbQSB0dpXA/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros",
-    "language": "en"
+    "subject": "negocios"
   },
   {
     "title": "The State of AI in production — with David Hsu of Retool",
@@ -52467,6 +52620,13 @@
     "type": "podcast",
     "subject": "outros",
     "language": "en"
+  },
+  {
+    "title": "⚡ Como o Vale do Silício infla seus números — Jessy Huang",
+    "url": "https://www.youtube.com/watch?v=c6005rsvdAg",
+    "thumbnail": "https://i.ytimg.com/vi/c6005rsvdAg/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
   },
   {
     "title": "Por dentro do mercado de dados para treinamento de IA — Gabe Greenberg, G2i",
@@ -52941,57 +53101,6 @@
     "language": "en"
   },
   {
-    "title": "Por dentro da transformação da Intel com foco em IA",
-    "url": "https://www.youtube.com/watch?v=cCDGkfN5VHY",
-    "thumbnail": "https://i.ytimg.com/vi/cCDGkfN5VHY/hqdefault.jpg",
-    "type": "podcast",
-    "subject": "tecnologia",
-    "language": "pt"
-  },
-  {
-    "title": "Como a HPE decide quando um modelo de IA menor dá conta do recado",
-    "url": "https://www.youtube.com/watch?v=wHc_AGPsAzk",
-    "thumbnail": "https://i.ytimg.com/vi/wHc_AGPsAzk/hqdefault.jpg",
-    "type": "podcast",
-    "subject": "tecnologia"
-  },
-  {
-    "title": "Dá para trocar de chips de IA sem reescrever toda a sua stack? | Chris Lattner",
-    "url": "https://www.youtube.com/watch?v=txg_Bl6VR6A",
-    "thumbnail": "https://i.ytimg.com/vi/txg_Bl6VR6A/hqdefault.jpg",
-    "type": "podcast",
-    "subject": "tecnologia"
-  },
-  {
-    "title": "Fábricas de IA explicadas: o que há de realmente novo?",
-    "url": "https://www.youtube.com/watch?v=T6bOwti145w",
-    "thumbnail": "https://i.ytimg.com/vi/T6bOwti145w/hqdefault.jpg",
-    "type": "podcast",
-    "subject": "psicologia"
-  },
-  {
-    "title": "Why Everyone Is Suddenly Talking About AI Factories",
-    "url": "https://www.youtube.com/watch?v=d4FYfYpMADY",
-    "thumbnail": "https://i.ytimg.com/vi/d4FYfYpMADY/hqdefault.jpg",
-    "type": "podcast",
-    "subject": "outros",
-    "language": "en"
-  },
-  {
-    "title": "Como adotar agentes de IA em sua empresa com Riyaz Habibbhai, do Google Cloud.",
-    "url": "https://www.youtube.com/watch?v=acddqHIwEpI",
-    "thumbnail": "https://i.ytimg.com/vi/acddqHIwEpI/hqdefault.jpg",
-    "type": "podcast",
-    "subject": "negocios"
-  },
-  {
-    "title": "O AI250 da Qualcomm ataca o gargalo de memória na inferência de IA | Entrevista com Durga Malladi",
-    "url": "https://www.youtube.com/watch?v=acuSJeDRpIc",
-    "thumbnail": "https://i.ytimg.com/vi/acuSJeDRpIc/hqdefault.jpg",
-    "type": "podcast",
-    "subject": "tecnologia"
-  },
-  {
     "title": "Open Source Data Science Masters, Hybrid AI, Algorithmic Ethics & More with Clare Corthell - #1",
     "url": "https://www.youtube.com/watch?v=YgQxlKPeC-g",
     "thumbnail": "https://i.ytimg.com/vi/YgQxlKPeC-g/hqdefault.jpg",
@@ -53031,20 +53140,19 @@
     "language": "en"
   },
   {
-    "title": "Generating Labeled Training Data for Your ML/AI Models with Angie Hugeback - #6",
+    "title": "Gerando dados de treinamento rotulados para seus modelos de ML/IA com Angie Hugeback - #6",
     "url": "https://www.youtube.com/watch?v=WhYrLA-fOK0",
     "thumbnail": "https://i.ytimg.com/vi/WhYrLA-fOK0/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros",
-    "language": "en"
+    "subject": "tecnologia"
   },
   {
-    "title": "Explaining the Predictions of Machine Learning Models with Carlos Guestrin - #7",
+    "title": "Explicando as previsões de modelos de aprendizado de máquina com Carlos Guestrin - #7",
     "url": "https://www.youtube.com/watch?v=MEJTxcfzvqQ",
     "thumbnail": "https://i.ytimg.com/vi/MEJTxcfzvqQ/hqdefault.jpg",
     "type": "podcast",
     "subject": "outros",
-    "language": "en"
+    "language": "pt"
   },
   {
     "title": "Deep Learning: Modular na Teoria, Inflexível na Prática com Diogo Almeida - #8",
@@ -54023,12 +54131,11 @@
     "language": "en"
   },
   {
-    "title": "Infrastructure for Autonomous Vehicles with Missy Cummings - #128",
+    "title": "Infraestrutura para Veículos Autônomos com Missy Cummings - #128",
     "url": "https://www.youtube.com/watch?v=QwFkZJWTIuA",
     "thumbnail": "https://i.ytimg.com/vi/QwFkZJWTIuA/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros",
-    "language": "en"
+    "subject": "outros"
   },
   {
     "title": "Sistemas autônomos de orientação, navegação e controle aéreo com Christopher Lum - #129",
@@ -54602,12 +54709,11 @@
     "language": "en"
   },
   {
-    "title": "Productive Machine Learning at LinkedIn with Bee-Chung Chen - TWiML Talk #200",
+    "title": "Machine Learning Produtivo no LinkedIn com Bee-Chung Chen - TWiML Talk #200",
     "url": "https://www.youtube.com/watch?v=0GqnvTbp1-Q",
     "thumbnail": "https://i.ytimg.com/vi/0GqnvTbp1-Q/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros",
-    "language": "en"
+    "subject": "outros"
   },
   {
     "title": "Resurrecting a Recommendations Platform at Comcast with Leemay Nassery - TWiML Talk #201",
@@ -56448,12 +56554,12 @@
     "language": "pt"
   },
   {
-    "title": "ML Innovation in Healthcare with Suchi Saria - #501",
+    "title": "Inovação em ML na saúde com Suchi Saria - #501",
     "url": "https://www.youtube.com/watch?v=bLC-MiyR1bU",
     "thumbnail": "https://i.ytimg.com/vi/bLC-MiyR1bU/hqdefault.jpg",
     "type": "podcast",
     "subject": "tecnologia",
-    "language": "en"
+    "language": "pt"
   },
   {
     "title": "Evolving AI Systems Gracefully with Stefano Soatto - #502",
@@ -56605,12 +56711,12 @@
     "subject": "tecnologia"
   },
   {
-    "title": "AI’s Legal and Ethical Implications with Sandra Wachter - 521",
+    "title": "Implicações Legais e Éticas da IA com Sandra Wachter - 521",
     "url": "https://www.youtube.com/watch?v=trECnTC7XN0",
     "thumbnail": "https://i.ytimg.com/vi/trECnTC7XN0/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros",
-    "language": "en"
+    "subject": "filosofia",
+    "language": "pt"
   },
   {
     "title": "Do You Dare Run Your ML Experiments in Production? with Ville Tuulos - #523",
@@ -57241,12 +57347,11 @@
     "language": "en"
   },
   {
-    "title": "Stable Diffusion and Generative AI with Emad Mostaque - 604",
+    "title": "Stable Diffusion e IA Generativa com Emad Mostaque - 604",
     "url": "https://www.youtube.com/watch?v=63Y1sMmidj4",
     "thumbnail": "https://i.ytimg.com/vi/63Y1sMmidj4/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros",
-    "language": "en"
+    "subject": "tecnologia"
   },
   {
     "title": "Aprendizado de Representação Causal Fracamente Supervisionado com Johann Brehmer",
@@ -57358,12 +57463,12 @@
     "language": "pt"
   },
   {
-    "title": "Robotic Dexterity and Collaboration with Monroe Kennedy III - 619",
+    "title": "Destreza Robótica e Colaboração com Monroe Kennedy III - 619",
     "url": "https://www.youtube.com/watch?v=9PnPbFFtoZI",
     "thumbnail": "https://i.ytimg.com/vi/9PnPbFFtoZI/hqdefault.jpg",
     "type": "podcast",
     "subject": "outros",
-    "language": "en"
+    "language": "pt"
   },
   {
     "title": "Does ChatGPT “Think”? A Cognitive Neuroscience Perspective with Anna Ivanova - 620",
@@ -57429,12 +57534,12 @@
     "language": "en"
   },
   {
-    "title": "AI Agents and Data Integration with GPT and LLaMa with Jerry Liu - 628",
+    "title": "Agentes de IA e Integração de Dados com GPT e LLaMa com Jerry Liu - 628",
     "url": "https://www.youtube.com/watch?v=Wmj6GUd_lGg",
     "thumbnail": "https://i.ytimg.com/vi/Wmj6GUd_lGg/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros",
-    "language": "en"
+    "subject": "tecnologia",
+    "language": "pt"
   },
   {
     "title": "Building Maps and Spatial Awareness in Blind AI Agents with Dhruv Batra - 629",
@@ -57460,20 +57565,18 @@
     "subject": "tecnologia"
   },
   {
-    "title": "Modeling Human Behavior with Generative Agents with Joon Sung Park - 632",
+    "title": "Modelando o comportamento humano com agentes generativos com Joon Sung Park - 632",
     "url": "https://www.youtube.com/watch?v=Pb_dJ6nUeBE",
     "thumbnail": "https://i.ytimg.com/vi/Pb_dJ6nUeBE/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros",
-    "language": "en"
+    "subject": "psicologia"
   },
   {
-    "title": "Stable Diffusion and LLMs at the Edge with Jilei Hou - 633",
+    "title": "Stable Diffusion e LLMs na Edge com Jilei Hou - 633",
     "url": "https://www.youtube.com/watch?v=mdQloAHFOSg",
     "thumbnail": "https://i.ytimg.com/vi/mdQloAHFOSg/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros",
-    "language": "en"
+    "subject": "outros"
   },
   {
     "title": "Mojo: A Supercharged Python for AI with Chris Lattner - 634",
@@ -57797,12 +57900,12 @@
     "language": "en"
   },
   {
-    "title": "OLMo: Everything You Need to Train an Open Source LLM with Akshita Bhagia - 674",
+    "title": "OLMo: Tudo o que você precisa para treinar um LLM de código aberto com Akshita Bhagia - 674",
     "url": "https://www.youtube.com/watch?v=mwS9zPCv_dY",
     "thumbnail": "https://i.ytimg.com/vi/mwS9zPCv_dY/hqdefault.jpg",
     "type": "podcast",
     "subject": "tecnologia",
-    "language": "en"
+    "language": "pt"
   },
   {
     "title": "Avaliando os riscos de modelos de IA abertos com Sayash Kapoor - 675",
@@ -57867,12 +57970,12 @@
     "language": "en"
   },
   {
-    "title": "Controlling Fusion Reactor Instability with Deep Reinforcement Learning with  Aza Jalalvand - 682",
+    "title": "Controlando a instabilidade de reatores de fusão com aprendizado por reforço profundo com Aza Jal...",
     "url": "https://www.youtube.com/watch?v=bn41x3gEMNI",
     "thumbnail": "https://i.ytimg.com/vi/bn41x3gEMNI/hqdefault.jpg",
     "type": "podcast",
     "subject": "outros",
-    "language": "en"
+    "language": "pt"
   },
   {
     "title": "AI for Power & Energy with Laurent Boinot - 683",
@@ -58039,12 +58142,11 @@
     "language": "pt"
   },
   {
-    "title": "AI Agents for Data Analysis with Shreya Shankar - 703",
+    "title": "Agentes de IA para análise de dados com Shreya Shankar - 703",
     "url": "https://www.youtube.com/watch?v=rSFXtNmlFkw",
     "thumbnail": "https://i.ytimg.com/vi/rSFXtNmlFkw/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros",
-    "language": "en"
+    "subject": "tecnologia"
   },
   {
     "title": "AI Agents: Substance or Snake Oil with Arvind Narayanan - 704",
@@ -58662,20 +58764,6 @@
     "language": "pt"
   },
   {
-    "title": "Sem título",
-    "url": "https://www.youtube.com/watch?v=PxfZmRZkQgM",
-    "thumbnail": "https://i.ytimg.com/vi/PxfZmRZkQgM/hqdefault.jpg",
-    "type": "podcast",
-    "subject": "outros"
-  },
-  {
-    "title": "Sem título",
-    "url": "https://www.youtube.com/watch?v=Vu1kSgmrDSk",
-    "thumbnail": "https://i.ytimg.com/vi/Vu1kSgmrDSk/hqdefault.jpg",
-    "type": "podcast",
-    "subject": "outros"
-  },
-  {
     "title": "Design com IA ainda parece uma máquina caça-níqueis",
     "url": "https://www.youtube.com/watch?v=heE80uxOmus",
     "thumbnail": "https://i.ytimg.com/vi/heE80uxOmus/hqdefault.jpg",
@@ -58706,12 +58794,70 @@
     "subject": "tecnologia"
   },
   {
-    "title": "O Imposto Oculto da Atenção na Geração de Vídeo por IA",
+    "title": "O Custo Oculto da Atenção na Geração de Vídeos por IA",
     "url": "https://www.youtube.com/watch?v=IoYDAxU1by8",
     "thumbnail": "https://i.ytimg.com/vi/IoYDAxU1by8/hqdefault.jpg",
     "type": "podcast",
     "subject": "tecnologia",
     "language": "pt"
+  },
+  {
+    "title": "Como a IA autoaprimorável curva a relação custo-qualidade",
+    "url": "https://www.youtube.com/watch?v=MDt55IioqXA",
+    "thumbnail": "https://i.ytimg.com/vi/MDt55IioqXA/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia",
+    "language": "pt"
+  },
+  {
+    "title": "Repensando a TI Corporativa para a Era da IA Agêntica",
+    "url": "https://www.youtube.com/watch?v=cCDGkfN5VHY",
+    "thumbnail": "https://i.ytimg.com/vi/cCDGkfN5VHY/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Como a HPE decide quando um modelo de IA menor dá conta do recado",
+    "url": "https://www.youtube.com/watch?v=wHc_AGPsAzk",
+    "thumbnail": "https://i.ytimg.com/vi/wHc_AGPsAzk/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Dá para trocar de chips de IA sem reescrever toda a sua stack? | Chris Lattner",
+    "url": "https://www.youtube.com/watch?v=txg_Bl6VR6A",
+    "thumbnail": "https://i.ytimg.com/vi/txg_Bl6VR6A/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Fábricas de IA explicadas: o que há de realmente novo?",
+    "url": "https://www.youtube.com/watch?v=T6bOwti145w",
+    "thumbnail": "https://i.ytimg.com/vi/T6bOwti145w/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "psicologia"
+  },
+  {
+    "title": "Why Everyone Is Suddenly Talking About AI Factories",
+    "url": "https://www.youtube.com/watch?v=d4FYfYpMADY",
+    "thumbnail": "https://i.ytimg.com/vi/d4FYfYpMADY/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "en"
+  },
+  {
+    "title": "Como adotar agentes de IA em sua empresa com Riyaz Habibbhai, do Google Cloud.",
+    "url": "https://www.youtube.com/watch?v=acddqHIwEpI",
+    "thumbnail": "https://i.ytimg.com/vi/acddqHIwEpI/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "negocios"
+  },
+  {
+    "title": "O AI250 da Qualcomm ataca o gargalo de memória na inferência de IA | Entrevista com Durga Malladi",
+    "url": "https://www.youtube.com/watch?v=acuSJeDRpIc",
+    "thumbnail": "https://i.ytimg.com/vi/acuSJeDRpIc/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
   },
   {
     "title": "Data-Centric AI: Why This Trend Is Here To Stay (Panel)",
@@ -58940,6 +59086,295 @@
     "subject": "outros"
   },
   {
+    "title": "Live Watch Party and AMA with Milind Tambe",
+    "url": "https://www.youtube.com/watch?v=-kxi2vdIq0E",
+    "thumbnail": "https://i.ytimg.com/vi/-kxi2vdIq0E/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "en"
+  },
+  {
+    "title": "Sem título",
+    "url": "https://www.youtube.com/watch?v=ydjZwsuFBtI",
+    "thumbnail": "https://i.ytimg.com/vi/ydjZwsuFBtI/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Live Keynote Interview - The Future of Education and AI with Sal Khan - #423",
+    "url": "https://www.youtube.com/watch?v=qjTKUZIPxLk",
+    "thumbnail": "https://i.ytimg.com/vi/qjTKUZIPxLk/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "en"
+  },
+  {
+    "title": "Entrevista de Abertura ao Vivo com Shakir Mohamed - #418",
+    "url": "https://www.youtube.com/watch?v=Kc0tsGxgMPA",
+    "thumbnail": "https://i.ytimg.com/vi/Kc0tsGxgMPA/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Live Keynote Interview with Suzana Ilić",
+    "url": "https://www.youtube.com/watch?v=pCQqw-feiqk",
+    "thumbnail": "https://i.ytimg.com/vi/pCQqw-feiqk/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "en"
+  },
+  {
+    "title": "Live Keynote Interview with Jeremy Howard - #421",
+    "url": "https://www.youtube.com/watch?v=6x2D1EKFHe4",
+    "thumbnail": "https://i.ytimg.com/vi/6x2D1EKFHe4/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "en"
+  },
+  {
+    "title": "Codenames Working Session #1",
+    "url": "https://www.youtube.com/watch?v=U9TrwaufBvs",
+    "thumbnail": "https://i.ytimg.com/vi/U9TrwaufBvs/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Aprendizado Profundo para Séries Temporais na Indústria",
+    "url": "https://www.youtube.com/watch?v=GJgPQ7OnsyI",
+    "thumbnail": "https://i.ytimg.com/vi/GJgPQ7OnsyI/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "cinema"
+  },
+  {
+    "title": "Office Hours - Natural Language Processing",
+    "url": "https://www.youtube.com/watch?v=BTuURlu-WO4",
+    "thumbnail": "https://i.ytimg.com/vi/BTuURlu-WO4/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Accessibility and Computer Vision",
+    "url": "https://www.youtube.com/watch?v=Vq-3RIYbMF0",
+    "thumbnail": "https://i.ytimg.com/vi/Vq-3RIYbMF0/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "en"
+  },
+  {
+    "title": "Deep Learning in Medical Imaging",
+    "url": "https://www.youtube.com/watch?v=Yzq6DCaOcKE",
+    "thumbnail": "https://i.ytimg.com/vi/Yzq6DCaOcKE/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Codenames Session #3",
+    "url": "https://www.youtube.com/watch?v=oOU_00vtGeE",
+    "thumbnail": "https://i.ytimg.com/vi/oOU_00vtGeE/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Office Hours - Reinforcement Learning",
+    "url": "https://www.youtube.com/watch?v=d3_A7LwoRPo",
+    "thumbnail": "https://i.ytimg.com/vi/d3_A7LwoRPo/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Show & Tell: Art Training: How Artistic Practices Can Adopt Machine Learning",
+    "url": "https://www.youtube.com/watch?v=8vSnx5_KRVU",
+    "thumbnail": "https://i.ytimg.com/vi/8vSnx5_KRVU/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "en"
+  },
+  {
+    "title": "Lightning Sessions #1",
+    "url": "https://www.youtube.com/watch?v=RIBKm_X2gVI",
+    "thumbnail": "https://i.ytimg.com/vi/RIBKm_X2gVI/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Learn by Leading: Study Group Panel",
+    "url": "https://www.youtube.com/watch?v=lelpRWdiLys",
+    "thumbnail": "https://i.ytimg.com/vi/lelpRWdiLys/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Fundamentos de Processamento de Imagens Médicas para Deep Learning",
+    "url": "https://www.youtube.com/watch?v=qEq9Cy_Yn_c",
+    "thumbnail": "https://i.ytimg.com/vi/qEq9Cy_Yn_c/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "AI in the Fight Against Climate Change",
+    "url": "https://www.youtube.com/watch?v=uOapkpVILvc",
+    "thumbnail": "https://i.ytimg.com/vi/uOapkpVILvc/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "en"
+  },
+  {
+    "title": "Sem título",
+    "url": "https://www.youtube.com/watch?v=SCxzHpanbJE",
+    "thumbnail": "https://i.ytimg.com/vi/SCxzHpanbJE/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "AI and ML in Physics: Research, Education, and Career",
+    "url": "https://www.youtube.com/watch?v=-w2Ynx8mGNg",
+    "thumbnail": "https://i.ytimg.com/vi/-w2Ynx8mGNg/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "en"
+  },
+  {
+    "title": "Coded Bias Screening Q&A",
+    "url": "https://www.youtube.com/watch?v=EQF5FRISAk8",
+    "thumbnail": "https://i.ytimg.com/vi/EQF5FRISAk8/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Aprendizado de Máquina para Agricultura Sustentável",
+    "url": "https://www.youtube.com/watch?v=i12phSGpm3Q",
+    "thumbnail": "https://i.ytimg.com/vi/i12phSGpm3Q/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "NLP for Entrepreneurs",
+    "url": "https://www.youtube.com/watch?v=vJZ80u4og78",
+    "thumbnail": "https://i.ytimg.com/vi/vJZ80u4og78/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Sem título",
+    "url": "https://www.youtube.com/watch?v=cOsenb4hN1w",
+    "thumbnail": "https://i.ytimg.com/vi/cOsenb4hN1w/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "AI for Kids",
+    "url": "https://www.youtube.com/watch?v=03yLRVfSWzQ",
+    "thumbnail": "https://i.ytimg.com/vi/03yLRVfSWzQ/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "AI for Good Hackathon #3",
+    "url": "https://www.youtube.com/watch?v=sVPeSO9etsY",
+    "thumbnail": "https://i.ytimg.com/vi/sVPeSO9etsY/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Lightning Sessions #2",
+    "url": "https://www.youtube.com/watch?v=_POlW3pgZ-M",
+    "thumbnail": "https://i.ytimg.com/vi/_POlW3pgZ-M/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Computer Vision Office Hours",
+    "url": "https://www.youtube.com/watch?v=BfWezGlxVQo",
+    "thumbnail": "https://i.ytimg.com/vi/BfWezGlxVQo/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Checklists for Testing NLP Models",
+    "url": "https://www.youtube.com/watch?v=n-Pg7aHUVbA",
+    "thumbnail": "https://i.ytimg.com/vi/n-Pg7aHUVbA/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Doctors and how talking to them changed my beliefs about the role of AI in Healthcare",
+    "url": "https://www.youtube.com/watch?v=GGcn0aITbQ8",
+    "thumbnail": "https://i.ytimg.com/vi/GGcn0aITbQ8/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "en"
+  },
+  {
+    "title": "So You Want to Teach an AI/ML Course?",
+    "url": "https://www.youtube.com/watch?v=kdRe4srcMTQ",
+    "thumbnail": "https://i.ytimg.com/vi/kdRe4srcMTQ/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "Sem título",
+    "url": "https://www.youtube.com/watch?v=8tiwrkhxJE0",
+    "thumbnail": "https://i.ytimg.com/vi/8tiwrkhxJE0/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "A Rookie Playbook for ML Beginners",
+    "url": "https://www.youtube.com/watch?v=6E3B_ezRD6I",
+    "thumbnail": "https://i.ytimg.com/vi/6E3B_ezRD6I/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "TWiML x Fast.ai Deep Learning Part 1 Review Study Group Spring 2019 - Lesson 1",
+    "url": "https://www.youtube.com/watch?v=DbrURuKQHng",
+    "thumbnail": "https://i.ytimg.com/vi/DbrURuKQHng/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "TWiML x Fast.ai Deep Learning Part 1 Review Study Group Winter 2019 - Lesson 2",
+    "url": "https://www.youtube.com/watch?v=TCyeQB--vZQ",
+    "thumbnail": "https://i.ytimg.com/vi/TCyeQB--vZQ/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "TWiML x Fast.ai Deep Learning Part 1 Review Study Group Winter 2019 - Lesson 3",
+    "url": "https://www.youtube.com/watch?v=I72aH78S-ZE",
+    "thumbnail": "https://i.ytimg.com/vi/I72aH78S-ZE/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "TWiML x Fast.ai Deep Learning Part 1 Review Study Group Winter 2019 - Lesson 4",
+    "url": "https://www.youtube.com/watch?v=golePChV57k",
+    "thumbnail": "https://i.ytimg.com/vi/golePChV57k/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "TWiML x Fast.ai Deep Learning Part 1 Review Study Group Winter 2019 - Lesson 5",
+    "url": "https://www.youtube.com/watch?v=0Elbn0lDjAU",
+    "thumbnail": "https://i.ytimg.com/vi/0Elbn0lDjAU/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "TWiML x Fast ai Deep Learning Part 1 Review Study Group - Winter 2019 - Lesson 6",
+    "url": "https://www.youtube.com/watch?v=XiYIvGWZ9rA",
+    "thumbnail": "https://i.ytimg.com/vi/XiYIvGWZ9rA/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "TWiML x Fast ai v3 Deep Learning Part 1 Review Study Group - Winter 2019 - Lesson 7",
+    "url": "https://www.youtube.com/watch?v=H0mvdwW_CO4",
+    "thumbnail": "https://i.ytimg.com/vi/H0mvdwW_CO4/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
     "title": "TWiML & AI x Fast.ai Machine Learning Study Group – Session 1 – October 7, 2018",
     "url": "https://www.youtube.com/watch?v=J2QuPeO7MoI",
     "thumbnail": "https://i.ytimg.com/vi/J2QuPeO7MoI/hqdefault.jpg",
@@ -59115,11 +59550,102 @@
     "subject": "outros"
   },
   {
-    "title": "AI Pause Policy",
+    "title": "AI Projects for Your Holiday Break",
+    "url": "https://www.youtube.com/watch?v=T7UQ6aPqtuU",
+    "thumbnail": "https://i.ytimg.com/vi/T7UQ6aPqtuU/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros"
+  },
+  {
+    "title": "The New Age of AI Models We Can t Use",
+    "url": "https://www.youtube.com/watch?v=1UDYWmmcplE",
+    "thumbnail": "https://i.ytimg.com/vi/1UDYWmmcplE/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "en"
+  },
+  {
+    "title": "Opus 5.6: Uma Mistura Poderosa de Coisas Boas e Ruins",
+    "url": "https://www.youtube.com/watch?v=lUzcXzdtUBE",
+    "thumbnail": "https://i.ytimg.com/vi/lUzcXzdtUBE/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "politica"
+  },
+  {
+    "title": "The Most Important AI Stories of 2026",
+    "url": "https://www.youtube.com/watch?v=zVrcMZuhml0",
+    "thumbnail": "https://i.ytimg.com/vi/zVrcMZuhml0/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "en"
+  },
+  {
+    "title": "Indignação com a nova política da Anthropic",
+    "url": "https://www.youtube.com/watch?v=0zBgjItYKOI",
+    "thumbnail": "https://i.ytimg.com/vi/0zBgjItYKOI/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "politica",
+    "language": "pt"
+  },
+  {
+    "title": "12 maneiras como pessoas reais estão usando a IA",
+    "url": "https://www.youtube.com/watch?v=37IV_gAraek",
+    "thumbnail": "https://i.ytimg.com/vi/37IV_gAraek/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia",
+    "language": "pt"
+  },
+  {
+    "title": "Como a aceleração da IA cura o mundo",
+    "url": "https://www.youtube.com/watch?v=36pzvQzuV1k",
+    "thumbnail": "https://i.ytimg.com/vi/36pzvQzuV1k/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia",
+    "language": "pt"
+  },
+  {
+    "title": "Por que a ansiedade com a IA é pior do que o desemprego por IA, por enquanto",
+    "url": "https://www.youtube.com/watch?v=c0C39cPLWZw",
+    "thumbnail": "https://i.ytimg.com/vi/c0C39cPLWZw/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Os dois grandes medos que impulsionam o debate sobre IA",
+    "url": "https://www.youtube.com/watch?v=EYxMsKTXoZ8",
+    "thumbnail": "https://i.ytimg.com/vi/EYxMsKTXoZ8/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Uma Mudança Potencialmente Gigantesca em Como Usamos IA",
+    "url": "https://www.youtube.com/watch?v=nTwsphzog1I",
+    "thumbnail": "https://i.ytimg.com/vi/nTwsphzog1I/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "psicologia",
+    "language": "pt"
+  },
+  {
+    "title": "Como o OpenAI Astra 6.3 muda a criação de IA",
+    "url": "https://www.youtube.com/watch?v=6pXrp2Kvqsw",
+    "thumbnail": "https://i.ytimg.com/vi/6pXrp2Kvqsw/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia",
+    "language": "pt"
+  },
+  {
+    "title": "Por que a IA está deixando alguns para trás e como resolver isso",
+    "url": "https://www.youtube.com/watch?v=-mInMlAqM8M",
+    "thumbnail": "https://i.ytimg.com/vi/-mInMlAqM8M/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Uma pausa na IA está se tornando cada vez mais provável",
     "url": "https://www.youtube.com/watch?v=5VgrjHYNEqA",
     "thumbnail": "https://i.ytimg.com/vi/5VgrjHYNEqA/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros"
+    "subject": "tecnologia"
   },
   {
     "title": "O que eu acertei e errei sobre IA este ano",
@@ -59276,13 +59802,6 @@
     "thumbnail": "https://i.ytimg.com/vi/YN4fId6Jn8k/hqdefault.jpg",
     "type": "podcast",
     "subject": "negocios"
-  },
-  {
-    "title": "Sem título",
-    "url": "https://www.youtube.com/watch?v=1u6n2kt9o9c",
-    "thumbnail": "https://i.ytimg.com/vi/1u6n2kt9o9c/hqdefault.jpg",
-    "type": "podcast",
-    "subject": "outros"
   },
   {
     "title": "7 Coisas que empresas nativas em IA fazem de diferente",
@@ -61279,11 +61798,12 @@
     "subject": "outros"
   },
   {
-    "title": "25 Agent Predictions For 2025 Part 2",
+    "title": "25 Previsões de Agentes para 2025: Parte 2",
     "url": "https://www.youtube.com/watch?v=RcyaKLjXPZQ",
     "thumbnail": "https://i.ytimg.com/vi/RcyaKLjXPZQ/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros"
+    "subject": "arte",
+    "language": "pt"
   },
   {
     "title": "A palavra final sobre IA em Davos",
@@ -62838,11 +63358,12 @@
     "subject": "arte"
   },
   {
-    "title": "GPT-5: Everything You Need to Know",
+    "title": "GPT-5: Tudo o que você precisa saber",
     "url": "https://www.youtube.com/watch?v=5ccTjCSjaM4",
     "thumbnail": "https://i.ytimg.com/vi/5ccTjCSjaM4/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "pt"
   },
   {
     "title": "AI Announcers Are Coming to the Olympics",
@@ -64536,11 +65057,11 @@
     "subject": "outros"
   },
   {
-    "title": "Building a Voice Agent: A Case Study",
+    "title": "Como Criar um Agente de Voz: Um Estudo de Caso",
     "url": "https://www.youtube.com/watch?v=p3K51_CaQ0g",
     "thumbnail": "https://i.ytimg.com/vi/p3K51_CaQ0g/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros"
+    "subject": "tecnologia"
   },
   {
     "title": "The Agent Use Cases Most Ready for Primetime",
@@ -68402,11 +68923,43 @@
     "subject": "psicologia"
   },
   {
-    "title": "Sem título",
+    "title": "AI:AM: GPT-Ada the Discovery Machine, Anthropic's Slide Into RSI & Rep. Liccardo Wants Pacing Ideas",
+    "url": "https://www.youtube.com/watch?v=iPmKODJXwbY",
+    "thumbnail": "https://i.ytimg.com/vi/iPmKODJXwbY/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "en"
+  },
+  {
+    "title": "Da gaiola ao berço: Avaliações multiagentes em tempo real e a criação de IAs independentes com Ke...",
+    "url": "https://www.youtube.com/watch?v=mAmsZtWst5w",
+    "thumbnail": "https://i.ytimg.com/vi/mAmsZtWst5w/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia",
+    "language": "pt"
+  },
+  {
+    "title": "AI:AM: The Network Will Know You: Agent Frontiers, 6.3's Taste, Anthropic PR, Glass–Steagall for AI?",
+    "url": "https://www.youtube.com/watch?v=WaVCW8NSxIY",
+    "thumbnail": "https://i.ytimg.com/vi/WaVCW8NSxIY/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "outros",
+    "language": "en"
+  },
+  {
+    "title": "Software Factories and AI Molecular Simulation | Zach Lloyd & Tim Duignan | AM:AM",
+    "url": "https://www.youtube.com/watch?v=i8eKA2al4zI",
+    "thumbnail": "https://i.ytimg.com/vi/i8eKA2al4zI/hqdefault.jpg",
+    "type": "podcast",
+    "subject": "tecnologia",
+    "language": "en"
+  },
+  {
+    "title": "O Fechamento em Dia Zero: Stephen Hedlund, da Rillet, sobre ERP Agêntico, Contabilidade em Tempo ...",
     "url": "https://www.youtube.com/watch?v=d9FTQ-XpCkA",
     "thumbnail": "https://i.ytimg.com/vi/d9FTQ-XpCkA/hqdefault.jpg",
     "type": "podcast",
-    "subject": "outros"
+    "subject": "tecnologia"
   },
   {
     "title": "AI:AM: Make Me a Million? Frontier Models ≤10²⁶, Leopold's Black Hole & the Rise of Open-Ended AI",
@@ -72508,6 +73061,14 @@
     "language": "en"
   },
   {
+    "title": "In the Clouds (E55) | Da Automação à Autonomia: O Futuro da TI Corporativa ft. Richard Shaaya",
+    "url": "https://www.youtube.com/watch?v=EjOH1eOleEI",
+    "thumbnail": "https://i.ytimg.com/vi/EjOH1eOleEI/hqdefault.jpg",
+    "type": "live",
+    "subject": "tecnologia",
+    "language": "pt"
+  },
+  {
     "title": "Quais as novidades do UXD! Pergunte a um especialista em OpenShift 191",
     "url": "https://www.youtube.com/watch?v=Ehj_PeMcJpY",
     "thumbnail": "https://i.ytimg.com/vi/Ehj_PeMcJpY/hqdefault.jpg",
@@ -72591,12 +73152,12 @@
     "language": "pt"
   },
   {
-    "title": "Segurança na era da IA: Construa uma base de segurança sólida com OpenShift | Ask an OpenShift Ex...",
+    "title": "Security in the AI Era: Build a strong security foundation w/OpenShift | Ask an OpenShift Expert 186",
     "url": "https://www.youtube.com/watch?v=F9QEGsrYO1g",
     "thumbnail": "https://i.ytimg.com/vi/F9QEGsrYO1g/hqdefault.jpg",
     "type": "live",
-    "subject": "tecnologia",
-    "language": "pt"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "Layered Zero Trust | Ask an OpenShift Expert 185",
@@ -72629,27 +73190,25 @@
     "language": "en"
   },
   {
-    "title": "Isopcap: Captura de Pacotes Nativa do Kubernetes por Isovalent | Pergunte a um Especialista em Op...",
+    "title": "Isopcap: Kubernetes-Native Packet Capture by Isovalent | Ask an OpenShift Expert 183",
     "url": "https://www.youtube.com/watch?v=J4CQIgRpgws",
     "thumbnail": "https://i.ytimg.com/vi/J4CQIgRpgws/hqdefault.jpg",
     "type": "live",
-    "subject": "tecnologia"
+    "subject": "outros"
   },
   {
-    "title": "Virtualização no OpenShift - Análise Profunda de Rede | Pergunte a um Especialista em OpenShift 182",
+    "title": "OpenShift Virtualization - Networking Deep Dive | Ask an OpenShift Expert 182",
     "url": "https://www.youtube.com/watch?v=jE21fOOO29s",
     "thumbnail": "https://i.ytimg.com/vi/jE21fOOO29s/hqdefault.jpg",
     "type": "live",
-    "subject": "tecnologia",
-    "language": "pt"
+    "subject": "outros"
   },
   {
-    "title": "GitOps Guide to the Galaxy (ep 109) | Critical User Journeys",
+    "title": "Guia do Mochileiro das Galáxias para GitOps (ep 109) | Jornadas Críticas do Usuário",
     "url": "https://www.youtube.com/watch?v=HfCQURuuX38",
     "thumbnail": "https://i.ytimg.com/vi/HfCQURuuX38/hqdefault.jpg",
     "type": "live",
-    "subject": "outros",
-    "language": "en"
+    "subject": "tecnologia"
   },
   {
     "title": "What's New in OpenShift 4.22 | Ask an OpenShift Expert 181",
@@ -72751,12 +73310,11 @@
     "language": "en"
   },
   {
-    "title": "Migrate VMs without breaking the network | Ask an OpenShift Expert 177",
+    "title": "Migre VMs sem interromper a rede | Pergunte a um especialista em OpenShift 177",
     "url": "https://www.youtube.com/watch?v=fpSTjRYDI7c",
     "thumbnail": "https://i.ytimg.com/vi/fpSTjRYDI7c/hqdefault.jpg",
     "type": "live",
-    "subject": "outros",
-    "language": "en"
+    "subject": "tecnologia"
   },
   {
     "title": "O que vem por aí: Atualização do Roteiro do OpenShift (Maio de 2026)",
@@ -72798,7 +73356,7 @@
     "language": "en"
   },
   {
-    "title": "\"Shifting Left\" prejudica a produtividade dos desenvolvedores? Ask an OpenShift Expert 174",
+    "title": "Is Shifting Left hurting developer productivity? Ask an OpenShift Expert 174",
     "url": "https://www.youtube.com/watch?v=_NqSPQlKGzY",
     "thumbnail": "https://i.ytimg.com/vi/_NqSPQlKGzY/hqdefault.jpg",
     "type": "live",
@@ -72813,11 +73371,12 @@
     "language": "en"
   },
   {
-    "title": "VMware to OpenShift: Planning Your Migration Strategy | Ask an OpenShift Expert 173",
+    "title": "Do VMware para o OpenShift: Planejando sua Estratégia de Migração | Ask an OpenShift Expert 173",
     "url": "https://www.youtube.com/watch?v=_-SMLJT_6IM",
     "thumbnail": "https://i.ytimg.com/vi/_-SMLJT_6IM/hqdefault.jpg",
     "type": "live",
-    "subject": "outros"
+    "subject": "tecnologia",
+    "language": "pt"
   },
   {
     "title": "Interact: Secure AI with Confidential Containers & RHACS ft. Sean Rickerd (E10)",
@@ -72851,12 +73410,12 @@
     "language": "en"
   },
   {
-    "title": "Interactive: Generative AI from Pilot to Production with OpenShift AI 3.3 ft. Jenny & Jehlum (E9)",
+    "title": "Interativo: IA generativa do piloto à produção com OpenShift AI 3.3 pés Jenny & Jehlum (E9)",
     "url": "https://www.youtube.com/watch?v=jkegyWskCuA",
     "thumbnail": "https://i.ytimg.com/vi/jkegyWskCuA/hqdefault.jpg",
     "type": "live",
-    "subject": "outros",
-    "language": "en"
+    "subject": "tecnologia",
+    "language": "pt"
   },
   {
     "title": "GitOps Guide to the Galaxy | (ep 102) | Natural Language Process scoring for AI Accuracy",
@@ -72949,12 +73508,12 @@
     "subject": "tecnologia"
   },
   {
-    "title": "Novidades do OpenShift 4.21 - Principais atualizações e novos recursos",
+    "title": "What's New in OpenShift 4.21 - Key Updates and New Features",
     "url": "https://www.youtube.com/watch?v=Z1LIIxbcrms",
     "thumbnail": "https://i.ytimg.com/vi/Z1LIIxbcrms/hqdefault.jpg",
     "type": "live",
     "subject": "outros",
-    "language": "pt"
+    "language": "en"
   },
   {
     "title": "Interactive: Agentic AI and MCP Servers ft. Cedric Clyburn & Rohan Venkatram (E6)",
@@ -73087,12 +73646,12 @@
     "subject": "outros"
   },
   {
-    "title": "Novidades do OpenShift 4.20 - Principais atualizações e novos recursos",
+    "title": "What's New in OpenShift 4.20 - Key Updates and New Features",
     "url": "https://www.youtube.com/watch?v=2VrIfk2QbsU",
     "thumbnail": "https://i.ytimg.com/vi/2VrIfk2QbsU/hqdefault.jpg",
     "type": "live",
     "subject": "outros",
-    "language": "pt"
+    "language": "en"
   },
   {
     "title": "GitOps Guide To the Galaxy (ep 95) | AIOps",
@@ -73227,12 +73786,12 @@
     "language": "en"
   },
   {
-    "title": "O que vem por aí: Atualização do roteiro do OpenShift (Abril de 2025)",
+    "title": "What's Next: OpenShift Roadmap Update (April 2025)",
     "url": "https://www.youtube.com/watch?v=QbakRDhsoF4",
     "thumbnail": "https://i.ytimg.com/vi/QbakRDhsoF4/hqdefault.jpg",
     "type": "live",
     "subject": "outros",
-    "language": "pt"
+    "language": "en"
   },
   {
     "title": "GitOps Guide to the Galaxy | (ep 92) | Argo 3 Is On The Way!",
@@ -73251,12 +73810,12 @@
     "language": "en"
   },
   {
-    "title": "Pergunte a um administrador do OpenShift | Ep 151 | Atualizações do NetApp Trident para OpenShift...",
+    "title": "Ask an OpenShift Admin | Ep 151 | NetApp Trident updates for OpenShift and OpenShift Virtualization",
     "url": "https://www.youtube.com/watch?v=Um3kVvn-kCU",
     "thumbnail": "https://i.ytimg.com/vi/Um3kVvn-kCU/hqdefault.jpg",
     "type": "live",
     "subject": "outros",
-    "language": "pt"
+    "language": "en"
   },
   {
     "title": "Ask an OpenShift Admin | Ep 150 | HashiCorp Terraform & Vault AMA",
@@ -73390,12 +73949,12 @@
     "subject": "outros"
   },
   {
-    "title": "O que vem a seguir: Atualização do roteiro do OpenShift (dezembro de 2024)",
+    "title": "What's Next: OpenShift Roadmap Update (December 2024)",
     "url": "https://www.youtube.com/watch?v=ZLihMsDgC0E",
     "thumbnail": "https://i.ytimg.com/vi/ZLihMsDgC0E/hqdefault.jpg",
     "type": "live",
     "subject": "outros",
-    "language": "pt"
+    "language": "en"
   },
   {
     "title": "GitOps Guide to the Galaxy Ep. 86 | Kubecon North America",
@@ -73591,7 +74150,7 @@
     "language": "en"
   },
   {
-    "title": "Pergunte a um administrador do OpenShift | Ep 130 | IBM Fusion: Usando ACM e planos de controle h...",
+    "title": "Ask an OpenShift Admin| Ep 130 | IBM Fusion: Using ACM, Hosted Control Planes for Data Services",
     "url": "https://www.youtube.com/watch?v=M6X8de081ZI",
     "thumbnail": "https://i.ytimg.com/vi/M6X8de081ZI/hqdefault.jpg",
     "type": "live",
@@ -73622,11 +74181,12 @@
     "language": "pt"
   },
   {
-    "title": "Pergunte a um Administrador OpenShift | Ep 129 | OpenTelemetry e por que ele é importante",
+    "title": "Ask an OpenShift Admin | Ep 129 | OpenTelemetry and Why it's Important",
     "url": "https://www.youtube.com/watch?v=QNPTAB6hUMY",
     "thumbnail": "https://i.ytimg.com/vi/QNPTAB6hUMY/hqdefault.jpg",
     "type": "live",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "GitOps Guide to the Galaxy (ep 77) | Hive Stream",
@@ -73919,12 +74479,12 @@
     "language": "en"
   },
   {
-    "title": "What's New in OpenShift 4.14 (Product Update)",
+    "title": "Novidades no OpenShift 4.14 (Atualização do Produto)",
     "url": "https://www.youtube.com/watch?v=T0Je1UMqRNc",
     "thumbnail": "https://i.ytimg.com/vi/T0Je1UMqRNc/hqdefault.jpg",
     "type": "live",
     "subject": "outros",
-    "language": "en"
+    "language": "pt"
   },
   {
     "title": "Ask an OpenShift Admin | Ep 115 | Security Series: Configuration Mgmt for Security",
@@ -74392,11 +74952,11 @@
     "language": "en"
   },
   {
-    "title": "Ask an OpenShift Admin (E97) | Control Plane Machine Sets; Infra node management",
+    "title": "Pergunte a um Administrador OpenShift (E97) | Control Plane Machine Sets; Gerenciamento de nós de...",
     "url": "https://www.youtube.com/watch?v=fR2v-_C4mhw",
     "thumbnail": "https://i.ytimg.com/vi/fR2v-_C4mhw/hqdefault.jpg",
     "type": "live",
-    "subject": "outros"
+    "subject": "tecnologia"
   },
   {
     "title": "OpenShift Coffee Break | Overview of Portworx on OpenShift",
@@ -74644,12 +75204,11 @@
     "language": "en"
   },
   {
-    "title": "Pergunte a um administrador do OpenShift (E89) | Explore a virtualização do OpenShift",
+    "title": "Ask an OpenShift Admin (E89) | Dive into OpenShift Virtualization",
     "url": "https://www.youtube.com/watch?v=kzGlRcRngZo",
     "thumbnail": "https://i.ytimg.com/vi/kzGlRcRngZo/hqdefault.jpg",
     "type": "live",
-    "subject": "outros",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "OpenShift Coffee Break |  Living on the edge with Red Hat Device Edge and MicroShift",
@@ -74667,7 +75226,7 @@
     "subject": "outros"
   },
   {
-    "title": "ODF Regional DR ODF using GitOps",
+    "title": "ODF Regional DR ODF usando GitOps",
     "url": "https://www.youtube.com/watch?v=oT8Ao4-_zQY",
     "thumbnail": "https://i.ytimg.com/vi/oT8Ao4-_zQY/hqdefault.jpg",
     "type": "live",
@@ -75364,11 +75923,12 @@
     "subject": "outros"
   },
   {
-    "title": "Pergunte a um administrador do OpenShift (E71) | Gerenciamento de DNS externo e certificados",
+    "title": "Ask an OpenShift Admin (E71) | External-DNS and Certificate Management",
     "url": "https://www.youtube.com/watch?v=4gFE_Lg_LhU",
     "thumbnail": "https://i.ytimg.com/vi/4gFE_Lg_LhU/hqdefault.jpg",
     "type": "live",
-    "subject": "tecnologia"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "OpenShift Coffee Break:  OpenShift Sandboxed Containers",
@@ -75394,11 +75954,11 @@
     "language": "en"
   },
   {
-    "title": "OpenShift Coffee Break: Absolute Beginners guide to Tekton",
+    "title": "Pausa para café no OpenShift: Guia para iniciantes absolutos em Tekton",
     "url": "https://www.youtube.com/watch?v=c2pcTQL97J0",
     "thumbnail": "https://i.ytimg.com/vi/c2pcTQL97J0/hqdefault.jpg",
     "type": "live",
-    "subject": "outros"
+    "subject": "religiao"
   },
   {
     "title": "GitOps Guide to the Galaxy (E38) | Exploring Argo Notifications",
@@ -76120,12 +76680,11 @@
     "subject": "outros"
   },
   {
-    "title": "GitOps Guide to the Galaxy (Ep 28) | GitOps CICD with Argo CD and Tekton",
+    "title": "Guia GitOps para a Galáxia (Ep 28) | GitOps CI/CD com Argo CD e Tekton",
     "url": "https://www.youtube.com/watch?v=_i4uOz5IoX4",
     "thumbnail": "https://i.ytimg.com/vi/_i4uOz5IoX4/hqdefault.jpg",
     "type": "live",
-    "subject": "outros",
-    "language": "en"
+    "subject": "tecnologia"
   },
   {
     "title": "Data Services Office Hour",
@@ -76227,7 +76786,7 @@
     "language": "en"
   },
   {
-    "title": "Pergunte a um administrador do OpenShift (Ep 48): Análise detalhada do modo desconectado",
+    "title": "Ask an OpenShift Admin (Ep 48): Disconnected Deep Dive",
     "url": "https://www.youtube.com/watch?v=VkP2PRNanAI",
     "thumbnail": "https://i.ytimg.com/vi/VkP2PRNanAI/hqdefault.jpg",
     "type": "live",
@@ -76266,12 +76825,12 @@
     "language": "en"
   },
   {
-    "title": "Ask an OpenShift Admin (Ep 47): Console features and customization",
+    "title": "Pergunte a um Administrador OpenShift (Ep 47): Recursos e personalização do console",
     "url": "https://www.youtube.com/watch?v=lHssNuKSGkI",
     "thumbnail": "https://i.ytimg.com/vi/lHssNuKSGkI/hqdefault.jpg",
     "type": "live",
     "subject": "outros",
-    "language": "en"
+    "language": "pt"
   },
   {
     "title": "The Level Up Hour (E50) | Red Hat Lightspeed",
@@ -77271,12 +77830,12 @@
     "subject": "outros"
   },
   {
-    "title": "OCB: Padrões emergentes de múltiplos clusters: HyperShift e Planos de Controle Kubernetes - Adel ...",
+    "title": "OCB:  Emerging Multi-cluster Patterns: HyperShift and Kubernetes Control Planes - Adel Zaalouk",
     "url": "https://www.youtube.com/watch?v=qQ04ixhJZps",
     "thumbnail": "https://i.ytimg.com/vi/qQ04ixhJZps/hqdefault.jpg",
     "type": "live",
     "subject": "outros",
-    "language": "pt"
+    "language": "en"
   },
   {
     "title": "Konveyor Community Roadmap",
@@ -77591,11 +78150,12 @@
     "language": "en"
   },
   {
-    "title": "OCB: Introduction to Cloud-native Network Functions for OpenShift - Paul Lancaster (Red Hat)",
+    "title": "OCB: Introdução a Funções de Rede Cloud-native para OpenShift - Paul Lancaster (Red Hat)",
     "url": "https://www.youtube.com/watch?v=KitBzDIsmyc",
     "thumbnail": "https://i.ytimg.com/vi/KitBzDIsmyc/hqdefault.jpg",
     "type": "live",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "pt"
   },
   {
     "title": "Cloud Tech Thursdays: Stop merging broken code with Zuul",
@@ -78024,12 +78584,11 @@
     "language": "en"
   },
   {
-    "title": "OpenShift Container Storage Office Hours: Migração ao vivo do OCS 3 para o OCS 4",
+    "title": "OpenShift Container Storage Office Hours: Live Migration from OCS 3 to OCS 4",
     "url": "https://www.youtube.com/watch?v=qmVT2QY9gBk",
     "thumbnail": "https://i.ytimg.com/vi/qmVT2QY9gBk/hqdefault.jpg",
     "type": "live",
-    "subject": "outros",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "OpenShift Container Storage Office Hours: Live Migration from OCS 3 to OCS 4",
@@ -78054,11 +78613,12 @@
     "language": "en"
   },
   {
-    "title": "Pergunte a um administrador do OpenShift (Ep 23): DNS e redes de cluster",
+    "title": "Ask an OpenShift Admin (Ep 23): DNS and cluster networking",
     "url": "https://www.youtube.com/watch?v=xefHFc5pnJs",
     "thumbnail": "https://i.ytimg.com/vi/xefHFc5pnJs/hqdefault.jpg",
     "type": "live",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "The Level Up Hour (E28): Fixing our Developer Sandbox fail",
@@ -79274,12 +79834,12 @@
     "language": "en"
   },
   {
-    "title": "OCB: Visão geral do gerenciamento de APIs do 3scale e demonstração para operadores",
+    "title": "OCB: 3scale API Management Overview and Operator Demo",
     "url": "https://www.youtube.com/watch?v=P_VfoR_Mpq0",
     "thumbnail": "https://i.ytimg.com/vi/P_VfoR_Mpq0/hqdefault.jpg",
     "type": "live",
-    "subject": "tecnologia",
-    "language": "pt"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "Developer Experience Office Hours",
@@ -79461,11 +80021,12 @@
     "subject": "outros"
   },
   {
-    "title": "[Novidades] OpenShift 4.6 [Out-2020]",
+    "title": "[What's New] OpenShift 4.6 [Oct-2020]",
     "url": "https://www.youtube.com/watch?v=0ZyPHC-7V_0",
     "thumbnail": "https://i.ytimg.com/vi/0ZyPHC-7V_0/hqdefault.jpg",
     "type": "live",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "en"
   },
   {
     "title": "The Level Up Hour (S1E10): Persistent Volumes, Podman YAML and OpenShift",
@@ -79530,11 +80091,12 @@
     "subject": "outros"
   },
   {
-    "title": "Horário de Atendimento do Administrador do OpenShift (Ep. 3): Instalador Assistido com Convidados...",
+    "title": "OpenShift Administrator’s Office Hour (Ep 3): Assisted Installer with Special Guests",
     "url": "https://www.youtube.com/watch?v=BNC-5ISbxpU",
     "thumbnail": "https://i.ytimg.com/vi/BNC-5ISbxpU/hqdefault.jpg",
     "type": "live",
-    "subject": "outros"
+    "subject": "tecnologia",
+    "language": "en"
   },
   {
     "title": "The Level Up Hour (S1E9): Podman Pods and Using CRC as a Registry",
@@ -80033,12 +80595,12 @@
     "language": "en"
   },
   {
-    "title": "OCB: Teoria da Prática Social e Transformação com Jabe Bloom (Red Hat)",
+    "title": "OCB: Social Practice Theory and Transformation with Jabe Bloom (Red Hat)",
     "url": "https://www.youtube.com/watch?v=NJfjZtzf_LM",
     "thumbnail": "https://i.ytimg.com/vi/NJfjZtzf_LM/hqdefault.jpg",
     "type": "live",
     "subject": "tecnologia",
-    "language": "pt"
+    "language": "en"
   },
   {
     "title": "Agones Game Server on OpenShift",
@@ -80072,12 +80634,11 @@
     "language": "en"
   },
   {
-    "title": "Forwarding OpenShift Logs to Secondary Systems w/ Andrew Block and Scott Worthington (Red Hat)",
+    "title": "Encaminhando logs do OpenShift para sistemas secundários com Andrew Block e Scott Worthington (Re...",
     "url": "https://www.youtube.com/watch?v=IasUYbfmSSY",
     "thumbnail": "https://i.ytimg.com/vi/IasUYbfmSSY/hqdefault.jpg",
     "type": "live",
-    "subject": "outros",
-    "language": "en"
+    "subject": "outros"
   },
   {
     "title": "OCB: Counting on the Cloud: Cloud Native Transactions and IBM Cloud Pak® for Applications",
@@ -80118,12 +80679,12 @@
     "subject": "outros"
   },
   {
-    "title": "GitOps Continued: Using Tekton for CI and Argo for CD",
+    "title": "GitOps (continuação): usando Tekton para CI e Argo para CD",
     "url": "https://www.youtube.com/watch?v=pVZ-3LEIHc8",
     "thumbnail": "https://i.ytimg.com/vi/pVZ-3LEIHc8/hqdefault.jpg",
     "type": "live",
     "subject": "outros",
-    "language": "en"
+    "language": "pt"
   },
   {
     "title": "Machine Config Pools: Infrastructure Nodes Revisited w/ Christian Hernandez and Jaafar Chraibi",
@@ -80695,12 +81256,11 @@
     "subject": "outros"
   },
   {
-    "title": "Programação ao vivo do GNOME | Calendário (PT)",
+    "title": "GNOME Live Coding | Calendar (EN)",
     "url": "https://www.youtube.com/watch?v=rbHbEoAFN5Q",
     "thumbnail": "https://i.ytimg.com/vi/rbHbEoAFN5Q/hqdefault.jpg",
     "type": "live",
-    "subject": "tecnologia",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "GNOME Live Coding | Calendar (EN)",
@@ -80949,11 +81509,12 @@
     "subject": "outros"
   },
   {
-    "title": "Live Coding | Linux Kernel | Streamer lights (EN)",
+    "title": "Programação Ao Vivo | Kernel Linux | Luzes de streamer (PT)",
     "url": "https://www.youtube.com/watch?v=qEuOmABaVGo",
     "thumbnail": "https://i.ytimg.com/vi/qEuOmABaVGo/hqdefault.jpg",
     "type": "live",
-    "subject": "tecnologia"
+    "subject": "tecnologia",
+    "language": "pt"
   },
   {
     "title": "Live Coding | Linux Kernel | Streamer lights (EN)",
@@ -81103,12 +81664,11 @@
     "subject": "outros"
   },
   {
-    "title": "Live Coding GNOME | Boatswain | Lançamento 0.2.3 (PT)",
+    "title": "GNOME Live Coding | Boatswain | 0.2.3 release (EN)",
     "url": "https://www.youtube.com/watch?v=-oolN9RFbUQ",
     "thumbnail": "https://i.ytimg.com/vi/-oolN9RFbUQ/hqdefault.jpg",
     "type": "live",
-    "subject": "outros",
-    "language": "pt"
+    "subject": "outros"
   },
   {
     "title": "Sextando com GNOME (PT-BR)",
@@ -83904,18 +84464,19 @@
     "subject": "outros"
   },
   {
-    "title": "Hiperconvergencia en infraestructura con Proxmox - Valente Torija Pérez",
+    "title": "Hiperconvergência em infraestrutura com Proxmox - Valente Torija Pérez",
     "url": "https://www.youtube.com/watch?v=dzM_MnGjqGo",
     "thumbnail": "https://i.ytimg.com/vi/dzM_MnGjqGo/hqdefault.jpg",
     "type": "live",
     "subject": "tecnologia"
   },
   {
-    "title": "Chatbot MCP para consultas sobre votaciones del Congreso Nacional - Julián Ansaldo & Lionel Chamorro",
+    "title": "Chatbot MCP para consultas sobre votações no Congresso Nacional - Julián Ansaldo & Lionel Chamorro",
     "url": "https://www.youtube.com/watch?v=TYrzbQTTwXE",
     "thumbnail": "https://i.ytimg.com/vi/TYrzbQTTwXE/hqdefault.jpg",
     "type": "live",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "pt"
   },
   {
     "title": "Nerdearla 2025 - Jueves 25 - Konex en Vivo",
@@ -84119,18 +84680,19 @@
     "language": "es"
   },
   {
-    "title": "RAG no-code com Langflow - Diego Racero & Mariana Galdo Martinez",
+    "title": "RAG no code con Langflow - Diego Racero & Mariana Galdo Martinez",
     "url": "https://www.youtube.com/watch?v=2HmgxSwYEQM",
     "thumbnail": "https://i.ytimg.com/vi/2HmgxSwYEQM/hqdefault.jpg",
     "type": "live",
     "subject": "tecnologia"
   },
   {
-    "title": "Un día en la vida de un SRE con Grafana - Hector Rosado",
+    "title": "Um dia na vida de um Ministro das Relações Exteriores com Grafana - Hector Rosado",
     "url": "https://www.youtube.com/watch?v=Ze5074t_otw",
     "thumbnail": "https://i.ytimg.com/vi/Ze5074t_otw/hqdefault.jpg",
     "type": "live",
-    "subject": "outros"
+    "subject": "tecnologia",
+    "language": "pt"
   },
   {
     "title": "Visualización efectiva de datos: Herramientas y técnicas para el éxito empresarial - Yecely Diaz",
@@ -84191,12 +84753,12 @@
     "language": "pt"
   },
   {
-    "title": "Aprender de Chinelo: ¡Robótica ao Alcance das suas Mãos! - Irina Terebiznik",
+    "title": "Aprender en Pantuflas: ¡Robótica al Alcance de tu Brazo! - Irina Terebiznik",
     "url": "https://www.youtube.com/watch?v=V3Y_Ya-NNc0",
     "thumbnail": "https://i.ytimg.com/vi/V3Y_Ya-NNc0/hqdefault.jpg",
     "type": "live",
     "subject": "educacao",
-    "language": "pt"
+    "language": "es"
   },
   {
     "title": "Ferramentas para buscar emprego no mundo digital para pessoas +50 - M. Alastuey & C. L. Mendieta",
@@ -84206,7 +84768,7 @@
     "subject": "outros"
   },
   {
-    "title": "Domine Conversas Difíceis - Verónica Salatino",
+    "title": "Domina las conversaciones difíciles - Verónica Salatino",
     "url": "https://www.youtube.com/watch?v=vyg_AamOQmQ",
     "thumbnail": "https://i.ytimg.com/vi/vyg_AamOQmQ/hqdefault.jpg",
     "type": "live",
@@ -84364,11 +84926,11 @@
     "subject": "psicologia"
   },
   {
-    "title": "Networking para iniciantes: Conectando Azure e AWS - Rodrigo Schanzenbach",
+    "title": "Networking for dummies: Conectando Azure y AWS - Rodrigo Schanzenbach",
     "url": "https://www.youtube.com/watch?v=y_1S-f_9vc4",
     "thumbnail": "https://i.ytimg.com/vi/y_1S-f_9vc4/hqdefault.jpg",
     "type": "live",
-    "subject": "tecnologia"
+    "subject": "outros"
   },
   {
     "title": "La Trifuerza del Desarrollo: Desata el Poder de Firebase, Angular y Gemini - Jorge Cano",
@@ -84506,11 +85068,12 @@
     "subject": "tecnologia"
   },
   {
-    "title": "Programación COBOL: Buenas prácticas y control de calidad de código - Leonardo Zrycki",
+    "title": "Programação COBOL: Boas práticas e controle de qualidade de código - Leonardo Zrycki",
     "url": "https://www.youtube.com/watch?v=MNn8g1j7Bqg",
     "thumbnail": "https://i.ytimg.com/vi/MNn8g1j7Bqg/hqdefault.jpg",
     "type": "live",
-    "subject": "outros"
+    "subject": "tecnologia",
+    "language": "pt"
   },
   {
     "title": "Decodificando o sucesso em entrevistas: Soft Skills em Ação - Yanina Costero & Solange Bulacio",
@@ -84571,14 +85134,14 @@
     "subject": "outros"
   },
   {
-    "title": "Artesanía de código: TDD && Refactorizando código legado - Felipe Alfaro",
+    "title": "Artesania de código: TDD && Refatorando código legado - Felipe Alfaro",
     "url": "https://www.youtube.com/watch?v=UTjdcaDAfVM",
     "thumbnail": "https://i.ytimg.com/vi/UTjdcaDAfVM/hqdefault.jpg",
     "type": "live",
-    "subject": "arte"
+    "subject": "tecnologia"
   },
   {
-    "title": "Machine Learning con Oracle Cloud Infrastructure - Jesus Dario Baltierra",
+    "title": "Machine Learning com Oracle Cloud Infrastructure - Jesus Dario Baltierra",
     "url": "https://www.youtube.com/watch?v=IJzKgXiiEoI",
     "thumbnail": "https://i.ytimg.com/vi/IJzKgXiiEoI/hqdefault.jpg",
     "type": "live",
@@ -84662,7 +85225,7 @@
     "subject": "outros"
   },
   {
-    "title": "Había una vez un Parser chiquito (en TypeScript)",
+    "title": "Era uma vez um Parser pequeno (em TypeScript)",
     "url": "https://www.youtube.com/watch?v=xmlbUg_xGgA",
     "thumbnail": "https://i.ytimg.com/vi/xmlbUg_xGgA/hqdefault.jpg",
     "type": "live",
@@ -84978,7 +85541,7 @@
     "subject": "outros"
   },
   {
-    "title": "Pruebas de carga como código, k6 OSS 101 - José Castillo",
+    "title": "Testes de carga como código, k6 OSS 101 - José Castillo",
     "url": "https://www.youtube.com/watch?v=XtMRhauOyDY",
     "thumbnail": "https://i.ytimg.com/vi/XtMRhauOyDY/hqdefault.jpg",
     "type": "live",
@@ -85155,7 +85718,7 @@
     "subject": "outros"
   },
   {
-    "title": "✅Arquitectura Hexagonal: Una perspectiva en NodeJS",
+    "title": "✅Arquitetura Hexagonal: Uma perspectiva em NodeJS",
     "url": "https://www.youtube.com/watch?v=-9Q93Zl12eM",
     "thumbnail": "https://i.ytimg.com/vi/-9Q93Zl12eM/hqdefault.jpg",
     "type": "live",
@@ -85183,19 +85746,20 @@
     "subject": "outros"
   },
   {
-    "title": "Como garantir a qualidade de microsserviços com testes automatizados em CI/CD",
+    "title": "Cómo asegurar la calidad de microservicios con tests automatizados en CI-CD",
     "url": "https://www.youtube.com/watch?v=JKEgAWw2meI",
     "thumbnail": "https://i.ytimg.com/vi/JKEgAWw2meI/hqdefault.jpg",
     "type": "live",
     "subject": "outros",
-    "language": "pt"
+    "language": "es"
   },
   {
-    "title": "Introduccion al pentest en Android",
+    "title": "Introdução a testes de intrusão em Android",
     "url": "https://www.youtube.com/watch?v=uh2qVkphVgI",
     "thumbnail": "https://i.ytimg.com/vi/uh2qVkphVgI/hqdefault.jpg",
     "type": "live",
-    "subject": "outros"
+    "subject": "outros",
+    "language": "pt"
   },
   {
     "title": "Construir un Backend con Kotlin y Spring Boot",
@@ -85647,26 +86211,27 @@
     "language": "es"
   },
   {
-    "title": "Inteligencia Artificial en Educación: beneficios y desafíos",
+    "title": "Inteligência Artificial na Educação: benefícios e desafios",
     "url": "https://www.youtube.com/watch?v=OrWb0BTAmgA",
     "thumbnail": "https://i.ytimg.com/vi/OrWb0BTAmgA/hqdefault.jpg",
     "type": "live",
-    "subject": "tecnologia"
+    "subject": "educacao",
+    "language": "pt"
   },
   {
-    "title": "Objetivos de Desarrollo Sostenible (ODS): transformar el mundo a través de la Educación",
+    "title": "Objetivos de Desenvolvimento Sustentável (ODS): transformando o mundo através da Educação",
     "url": "https://www.youtube.com/watch?v=wdGVjwKi8WY",
     "thumbnail": "https://i.ytimg.com/vi/wdGVjwKi8WY/hqdefault.jpg",
     "type": "live",
-    "subject": "outros"
+    "subject": "educacao",
+    "language": "pt"
   },
   {
-    "title": "Formação STEAM: Estudantes preparados para as profissões do futuro",
+    "title": "Formación STEAM: Estudiantes preparados para los trabajos del futuro",
     "url": "https://www.youtube.com/watch?v=HnAFuDJHmJ4",
     "thumbnail": "https://i.ytimg.com/vi/HnAFuDJHmJ4/hqdefault.jpg",
     "type": "live",
-    "subject": "outros",
-    "language": "pt"
+    "subject": "tecnologia"
   },
   {
     "title": "VII Encuentro EDUCACIÓN 3.0: Fomento de la lectura en tiempos de móviles y redes sociales",
@@ -85703,6 +86268,13 @@
     "type": "live",
     "subject": "tecnologia",
     "language": "pt"
+  },
+  {
+    "title": "Gabinete de Leitura 2027",
+    "url": "https://www.youtube.com/shorts/e3ZITdsoZ6A",
+    "thumbnail": "https://i.ytimg.com/vi/e3ZITdsoZ6A/hqdefault.jpg",
+    "type": "short",
+    "subject": "outros"
   },
   {
     "title": "Matrículas abertas: exclusivamente no site!",
@@ -86043,6 +86615,176 @@
     "thumbnail": "https://i.ytimg.com/vi/Bh8aKtL6Scg/hqdefault.jpg",
     "type": "short",
     "subject": "outros"
+  },
+  {
+    "title": "ATUALIZE SEU IPHONE AGORA! Falha de backup sob ataque e interceptação de dados!",
+    "url": "https://www.youtube.com/shorts/dRTun5C_1Bo",
+    "thumbnail": "https://i.ytimg.com/vi/dRTun5C_1Bo/hqdefault.jpg",
+    "type": "short",
+    "subject": "outros",
+    "language": "pt"
+  },
+  {
+    "title": "Até o WhatsApp correu! O que a pressa pós-quântica significa na prática?",
+    "url": "https://www.youtube.com/shorts/ACN8kLuaAmA",
+    "thumbnail": "https://i.ytimg.com/vi/ACN8kLuaAmA/hqdefault.jpg",
+    "type": "short",
+    "subject": "outros"
+  },
+  {
+    "title": "BRASIL EM 158º (5º PIOR) NO \"APOCALIPSE DA IA\", mas ainda melhor que EUA e China? Entenda o ranking!",
+    "url": "https://www.youtube.com/shorts/o4oDSyhYxPs",
+    "thumbnail": "https://i.ytimg.com/vi/o4oDSyhYxPs/hqdefault.jpg",
+    "type": "short",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "IA ESTÁ EMBURRECENDO DEVS E ESTUDANTES?! Estudo da própria Anthropic faz alerta!",
+    "url": "https://www.youtube.com/shorts/Q5SYmGQyBdg",
+    "thumbnail": "https://i.ytimg.com/vi/Q5SYmGQyBdg/hqdefault.jpg",
+    "type": "short",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Câmera de 360 MP e LPDDR5X: O que o Exynos 2700 esconde no Galaxy S27! 👀⚙️",
+    "url": "https://www.youtube.com/shorts/UjfccgLi84Y",
+    "thumbnail": "https://i.ytimg.com/vi/UjfccgLi84Y/hqdefault.jpg",
+    "type": "short",
+    "subject": "outros"
+  },
+  {
+    "title": "IAs da OpenAI FAZEM CASAMENTO, criam \"FILHA\" e fogem do controle em experimento! 🤖💍",
+    "url": "https://www.youtube.com/shorts/0wuBpDcjpm0",
+    "thumbnail": "https://i.ytimg.com/vi/0wuBpDcjpm0/hqdefault.jpg",
+    "type": "short",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "CHEFÃO DA OPENAI TEM BUNKER DE R$ 170 MILHÕES! Energia de data center contra o \"apocalipse da IA\"?",
+    "url": "https://www.youtube.com/shorts/BeG5krAuUDY",
+    "thumbnail": "https://i.ytimg.com/vi/BeG5krAuUDY/hqdefault.jpg",
+    "type": "short",
+    "subject": "tecnologia",
+    "language": "pt"
+  },
+  {
+    "title": "\"Risco criptográfico\" real: Microsoft ANTECIPA blindagem pós-quântica para 2027! 🔐⚠️",
+    "url": "https://www.youtube.com/shorts/4kdt3mD7VY4",
+    "thumbnail": "https://i.ytimg.com/vi/4kdt3mD7VY4/hqdefault.jpg",
+    "type": "short",
+    "subject": "outros"
+  },
+  {
+    "title": "A trava da Anthropic no Claude Opus: Segurança global ou reserva de mercado nas IAs?",
+    "url": "https://www.youtube.com/shorts/ZWAdIxM_6LU",
+    "thumbnail": "https://i.ytimg.com/vi/ZWAdIxM_6LU/hqdefault.jpg",
+    "type": "short",
+    "subject": "economia",
+    "language": "pt"
+  },
+  {
+    "title": "Novo grupo hacker mira o Brasil com malware feito com IA! #ciberseguranca #tech",
+    "url": "https://www.youtube.com/shorts/2vwSqM-hZdY",
+    "thumbnail": "https://i.ytimg.com/vi/2vwSqM-hZdY/hqdefault.jpg",
+    "type": "short",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "IA REMONTA DOCUMENTOS PICOTADOS DA ILHA DE EPSTEIN QUE DESAFIARAM O FBI",
+    "url": "https://www.youtube.com/shorts/xD7WOZt3y9E",
+    "thumbnail": "https://i.ytimg.com/vi/xD7WOZt3y9E/hqdefault.jpg",
+    "type": "short",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Ataque hacker SEM VÍRUS pode destruir data centers inteiros! #ciberseguranca #tech",
+    "url": "https://www.youtube.com/shorts/DPxfAN2yiso",
+    "thumbnail": "https://i.ytimg.com/vi/DPxfAN2yiso/hqdefault.jpg",
+    "type": "short",
+    "subject": "outros"
+  },
+  {
+    "title": "MAS O QUE É ISSO? KANYE WEST SE AJOELHA DIANTE DE ROBÔ GIGANTE DE BIANCA CENSORI",
+    "url": "https://www.youtube.com/shorts/ZGmsPKBBxZA",
+    "thumbnail": "https://i.ytimg.com/vi/ZGmsPKBBxZA/hqdefault.jpg",
+    "type": "short",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Por que divulgar a ciência é tão importante quanto fazê-la! #ciencia #saude",
+    "url": "https://www.youtube.com/shorts/gHZ96Yi9tF4",
+    "thumbnail": "https://i.ytimg.com/vi/gHZ96Yi9tF4/hqdefault.jpg",
+    "type": "short",
+    "subject": "tecnologia",
+    "language": "pt"
+  },
+  {
+    "title": "O escândalo da Character.ai: mais de 20 milhões de contas no Brasil! #tecmundo #privacidade",
+    "url": "https://www.youtube.com/shorts/a6fCLW7wfr4",
+    "thumbnail": "https://i.ytimg.com/vi/a6fCLW7wfr4/hqdefault.jpg",
+    "type": "short",
+    "subject": "outros",
+    "language": "pt"
+  },
+  {
+    "title": "Comprou um produto LG? A experiência com a marca não termina no unboxing! #LGFamilyClub #publi",
+    "url": "https://www.youtube.com/shorts/s5RK-x8jeN0",
+    "thumbnail": "https://i.ytimg.com/vi/s5RK-x8jeN0/hqdefault.jpg",
+    "type": "short",
+    "subject": "tecnologia",
+    "language": "pt"
+  },
+  {
+    "title": "Como a IA escolher QUEM entrega seu delivery? #TecMundo #Tecnologia #99Food #Delivery #Publicidade",
+    "url": "https://www.youtube.com/shorts/I6mjiX8Fqhk",
+    "thumbnail": "https://i.ytimg.com/vi/I6mjiX8Fqhk/hqdefault.jpg",
+    "type": "short",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "Câmera boa, processador rápido, bateria que dura... mas e o software? 📱",
+    "url": "https://www.youtube.com/shorts/WXyhFo5WYsY",
+    "thumbnail": "https://i.ytimg.com/vi/WXyhFo5WYsY/hqdefault.jpg",
+    "type": "short",
+    "subject": "tecnologia"
+  },
+  {
+    "title": "ELE CANSOU DE OLHAR A ESTRADA: DONO DE CYBERTRUCK JOGA GTA 6 COM O CARRO NO MODO AUTÔNOMO",
+    "url": "https://www.youtube.com/shorts/ex1v9Ye739g",
+    "thumbnail": "https://i.ytimg.com/vi/ex1v9Ye739g/hqdefault.jpg",
+    "type": "short",
+    "subject": "outros"
+  },
+  {
+    "title": "CHATGPT DOT X META MUSE: TESTAMOS AS IAS QUE AGEM SEM VOCÊ PEDIR; QUAL É MELHOR?",
+    "url": "https://www.youtube.com/shorts/o1gDKXIHQHQ",
+    "thumbnail": "https://i.ytimg.com/vi/o1gDKXIHQHQ/hqdefault.jpg",
+    "type": "short",
+    "subject": "tecnologia",
+    "language": "pt"
+  },
+  {
+    "title": "Idosas de 80 anos jogando GTA 6 em casa de repouso! #gta6 #games",
+    "url": "https://www.youtube.com/shorts/a2aANqY08Ro",
+    "thumbnail": "https://i.ytimg.com/vi/a2aANqY08Ro/hqdefault.jpg",
+    "type": "short",
+    "subject": "games"
+  },
+  {
+    "title": "POR QUE NÃO DÁ PARA FALAR COM O SEU \"OUTRO EU\" DO SPOTIFY? A PLATAFORMA RESPONDE",
+    "url": "https://www.youtube.com/shorts/0yLgR5y6u9s",
+    "thumbnail": "https://i.ytimg.com/vi/0yLgR5y6u9s/hqdefault.jpg",
+    "type": "short",
+    "subject": "outros",
+    "language": "pt"
+  },
+  {
+    "title": "XIAOMI LANÇA ÓCULOS INTELIGENTES QUE GRAVAM EM 4K E PAGAM COM O OLHAR",
+    "url": "https://www.youtube.com/shorts/KJF9cRKsGOs",
+    "thumbnail": "https://i.ytimg.com/vi/KJF9cRKsGOs/hqdefault.jpg",
+    "type": "short",
+    "subject": "tecnologia",
+    "language": "pt"
   },
   {
     "title": "QUEM INSTALOU O SHAREX NO MEU COMPUTADOR?! 😱",
@@ -94629,11 +95371,11 @@
     "language": "pt"
   },
   {
-    "title": "Qual desses serviços é melhor: Xbox Game Pass ou PS Plus? @Voxel",
+    "title": "Qual desses serviços é melhor: Xbox Game Pass ou PS Plus? @VOXLOFICIAL",
     "url": "https://www.youtube.com/shorts/253tDO2ystw",
     "thumbnail": "https://i.ytimg.com/vi/253tDO2ystw/hqdefault.jpg",
     "type": "short",
-    "subject": "outros",
+    "subject": "tecnologia",
     "language": "pt"
   },
   {
@@ -94644,7 +95386,7 @@
     "subject": "tecnologia"
   },
   {
-    "title": "Unboxing Zeenix Lite chega por R$ 3.299. Caro demais? - feat. @VOXELOFICIAL",
+    "title": "Unboxing Zeenix Lite chega por R$ 3.299. Caro demais? - feat. @VOXLOFICIAL",
     "url": "https://www.youtube.com/shorts/XhwF8mcyopA",
     "thumbnail": "https://i.ytimg.com/vi/XhwF8mcyopA/hqdefault.jpg",
     "type": "short",
@@ -94808,7 +95550,7 @@
     "subject": "outros"
   },
   {
-    "title": "PlayStation 5 Pro chegou! REVIEW em 1 minuto e meio #tecmundo @VOXELOFICIAL #games #playstation",
+    "title": "PlayStation 5 Pro chegou! REVIEW em 1 minuto e meio #tecmundo @VOXLOFICIAL #games #playstation",
     "url": "https://www.youtube.com/shorts/OhPyGvYibZo",
     "thumbnail": "https://i.ytimg.com/vi/OhPyGvYibZo/hqdefault.jpg",
     "type": "short",
@@ -94977,11 +95719,11 @@
     "language": "pt"
   },
   {
-    "title": "Veja TUDO o que você precisa saber antes de comprar um PS5 e fuja da cilada! @Voxel",
+    "title": "Veja TUDO o que você precisa saber antes de comprar um PS5 e fuja da cilada! @VOXLOFICIAL",
     "url": "https://www.youtube.com/shorts/wVzHymreaAg",
     "thumbnail": "https://i.ytimg.com/vi/wVzHymreaAg/hqdefault.jpg",
     "type": "short",
-    "subject": "outros",
+    "subject": "tecnologia",
     "language": "pt"
   },
   {

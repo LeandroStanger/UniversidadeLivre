@@ -3,6 +3,7 @@ const dns = require('node:dns/promises');
 const fs = require('node:fs');
 const https = require('node:https');
 const net = require('node:net');
+const os = require('node:os');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { Transform } = require('node:stream');
@@ -35,11 +36,32 @@ const YOUTUBE_FORMAT = [
     `best[height<=${YOUTUBE_MAX_HEIGHT}][ext=webm]`
 ].join('/');
 
+function getYoutubeCookieArgs() {
+    if (process.env.ULIVRE_YOUTUBE_COOKIES) {
+        const cookieFile = process.env.ULIVRE_YOUTUBE_COOKIES;
+        if (fs.existsSync(cookieFile)) return ['--cookies', cookieFile];
+    }
+    const home = os.homedir();
+    const profiles = [
+        ['chromium', path.join(home, '.config', 'chromium')],
+        ['chrome', path.join(home, '.config', 'google-chrome')],
+        ['edge', path.join(home, '.config', 'microsoft-edge')],
+        ['brave', path.join(home, '.config', 'BraveSoftware', 'Brave-Browser')],
+        ['firefox', path.join(home, '.mozilla', 'firefox')]
+    ];
+    for (const [browser, directory] of profiles) {
+        if (fs.existsSync(directory)) return ['--cookies-from-browser', browser];
+    }
+    return [];
+}
+
 function getYoutubeDownloadArgs(outputPrefix, denoPath, youtubeId) {
     return [
         '--no-warnings',
         '--no-playlist',
         '--newline',
+        ...getYoutubeCookieArgs(),
+        '--extractor-args', 'youtube:player_client=tv,web_embedded',
         '--max-filesize', '5G',
         '--concurrent-fragments', String(YOUTUBE_CONCURRENT_FRAGMENTS),
         '--buffer-size', '4M',
@@ -529,11 +551,12 @@ function createOfflineDownloads(directory, origin, tools = {}, legacyDirectory =
         };
     }
 
-    async function resolveOfflineSubtitle(value, language) {
+    async function resolveOfflineSubtitle(value, language, location = null) {
         await libraryReady;
         if (!getYouTubeVideoId(value)) return null;
         const hash = getVideoKey(value);
-        for (const directoryPath of knownDirectories(hash)) {
+        const preferredDirectory = location ? getStorageDirectory(location) : null;
+        for (const directoryPath of knownDirectories(hash, preferredDirectory)) {
             const { captionPath } = getCaptionPaths(value, language, directoryPath);
             try {
                 const stats = await fs.promises.stat(captionPath);
@@ -728,6 +751,8 @@ function createOfflineDownloads(directory, origin, tools = {}, legacyDirectory =
                     '--no-warnings',
                     '--no-playlist',
                     '--skip-download',
+                    ...getYoutubeCookieArgs(),
+                    '--extractor-args', 'youtube:player_client=tv,web_embedded',
                     '--write-subs',
                     '--write-auto-subs',
                     '--sub-langs', `${language},${language}-.*`,

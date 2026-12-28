@@ -3791,6 +3791,11 @@
         wrapper.className = 'profile-header-dropdown';
         profileBtn.parentNode.insertBefore(wrapper, profileBtn);
         wrapper.appendChild(profileBtn);
+        const menuPanel = wrapper.parentElement?.classList.contains('mobile-menu-panel')
+            ? wrapper.parentElement
+            : null;
+        const aboutButton = menuPanel?.querySelector('#aboutBtn');
+        if (menuPanel && aboutButton) menuPanel.append(wrapper, aboutButton);
 
         const menu = document.createElement('div');
         menu.id = 'profileHeaderMenu';
@@ -4510,7 +4515,9 @@
                 const projectInfo = await response.json();
                 const installedAppInfo = await getInstalledAppInfo(projectInfo);
                 const language = window.getCurrentLanguage?.() || 'pt-br';
-                const localizedAbout = projectInfo.aboutByLanguage?.[language] || projectInfo.about || [];
+                const localizedAbout = (installedAppInfo.platform === 'android'
+                    ? projectInfo.androidAboutByLanguage?.[language]
+                    : null) || projectInfo.aboutByLanguage?.[language] || projectInfo.about || [];
                 const localizedLicense = projectInfo.licenseByLanguage?.[language] || projectInfo.license;
                 const versionPrefix = translate('about_version_prefix', language === 'en'
                     ? 'Version'

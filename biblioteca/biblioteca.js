@@ -2572,6 +2572,15 @@ const RECENT_AUDIOBOOKS_STORAGE_KEY = 'audiobook_recently_listened';
         videoPlayerAdapter.on('ended', () => {
             saveProgress();
             window.finishFloatingMedia?.();
+            if (currentPartType === 'video') {
+                window.dispatchEvent(new CustomEvent('lessonFeedback:videoCompleted', {
+                    detail: {
+                        location: t('library_button', 'Biblioteca'),
+                        title: currentTitle || t('video_feedback_default_title', 'Vídeo'),
+                        videoId: currentVideoId
+                    }
+                }));
+            }
         });
         videoPlayerAdapter.on('timeupdate', () => {
             updateProgressBar();
@@ -3041,6 +3050,16 @@ const RECENT_AUDIOBOOKS_STORAGE_KEY = 'audiobook_recently_listened';
         videoPlayerAdapter.src(sourceUrl);
         const media = document.getElementById('multimediaYouTubePlayer');
         if (!media) return false;
+        const offlineMedia = window.UniversidadeLivreOfflineMedia;
+        const captionLanguage = document.getElementById('playerCaptionLanguage')?.value || 'pt';
+        offlineMedia?.clearOfflineSubtitleTracks(media);
+        offlineMedia?.attachOfflineSubtitleTrack(
+            media,
+            part.url,
+            captionLanguage,
+            { type: 'biblioteca-audio' },
+            () => media.src === sourceUrl || media.currentSrc === sourceUrl
+        ).catch(error => console.error('[Offline] Não foi possível carregar a legenda da Biblioteca:', error));
         media.hidden = false;
         currentDirectAudio = media;
         currentVideoId = part.videoId || extractVideoId(part.url) || part.url;
@@ -3086,6 +3105,15 @@ const RECENT_AUDIOBOOKS_STORAGE_KEY = 'audiobook_recently_listened';
         media.onended = () => {
             saveProgress();
             window.finishFloatingMedia?.();
+            if (currentPartType === 'video') {
+                window.dispatchEvent(new CustomEvent('lessonFeedback:videoCompleted', {
+                    detail: {
+                        location: t('library_button', 'Biblioteca'),
+                        title: currentTitle || t('video_feedback_default_title', 'Vídeo'),
+                        videoId: currentVideoId
+                    }
+                }));
+            }
         };
         media.onerror = () => {
             showToast(t('player_error_generic', 'Erro ao reproduzir a mídia.'), 'error');
@@ -3269,6 +3297,7 @@ const RECENT_AUDIOBOOKS_STORAGE_KEY = 'audiobook_recently_listened';
         currentParts = parts || [];
         currentPartIndex = Math.max(0, Math.min(startPartIndex, currentParts.length - 1));
         const selectedPart = currentParts[currentPartIndex];
+        currentPartType = selectedPart?.type || 'video';
         currentVideoId = selectedPart?.videoId || extractVideoId(selectedPart?.url) || videoId || (selectedPart?.url || null);
 
         const titleEl = document.getElementById('playerTitle');

@@ -103,6 +103,7 @@ public class MainActivity extends BridgeActivity {
     private void installWebViewInsets() {
         if (getBridge() == null || getBridge().getWebView() == null) return;
         WebView webView = getBridge().getWebView();
+        webView.getSettings().setMediaPlaybackRequiresUserGesture(false);
         ViewCompat.setOnApplyWindowInsetsListener(webView, (view, windowInsets) -> {
             Insets systemBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
             view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);

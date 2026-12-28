@@ -676,14 +676,14 @@ app.whenReady().then(async () => {
             phpExecutable,
             offlineDownloadEndpoint
         );
-        ipcMain.handle('offline:resolve-video', async (event, url) => {
+        ipcMain.handle('offline:resolve-video', async (event, url, location) => {
             if (!isApplicationUrl(event.senderFrame?.url || '')) throw new Error('Solicitação de origem inválida.');
-            return offlineDownloads.resolveVideo(url);
+            return offlineDownloads.resolveVideo(url, location);
         });
-        ipcMain.handle('offline:resolve-subtitle', async (event, url, language) => {
+        ipcMain.handle('offline:resolve-subtitle', async (event, url, language, location) => {
             if (!isApplicationUrl(event.senderFrame?.url || '')) throw new Error('Solicitação de origem inválida.');
             if (!['pt', 'en', 'es'].includes(language)) throw new Error('Idioma de legenda inválido.');
-            return offlineDownloads.resolveOfflineSubtitle(url, language);
+            return offlineDownloads.resolveOfflineSubtitle(url, language, location);
         });
         ipcMain.handle('offline:stage-download-status', async (event, stage) => {
             if (!isApplicationUrl(event.senderFrame?.url || '')) throw new Error('Solicitação de origem inválida.');
