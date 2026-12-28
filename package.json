@@ -1,6 +1,6 @@
 {
   "name": "universidade-livre-launcher",
-  "version": "4.0.1",
+  "version": "4.1.0",
   "private": true,
   "description": "Universidade Livre Launcher para desktop",
   "author": "Leandro Stanger",
@@ -69,7 +69,7 @@
       "icon": "packaging/flatpak/io.github.leandrostanger.universidadelivre.png",
       "desktop": {
         "entry": {
-          "Icon": "io.github.leandrostanger.universidadelivre"
+          "Icon": "universidade-livre-launcher"
         }
       },
       "category": "Education",

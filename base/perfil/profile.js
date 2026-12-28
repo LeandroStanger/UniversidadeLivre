@@ -128,7 +128,6 @@
 
     const AUDITORIO_TIME_KEY = 'auditorio_total_time';
     const COUNTRY_LIFE_PLAYTIME_KEY = 'ulivre_country_life_playtime_ms';
-    const BUTECO_FIGHTING_PLAYTIME_KEY = 'ulivre_buteco_fighting_playtime_ms';
     const PES6_PLAYTIME_KEY = 'ulivre_pes6_playtime_ms';
     const STUDY_CALENDAR_STORAGE_PREFIX = 'ulivre_study_schedule_';
     const GAME_PROGRESS_KEYS = [
@@ -147,7 +146,6 @@
         'ulivre_bingo_wallets',
         'ulivre_bitcoin_stats',
         COUNTRY_LIFE_PLAYTIME_KEY,
-        BUTECO_FIGHTING_PLAYTIME_KEY,
         PES6_PLAYTIME_KEY,
         'ulivre_livre_coins_wallet'
     ];
@@ -2194,7 +2192,6 @@
             { name: t('games_score_bingo'), gameId: 'bingo', iconHtml: '<iconify-icon icon="fluent:table-add-28-filled" aria-hidden="true"></iconify-icon>', score: normalizeScore(rawScore('ulivre_bingo_wallets'), 'ulivre_bingo_wallets') },
             { name: t('games_score_bitcoin'), gameId: 'bitcoin', iconHtml: '₿', iconClass: 'profile-game-status-bitcoin', score: bitcoinScore },
             { name: t('game_country_life_title'), gameId: 'country-life-meadows', logo: 'country-life-meadows/logo.png', iconClass: 'profile-game-status-image', playtimeHours: formatPlaytimeHours(COUNTRY_LIFE_PLAYTIME_KEY) },
-            { name: t('game_buteco_fighting_title'), gameId: 'buteco-fighting', logo: 'buteco-fighting/logo.png', iconClass: 'profile-game-status-logo profile-game-status-buteco', playtimeHours: formatPlaytimeHours(BUTECO_FIGHTING_PLAYTIME_KEY), playtimeKey: BUTECO_FIGHTING_PLAYTIME_KEY },
             { name: t('game_pes6_title'), gameId: 'pes6-web', logo: 'PES6/logo.png', iconClass: 'profile-game-status-logo profile-game-status-pes6', playtimeHours: formatPlaytimeHours(PES6_PLAYTIME_KEY), playtimeKey: PES6_PLAYTIME_KEY }
         ];
         container.innerHTML = games.map(game => {
@@ -2204,11 +2201,9 @@
                 : game.iconHtml;
             const icon = `<span class="profile-game-status-icon ${game.iconClass || ''}" aria-hidden="true">${iconContents}</span>`;
             if (game.playtimeHours !== undefined) {
-                const playtimeLabel = game.playtimeKey === BUTECO_FIGHTING_PLAYTIME_KEY
-                    ? 'profile_buteco_fighting_playtime'
-                    : game.playtimeKey === PES6_PLAYTIME_KEY
-                        ? 'profile_pes6_playtime'
-                        : 'profile_country_life_playtime';
+                const playtimeLabel = game.playtimeKey === PES6_PLAYTIME_KEY
+                    ? 'profile_pes6_playtime'
+                    : 'profile_country_life_playtime';
                 return `<article class="profile-game-status-item" data-game="${game.gameId}"><strong>${icon} ${game.name}</strong><span>${t(playtimeLabel, { hours: game.playtimeHours })}</span></article>`;
             }
             const played = (Number(score.wins) || 0) + (Number(score.draws) || 0) + (Number(score.losses) || 0);
@@ -4743,7 +4738,7 @@
             };
             const isNewerRelease = update => {
                 const comparison = compareVersions(update.latestVersion, update.currentVersion);
-                if (comparison !== null && comparison !== 0) return comparison > 0;
+                if (comparison !== null) return comparison > 0;
                 const getReleaseDay = value => {
                     const timestamp = Date.parse(value || '');
                     return Number.isFinite(timestamp) ? new Date(timestamp).toISOString().slice(0, 10) : '';
@@ -4825,6 +4820,10 @@
                                 'The downloaded APK could not be located for installation.'
                             ));
                         }
+                        updateStatus.textContent = translate(
+                            'about_update_install_starting',
+                            'Opening the Android installer. If prompted, allow installs from this app and return to continue.'
+                        );
                         const result = await window.universidadeLivreMobile.installApk({
                             platformDownloadId: downloadedPlatformId
                         });
@@ -5605,11 +5604,6 @@
         if (modal?.style?.display === 'flex' && !document.getElementById('profileGameStatus')?.hidden) renderGameStatus();
     });
 
-    window.addEventListener('butecoFightingPlaytimeUpdated', () => {
-        const modal = document.getElementById('profileModal');
-        if (modal?.style?.display === 'flex' && !document.getElementById('profileGameStatus')?.hidden) renderGameStatus();
-    });
-
     window.addEventListener('pes6PlaytimeUpdated', () => {
         const modal = document.getElementById('profileModal');
         if (modal?.style?.display === 'flex' && !document.getElementById('profileGameStatus')?.hidden) renderGameStatus();
@@ -5654,7 +5648,7 @@
                 el.textContent = hours > 0 ? hours + 'h ' + minutes + 'min' : minutes + 'min';
             }
         }
-        if ((e.key === 'ulivre_ttt_scores' || e.key === 'ulivre_chess_scores' || e.key === COUNTRY_LIFE_PLAYTIME_KEY || e.key === BUTECO_FIGHTING_PLAYTIME_KEY || e.key === PES6_PLAYTIME_KEY) && document.getElementById('profileModal')?.style?.display === 'flex') {
+        if ((e.key === 'ulivre_ttt_scores' || e.key === 'ulivre_chess_scores' || e.key === COUNTRY_LIFE_PLAYTIME_KEY || e.key === PES6_PLAYTIME_KEY) && document.getElementById('profileModal')?.style?.display === 'flex') {
             updateProfileModal();
             if (!document.getElementById('profileGameStatus')?.hidden) renderGameStatus();
         }

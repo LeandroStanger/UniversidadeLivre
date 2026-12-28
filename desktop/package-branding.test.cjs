@@ -21,6 +21,7 @@ test('desktop, Android, and Flatpak metadata use the same launcher version', () 
     assert.equal(projectInfo.launcherVersion, packageJson.version);
     assert.match(androidGradle, new RegExp(`versionName "${packageJson.version}"`));
     assert.match(flatpakMetadata, new RegExp(`<release version="${packageJson.version}"`));
+    assert.match(androidGradle, /versionCode 40100/);
 });
 
 test('desktop packages use the Universidade Livre Launcher brand', () => {
@@ -30,6 +31,7 @@ test('desktop packages use the Universidade Livre Launcher brand', () => {
     assert.equal(packageJson.build.win.verifyUpdateCodeSignature, false);
     assert.equal(packageJson.build.mac.icon, 'packaging/icons/universidade-livre.icns');
     assert.equal(packageJson.build.linux.icon, 'packaging/flatpak/io.github.leandrostanger.universidadelivre.png');
+    assert.equal(packageJson.build.linux.desktop.entry.Icon, packageJson.build.linux.executableName);
     assert.ok(packageJson.build.fileOptions.extraResources.some(resource =>
         resource.from === packageJson.build.linux.icon
         && resource.to === 'icons/universidade-livre.png'

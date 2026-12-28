@@ -100,18 +100,7 @@ $hasUpdate = false;
 
 if ($currentSemver !== null && $latestSemver !== null) {
     $hasUpdate = version_compare($latestSemver, $currentSemver, '>');
-}
-
-if (!$hasUpdate && $currentSemver !== null && $latestSemver !== null && version_compare($latestSemver, $currentSemver, '==')) {
-    $currentDate = ulivre_valid_release_date($currentReleaseDate);
-    $latestDate = ulivre_valid_release_date($latestPublishedAt);
-    if ($currentDate !== null && $latestDate !== null) {
-        $compareMethod = 'release-date';
-        $hasUpdate = $latestDate->format('Y-m-d') > $currentDate->format('Y-m-d');
-    }
-}
-
-if ($currentSemver === null || $latestSemver === null) {
+} else {
     $currentDate = ulivre_valid_release_date($currentReleaseDate);
     $latestDate = ulivre_valid_release_date($latestPublishedAt);
     $compareMethod = 'release-date';
