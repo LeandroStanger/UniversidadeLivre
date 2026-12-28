@@ -116,3 +116,20 @@ test('Linux update selection uses the installed package and provides a restart a
     assert.match(index, /id="aboutUpdateRestartButton"/);
     assert.match(profile, /status\.state === 'package-install-complete'[\s\S]*restartButton\.hidden = false/);
 });
+
+test('every app page exposes the manual update check in its About modal', () => {
+    const root = path.resolve(__dirname, '..');
+    const pages = [
+        'index.html',
+        'auditorio/auditorio.html',
+        'biblioteca/biblioteca.html',
+        'comunidade/comunidade.html',
+        'notas/notas.html'
+    ];
+    const updateCheckButton = /id="aboutUpdateCheckButton" class="about-update-button about-update-check"[^>]*hidden/;
+
+    for (const page of pages) {
+        const html = fs.readFileSync(path.join(root, page), 'utf8');
+        assert.match(html, updateCheckButton, `${page} should expose manual update checks`);
+    }
+});
