@@ -147,11 +147,11 @@
     }
 
     function getSelectedGame() {
-        return ['tictactoe', 'impostor', 'hangman', 'checkers', 'roulette', 'uno', 'bicho', 'slots', 'poker', 'blackjack', 'bacara', 'bingo', 'country-life-meadows', 'buteco-fighting'].includes(currentGameSelection) ? currentGameSelection : 'chess';
+        return ['tictactoe', 'impostor', 'hangman', 'checkers', 'roulette', 'uno', 'bicho', 'slots', 'poker', 'blackjack', 'bacara', 'bingo', 'country-life-meadows'].includes(currentGameSelection) ? currentGameSelection : 'chess';
     }
 
     function setSelectedGame(game) {
-        currentGameSelection = ['tictactoe', 'impostor', 'hangman', 'checkers', 'roulette', 'uno', 'bicho', 'slots', 'poker', 'blackjack', 'bacara', 'bingo', 'country-life-meadows', 'buteco-fighting'].includes(game) ? game : 'chess';
+        currentGameSelection = ['tictactoe', 'impostor', 'hangman', 'checkers', 'roulette', 'uno', 'bicho', 'slots', 'poker', 'blackjack', 'bacara', 'bingo', 'country-life-meadows'].includes(game) ? game : 'chess';
     }
 
     function getActiveRoomIdForSelection() {
@@ -1536,7 +1536,6 @@
         closePromotionModal();
         closePES6AgeGate(false);
         window.CountryLifeMeadowsGame?.close();
-        window.ButecoFightingGame?.close();
         closePES6WebGame();
         const modal = document.getElementById('gamesModal');
         if (!modal) return;
@@ -1572,7 +1571,6 @@
         const bingoPanel = document.getElementById('bingoPanel');
         const bitcoinPanel = document.getElementById('bitcoinPanel');
         const countryLifePanel = document.getElementById('countryLifeMeadowsPanel');
-        const butecoFightingPanel = document.getElementById('butecoFightingPanel');
         const pes6WebPanel = document.getElementById('pes6WebPanel');
         const chessPanel = document.getElementById('chessPanel');
         const menuCards = document.querySelectorAll('.game-card[data-game]');
@@ -1615,9 +1613,7 @@
             bitcoinPanel.hidden = true;
             bitcoinPanel.style.setProperty('display', 'none', 'important');
         }
-        if (butecoFightingPanel) butecoFightingPanel.hidden = true;
         window.CountryLifeMeadowsGame?.close();
-        window.ButecoFightingGame?.close();
         closePES6WebGame();
         if (countryLifePanel) countryLifePanel.hidden = true;
         if (pes6WebPanel) pes6WebPanel.hidden = true;
@@ -2048,8 +2044,19 @@
 
         modal.querySelectorAll('.game-card[data-game]').forEach(card => {
             card.addEventListener('click', function() {
+                if (this.dataset.game === 'brumas-rpg') {
+                    const claim = window.UniversidadeLivreWallet?.claimDailyGameBonus('brumas-rpg', 250, 250);
+                    if (claim?.awarded) window.queueNotification?.(t('game_brumas_rpg_reward'), 'success');
+                    window.BrumasRPGGame?.open();
+                    return;
+                }
+                if (this.dataset.game === 'pbmobile') {
+                    const claim = window.UniversidadeLivreWallet?.claimDailyGameBonus('pbmobile', 235, 235);
+                    if (claim?.awarded) window.queueNotification?.(t('game_pbmobile_reward'), 'success');
+                    window.PBMobileGame?.open();
+                    return;
+                }
                 if (this.dataset.game !== 'country-life-meadows') window.CountryLifeMeadowsGame?.close();
-                if (this.dataset.game !== 'buteco-fighting') window.ButecoFightingGame?.close();
                 if (this.dataset.game !== 'pes6-web') closePES6WebGame();
                 ['chessPanel', 'impostorPanel', 'hangmanPanel', 'checkersPanel', 'roulettePanel', 'unoPanel', 'bichoPanel', 'slotsPanel', 'pokerPanel', 'blackjackPanel', 'bacaraPanel', 'bingoPanel', 'bitcoinPanel', 'countryLifeMeadowsPanel', 'pes6WebPanel'].forEach(id => {
                     const panel = document.getElementById(id);
@@ -2060,7 +2067,7 @@
                     element.hidden = true;
                     element.style.display = 'none';
                 });
-                const selectedGameName = this.dataset.game === 'tictactoe' ? 'tictactoe' : this.dataset.game === 'impostor' ? 'impostor' : this.dataset.game === 'hangman' ? 'hangman' : this.dataset.game === 'checkers' ? 'checkers' : this.dataset.game === 'roulette' ? 'roulette' : this.dataset.game === 'uno' ? 'uno' : this.dataset.game === 'bicho' ? 'bicho' : this.dataset.game === 'slots' ? 'slots' : this.dataset.game === 'poker' ? 'poker' : this.dataset.game === 'blackjack' ? 'blackjack' : this.dataset.game === 'bacara' ? 'bacara' : this.dataset.game === 'bingo' ? 'bingo' : this.dataset.game === 'bitcoin' ? 'bitcoin' : this.dataset.game === 'country-life-meadows' ? 'country-life-meadows' : this.dataset.game === 'buteco-fighting' ? 'buteco-fighting' : this.dataset.game === 'pes6-web' ? 'pes6-web' : 'chess';
+                const selectedGameName = this.dataset.game === 'tictactoe' ? 'tictactoe' : this.dataset.game === 'impostor' ? 'impostor' : this.dataset.game === 'hangman' ? 'hangman' : this.dataset.game === 'checkers' ? 'checkers' : this.dataset.game === 'roulette' ? 'roulette' : this.dataset.game === 'uno' ? 'uno' : this.dataset.game === 'bicho' ? 'bicho' : this.dataset.game === 'slots' ? 'slots' : this.dataset.game === 'poker' ? 'poker' : this.dataset.game === 'blackjack' ? 'blackjack' : this.dataset.game === 'bacara' ? 'bacara' : this.dataset.game === 'bingo' ? 'bingo' : this.dataset.game === 'bitcoin' ? 'bitcoin' : this.dataset.game === 'country-life-meadows' ? 'country-life-meadows' : this.dataset.game === 'pes6-web' ? 'pes6-web' : 'chess';
                 setSelectedGame(selectedGameName);
                 modal.querySelectorAll('.game-card[data-game]').forEach(item => item.classList.toggle('active', item === this));
 
@@ -2068,12 +2075,6 @@
                     const claim = window.UniversidadeLivreWallet?.claimDailyGameBonus(selectedGameName, 250);
                     if (claim?.awarded) window.queueNotification?.(t('game_country_life_reward'), 'success');
                     window.CountryLifeMeadowsGame?.show();
-                    return;
-                }
-                if (selectedGameName === 'buteco-fighting') {
-                    const claim = window.UniversidadeLivreWallet?.claimDailyGameBonus(selectedGameName, 500);
-                    if (claim?.awarded) window.queueNotification?.(t('game_buteco_fighting_reward'), 'success');
-                    window.ButecoFightingGame?.show();
                     return;
                 }
                 if (selectedGameName === 'pes6-web') {
@@ -2167,12 +2168,6 @@
         document.getElementById('gameBackBtn')?.addEventListener('click', () => {
             if (getSelectedGame() === 'country-life-meadows') {
                 window.CountryLifeMeadowsGame?.close();
-                showGamesMenuScreen();
-                setSelectedGame('chess');
-                return;
-            }
-            if (getSelectedGame() === 'buteco-fighting') {
-                window.ButecoFightingGame?.close();
                 showGamesMenuScreen();
                 setSelectedGame('chess');
                 return;

@@ -1507,11 +1507,6 @@
     object-fit: contain;
 }
 
-.profile-game-status-buteco {
-    background: #21180f;
-    border-color: rgba(251, 191, 36, .55);
-}
-
 .profile-game-status-pes6 {
     background: #27343a;
     border-color: rgba(242, 179, 95, .45);

@@ -21,6 +21,8 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.webkit.MimeTypeMap;
 
+import androidx.activity.result.ActivityResult;
+
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
@@ -28,6 +30,7 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 import org.json.JSONException;
@@ -228,57 +231,97 @@ public class OfflineMediaPlugin extends Plugin {
         }
 
         try {
-            DownloadManager manager = (DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE);
-            if (manager == null) {
-                throw new IllegalStateException("O gerenciador de downloads do Android não está disponível.");
-            }
-            try (Cursor cursor = manager.query(
-                new DownloadManager.Query().setFilterById(platformDownloadId)
-            )) {
-                if (cursor == null || !cursor.moveToFirst()
-                    || cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
-                        != DownloadManager.STATUS_SUCCESSFUL) {
-                    call.reject("O APK ainda não foi baixado com sucesso.");
-                    return;
-                }
-                String title = cursor.getString(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_TITLE));
-                if (title == null || !title.toLowerCase(Locale.ROOT).endsWith(".apk")) {
-                    call.reject("O arquivo baixado não é um APK.");
-                    return;
-                }
-            }
-
-            Uri apkUri = manager.getUriForDownloadedFile(platformDownloadId);
-            if (apkUri == null) {
-                throw new IllegalStateException("O Android não disponibilizou o APK para instalação.");
-            }
+            getDownloadedApkUri(platformDownloadId);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 && !getContext().getPackageManager().canRequestPackageInstalls()) {
                 Intent settingsIntent = new Intent(
                     Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                     Uri.parse("package:" + getContext().getPackageName())
                 );
-                getActivity().startActivity(settingsIntent);
-                call.resolve(new JSObject().put("status", "permission-required"));
+                startActivityForResult(call, settingsIntent, "onInstallPermissionResult");
                 return;
             }
 
-            Intent installIntent = new Intent(Intent.ACTION_VIEW);
-            installIntent.setDataAndType(apkUri, "application/vnd.android.package-archive");
-            installIntent.setClipData(ClipData.newRawUri("APK", apkUri));
-            installIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            installIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            getActivity().startActivity(installIntent);
-            call.resolve(new JSObject().put("status", "installer-opened"));
+            openApkInstaller(call, platformDownloadId);
         } catch (Exception error) {
-            Log.e(TAG, "Não foi possível abrir o instalador de APK do Android.", error);
-            call.reject(
-                error.getMessage() == null
-                    ? "Não foi possível abrir o instalador de APK do Android."
-                    : error.getMessage(),
-                error
-            );
+            rejectApkInstallation(call, error);
         }
+    }
+
+    @ActivityCallback
+    private void onInstallPermissionResult(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+            && !getContext().getPackageManager().canRequestPackageInstalls()) {
+            call.resolve(new JSObject().put("status", "permission-required"));
+            return;
+        }
+
+        Long platformDownloadId = call.getLong("platformDownloadId");
+        if (platformDownloadId == null || platformDownloadId <= 0) {
+            call.reject("O identificador do APK baixado é inválido.");
+            return;
+        }
+
+        try {
+            openApkInstaller(call, platformDownloadId);
+        } catch (Exception error) {
+            rejectApkInstallation(call, error);
+        }
+    }
+
+    private Uri getDownloadedApkUri(long platformDownloadId) {
+        DownloadManager manager = (DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE);
+        if (manager == null) {
+            throw new IllegalStateException("O gerenciador de downloads do Android não está disponível.");
+        }
+        try (Cursor cursor = manager.query(
+            new DownloadManager.Query().setFilterById(platformDownloadId)
+        )) {
+            if (cursor == null || !cursor.moveToFirst()
+                || cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
+                    != DownloadManager.STATUS_SUCCESSFUL) {
+                throw new IllegalStateException("O APK ainda não foi baixado com sucesso.");
+            }
+            String title = cursor.getString(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_TITLE));
+            if (title == null || !title.toLowerCase(Locale.ROOT).endsWith(".apk")) {
+                throw new IllegalStateException("O arquivo baixado não é um APK.");
+            }
+        }
+
+        Uri apkUri = manager.getUriForDownloadedFile(platformDownloadId);
+        if (apkUri == null) {
+            throw new IllegalStateException("O Android não disponibilizou o APK para instalação.");
+        }
+        return apkUri;
+    }
+
+    private void openApkInstaller(PluginCall call, long platformDownloadId) {
+        Uri apkUri = getDownloadedApkUri(platformDownloadId);
+        Intent installIntent = new Intent(Intent.ACTION_INSTALL_PACKAGE);
+        installIntent.setDataAndType(apkUri, "application/vnd.android.package-archive");
+        installIntent.setClipData(ClipData.newRawUri("APK", apkUri));
+        installIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        try {
+            getActivity().startActivity(installIntent);
+        } catch (ActivityNotFoundException noPackageInstaller) {
+            Intent fallbackIntent = new Intent(Intent.ACTION_VIEW);
+            fallbackIntent.setDataAndType(apkUri, "application/vnd.android.package-archive");
+            fallbackIntent.setClipData(ClipData.newRawUri("APK", apkUri));
+            fallbackIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            getActivity().startActivity(fallbackIntent);
+        }
+        call.resolve(new JSObject().put("status", "installer-opened"));
+    }
+
+    private void rejectApkInstallation(PluginCall call, Exception error) {
+        Log.e(TAG, "Não foi possível abrir o instalador de APK do Android.", error);
+        call.reject(
+            error.getMessage() == null
+                ? "Não foi possível abrir o instalador de APK do Android."
+                : error.getMessage(),
+            error
+        );
     }
 
     private void notifyFileProgress(

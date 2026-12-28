@@ -8,7 +8,7 @@ const profile = fs.readFileSync(
     'utf8'
 );
 
-test('Android update checks compare same-version releases using the installed release date', () => {
+test('Android update checks do not treat equal versions as updates based on release dates', () => {
     assert.match(profile, /const fetchLatestRelease = async \(currentVersion, currentReleaseDate, signal\)/);
     assert.match(profile, /currentReleaseDate,\s*latestVersion,/);
     assert.match(
@@ -21,7 +21,7 @@ test('Android update checks compare same-version releases using the installed re
     );
     assert.match(
         profile,
-        /if \(comparison !== null && comparison !== 0\) return comparison > 0;[\s\S]*latestDate && currentDate && latestDate > currentDate/
+        /if \(comparison !== null\) return comparison > 0;[\s\S]*latestDate && currentDate && latestDate > currentDate/
     );
 });
 
@@ -64,11 +64,15 @@ test('Android update selection matches a supported ABI and invokes the system in
     assert.match(bridge, /installApk:\s*options\s*=>\s*offlineMedia\.installApk\(options\)/);
     assert.match(androidPlugin, /getUriForDownloadedFile\(platformDownloadId\)/);
     assert.match(androidPlugin, /ACTION_MANAGE_UNKNOWN_APP_SOURCES/);
-    assert.match(androidPlugin, /Intent\.ACTION_VIEW/);
+    assert.match(androidPlugin, /startActivityForResult\(call, settingsIntent, "onInstallPermissionResult"\)/);
+    assert.match(androidPlugin, /@ActivityCallback\s+private void onInstallPermissionResult\(PluginCall call, ActivityResult result\)/);
+    assert.match(androidPlugin, /Intent\.ACTION_INSTALL_PACKAGE/);
+    assert.match(androidPlugin, /Intent\.FLAG_GRANT_READ_URI_PERMISSION/);
+    assert.match(androidPlugin, /catch \(ActivityNotFoundException noPackageInstaller\)[\s\S]*Intent\.ACTION_VIEW/);
     assert.match(manifest, /android\.permission\.REQUEST_INSTALL_PACKAGES/);
 });
 
-test('desktop update checks use the release date and expose date-only updates', () => {
+test('desktop update checks use dates only when a version cannot be compared', () => {
     const updateApi = fs.readFileSync(
         path.resolve(__dirname, '..', 'api', 'check-update.php'),
         'utf8'
@@ -82,6 +86,8 @@ test('desktop update checks use the release date and expose date-only updates', 
     assert.match(updateApi, /version_compare\(\$latestSemver, \$currentSemver, '>'\)/);
     assert.match(updateApi, /launcherRelease\)\) \{\s*\$version = \$launcherRelease\[1\];/);
     assert.match(updateApi, /\$latestDate->format\('Y-m-d'\) > \$currentDate->format\('Y-m-d'\)/);
+    assert.match(updateApi, /if \(\$currentSemver !== null && \$latestSemver !== null\) \{[\s\S]*\} else \{[\s\S]*\$compareMethod = 'release-date';/);
+    assert.doesNotMatch(updateApi, /version_compare\(\$latestSemver, \$currentSemver, '=='\)/);
     assert.match(profile, /installedAppInfo\.platform === 'win32' \|\| installedAppInfo\.platform === 'darwin'/);
     assert.match(profile, /for \(const extension of extensions\)[\s\S]*String\(asset\.name \|\| ''\)\.toLowerCase\(\)\.endsWith\(extension\)/);
     assert.match(profile, /const linuxPackageTypes = \[[\s\S]*type: 'appimage'[\s\S]*type: 'flatpak'[\s\S]*type: 'pacman'/);
