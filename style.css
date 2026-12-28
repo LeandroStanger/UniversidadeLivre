@@ -7028,7 +7028,7 @@ body {
 .mobile-menu-panel.mobile-menu-expanded > #profileBtn,
 .mobile-menu-panel.mobile-menu-expanded > .about-button,
 .mobile-menu-panel.mobile-menu-expanded > #aboutBtn {
-    width: min(16.1rem, calc(100vw - 0.9rem)) !important;
+    width: min(16.1rem, max(0px, calc(100vw - 4.65rem))) !important;
 }
 
 .mobile-menu-panel.mobile-menu-collapsed > .download-launcher-button,
@@ -7478,5 +7478,16 @@ body {
     .mobile-menu-panel.mobile-menu-open > .about-button,
     .mobile-menu-panel.mobile-menu-open > #aboutBtn {
         grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    body.mobile-menu-expanded .floating-audio-player {
+        right: 0.25rem;
+    }
+
+    body.mobile-menu-expanded .audio-player-toggle {
+        width: 2.75rem;
+        height: 2.75rem;
     }
 }

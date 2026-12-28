@@ -21,7 +21,7 @@ test('desktop, Android, and Flatpak metadata use the same launcher version', () 
     assert.equal(projectInfo.launcherVersion, packageJson.version);
     assert.match(androidGradle, new RegExp(`versionName "${packageJson.version}"`));
     assert.match(flatpakMetadata, new RegExp(`<release version="${packageJson.version}"`));
-    assert.match(androidGradle, /versionCode 40101/);
+    assert.match(androidGradle, /versionCode 40102/);
 });
 
 test('desktop packages use the Universidade Livre Launcher brand', () => {
@@ -119,13 +119,21 @@ test('menu account actions stay in the bottom-left footer', () => {
     assert.ok(downloadIndex >= 0);
     assert.ok(profileIndex > downloadIndex);
     assert.ok(aboutIndex > profileIndex);
-    assert.match(html, /style\.css\?v=menu-actions-fixed-bottom/);
+    assert.match(html, /style\.css\?v=mobile-footer-audio-clearance/);
     assert.match(html, /href="https:\/\/github\.com\/LeandroStanger\/UniversidadeLivre\/releases"[^>]*target="_blank"/);
     assert.match(css, /\.mobile-menu-panel > \.download-launcher-button[\s\S]*order: 997;/);
     assert.match(css, /\.mobile-menu-panel > \.profile-header-dropdown,\s*\.mobile-menu-panel > #profileBtn[\s\S]*order: 998;/);
     assert.match(css, /\.mobile-menu-panel > \.about-button,\s*\.mobile-menu-panel > #aboutBtn[\s\S]*order: 999;/);
     assert.match(css, /\.mobile-menu-panel\.mobile-menu-collapsed > \.about-button,[\s\S]*position: fixed !important;/);
     assert.match(css, /\.mobile-menu-panel\.mobile-menu-expanded > #aboutBtn \{\s*bottom: calc\(0\.75rem \+ env\(safe-area-inset-bottom, 0px\)\);/);
+    assert.match(
+        css,
+        /\.mobile-menu-panel\.mobile-menu-expanded > \.download-launcher-button,[\s\S]*?width: min\(16\.1rem, max\(0px, calc\(100vw - 4\.65rem\)\)\) !important;/
+    );
+    assert.match(
+        css,
+        /@media \(max-width: 600px\) \{\s*body\.mobile-menu-expanded \.floating-audio-player \{\s*right: 0\.25rem;\s*\}\s*body\.mobile-menu-expanded \.audio-player-toggle \{\s*width: 2\.75rem;\s*height: 2\.75rem;/
+    );
     assert.match(css, /@media \(max-width: 768px\)[\s\S]*?\.mobile-menu-panel > \.download-launcher-button\s*\{[^}]*order: 997 !important;[\s\S]*?\.mobile-menu-panel > \.profile-header-dropdown,[\s\S]*?order: 998 !important;[\s\S]*?\.mobile-menu-panel > \.about-button,[\s\S]*?order: 999 !important;/);
     assert.match(css, /\.mobile-menu-panel\.mobile-menu-open > \.profile-header-dropdown,[\s\S]*?grid-column: 1 \/ -1;/);
 });

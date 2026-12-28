@@ -66,9 +66,14 @@ test('Android update selection matches a supported ABI and invokes the system in
     assert.match(androidPlugin, /ACTION_MANAGE_UNKNOWN_APP_SOURCES/);
     assert.match(androidPlugin, /startActivityForResult\(call, settingsIntent, "onInstallPermissionResult"\)/);
     assert.match(androidPlugin, /@ActivityCallback\s+private void onInstallPermissionResult\(PluginCall call, ActivityResult result\)/);
-    assert.match(androidPlugin, /Intent\.ACTION_INSTALL_PACKAGE/);
-    assert.match(androidPlugin, /Intent\.FLAG_GRANT_READ_URI_PERMISSION/);
-    assert.match(androidPlugin, /catch \(ActivityNotFoundException noPackageInstaller\)[\s\S]*Intent\.ACTION_VIEW/);
+    assert.match(
+        androidPlugin,
+        /private void openApkInstaller[\s\S]*?new Intent\(Intent\.ACTION_VIEW\)[\s\S]*Intent\.FLAG_GRANT_READ_URI_PERMISSION/
+    );
+    assert.match(
+        androidPlugin,
+        /catch \(ActivityNotFoundException noPackageInstaller\)[\s\S]*new Intent\(Intent\.ACTION_INSTALL_PACKAGE\)/
+    );
     assert.match(manifest, /android\.permission\.REQUEST_INSTALL_PACKAGES/);
 });
 

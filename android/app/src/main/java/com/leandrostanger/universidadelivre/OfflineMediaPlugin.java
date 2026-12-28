@@ -298,14 +298,14 @@ public class OfflineMediaPlugin extends Plugin {
 
     private void openApkInstaller(PluginCall call, long platformDownloadId) {
         Uri apkUri = getDownloadedApkUri(platformDownloadId);
-        Intent installIntent = new Intent(Intent.ACTION_INSTALL_PACKAGE);
+        Intent installIntent = new Intent(Intent.ACTION_VIEW);
         installIntent.setDataAndType(apkUri, "application/vnd.android.package-archive");
         installIntent.setClipData(ClipData.newRawUri("APK", apkUri));
         installIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         try {
             getActivity().startActivity(installIntent);
         } catch (ActivityNotFoundException noPackageInstaller) {
-            Intent fallbackIntent = new Intent(Intent.ACTION_VIEW);
+            Intent fallbackIntent = new Intent(Intent.ACTION_INSTALL_PACKAGE);
             fallbackIntent.setDataAndType(apkUri, "application/vnd.android.package-archive");
             fallbackIntent.setClipData(ClipData.newRawUri("APK", apkUri));
             fallbackIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
