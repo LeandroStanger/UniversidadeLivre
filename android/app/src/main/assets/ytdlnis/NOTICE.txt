@@ -1,0 +1,17 @@
+YTDLnis headless runtime
+Version: 1.9.2
+Upstream source: https://github.com/deniscerri/YTDLnis
+Upstream release: https://github.com/deniscerri/YTDLnis/releases/tag/v1.9.2
+License: GNU General Public License v3.0
+License text: LICENSE
+
+The compiled YTDLnis request model sources and adapted runtime integration are
+included in the launcher. The Python, FFmpeg and QuickJS runtime libraries,
+yt-dlp Python zipapp payload, and YTDLnis yt-dlp plugins are extracted from
+the official upstream release packages and run inside this application; no
+separate YTDLnis app installation or external activity is required.
+
+Official upstream package checksums:
+arm64-v8a APK: 251362f5e49b38d9f8f8a6d492cf164a056db217a8c40c70c775d4c96d6d3af2
+x86_64 APK: d71a7b030f53d19e0bfa98e487c0d01bb560d623d58943ccb60ebd021a316a55
+yt-dlp zipapp payload: 21f87ead735de22248806d9a55202eefbff98da25ed3a054ee03ae55878920ac

@@ -1098,6 +1098,22 @@ a:hover {
     margin-top: 0.5rem;
 }
 
+.offline-download-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--accent-green) 55%, transparent);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--accent-green) 18%, transparent);
+    color: #b7f7bf;
+    font-weight: 600;
+}
+
+.offline-download-badge[hidden] {
+    display: none !important;
+}
+
 .language-badge {
     background: color-mix(in srgb, var(--bg-tertiary) 60%, transparent);
     padding: 0.2rem 0.6rem;

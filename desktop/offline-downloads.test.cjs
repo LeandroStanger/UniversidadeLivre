@@ -15,6 +15,7 @@ const { createPhpOfflineDownloads } = require('./php-offline-downloads.cjs');
 test('configures YouTube downloads for parallel fragments and resumable retries', () => {
     const args = getYoutubeDownloadArgs('/tmp/video', '/tmp/deno', 'rwbho0CgEAE');
 
+    assert.ok(args.includes('youtube:player_client=tv,web_embedded'));
     assert.equal(args[args.indexOf('--concurrent-fragments') + 1], '16');
     assert.equal(args[args.indexOf('--buffer-size') + 1], '4M');
     assert.equal(args[args.indexOf('--retries') + 1], '10');

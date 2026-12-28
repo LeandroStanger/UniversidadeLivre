@@ -2,21 +2,38 @@ import { Capacitor, registerPlugin } from '@capacitor/core';
 
 const offlineMedia = registerPlugin('OfflineMedia');
 const appInfo = registerPlugin('AppInfo');
+const progressListenerRegistrations = new Set();
+
+function normalizeOfflineLocation(location) {
+    if (typeof location === 'string') return { type: location };
+    return location && typeof location === 'object' ? location : null;
+}
 
 function onDownloadProgress(listener) {
     let disposed = false;
     let listenerHandle = null;
-    offlineMedia.addListener('downloadProgress', listener).then(handle => {
+    const registration = offlineMedia.addListener('downloadProgress', listener).then(handle => {
         if (disposed) handle.remove();
         else listenerHandle = handle;
-    }).catch(error => {
+        return true;
+    }, error => {
         console.error('[Offline] Não foi possível acompanhar o progresso do download:', error);
+        return false;
     });
+    progressListenerRegistrations.add(registration);
 
     return () => {
         disposed = true;
+        progressListenerRegistrations.delete(registration);
         listenerHandle?.remove();
     };
+}
+
+async function waitForProgressListeners() {
+    const registrations = await Promise.all(progressListenerRegistrations);
+    if (registrations.some(ready => !ready)) {
+        throw new Error('O acompanhamento do progresso de download não pôde ser iniciado no Android.');
+    }
 }
 
 async function downloadFile(options) {
@@ -49,6 +66,7 @@ async function downloadFile(options) {
     });
 
     try {
+        await waitForProgressListeners();
         return await offlineMedia.downloadFile({ ...downloadOptions, downloadId });
     } finally {
         removeProgressListener();
@@ -68,16 +86,39 @@ window.universidadeLivreMobile = {
     getAppInfo: () => appInfo.getInfo(),
     downloadFile,
     installApk: options => offlineMedia.installApk(options),
-    downloadStage: options => offlineMedia.downloadStage(options),
+    getYouTubeDescription: options => offlineMedia.getYouTubeDescription(options),
+    downloadStage: async options => {
+        await waitForProgressListeners();
+        return offlineMedia.downloadStage(options);
+    },
     getStageDownloadStatus: options => offlineMedia.getStageDownloadStatus(options),
+    getOfflineMediaLibrary: () => offlineMedia.getOfflineMediaLibrary(),
+    resolveOfflineMediaFile: async item => {
+        const result = await offlineMedia.resolveOfflineMediaFile({
+            relativePath: item.relativePath,
+            filename: item.filename
+        });
+        return {
+            fileUrl: result.fileUrl ? Capacitor.convertFileSrc(result.fileUrl) : null,
+            cacheKey: result.cacheKey || null
+        };
+    },
+    releaseOfflineMediaFile: cacheKey => offlineMedia.releaseOfflineMediaFile({ cacheKey }),
     removeStageDownloads: options => offlineMedia.removeStageDownloads(options),
-    resolveOfflineVideo: async (url, locationType = null) => {
+    resolveOfflineVideo: async (url, location = null) => {
         const language = String(window.getCurrentLanguage?.() || 'pt').toLowerCase();
-        const location = locationType ? { type: locationType } : null;
         const result = await offlineMedia.resolveOfflineVideo({
             url,
             language: language.startsWith('en') ? 'en' : language.startsWith('es') ? 'es' : 'pt',
-            location
+            location: normalizeOfflineLocation(location)
+        });
+        return result.fileUrl ? Capacitor.convertFileSrc(result.fileUrl) : null;
+    },
+    resolveOfflineSubtitle: async (url, language, location = null) => {
+        const result = await offlineMedia.resolveOfflineSubtitle({
+            url,
+            language,
+            location: normalizeOfflineLocation(location)
         });
         return result.fileUrl ? Capacitor.convertFileSrc(result.fileUrl) : null;
     },

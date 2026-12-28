@@ -18,6 +18,7 @@ let currentSubjectFilter = 'all';
 let currentSearchTerm = '';
 let currentLang = 'pt-br';
 let translations = {};
+let offlineCardStatusRequestId = 0;
 
 let player = null;
 let videoPlayerAdapter = null;
@@ -25,6 +26,7 @@ let playerReady = false;
 let currentVideoId = null;
 let playbackRequestId = 0;
 let updateTimer = null;
+let youtubeStartupTimer = null;
 let videoProgress = {};
 let audioMode = false;
 let captionsEnabled = false;
@@ -958,8 +960,11 @@ async function refreshAllItems(term = '') {
 // ========== PLAYER YOUTUBE ==========
 function createPlayer(videoId, startSeconds = 0, sourceUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId || '')}`) {
     if (!videoPlayerAdapter) return false;
+    clearTimeout(youtubeStartupTimer);
+    const requestId = playbackRequestId;
     playerReady = false;
     try {
+        videoPlayerAdapter.autoplay(true);
         videoPlayerAdapter.useYouTube(sourceUrl);
         videoPlayerAdapter.one('error', () => {
             if (currentVideoId !== videoId || !videoPlayerAdapter.isYouTube()) return;
@@ -973,6 +978,13 @@ function createPlayer(videoId, startSeconds = 0, sourceUrl = `https://www.youtub
             });
         });
         currentVideoId = videoId;
+        youtubeStartupTimer = window.setTimeout(() => {
+            if (requestId !== playbackRequestId || currentVideoId !== videoId || player?.getPlayerState?.() === 1) return;
+            showPlayerError(
+                t('player_error_generic', 'Erro no player.'),
+                /^[A-Za-z0-9_-]{11}$/.test(videoId)
+            );
+        }, 15000);
         document.getElementById('playerContainer').classList.add('videojs-active');
         document.getElementById('playerContainer').style.display = 'block';
         resetPlayerOptions();
@@ -1119,10 +1131,13 @@ function onPlayerStateChange(event) {
     const btn = document.getElementById('playPauseBtn');
     if (!btn || !playerReady) return;
     if (event.data === 1) {
+        clearTimeout(youtubeStartupTimer);
+        document.querySelector('.player-error')?.remove();
         btn.innerHTML = '<i class="fas fa-pause"></i>';
         startProgressUpdate();
         startWatchTimer();
     } else if (event.data === 2) {
+        clearTimeout(youtubeStartupTimer);
         btn.innerHTML = '<i class="fas fa-play"></i>';
         stopProgressUpdate();
         stopWatchTimer();
@@ -1131,8 +1146,15 @@ function onPlayerStateChange(event) {
         stopProgressUpdate();
         stopWatchTimer();
         window.finishFloatingMedia?.();
+        reportVideoFeedback(t('auditorio_title', 'Auditório'));
     }
     saveVideoProgress();
+}
+function reportVideoFeedback(location, title = document.getElementById('playerTitle')?.textContent, videoId = currentVideoId) {
+    if (!title) return;
+    window.dispatchEvent(new CustomEvent('lessonFeedback:videoCompleted', {
+        detail: { location, title, videoId }
+    }));
 }
 function onPlayerError(e) {
     let msg = t('player_error_generic', 'Erro no player.');
@@ -1214,6 +1236,7 @@ function setupPlayerControls() {
 }
 function closePlayer() {
     playbackRequestId++;
+    clearTimeout(youtubeStartupTimer);
     window.finishFloatingMedia?.();
     const modal = document.getElementById('playerModal');
     if (modal) {
@@ -1304,42 +1327,46 @@ function setPlayerDescription(description) {
     element.replaceChildren(fragment);
 }
 
-function fetchFullVideoDescription(videoId, requestId, fallbackDescription) {
+async function fetchFullVideoDescription(videoId, requestId, fallbackDescription) {
     if (!videoId) return;
-    const endpoint = new URL('../api/youtube-description.php', window.location.href);
-    endpoint.searchParams.set('id', videoId);
-
     if (typeof fallbackDescription !== 'string' || !fallbackDescription.trim()) {
         setPlayerDescription(t('loading', 'Carregando...'));
     }
 
-    fetch(endpoint, { headers: { Accept: 'application/json' } })
-        .then(async response => {
+    try {
+        let result;
+        if (typeof window.universidadeLivreMobile?.getYouTubeDescription === 'function') {
+            result = await window.universidadeLivreMobile.getYouTubeDescription({ videoId });
+        } else {
+            const endpoint = new URL('../api/youtube-description.php', window.location.href);
+            endpoint.searchParams.set('id', videoId);
+            const response = await fetch(endpoint, { headers: { Accept: 'application/json' } });
             const contentType = response.headers.get('content-type') || '';
             if (!contentType.toLowerCase().includes('application/json')) {
                 throw new Error(`O serviço de descrição retornou ${contentType || 'uma resposta sem tipo definido'} em vez de JSON.`);
             }
-            const result = await response.json();
-            if (requestId !== playbackRequestId) return;
+            result = await response.json();
             if (!response.ok) {
                 throw new Error(result.error || `HTTP ${response.status}`);
             }
-            if (result.videoId !== videoId || typeof result.description !== 'string') {
-                throw new Error('A resposta do serviço de descrição não é válida.');
-            }
-            if (result.description.trim()) setPlayerDescription(result.description);
-            else if (!fallbackDescription?.trim()) setPlayerDescription(getNoDescriptionText());
-        })
-        .catch(error => {
-            if (requestId === playbackRequestId) {
-                console.error('[YouTube] Não foi possível carregar a descrição completa:', error);
-                if (!fallbackDescription?.trim()) setPlayerDescription(getNoDescriptionText());
-            }
-        });
+        }
+        if (requestId !== playbackRequestId) return;
+        if (result.videoId !== videoId || typeof result.description !== 'string') {
+            throw new Error('A resposta do serviço de descrição não é válida.');
+        }
+        if (result.description.trim()) setPlayerDescription(result.description);
+        else if (!fallbackDescription?.trim()) setPlayerDescription(getNoDescriptionText());
+    } catch (error) {
+        if (requestId === playbackRequestId) {
+            console.error('[YouTube] Não foi possível carregar a descrição completa:', error);
+            if (!fallbackDescription?.trim()) setPlayerDescription(getNoDescriptionText());
+        }
+    }
 }
 
 function playExternalLiveItem(item) {
     playbackRequestId++;
+    clearTimeout(youtubeStartupTimer);
     const modal = document.getElementById('playerModal');
     const frame = document.getElementById('externalLiveFrame');
     const externalContainer = document.getElementById('externalLiveContainer');
@@ -1381,8 +1408,12 @@ function playExternalLiveItem(item) {
 }
 function playVideo(videoId, title, description, sourceUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId || '')}`, fetchYouTubeDescription = false) {
     const requestId = ++playbackRequestId;
+    const shouldFetchYouTubeDescription = fetchYouTubeDescription
+        || typeof window.universidadeLivreMobile?.getYouTubeDescription === 'function';
     const loadFullDescription = () => {
-        if (fetchYouTubeDescription) fetchFullVideoDescription(videoId, requestId, description);
+        if (shouldFetchYouTubeDescription) {
+            fetchFullVideoDescription(videoId, requestId, description);
+        }
     };
     try {
         player?.pauseVideo();
@@ -1390,7 +1421,10 @@ function playVideo(videoId, title, description, sourceUrl = `https://www.youtube
         console.warn('[Auditório] Não foi possível pausar o vídeo anterior:', error);
     }
     const currentOfflineVideo = document.getElementById('offlineVideoPlayer');
-    if (currentOfflineVideo) currentOfflineVideo.pause();
+    if (currentOfflineVideo) {
+        currentOfflineVideo.pause();
+        window.UniversidadeLivreOfflineMedia?.clearOfflineSubtitleTracks(currentOfflineVideo);
+    }
     const externalFrame = document.getElementById('externalLiveFrame');
     if (externalFrame) externalFrame.src = 'about:blank';
     document.getElementById('externalLiveContainer').hidden = true;
@@ -1399,7 +1433,12 @@ function playVideo(videoId, title, description, sourceUrl = `https://www.youtube
     const offlineMedia = window.UniversidadeLivreOfflineMedia;
     if (button && offlineMedia) {
         offlineMedia.bindButton(button, sourceUrl, title, offlineUrl => {
-            if (offlineUrl) playVideo(videoId, title, description, sourceUrl, fetchYouTubeDescription);
+            if (!offlineUrl || requestId !== playbackRequestId) return;
+            const offlineRequestId = ++playbackRequestId;
+            if (shouldFetchYouTubeDescription) {
+                fetchFullVideoDescription(videoId, offlineRequestId, description);
+            }
+            playOfflineVideo(videoId, title, description, offlineUrl, sourceUrl, offlineRequestId);
         }, 'auditorio');
     }
     if (deleteButton && offlineMedia) {
@@ -1410,32 +1449,36 @@ function playVideo(videoId, title, description, sourceUrl = `https://www.youtube
             }
         }, 'auditorio');
     }
+
+    const playOnline = () => {
+        if (requestId !== playbackRequestId) return;
+        playVideoOnline(videoId, title, description, sourceUrl);
+        loadFullDescription();
+    };
+
     if (offlineMedia?.isSupported(sourceUrl)) {
         offlineMedia.resolve(sourceUrl, 'auditorio').then(offlineUrl => {
             if (requestId !== playbackRequestId) return;
             if (offlineUrl) {
                 playOfflineVideo(videoId, title, description, offlineUrl, sourceUrl, requestId);
-            } else {
-                playVideoOnline(videoId, title, description, sourceUrl);
+                loadFullDescription();
+                return;
             }
-            loadFullDescription();
+            playOnline();
         }).catch(error => {
             console.error('[Offline] Não foi possível resolver a mídia do auditório:', error);
-            if (requestId === playbackRequestId) {
-                playVideoOnline(videoId, title, description, sourceUrl);
-                loadFullDescription();
-            }
+            playOnline();
         });
-        return;
+    } else {
+        playOnline();
     }
-    playVideoOnline(videoId, title, description, sourceUrl);
-    loadFullDescription();
 }
 
 function playOfflineVideo(videoId, title, description, offlineUrl, sourceUrl, requestId) {
     const modal = document.getElementById('playerModal');
     const video = document.getElementById('offlineVideoPlayer');
     if (!modal || !video) return;
+    clearTimeout(youtubeStartupTimer);
     if (player) { try { player.stopVideo(); } catch (error) {
         console.warn('[Auditório] Não foi possível encerrar o player online:', error);
     } }
@@ -1460,6 +1503,19 @@ function playOfflineVideo(videoId, title, description, offlineUrl, sourceUrl, re
     videoPlayerAdapter.reset();
     videoPlayerAdapter.src(offlineUrl);
     video.hidden = false;
+    const captionSelect = document.getElementById('captionLanguageSelect');
+    const captionLanguage = ['pt', 'en', 'es'].includes(captionSelect?.value)
+        ? captionSelect.value
+        : currentLang?.startsWith('en') ? 'en' : currentLang?.startsWith('es') ? 'es' : 'pt';
+    const offlineMedia = window.UniversidadeLivreOfflineMedia;
+    offlineMedia?.clearOfflineSubtitleTracks(video);
+    offlineMedia?.attachOfflineSubtitleTrack(
+        video,
+        sourceUrl,
+        captionLanguage,
+        { type: 'auditorio' },
+        () => requestId === playbackRequestId && !video.hidden
+    ).catch(error => console.error('[Offline] Não foi possível carregar a legenda do Auditório:', error));
     const savedTime = loadVideoProgress(videoId);
     video.onloadedmetadata = () => {
         if (savedTime > 0) video.currentTime = savedTime;
@@ -1480,7 +1536,10 @@ function playOfflineVideo(videoId, title, description, offlineUrl, sourceUrl, re
         videoProgress[currentVideoId] = video.currentTime;
         localStorage.setItem('yt_video_progress', JSON.stringify(videoProgress));
     };
-    video.onended = () => window.finishFloatingMedia?.();
+    video.onended = () => {
+        window.finishFloatingMedia?.();
+        reportVideoFeedback(t('auditorio_title', 'Auditório'), title, videoId);
+    };
 }
 
 function playVideoOnline(videoId, title, description, sourceUrl) {
@@ -1566,9 +1625,14 @@ function createVideoCardHTML(v) {
         ? `${descriptionCharacters.slice(0, v.descriptionMaxLength - 1).join('').trimEnd()}…`
         : descriptionText;
     const visibleLanguageBadge = v.showLanguageBadge === false ? '' : languageBadge;
+    const offlineDownloadedBadge = !v.isExternal && !v.isExternalLink && !v.isPlaylist
+        ? `<span class="offline-download-badge" hidden><i class="fas fa-circle-check" aria-hidden="true"></i> ${t('auditorio_offline_downloaded', 'Baixado · toque para continuar')}</span>`
+        : '';
     const cardDescription = v.isExternalLink
         ? `<div class="video-description video-description-full">${escapeHtml(visibleDescription)}</div>`
-        : '';
+        : !v.isExternal && !v.isPlaylist && typeof description === 'string' && description.trim()
+            ? `<div class="video-description">${escapeHtml(visibleDescription)}</div>`
+            : '';
 
     const cardStart = v.isExternalLink
         ? `<a class="video-card external-site-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">`
@@ -1584,6 +1648,7 @@ function createVideoCardHTML(v) {
             <div class="video-title">${escapeHtml(title)}</div>
             ${cardDescription}
             <div class="video-meta">
+                ${offlineDownloadedBadge}
                 ${visibleLanguageBadge}
                 ${v.duration ? `<span class="duration-badge"><i class="fas fa-clock"></i> ${formatDuration(v.duration)}</span>` : ''}
                 ${categoryBadge}
@@ -1591,6 +1656,39 @@ function createVideoCardHTML(v) {
         </div>
     ${v.isExternal ? '</a>' : '</div>'}`;
 }
+
+function refreshOfflineCardStatuses(container) {
+    const api = window.universidadeLivreDesktop || window.universidadeLivreMobile;
+    if (!api?.getStageDownloadStatus || !container) return;
+
+    const cards = [...container.querySelectorAll('.video-card[data-url]')]
+        .filter(card => card.dataset.isPlaylist !== 'true');
+    if (!cards.length) return;
+
+    const requestId = ++offlineCardStatusRequestId;
+    const language = currentLang.startsWith('en') ? 'en' : currentLang.startsWith('es') ? 'es' : 'pt';
+    api.getStageDownloadStatus({
+        language,
+        videos: cards.map(card => ({
+            title: card.dataset.title,
+            url: card.dataset.url,
+            location: { type: 'auditorio' }
+        }))
+    }).then(status => {
+        if (requestId !== offlineCardStatusRequestId) return;
+        const downloadedIndexes = new Set(status.downloadedIndexes || []);
+        cards.forEach((card, index) => {
+            const downloaded = downloadedIndexes.has(index);
+            const badge = card.querySelector('.offline-download-badge');
+            if (!badge) return;
+            badge.hidden = !downloaded;
+            card.dataset.offlineDownloaded = downloaded ? 'true' : 'false';
+        });
+    }).catch(error => {
+        console.error('[Offline] Não foi possível verificar as aulas baixadas do Auditório:', error);
+    });
+}
+
 function bindVideoCardClicks(cards) {
     cards.forEach(card => {
         if (card.classList.contains('external-site-card')) {
@@ -1671,12 +1769,14 @@ function renderUnifiedGrid(items) {
             const previousCount = grid.children.length;
             grid.insertAdjacentHTML('beforeend', nextItems.map(createVideoCardHTML).join(''));
             bindVideoCardClicks(Array.from(grid.children).slice(previousCount));
+            refreshOfflineCardStatuses(container);
 
             const visibleCount = start + nextItems.length;
             button.dataset.visibleCount = String(visibleCount);
             if (visibleCount >= categoryItems.length) button.remove();
         });
     });
+    refreshOfflineCardStatuses(container);
 }
 async function handleSearch() {
     const term = document.getElementById('searchInput')?.value.trim().toLowerCase() || '';

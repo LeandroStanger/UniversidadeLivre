@@ -1,8 +1,8 @@
 {
-  "version": "8.10.4-Vega",
+  "version": "9.0.0-Vega",
   "launcherName": "Universidade Livre Launcher",
-  "launcherVersion": "3.1.4",
-  "launcherReleaseDate": "2026-12-26",
+  "launcherVersion": "4.0.0",
+  "launcherReleaseDate": "2026-12-27",
   "about": [
     "A Universidade Livre é um projeto educacional aberto e gratuito, criado para levar cursos de graduação, pós-graduação e outros conteúdos de estudo a qualquer pessoa com acesso à internet.",
     "O projeto reúne disciplinas organizadas em trilhas de aprendizagem, aulas, bibliografia, práticas, biblioteca, comunidade e ferramentas de acompanhamento de progresso. Todo o conteúdo busca incentivar uma educação acessível, colaborativa e independente.",
@@ -23,6 +23,20 @@
       "La Universidad Libre es un proyecto educativo abierto y gratuito creado para llevar cursos de grado, posgrado y otros contenidos de estudio a cualquier persona con acceso a Internet.",
       "El proyecto reúne disciplinas organizadas en rutas de aprendizaje, clases, bibliografía, prácticas, biblioteca, comunidad y herramientas de seguimiento del progreso. Todo el contenido busca fomentar una educación accesible, colaborativa e independiente.",
       "La Universidad Libre se mantiene como un proyecto comunitario y abierto a contribuciones. Los estudiantes y voluntarios pueden participar, proponer mejoras y ayudar a ampliar los cursos y recursos disponibles."
+    ]
+  },
+  "androidAboutByLanguage": {
+    "pt-br": [
+      "A versão Android da Universidade Livre leva o catálogo de cursos, aulas, biblioteca e comunidade para celulares e tablets.",
+      "As páginas dos cursos exibem suas descrições e conteúdos, assim como no desktop. Em mídias compatíveis, também é possível baixar vídeos e legendas para assistir offline."
+    ],
+    "en": [
+      "The Android version of Universidade Livre brings its course catalog, lessons, library, and community to phones and tablets.",
+      "Course pages show their descriptions and content, just like the desktop version. For supported media, videos and subtitles can also be downloaded for offline viewing."
+    ],
+    "es": [
+      "La versión Android de Universidad Libre lleva el catálogo de cursos, las clases, la biblioteca y la comunidad a teléfonos y tabletas.",
+      "Las páginas de los cursos muestran sus descripciones y contenidos, igual que en la versión de escritorio. En los medios compatibles, también se pueden descargar videos y subtítulos para verlos sin conexión."
     ]
   },
   "license": {

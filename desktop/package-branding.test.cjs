@@ -107,7 +107,7 @@ test('Flatpak uses the Freedesktop 26.08 runtime and Electron base', () => {
     assert.doesNotMatch(manifest, /25\.08/);
 });
 
-test('web launcher download is placed directly above Profile on the mobile menu', () => {
+test('menu account actions stay in the bottom-left footer', () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const css = fs.readFileSync(path.join(root, 'style.css'), 'utf8');
     const downloadIndex = html.indexOf('id="downloadLauncherBtn"');
@@ -117,8 +117,13 @@ test('web launcher download is placed directly above Profile on the mobile menu'
     assert.ok(downloadIndex >= 0);
     assert.ok(profileIndex > downloadIndex);
     assert.ok(aboutIndex > profileIndex);
+    assert.match(html, /style\.css\?v=menu-actions-fixed-bottom/);
     assert.match(html, /href="https:\/\/github\.com\/LeandroStanger\/UniversidadeLivre\/releases"[^>]*target="_blank"/);
     assert.match(css, /\.mobile-menu-panel > \.download-launcher-button[\s\S]*order: 997;/);
-    assert.match(css, /\.mobile-menu-panel > \.profile-header-dropdown[\s\S]*order: 998;/);
-    assert.match(css, /\.mobile-menu-panel > \.about-button[\s\S]*order: 999;/);
+    assert.match(css, /\.mobile-menu-panel > \.profile-header-dropdown,\s*\.mobile-menu-panel > #profileBtn[\s\S]*order: 998;/);
+    assert.match(css, /\.mobile-menu-panel > \.about-button,\s*\.mobile-menu-panel > #aboutBtn[\s\S]*order: 999;/);
+    assert.match(css, /\.mobile-menu-panel\.mobile-menu-collapsed > \.about-button,[\s\S]*position: fixed !important;/);
+    assert.match(css, /\.mobile-menu-panel\.mobile-menu-expanded > #aboutBtn \{\s*bottom: calc\(0\.75rem \+ env\(safe-area-inset-bottom, 0px\)\);/);
+    assert.match(css, /@media \(max-width: 768px\)[\s\S]*?\.mobile-menu-panel > \.download-launcher-button\s*\{[^}]*order: 997 !important;[\s\S]*?\.mobile-menu-panel > \.profile-header-dropdown,[\s\S]*?order: 998 !important;[\s\S]*?\.mobile-menu-panel > \.about-button,[\s\S]*?order: 999 !important;/);
+    assert.match(css, /\.mobile-menu-panel\.mobile-menu-open > \.profile-header-dropdown,[\s\S]*?grid-column: 1 \/ -1;/);
 });
