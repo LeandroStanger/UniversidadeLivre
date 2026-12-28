@@ -18,7 +18,7 @@
     const HOME_URL = window.location.hostname === '127.0.0.1'
         || window.location.protocol === 'universidadelivre:'
         ? '/'
-        : 'https://leandrostanger.github.io/UniversidadeLivre/';
+        : 'https://universidadelivre.freedev.app/';
     const TOTAL_STEPS = 5; // 0 a 4
     const onboardingLogoUrl = new URL(
         '../logo-da-universidade-livre.png',
