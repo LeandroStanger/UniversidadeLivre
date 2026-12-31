@@ -21,7 +21,7 @@ test('desktop, Android, and Flatpak metadata use the same launcher version', () 
     assert.equal(projectInfo.launcherVersion, packageJson.version);
     assert.match(androidGradle, new RegExp(`versionName "${packageJson.version}"`));
     assert.match(flatpakMetadata, new RegExp(`<release version="${packageJson.version}"`));
-    assert.match(androidGradle, /versionCode 40102/);
+    assert.match(androidGradle, /versionCode 40103/);
 });
 
 test('desktop packages use the Universidade Livre Launcher brand', () => {
