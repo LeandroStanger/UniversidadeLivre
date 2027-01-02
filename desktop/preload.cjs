@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld('universidadeLivreDesktop', {
         return () => ipcRenderer.removeListener('offline:download-progress', handler);
     },
     getVersion: () => ipcRenderer.invoke('desktop:get-version'),
+    openExternalUrl: url => ipcRenderer.invoke('desktop:open-external-url', url),
     getUpdateCapabilities: () => ipcRenderer.invoke('desktop:get-update-capabilities'),
     getUpdateStatus: () => ipcRenderer.invoke('desktop:get-update-status'),
     downloadPackage: (url, filename) => ipcRenderer.invoke('desktop:download-package', { url, filename }),

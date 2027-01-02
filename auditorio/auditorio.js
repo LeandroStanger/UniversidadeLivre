@@ -1693,6 +1693,15 @@ function bindVideoCardClicks(cards) {
     cards.forEach(card => {
         if (card.classList.contains('external-site-card')) {
             card.addEventListener('click', event => {
+                const desktopApp = window.universidadeLivreDesktop;
+                if (typeof desktopApp?.openExternalUrl === 'function') {
+                    event.preventDefault();
+                    desktopApp.openExternalUrl(card.href).catch(error => {
+                        console.error('[Auditório] Não foi possível abrir o link externo:', error);
+                    });
+                    return;
+                }
+
                 const popup = window.open(card.href, 'driveFromHomeWindow', 'popup=yes,width=1280,height=800,resizable=yes,scrollbars=yes');
                 if (popup) {
                     event.preventDefault();

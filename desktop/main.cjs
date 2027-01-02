@@ -655,6 +655,24 @@ app.whenReady().then(async () => {
         staticServer = result.server;
         applicationOrigin = result.url;
         organizeBrowserDownloads(offlineDirectory);
+        ipcMain.handle('desktop:open-external-url', async (event, value) => {
+            if (!isApplicationUrl(event.senderFrame?.url || '')) {
+                throw new Error('Solicitação de origem inválida.');
+            }
+
+            let url;
+            try {
+                url = new URL(value);
+            } catch {
+                throw new Error('URL externa inválida.');
+            }
+            if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) {
+                throw new Error('URL externa inválida.');
+            }
+
+            await shell.openExternal(url.href);
+            return true;
+        });
         ipcMain.on('desktop:set-language', (event, language) => {
             if (!isApplicationUrl(event.senderFrame?.url || '')) return;
             desktopLanguage = normalizeDesktopLanguage(language);
